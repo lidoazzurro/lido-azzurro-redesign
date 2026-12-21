@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<title>Lido Azzurro — Top-of-Site Hero Switcher (Draft A.1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#faf5ea;
+    --sand:#f1e7d2;
+    --ink:#182530;
+    --ionian:#0d4a5f;
+    --ionian-deep:#072f3e;
+    --etna:#15181b;
+    --etna-2:#0d232e;
+    --gold:#b3853f;
+    --gold-soft:#d9b878;
+    --kicker-gold:#e8cf9a;
+    --ink-on-gold:#0b181e;
+    --green:#43d17c;
+    --header-h:68px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;padding:0}
+  body{
+    background:var(--etna);
+    color:#f4ede0;
+    font-family:"Manrope",system-ui,-apple-system,sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    display:grid;
+    grid-template-rows:auto auto 1fr auto;
+    height:100dvh;
+    overflow:hidden;
+  }
+  img,video{display:block;max-width:100%}
+  button{font:inherit}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+
+  /* ==================== ROW 1: TOP HERO SWITCHER BAR ==================== */
+  .switcher-bar{
+    background:#121518;
+    border-bottom:1px solid rgba(217,184,120,.22);
+    padding:.45rem .85rem;
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+    z-index:40;
+  }
+  .brand-mini{
+    display:flex;align-items:center;gap:.5rem;padding-right:.4rem;
+    border-right:1px solid rgba(255,255,255,.12);flex-shrink:0;
+  }
+  .brand-mini strong{
+    font-family:"Playfair Display",Georgia,serif;font-size:.98rem;font-weight:700;color:#fff;white-space:nowrap;
+  }
+  .brand-mini span{
+    font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-weight:800;white-space:nowrap;
+  }
+  @media (max-width:1120px){.brand-mini{display:none}}
+
+  .nav-arrow{
+    width:36px;height:36px;border-radius:999px;flex-shrink:0;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+    color:#f4ede0;font-size:1rem;font-weight:800;cursor:pointer;
+    display:grid;place-items:center;transition:background .15s,border-color .15s,transform .1s;
+  }
+  .nav-arrow:hover{background:rgba(217,184,120,.18);border-color:var(--gold-soft);color:#fff}
+  .nav-arrow:active{transform:scale(.95)}
+
+  .hero-tablist{
+    flex:1;min-width:0;
+    display:flex;align-items:center;gap:.45rem;
+    overflow-x:auto;scrollbar-width:none;
+    scroll-snap-type:inline proximity;
+    padding:2px 2px;
+  }
+  .hero-tablist::-webkit-scrollbar{display:none}
+
+  .hero-tab{
+    position:relative;
+    flex:1 0 auto;
+    min-width:168px;
+    scroll-snap-align:start;
+    display:flex;align-items:center;gap:.55rem;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:12px;
+    padding:.32rem .68rem .32rem .34rem;
+    color:#dce5e9;
+    cursor:pointer;
+    text-align:left;
+    transition:background .16s,border-color .16s,color .16s;
+  }
+  .hero-tab:hover{background:rgba(255,255,255,.11);border-color:rgba(217,184,120,.55);color:#fff}
+  .hero-tab[aria-selected="true"]{
+    background:rgba(179,133,63,.22);
+    border-color:var(--gold-soft);
+    color:#fff;
+  }
+  /* Shape indicator (not color alone — WCAG 1.4.1) without shifting tab dimensions */
+  .hero-tab[aria-selected="true"]::after{
+    content:"";
+    position:absolute;
+    left:12px;right:12px;bottom:0;
+    border-bottom:3px solid var(--gold-soft);
+    border-radius:3px 3px 0 0;
+  }
+  .hero-tab .thumb{
+    width:50px;height:32px;aspect-ratio:16/10;border-radius:7px;overflow:hidden;
+    flex-shrink:0;background:#072f3e;border:1px solid rgba(255,255,255,.18);
+  }
+  .hero-tab .thumb img{width:100%;height:100%;object-fit:cover}
+  .hero-tab .t-meta{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .hero-tab .t-num{
+    font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);
+  }
+  .hero-tab .t-name{
+    font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  .counter-pill{
+    flex-shrink:0;
+    font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--gold-soft);
+    background:rgba(255,255,255,.06);border:1px solid rgba(217,184,120,.28);
+    border-radius:999px;padding:.28rem .65rem;
+  }
+  @media (max-width:680px){.counter-pill{display:none}}
+
+  /* ==================== ROW 2: COMPACT TOGGLE BAR ==================== */
+  .toggle-bar{
+    background:var(--etna-2);
+    border-bottom:1px solid rgba(255,255,255,.11);
+    padding:.38rem .85rem;
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+    gap:.4rem .9rem;
+    z-index:35;
+  }
+  .ctrl-group{display:flex;align-items:center;gap:.24rem;flex-wrap:nowrap}
+  .ctrl-sep{width:1px;height:18px;background:rgba(255,255,255,.16);flex-shrink:0}
+  @media (max-width:980px){.ctrl-sep{display:none}}
+
+  .t-btn{
+    background:rgba(255,255,255,.06);
+    color:#d8e4e8;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:999px;
+    padding:.24rem .64rem;
+    font-size:.74rem;font-weight:700;line-height:1.25;
+    cursor:pointer;white-space:nowrap;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .t-btn:hover{border-color:rgba(217,184,120,.65);color:#fff}
+  .t-btn[aria-pressed="true"]{
+    background:var(--gold);border-color:var(--gold);color:var(--ink-on-gold);
+  }
+
+  /* ==================== ROW 3: MAIN LIVE PREVIEW STAGE ==================== */
+  .stage{
+    position:relative;
+    min-height:0;
+    overflow:hidden;
+    background:#071b24;
+    display:flex;
+    flex-direction:column;
+    container-type:size;
+    container-name:preview-stage;
+  }
+  body[data-viewport="mobile"] .stage{
+    align-items:center;
+    justify-content:center;
+    padding:10px 14px;
+    background:radial-gradient(ellipse at 50% 25%, #0f3d4f 0%, #061820 72%);
+  }
+
+  /* Preview Frame (Full-bleed in desktop, crisp 390px phone bezel in mobile) */
+  .preview-frame{
+    position:relative;
+    width:100%;height:100%;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    background:var(--ionian-deep);
+    transition:width .24s ease,height .24s ease,border-radius .24s ease,box-shadow .24s ease;
+    container-type:inline-size;
+    container-name:hero-frame;
+  }
+  body[data-viewport="mobile"] .preview-frame{
+    width:min(390px, 100%);
+    height:min(780px, 100%);
+    border-radius:40px;
+    border:8px solid #161c21;
+    box-shadow:0 24px 60px rgba(0,0,0,.58), 0 0 0 1px rgba(217,184,120,.32);
+  }
+
+  /* Mobile status bar (visible only in Mobile Phone mode) */
+  .phone-status{
+    display:none;
+    height:30px;padding:0 22px;align-items:center;justify-content:space-between;
+    font-size:.72rem;font-weight:800;color:#fff;
+    position:relative;z-index:30;flex-shrink:0;
+    background:var(--ionian-deep);
+  }
+  body[data-viewport="mobile"] .phone-status{display:flex}
+  body[data-viewport="mobile"][data-header="transparent"] .phone-status{
+    position:absolute;top:0;left:0;right:0;background:transparent;
+  }
+  .phone-island{
+    width:86px;height:18px;border-radius:999px;background:#080b0e;
+    position:absolute;left:50%;top:6px;transform:translateX(-50%);
+  }
+  .phone-batt{
+    display:inline-flex;align-items:center;gap:4px;font-size:.66rem;opacity:.92;
+  }
+  .phone-batt i{
+    display:inline-block;width:19px;height:9px;border:1.5px solid #fff;border-radius:3px;position:relative;
+  }
+  .phone-batt i::before{
+    content:"";position:absolute;inset:1.5px 3px 1.5px 1.5px;background:#fff;border-radius:1px;
+  }
+
+  /* Authentic Draft A.1 Site Header */
+  header.site{
+    height:var(--header-h);
+    display:flex;align-items:center;
+    background:var(--ionian-deep);
+    color:#fff;
+    position:relative;z-index:22;flex-shrink:0;
+    transition:background .25s ease;
+  }
+  body[data-header="transparent"] header.site{
+    position:absolute;top:0;left:0;right:0;
+    background:linear-gradient(180deg, rgba(5,24,34,.56) 0%, rgba(5,24,34,.22) 64%, rgba(5,24,34,0) 100%);
+  }
+  body[data-viewport="mobile"] header.site{height:54px}
+  body[data-viewport="mobile"][data-header="transparent"] header.site{
+    top:28px;
+    background:linear-gradient(180deg, rgba(5,24,34,.45) 0%, rgba(5,24,34,0) 100%);
+  }
+
+  .header-in{
+    width:min(1240px, 100% - 40px);margin-inline:auto;
+    display:flex;align-items:center;gap:1rem;
+  }
+  body[data-viewport="mobile"] .header-in{width:calc(100% - 32px);gap:.6rem}
+
+  .brand{
+    display:flex;flex-direction:column;line-height:1;
+    text-decoration:none;color:inherit;margin-right:auto;
+  }
+  .brand .b-name{font-family:"Playfair Display",Georgia,serif;font-size:1.42rem;font-weight:700}
+  .brand .b-sub{
+    font-size:.61rem;letter-spacing:.32em;text-transform:uppercase;
+    opacity:.85;margin-top:.28rem;font-weight:700;
+  }
+  .brand .logo-white{
+    display:none;height:40px;width:auto;
+    filter:drop-shadow(0 2px 6px rgba(4,18,26,.55));
+  }
+  body[data-header="transparent"] .brand .b-name,
+  body[data-header="transparent"] .brand .b-sub{display:none}
+  body[data-header="transparent"] .brand .logo-white{display:block}
+  body[data-viewport="mobile"] .brand .b-name{font-size:1.15rem}
+  body[data-viewport="mobile"] .brand .b-sub{display:none}
+  body[data-viewport="mobile"] .brand .logo-white{height:28px}
+
+  nav.main{display:flex;gap:.3rem;align-items:center}
+  nav.main a{
+    color:inherit;text-decoration:none;font-weight:600;font-size:.9rem;
+    padding:.44rem .72rem;border-radius:999px;
+  }
+  nav.main a:hover{background:rgba(255,255,255,.12)}
+  nav.main a[aria-current="page"]{
+    box-shadow:inset 0 -2px 0 var(--gold-soft);border-radius:4px;
+  }
+
+  .hdr-lang{display:flex;align-items:center;gap:.1rem}
+  .hdr-lang button{
+    background:transparent;border:0;color:inherit;font-weight:800;font-size:.78rem;
+    padding:.35rem .5rem;cursor:pointer;letter-spacing:.06em;
+  }
+  .hdr-lang button[aria-pressed="true"]{
+    color:var(--gold-soft);box-shadow:inset 0 -2px 0 var(--gold-soft);
+  }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    border-radius:999px;font-weight:800;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;line-height:1;
+    transition:transform .12s,filter .14s;
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn-gold{background:var(--gold);color:var(--ink-on-gold)}
+  .btn-glass{border-color:rgba(255,255,255,.68);color:#fff;background:rgba(255,255,255,.07);backdrop-filter:blur(4px)}
+  .btn-nav{padding:.52rem 1.15rem;font-size:.86rem}
+  .btn-hero{padding:.78rem 1.45rem;font-size:.92rem}
+
+  .hamburger{
+    display:none;width:36px;height:36px;border-radius:999px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+    align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;
+  }
+  .hamburger span{display:block;width:16px;height:2px;background:#fff;border-radius:2px}
+
+  body[data-viewport="mobile"] nav.main,
+  body[data-viewport="mobile"] .btn-nav{display:none}
+  body[data-viewport="mobile"] .hamburger{display:inline-flex}
+  @media (max-width:860px){nav.main{display:none}}
+
+  /* Authentic Draft A.1 Hero Section */
+  .hero{
+    position:relative;
+    flex:1;
+    min-height:0;
+    display:flex;align-items:flex-end;
+    color:#fff;
+    overflow:hidden;
+    background:var(--ionian-deep);
+  }
+  .hero-media{
+    position:absolute;inset:0;width:100%;height:100%;overflow:hidden;
+  }
+  .hero-media .media-el{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:opacity .18s ease;
+  }
+  .hero-media .media-el[hidden]{display:none}
+
+  /* Exact Draft A.1 dual hero CSS scrim */
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+    transition:opacity .22s ease;
+    background:
+      linear-gradient(75deg, rgba(6,18,24,.72) 0%, rgba(6,18,24,.35) 50%, rgba(6,18,24,0) 100%),
+      linear-gradient(180deg, rgba(5,28,38,.42) 0%, rgba(5,28,38,.05) 34%, rgba(5,28,38,.18) 62%, rgba(4,22,30,.78) 100%);
+  }
+  body[data-scrim="off"] .hero::after{opacity:0}
+
+  /* Subtle top-right candidate badge */
+  .stage-badge{
+    position:absolute;top:14px;right:20px;z-index:4;
+    display:inline-flex;align-items:center;gap:.45rem;
+    background:rgba(7,28,38,.74);
+    border:1px solid rgba(217,184,120,.48);
+    color:#f6efe0;
+    border-radius:999px;
+    padding:.3rem .78rem;
+    font-size:.73rem;font-weight:700;
+    backdrop-filter:blur(6px);
+  }
+  body[data-header="transparent"] .stage-badge{top:calc(var(--header-h) + 10px)}
+  body[data-viewport="mobile"] .stage-badge{top:10px;right:14px;font-size:.66rem;padding:.22rem .6rem}
+  body[data-viewport="mobile"][data-header="transparent"] .stage-badge{top:88px}
+  .stage-badge .s-dot{width:6px;height:6px;border-radius:50%;background:var(--gold-soft)}
+  .stage-badge .portrait-tag{
+    display:none;
+    background:var(--gold);color:var(--ink-on-gold);
+    border-radius:999px;padding:.08rem .45rem;font-size:.63rem;font-weight:800;margin-left:.2rem;
+  }
+  .stage-badge.is-native-portrait .portrait-tag{display:inline-block}
+
+  /* Bottom-left Draft A.1 Hero Content Stack */
+  .hero-in{
+    position:relative;z-index:2;
+    width:min(1200px, 100% - 48px);
+    margin-inline:auto;
+    padding:2rem 0 clamp(1.4rem, 4cqh, 3.1rem);
+  }
+  .hero .since{
+    font-size:clamp(.68rem, .55rem + .28vw, .8rem);
+    letter-spacing:.34em;text-transform:uppercase;font-weight:800;
+    color:var(--kicker-gold);margin:0;
+  }
+  .hero h1{
+    font-family:"Playfair Display",Georgia,serif;font-weight:600;
+    font-size:clamp(2.8rem, 1.4rem + 5.6vw, 6.2rem);
+    line-height:.97;margin:.28rem 0 .35rem;letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero .tagline{
+    font-family:"Playfair Display",Georgia,serif;font-style:italic;
+    font-size:clamp(1.15rem, .85rem + 1.1vw, 1.85rem);
+    margin:0 0 .4rem;color:#fff;
+  }
+  .hero .sub{
+    max-width:34rem;
+    font-size:clamp(.86rem, .78rem + .22vw, 1rem);
+    color:rgba(255,255,255,.88);
+    margin:0 0 1.05rem;line-height:1.5;
+  }
+  .hero .hours-chip{
+    display:inline-flex;align-items:center;gap:.48rem;
+    border:1px solid rgba(255,255,255,.52);
+    border-radius:999px;padding:.34rem .88rem;
+    font-weight:700;font-size:.82rem;margin-bottom:.95rem;
+    background:rgba(4,22,30,.38);backdrop-filter:blur(4px);
+  }
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+  .hero-ctas{display:flex;gap:.65rem;flex-wrap:wrap}
+
+  /* Compact vertical fit on shorter viewports */
+  @container preview-stage (max-height: 540px){
+    .hero-in{padding:1rem 0 1.2rem}
+    .hero h1{font-size:clamp(2.3rem, 5.2vw, 4.4rem)}
+    .hero .tagline{font-size:1.25rem;margin-bottom:.25rem}
+    .hero .sub{font-size:.86rem;margin-bottom:.7rem}
+    .hero .hours-chip{margin-bottom:.65rem;padding:.26rem .74rem;font-size:.76rem}
+    .btn-hero{padding:.58rem 1.15rem;font-size:.84rem}
+  }
+
+  /* Mobile Phone Interior Typography & Sticky Bottom Bar */
+  body[data-viewport="mobile"] .hero-in{
+    width:calc(100% - 36px);
+    padding:1rem 0 1.15rem;
+  }
+  body[data-viewport="mobile"] .hero .since{font-size:.63rem;letter-spacing:.26em}
+  body[data-viewport="mobile"] .hero h1{font-size:2.95rem;line-height:.96;margin:.22rem 0 .28rem}
+  body[data-viewport="mobile"] .hero .tagline{font-size:1.15rem;margin:0 0 .35rem}
+  body[data-viewport="mobile"] .hero .sub{font-size:.82rem;line-height:1.42;margin:0 0 .75rem}
+  body[data-viewport="mobile"] .hero .hours-chip{font-size:.72rem;padding:.28rem .7rem;margin-bottom:.75rem}
+  body[data-viewport="mobile"] .hero-ctas .btn-glass{display:none}
+  body[data-viewport="mobile"] .hero-ctas .btn-hero{padding:.68rem 1.4rem;font-size:.88rem}
+
+  .mobile-bar{
+    display:none;
+    background:var(--ionian-deep);
+    border-top:1px solid rgba(255,255,255,.15);
+    padding:.5rem .65rem .65rem;
+    grid-template-columns:repeat(3,1fr);gap:.45rem;
+    flex-shrink:0;z-index:20;
+  }
+  body[data-viewport="mobile"] .mobile-bar{display:grid}
+  .mobile-bar span{
+    display:flex;align-items:center;justify-content:center;
+    border-radius:999px;padding:.45rem .4rem;font-size:.74rem;font-weight:800;
+    border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.07);
+  }
+  .mobile-bar span.m-gold{background:var(--gold);color:var(--ink-on-gold);border-color:var(--gold)}
+
+  /* ==================== ROW 4: 1-LINE CONTRAST & WHY-IT-WORKS STRIP ==================== */
+  .info-strip{
+    background:#121518;
+    border-top:1px solid rgba(217,184,120,.26);
+    padding:.48rem .95rem;
+    display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+    flex-wrap:wrap;
+    font-size:.78rem;
+    z-index:40;
+  }
+  .info-left{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;min-width:0}
+  .info-title{font-weight:800;color:#fff;white-space:nowrap}
+  .wcag-pills{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+  .w-pill{
+    display:inline-flex;align-items:center;gap:.25rem;
+    border-radius:999px;padding:.14rem .52rem;font-size:.7rem;font-weight:800;
+    background:rgba(67,209,124,.15);color:#7cf0ac;border:1px solid rgba(67,209,124,.35);
+    white-space:nowrap;
+  }
+  .w-pill.gold-pass{
+    background:rgba(217,184,120,.16);color:#f2d89f;border-color:rgba(217,184,120,.4);
+  }
+  .info-why{
+    color:#cbd6db;flex:1;min-width:220px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .info-why strong{color:var(--gold-soft)}
+  .kbd-hint{
+    flex-shrink:0;font-size:.69rem;color:#8fa3ad;font-weight:700;white-space:nowrap;
+  }
+  .kbd-hint kbd{
+    display:inline-block;padding:.05rem .34rem;border-radius:4px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+    color:#e4ecef;font-family:inherit;font-size:.67rem;
+  }
+  @media (max-width:760px){
+    body{height:auto;min-height:100dvh;overflow:auto}
+    .stage{min-height:72dvh}
+    .info-why{white-space:normal}
+    .kbd-hint{display:none}
+  }
+</style>
+</head>
+<body data-hero="hero_main_34" data-mode="mp4" data-header="transparent" data-viewport="desktop" data-scrim="on" data-lang="it">
+
+<!-- ROW 1: Compact Top Switcher Bar -->
+<div class="switcher-bar" role="region" aria-label="Hero candidate switcher">
+  <div class="brand-mini">
+    <strong>Draft A.1</strong>
+    <span>Hero Picker</span>
+  </div>
+
+  <button type="button" class="nav-arrow" id="btn-prev" aria-label="Previous hero candidate" title="Previous (←)">←</button>
+
+  <div class="hero-tablist" role="tablist" aria-label="Hero image candidates">
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_main_34" data-hero="hero_main_34" aria-selected="true" tabindex="0">
+      <span class="thumb"><img src="./preview-media/hero_main_34/hero_main_34_edited.jpg" alt="" loading="eager" /></span>
+      <span class="t-meta">
+        <span class="t-num">#34 · Option 1</span>
+        <span class="t-name">Full Coastline</span>
+      </span>
+    </button>
+
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_umbrellas_39" data-hero="hero_umbrellas_39" aria-selected="false" tabindex="-1">
+      <span class="thumb"><img src="./preview-media/hero_umbrellas_39/hero_umbrellas_39_edited.jpg" alt="" loading="eager" /></span>
+      <span class="t-meta">
+        <span class="t-num">#39 · Option 2</span>
+        <span class="t-name">Umbrella Corridor</span>
+      </span>
+    </button>
+
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_diagonal_38" data-hero="hero_diagonal_38" aria-selected="false" tabindex="-1">
+      <span class="thumb"><img src="./preview-media/hero_diagonal_38/hero_diagonal_38_edited.jpg" alt="" loading="eager" /></span>
+      <span class="t-meta">
+        <span class="t-num">#38 · Option 3</span>
+        <span class="t-name">Diagonal Umbrellas</span>
+      </span>
+    </button>
+
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_nadir_33" data-hero="hero_nadir_33" aria-selected="false" tabindex="-1">
+      <span class="thumb"><img src="./preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" alt="" loading="eager" /></span>
+      <span class="t-meta">
+        <span class="t-num">#33 · Option 4</span>
+        <span class="t-name">90° Bird's-Eye</span>
+      </span>
+    </button>
+
+    <button type="button" class="hero-tab" role="tab" id="tab-area_etna_31" data-hero="area_etna_31" aria-selected="false" tabindex="-1">
+      <span class="thumb"><img src="./preview-media/area_etna_31/area_etna_31_edited.jpg" alt="" loading="eager" /></span>
+      <span class="t-meta">
+        <span class="t-num">#31 · Option 5</span>
+        <span class="t-name">Mount Etna</span>
+      </span>
+    </button>
+  </div>
+
+  <button type="button" class="nav-arrow" id="btn-next" aria-label="Next hero candidate" title="Next (→)">→</button>
+  <span class="counter-pill" id="hero-counter" aria-live="polite">1 / 5</span>
+</div>
+
+<!-- ROW 2: Clean Compact Toggle Row -->
+<div class="toggle-bar" role="region" aria-label="Preview controls">
+  <div class="ctrl-group" role="group" aria-label="Media format">
+    <button type="button" class="t-btn" data-set-mode="mp4" aria-pressed="true">Animated MP4</button>
+    <button type="button" class="t-btn" data-set-mode="gif" aria-pressed="false">Animated GIF</button>
+    <button type="button" class="t-btn" data-set-mode="edited" aria-pressed="false">Edited Still</button>
+    <button type="button" class="t-btn" data-set-mode="raw" aria-pressed="false">Raw Original</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" role="group" aria-label="Header style">
+    <button type="button" class="t-btn" data-set-header="solid" aria-pressed="false">Solid Navy Header</button>
+    <button type="button" class="t-btn" data-set-header="transparent" aria-pressed="true">Transparent + Official Logo</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" role="group" aria-label="Viewport size">
+    <button type="button" class="t-btn" data-set-viewport="desktop" aria-pressed="true">Desktop</button>
+    <button type="button" class="t-btn" data-set-viewport="mobile" aria-pressed="false">Mobile Phone</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" role="group" aria-label="Hero scrim">
+    <button type="button" class="t-btn" data-set-scrim="on" aria-pressed="true">Scrim ON</button>
+    <button type="button" class="t-btn" data-set-scrim="off" aria-pressed="false">Scrim OFF</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" role="group" aria-label="Language">
+    <button type="button" class="t-btn" data-set-lang="it" aria-pressed="true">IT</button>
+    <button type="button" class="t-btn" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<!-- ROW 3: Live Top-of-Site Draft A.1 Preview Stage -->
+<main class="stage" id="hero-panel" role="tabpanel" aria-labelledby="tab-hero_main_34">
+  <div class="preview-frame">
+    <!-- Mobile Status Bar (Mobile Phone mode only) -->
+    <div class="phone-status" aria-hidden="true">
+      <span>9:41</span>
+      <span class="phone-island"></span>
+      <span class="phone-batt">5G <i></i></span>
+    </div>
+
+    <!-- Authentic Draft A.1 Site Header -->
+    <header class="site">
+      <div class="header-in">
+        <a href="#top" class="brand" onclick="return false" aria-label="Lido Azzurro Home">
+          <span class="b-name">Lido Azzurro</span>
+          <span class="b-sub" data-i18n="brandSub">Playa di Catania · dal 1935</span>
+          <img class="logo-white" src="./preview-media/logo_white.png" alt="Lido Azzurro 1935" />
+        </a>
+
+        <nav class="main" aria-label="Site navigation">
+          <a href="#home" aria-current="page" onclick="return false" data-i18n="navHome">Home</a>
+          <a href="#prezzi" onclick="return false" data-i18n="navPrices">Prezzi</a>
+          <a href="#eventi" onclick="return false" data-i18n="navEvents">Eventi Privati</a>
+          <a href="#contatti" onclick="return false" data-i18n="navContacts">Contatti</a>
+        </nav>
+
+        <div class="hdr-lang" role="group" aria-label="Header language">
+          <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="#prenota" class="btn btn-gold btn-nav" onclick="return false" data-i18n="navBook">Prenota</a>
+
+        <button type="button" class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Authentic Draft A.1 Hero -->
+    <section class="hero" aria-label="Draft A.1 Hero preview">
+      <div class="hero-media">
+        <video id="hero-video" class="media-el" autoplay loop muted playsinline preload="auto"></video>
+        <img id="hero-image" class="media-el" alt="Lido Azzurro Hero preview" hidden />
+      </div>
+
+      <div class="stage-badge" id="stage-badge">
+        <span class="s-dot" aria-hidden="true"></span>
+        <span id="stage-badge-text">#34 Full Coastline · Animated MP4</span>
+        <span class="portrait-tag">Native 3:4 Portrait</span>
+      </div>
+
+      <div class="hero-in">
+        <p class="since" data-i18n="kicker">PLAYA DI CATANIA · DAL 1935</p>
+        <h1>Lido <em>Azzurro</em></h1>
+        <p class="tagline" data-i18n="tagline">La spiaggia di Catania, sotto il vulcano.</p>
+        <p class="sub" data-i18n="subtitle">Un'ampia distesa di sabbia dorata, un mare che scende dolce e lo sguardo che arriva fino all'Etna. Il lido storico delle estati catanesi, dal primo caffè del mattino all'aperitivo al tramonto.</p>
+        <div class="hours-chip">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="hours">Aperto tutti i giorni · 08:00 – 20:00</span>
+        </div>
+        <div class="hero-ctas">
+          <a href="#prenota" class="btn btn-gold btn-hero" onclick="return false" data-i18n="ctaBook">Prenota</a>
+          <a href="#wa" class="btn btn-glass btn-hero" onclick="return false">WhatsApp</a>
+          <a href="#map" class="btn btn-glass btn-hero" onclick="return false" data-i18n="ctaDirections">Come arrivare</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Draft A.1 Mobile Sticky Bottom Bar (Mobile Phone mode only) -->
+    <div class="mobile-bar" aria-hidden="true">
+      <span data-i18n="mobCall">Chiama</span>
+      <span>WhatsApp</span>
+      <span class="m-gold" data-i18n="navBook">Prenota</span>
+    </div>
+  </div>
+</main>
+
+<!-- ROW 4: Sleek 1-Line Contrast & Why-It-Works Strip -->
+<footer class="info-strip" aria-live="polite">
+  <div class="info-left">
+    <span class="info-title" id="info-title">#34 Full Coastline (DJI_0678)</span>
+    <div class="wcag-pills" id="wcag-pills"></div>
+  </div>
+  <div class="info-why" id="info-why"></div>
+  <div class="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to switch</div>
+</footer>
+
+<script>
+(() => {
+  const HEROES = [
+    {
+      slug: "hero_main_34",
+      shortTitle: "#34 Full Coastline",
+      fullTitle: "#34 Full Coastline (DJI_0678)",
+      desktopPos: "50% 50%",
+      mobilePos: "28% 50%",
+      hasNativeMobile: false,
+      media: {
+        mp4: "./preview-media/hero_main_34/hero_main_34_animated.mp4",
+        gif: "./preview-media/hero_main_34/hero_main_34_animated.gif",
+        edited: "./preview-media/hero_main_34/hero_main_34_edited.jpg",
+        raw: "./preview-media/hero_main_34/hero_main_34_original.jpg"
+      },
+      wcag: {
+        logo: "8.9:1 AAA",
+        h1White: "8.7:1 AAA",
+        h1Gold: "3.0:1 AA",
+        subtitle: "8.3:1 AAA"
+      },
+      why: {
+        it: "Vista d'insieme completa del lido: mare smeraldo a sinistra per la leggibilità del testo, ombrelloni dorati e palme a destra.",
+        en: "Complete establishing vista: deep emerald sea on the left anchors text legibility while sunlit umbrellas & palms open right."
+      }
+    },
+    {
+      slug: "hero_umbrellas_39",
+      shortTitle: "#39 Umbrella Corridor",
+      fullTitle: "#39 Umbrella Corridor (DJI_0729)",
+      desktopPos: "50% 50%",
+      mobilePos: "50% 50%",
+      hasNativeMobile: false,
+      media: {
+        mp4: "./preview-media/hero_umbrellas_39/hero_umbrellas_39_animated.mp4",
+        gif: "./preview-media/hero_umbrellas_39/hero_umbrellas_39_animated.gif",
+        edited: "./preview-media/hero_umbrellas_39/hero_umbrellas_39_edited.jpg",
+        raw: "./preview-media/hero_umbrellas_39/hero_umbrellas_39_original.jpg"
+      },
+      wcag: {
+        logo: "9.2:1 AAA",
+        h1White: "11.7:1 AAA",
+        h1Gold: "4.2:1 AA",
+        subtitle: "10.7:1 AAA"
+      },
+      why: {
+        it: "Corridoio simmetrico di ombrelloni che guida lo sguardo verso il mare azzurro Ionio, cielo ampio e pulito per il logo bianco.",
+        en: "Symmetrical taupe/white umbrella corridor draws the eye straight to the azure Ionian Sea, with clean sky framing the white logo."
+      }
+    },
+    {
+      slug: "hero_diagonal_38",
+      shortTitle: "#38 Diagonal Umbrellas",
+      fullTitle: "#38 Diagonal Umbrellas (DJI_0722)",
+      desktopPos: "50% 50%",
+      mobilePos: "50% 50%",
+      hasNativeMobile: true,
+      media: {
+        mp4: "./preview-media/hero_diagonal_38/hero_diagonal_38_animated.mp4",
+        gif: "./preview-media/hero_diagonal_38/hero_diagonal_38_animated.gif",
+        edited: "./preview-media/hero_diagonal_38/hero_diagonal_38_edited.jpg",
+        raw: "./preview-media/hero_diagonal_38/hero_diagonal_38_original.jpg",
+        mobileMp4: "./preview-media/hero_diagonal_38/hero_diagonal_38_mobile_animated.mp4",
+        mobileGif: "./preview-media/hero_diagonal_38/hero_diagonal_38_mobile_animated.gif",
+        mobileEdited: "./preview-media/hero_diagonal_38/hero_diagonal_38_mobile_edited.jpg"
+      },
+      wcag: {
+        logo: "9.8:1 AAA",
+        h1White: "9.6:1 AAA",
+        h1Gold: "3.4:1 AA",
+        subtitle: "10.0:1 AAA"
+      },
+      mobileWcag: {
+        logo: "7.2:1 AAA",
+        h1White: "9.2:1 AAA",
+        h1Gold: "5.2:1 AAA",
+        subtitle: "8.7:1 AAA"
+      },
+      why: {
+        it: "Geometria diagonale editoriale su desktop e formato verticale nativo 3:4 su smartphone — zero ritagli laterali su Mobile.",
+        en: "Editorial diagonal rows on desktop plus native 3:4 portrait media on Mobile Phone — zero awkward side-cropping on phones."
+      }
+    },
+    {
+      slug: "hero_nadir_33",
+      shortTitle: "#33 90° Bird's-Eye",
+      fullTitle: "#33 90° Bird's-Eye Shoreline (DJI_0666)",
+      desktopPos: "50% 50%",
+      mobilePos: "45% 50%",
+      hasNativeMobile: false,
+      media: {
+        mp4: "./preview-media/hero_nadir_33/hero_nadir_33_animated.mp4",
+        gif: "./preview-media/hero_nadir_33/hero_nadir_33_animated.gif",
+        edited: "./preview-media/hero_nadir_33/hero_nadir_33_edited.jpg",
+        raw: "./preview-media/hero_nadir_33/hero_nadir_33_original.jpg"
+      },
+      wcag: {
+        logo: "9.4:1 AAA",
+        h1White: "8.8:1 AAA",
+        h1Gold: "3.0:1 AA",
+        subtitle: "8.7:1 AAA"
+      },
+      why: {
+        it: "Impatto grafico da rivista: scatto zenitale a 90° con riva smeraldo scura sul bordo inferiore sinistro e ombrelloni geometrici.",
+        en: "Magazine-cover 90° top-down composition with deep turquoise shoreline under the text stack and crisp geometric rows."
+      }
+    },
+    {
+      slug: "area_etna_31",
+      shortTitle: "#31 Mount Etna",
+      fullTitle: "#31 Blue Cabins & Full Mount Etna (DJI_0641)",
+      desktopPos: "50% 50%",
+      mobilePos: "44% 50%",
+      hasNativeMobile: false,
+      media: {
+        mp4: "./preview-media/area_etna_31/area_etna_31_animated.mp4",
+        gif: "./preview-media/area_etna_31/area_etna_31_animated.gif",
+        edited: "./preview-media/area_etna_31/area_etna_31_edited.jpg",
+        raw: "./preview-media/area_etna_31/area_etna_31_original.jpg"
+      },
+      wcag: {
+        logo: "9.3:1 AAA",
+        h1White: "9.5:1 AAA",
+        h1Gold: "4.1:1 AA",
+        subtitle: "7.8:1 AAA"
+      },
+      why: {
+        it: "Massimo contrasto su oro e bianco: l'Etna completo all'orizzonte realizza letteralmente il payoff «sotto il vulcano».",
+        en: "Highest gold & white contrast of all candidates: full Mount Etna on the horizon literally fulfills «under the volcano»."
+      }
+    }
+  ];
+
+  const I18N = {
+    it: {
+      brandSub: "Playa di Catania · dal 1935",
+      navHome: "Home",
+      navPrices: "Prezzi",
+      navEvents: "Eventi Privati",
+      navContacts: "Contatti",
+      navBook: "Prenota",
+      kicker: "PLAYA DI CATANIA · DAL 1935",
+      tagline: "La spiaggia di Catania, sotto il vulcano.",
+      subtitle: "Un'ampia distesa di sabbia dorata, un mare che scende dolce e lo sguardo che arriva fino all'Etna. Il lido storico delle estati catanesi, dal primo caffè del mattino all'aperitivo al tramonto.",
+      hours: "Aperto tutti i giorni · 08:00 – 20:00",
+      ctaBook: "Prenota",
+      ctaDirections: "Come arrivare",
+      mobCall: "Chiama",
+      whyPrefix: "Perché funziona:"
+    },
+    en: {
+      brandSub: "Playa di Catania · since 1935",
+      navHome: "Home",
+      navPrices: "Prices",
+      navEvents: "Private Events",
+      navContacts: "Contact",
+      navBook: "Book",
+      kicker: "PLAYA DI CATANIA · SINCE 1935",
+      tagline: "Catania's beach, under the volcano.",
+      subtitle: "A wide stretch of golden sand, a gentle Ionian shoreline, and views reaching all the way to Mount Etna. Catania's historic beach club, from morning espresso to sunset aperitivo.",
+      hours: "Open daily · 08:00 – 20:00",
+      ctaBook: "Book Now",
+      ctaDirections: "Directions",
+      mobCall: "Call",
+      whyPrefix: "Why it works:"
+    }
+  };
+
+  const MODE_LABELS = {
+    mp4: "Animated MP4",
+    gif: "Animated GIF",
+    edited: "Edited Still",
+    raw: "Raw Original"
+  };
+
+  const state = {
+    idx: 0,
+    mode: "mp4",
+    header: "transparent",
+    viewport: "desktop",
+    scrim: "on",
+    lang: "it"
+  };
+
+  const body = document.body;
+  const tabs = Array.from(document.querySelectorAll(".hero-tab"));
+  const heroPanel = document.getElementById("hero-panel");
+  const heroVideo = document.getElementById("hero-video");
+  const heroImage = document.getElementById("hero-image");
+  const badgeEl = document.getElementById("stage-badge");
+  const badgeText = document.getElementById("stage-badge-text");
+  const counterEl = document.getElementById("hero-counter");
+  const infoTitle = document.getElementById("info-title");
+  const wcagPills = document.getElementById("wcag-pills");
+  const infoWhy = document.getElementById("info-why");
+
+  let activeVideoSrc = "";
+
+  function getMediaTarget(hero) {
+    const useNativePortrait = state.viewport === "mobile" && hero.hasNativeMobile;
+    if (state.mode === "mp4") {
+      return {
+        isVideo: true,
+        src: useNativePortrait ? hero.media.mobileMp4 : hero.media.mp4,
+        fallbackGif: useNativePortrait ? hero.media.mobileGif : hero.media.gif,
+        poster: useNativePortrait ? hero.media.mobileEdited : hero.media.edited,
+        isNativePortrait: useNativePortrait
+      };
+    }
+    if (state.mode === "gif") {
+      return {
+        isVideo: false,
+        src: useNativePortrait ? hero.media.mobileGif : hero.media.gif,
+        isNativePortrait: useNativePortrait
+      };
+    }
+    if (state.mode === "edited") {
+      return {
+        isVideo: false,
+        src: useNativePortrait ? hero.media.mobileEdited : hero.media.edited,
+        isNativePortrait: useNativePortrait
+      };
+    }
+    return {
+      isVideo: false,
+      src: hero.media.raw,
+      isNativePortrait: false
+    };
+  }
+
+  function render() {
+    const hero = HEROES[state.idx];
+    body.dataset.hero = hero.slug;
+    body.dataset.mode = state.mode;
+    body.dataset.header = state.header;
+    body.dataset.viewport = state.viewport;
+    body.dataset.scrim = state.scrim;
+    body.dataset.lang = state.lang;
+    document.documentElement.lang = state.lang;
+
+    // Update tabs & aria-selected
+    tabs.forEach((tab, i) => {
+      const sel = i === state.idx;
+      tab.setAttribute("aria-selected", sel ? "true" : "false");
+      tab.tabIndex = sel ? 0 : -1;
+      if (sel) {
+        heroPanel.setAttribute("aria-labelledby", tab.id);
+        tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+    });
+
+    // Update toggle pressed states
+    document.querySelectorAll("[data-set-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setMode === state.mode)));
+    document.querySelectorAll("[data-set-header]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setHeader === state.header)));
+    document.querySelectorAll("[data-set-viewport]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setViewport === state.viewport)));
+    document.querySelectorAll("[data-set-scrim]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setScrim === state.scrim)));
+    document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === state.lang)));
+
+    // Update media element
+    const target = getMediaTarget(hero);
+    const objPos = target.isNativePortrait ? "50% 50%" : (state.viewport === "mobile" ? hero.mobilePos : hero.desktopPos);
+    heroVideo.style.objectPosition = objPos;
+    heroImage.style.objectPosition = objPos;
+
+    if (target.isVideo) {
+      heroImage.hidden = true;
+      heroVideo.hidden = false;
+      heroVideo.poster = target.poster;
+      if (activeVideoSrc !== target.src) {
+        activeVideoSrc = target.src;
+        heroVideo.src = target.src;
+        heroVideo.load();
+      }
+      const playPromise = heroVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          // Graceful GIF fallback if browser blocks or cannot decode MP4
+          heroVideo.hidden = true;
+          heroImage.src = target.fallbackGif;
+          heroImage.hidden = false;
+        });
+      }
+    } else {
+      heroVideo.pause();
+      heroVideo.hidden = true;
+      heroImage.hidden = false;
+      if (heroImage.getAttribute("src") !== target.src) {
+        heroImage.src = target.src;
+      }
+    }
+
+    // Badge & counter
+    badgeText.textContent = `${hero.shortTitle} · ${MODE_LABELS[state.mode]}`;
+    badgeEl.classList.toggle("is-native-portrait", target.isNativePortrait);
+    counterEl.textContent = `${state.idx + 1} / ${HEROES.length}`;
+
+    // Language strings
+    const dict = I18N[state.lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.textContent = dict[k];
+    });
+
+    // Bottom info strip
+    const w = (target.isNativePortrait && hero.mobileWcag) ? hero.mobileWcag : hero.wcag;
+    infoTitle.textContent = target.isNativePortrait ? `${hero.fullTitle} · Mobile 3:4` : hero.fullTitle;
+    wcagPills.innerHTML =
+      `<span class="w-pill">Logo ${w.logo}</span>` +
+      `<span class="w-pill">H1 ${w.h1White}</span>` +
+      `<span class="w-pill gold-pass">Gold ${w.h1Gold}</span>` +
+      `<span class="w-pill">Sub ${w.subtitle}</span>`;
+    infoWhy.innerHTML = `<strong>${dict.whyPrefix}</strong> ${hero.why[state.lang]}`;
+  }
+
+  function selectIndex(nextIdx, focusTab = false) {
+    state.idx = (nextIdx + HEROES.length) % HEROES.length;
+    render();
+    if (focusTab) tabs[state.idx].focus();
+  }
+
+  // Click bindings
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectIndex(i));
+  });
+  document.getElementById("btn-prev").addEventListener("click", () => selectIndex(state.idx - 1));
+  document.getElementById("btn-next").addEventListener("click", () => selectIndex(state.idx + 1));
+
+  document.querySelectorAll("[data-set-mode]").forEach(b => b.addEventListener("click", () => { state.mode = b.dataset.setMode; render(); }));
+  document.querySelectorAll("[data-set-header]").forEach(b => b.addEventListener("click", () => { state.header = b.dataset.setHeader; render(); }));
+  document.querySelectorAll("[data-set-viewport]").forEach(b => b.addEventListener("click", () => { state.viewport = b.dataset.setViewport; render(); }));
+  document.querySelectorAll("[data-set-scrim]").forEach(b => b.addEventListener("click", () => { state.scrim = b.dataset.setScrim; render(); }));
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => { state.lang = b.dataset.setLang; render(); }));
+
+  // Keyboard shortcuts: Left/Right arrows + 1..5
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      selectIndex(state.idx + 1, document.activeElement?.classList.contains("hero-tab"));
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      selectIndex(state.idx - 1, document.activeElement?.classList.contains("hero-tab"));
+    } else if (e.key >= "1" && e.key <= "5") {
+      selectIndex(Number(e.key) - 1);
+    }
+  });
+
+  // Fallback if MP4 fails to load
+  heroVideo.addEventListener("error", () => {
+    if (state.mode === "mp4") {
+      const target = getMediaTarget(HEROES[state.idx]);
+      heroVideo.hidden = true;
+      heroImage.src = target.fallbackGif;
+      heroImage.hidden = false;
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

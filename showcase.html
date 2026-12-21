@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Lido Azzurro — Draft A.1 “Etna Dolce Vita” Animated Media Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#faf5ea;
+    --sand:#f1e7d2;
+    --sand-2:#e7d9bd;
+    --ink:#182530;
+    --ink-soft:#43525c;
+    --ionian:#0d4a5f;
+    --ionian-deep:#072f3e;
+    --ionian-bright:#12708e;
+    --etna:#1d1a16;
+    --gold:#b3853f;
+    --gold-text:#855d1f;
+    --ink-on-gold:#0b181e;
+    --gold-soft:#d9b878;
+    --line:rgba(24,37,48,.14);
+    --card:#fffdf7;
+    --shadow:0 18px 44px rgba(7,47,62,.14);
+    --radius:18px;
+    --header-h:72px;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img,video{display:block;max-width:100%}
+  a{color:var(--ionian)}
+  .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+
+  /* ---------- Interactive Control Dock ---------- */
+  .studio-dock{
+    background:var(--etna);color:#f3ecdc;border-bottom:1px solid rgba(217,184,120,.28);
+    padding:.65rem 1rem;position:sticky;top:0;z-index:90;
+  }
+  .dock-in{
+    width:min(1280px,100%);margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1.1rem;justify-content:space-between;
+  }
+  .dock-group{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+  .dock-lbl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);font-weight:800;margin-right:.2rem}
+  .pill-btn{
+    background:rgba(255,255,255,.07);color:#f3ecdc;border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;padding:.32rem .75rem;font:700 .78rem/1.2 "Manrope",sans-serif;cursor:pointer;
+    transition:all .18s ease;
+  }
+  .pill-btn:hover{border-color:var(--gold-soft);color:#fff}
+  .pill-btn.active{background:var(--gold);border-color:var(--gold);color:var(--ink-on-gold)}
+
+  /* ---------- Synchronized Multi-Mode Media Stack ---------- */
+  .media-slot{position:relative;width:100%;height:100%;overflow:hidden;background:var(--ionian-deep)}
+  .media-slot .m-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  body[data-mode="mp4"] .media-slot:not(.mp4-fallback) .m-mp4{display:block}
+  body[data-mode="mp4"] .media-slot.mp4-fallback .m-gif{display:block}
+  body[data-mode="gif"] .media-slot .m-gif{display:block}
+  body[data-mode="edited"] .media-slot .m-edited{display:block}
+  body[data-mode="raw"] .media-slot .m-raw{display:block}
+
+  /* ---------- Authentic Draft A.1 Header ---------- */
+  .hero-shell{position:relative}
+  header.site{
+    height:var(--header-h);display:flex;align-items:center;background:var(--ionian-deep);color:#fff;
+    position:relative;z-index:20;transition:background .3s ease,color .3s ease;
+  }
+  body[data-header="trans-white"] header.site,
+  body[data-header="trans-color"] header.site{
+    position:absolute;top:0;left:0;right:0;
+    background:linear-gradient(180deg,rgba(5,24,34,.55) 0%,rgba(5,24,34,.18) 65%,rgba(5,24,34,0) 100%);
+  }
+  .header-in{width:min(1240px,100% - 32px);margin-inline:auto;display:flex;align-items:center;gap:1.1rem}
+  .brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:inherit;margin-right:auto}
+  .brand .b-name{font-family:"Playfair Display",Georgia,serif;font-size:1.45rem;font-weight:700}
+  .brand .b-sub{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;opacity:.85;margin-top:.3rem;font-weight:700}
+  .brand-logo-img{display:none;height:42px;width:auto;filter:drop-shadow(0 2px 6px rgba(4,18,26,.45))}
+  body[data-header="trans-white"] .brand .b-name,
+  body[data-header="trans-white"] .brand .b-sub,
+  body[data-header="trans-color"] .brand .b-name,
+  body[data-header="trans-color"] .brand .b-sub{display:none}
+  body[data-header="trans-white"] .brand .logo-white{display:block}
+  body[data-header="trans-color"] .brand .logo-color{display:block;filter:drop-shadow(0 1px 4px rgba(255,255,255,.65))}
+
+  nav.main{display:flex;gap:.35rem;align-items:center}
+  nav.main a{color:inherit;text-decoration:none;font-weight:600;font-size:.92rem;padding:.5rem .78rem;border-radius:999px}
+  nav.main a:hover{background:rgba(127,160,175,.18)}
+  nav.main a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--gold-soft);border-radius:4px}
+  .lang-switch{display:flex;align-items:center;gap:.1rem}
+  .lang-switch button{background:transparent;border:0;color:inherit;font-weight:800;font-size:.8rem;padding:.4rem .6rem;cursor:pointer;letter-spacing:.06em}
+  .lang-switch button[aria-pressed="true"]{color:var(--gold-soft);box-shadow:inset 0 -2px 0 var(--gold-soft)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;
+    padding:.72rem 1.45rem;font-weight:800;font-size:.93rem;text-decoration:none;border:1px solid transparent;cursor:pointer;min-height:2.9rem;
+  }
+  .btn-gold{background:var(--gold);color:var(--ink-on-gold)}
+  .btn-ghost-light{border-color:rgba(255,255,255,.65);color:#fff;background:rgba(255,255,255,.06)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn-ionian{background:var(--ionian);color:#fff}
+  .btn-sm{padding:.48rem 1.05rem;min-height:2.4rem;font-size:.86rem}
+  @media (max-width:860px){nav.main{display:none}}
+
+  /* ---------- Authentic Draft A.1 Hero ---------- */
+  .hero{
+    position:relative;min-height:min(820px,calc(100svh - 122px));display:flex;align-items:flex-end;
+    color:#fff;overflow:hidden;background:var(--ionian-deep);
+  }
+  body[data-header="trans-white"] .hero,
+  body[data-header="trans-color"] .hero{min-height:min(890px,calc(100svh - 52px))}
+  .hero-bg-wrap{position:absolute;inset:0}
+  .hero-bg-wrap .hero-opt{position:absolute;inset:0;display:none}
+  .hero-bg-wrap .hero-opt.active{display:block}
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .25s ease;
+    background:
+      linear-gradient(75deg,rgba(6,18,24,.72) 0%,rgba(6,18,24,.35) 50%,rgba(6,18,24,0) 100%),
+      linear-gradient(180deg,rgba(5,28,38,.42) 0%,rgba(5,28,38,.05) 34%,rgba(5,28,38,.18) 62%,rgba(4,22,30,.78) 100%);
+  }
+  body[data-scrim="off"] .hero::after{opacity:0}
+  .hero-in{position:relative;z-index:2;width:min(1200px,100% - 40px);margin-inline:auto;padding:6.5rem 0 3.8rem}
+  .hero .since{font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;font-weight:800;color:var(--gold-soft);margin:0}
+  .hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(3.2rem,9vw,6.8rem);line-height:.98;margin:.35rem 0 .4rem;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero .tagline{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(1.3rem,3.2vw,1.95rem);margin:0 0 .45rem}
+  .hero .sub{max-width:34rem;font-size:1.01rem;color:rgba(255,255,255,.88);margin:0 0 1.5rem}
+  .hero .hours-chip{
+    display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.5);
+    border-radius:999px;padding:.4rem .95rem;font-weight:700;font-size:.86rem;margin-bottom:1.3rem;
+    background:rgba(4,22,30,.35);backdrop-filter:blur(4px);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#43d17c;display:inline-block}
+  .hero-ctas{display:flex;gap:.75rem;flex-wrap:wrap}
+  .hero-wcag-pill{
+    position:absolute;right:1.4rem;bottom:1.4rem;z-index:3;
+    background:rgba(11,24,30,.78);border:1px solid rgba(217,184,120,.45);color:#f3ecdc;
+    border-radius:999px;padding:.42rem .95rem;font-size:.76rem;font-weight:700;backdrop-filter:blur(6px);
+  }
+  @media (max-width:760px){.hero-wcag-pill{position:static;margin-top:1.1rem;display:inline-block}}
+
+  /* ---------- Fact Strip ---------- */
+  .facts{background:var(--ionian-deep);color:#eef6f8}
+  .facts-in{width:min(1200px,100% - 40px);margin-inline:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+  .fact{padding:1.2rem 1rem;border-left:1px solid rgba(255,255,255,.14)}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact b{display:block;font-size:.95rem;color:#fff}
+  .fact span{font-size:.8rem;color:rgba(238,246,248,.75)}
+  @media (max-width:900px){.facts-in{grid-template-columns:repeat(2,1fr)}.fact{border-left:0;padding-left:0}}
+
+  /* ---------- Editorial Sections ---------- */
+  section.block{padding:4.6rem 0}
+  section.block.tint{background:var(--sand)}
+  .kicker{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:var(--gold-text);margin:0 0 .6rem}
+  h2.title{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(1.95rem,4.4vw,3rem);line-height:1.08;margin:0 0 .75rem}
+  h2.title em{font-style:italic;color:var(--ionian-bright)}
+  .lede{max-width:40rem;color:var(--ink-soft);margin:0 0 2.2rem;font-size:1.02rem}
+
+  /* Day Grid (3x 4:3 cards) */
+  .day-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .day-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .day-card .ph{aspect-ratio:4/3;overflow:hidden}
+  .day-card .tx{padding:1.35rem 1.45rem 1.55rem}
+  .day-card .time{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;color:var(--gold-text)}
+  .day-card h3{font-family:"Playfair Display",Georgia,serif;font-size:1.58rem;font-weight:600;margin:.3rem 0 .4rem}
+  .day-card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+  @media (max-width:900px){.day-grid{grid-template-columns:1fr}}
+
+  /* Cabana Panoramic Banner */
+  .cabana-hero{border-radius:var(--radius);overflow:hidden;margin:0 0 1.8rem;position:relative;height:300px;box-shadow:var(--shadow)}
+  .cabana-hero figcaption{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;padding:2.2rem 1.6rem 1.1rem;color:#fff;font-weight:600;
+    background:linear-gradient(180deg,transparent,rgba(4,22,30,.72));
+  }
+  .daily-card{
+    display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;
+    background:var(--card);border:2px solid var(--gold);border-radius:var(--radius);padding:1.4rem 1.6rem;box-shadow:var(--shadow);
+  }
+  .daily-card h3{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;margin:0 0 .25rem;font-weight:600}
+  .daily-card h3 em{font-style:italic;color:var(--ionian-bright)}
+  .daily-card p{margin:0;color:var(--ink-soft)}
+
+  /* Event Split Feature */
+  .event-feature{
+    display:grid;grid-template-columns:1.05fr .95fr;border-radius:calc(var(--radius) + 6px);
+    overflow:hidden;background:var(--etna);color:#f3ecdc;box-shadow:var(--shadow);
+  }
+  .event-feature .ph{min-height:360px}
+  .event-feature .tx{padding:2.5rem;display:flex;flex-direction:column;justify-content:center}
+  .date-chip{align-self:flex-start;border:1px solid var(--gold-soft);color:var(--gold-soft);border-radius:999px;padding:.28rem .85rem;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+  .event-feature h3{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:600;margin:0 0 .7rem;line-height:1.12}
+  .event-feature h3 em{font-style:italic;color:var(--gold-soft)}
+  .event-feature p{color:rgba(243,236,220,.85);margin:0 0 1.4rem}
+  @media (max-width:860px){.event-feature{grid-template-columns:1fr}}
+
+  /* Bonus 2-Col Grid */
+  .bonus-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .bonus-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .bonus-card .ph-16x9{aspect-ratio:16/10;overflow:hidden}
+  .bonus-card .tx{padding:1.4rem 1.5rem}
+  .bonus-card h3{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;margin:.25rem 0 .4rem}
+  .bonus-card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+  @media (max-width:860px){.bonus-grid{grid-template-columns:1fr}}
+
+  /* Audit / Before-After Cards */
+  .audit-stack{display:grid;gap:1.6rem}
+  .audit-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+  .audit-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+  .audit-top h3{font-family:"Playfair Display",Georgia,serif;font-size:1.45rem;margin:.2rem 0 0}
+  .audit-badges{display:flex;gap:.45rem;flex-wrap:wrap}
+  .badge{display:inline-flex;align-items:center;border-radius:999px;padding:.28rem .75rem;font-size:.75rem;font-weight:700;background:var(--sand);color:var(--ink)}
+  .badge-pass{background:#ddf6e7;color:#0e5c31}
+  .badge-warn{background:#fce9cf;color:#7a4a00}
+  .badge-info{background:#e4f0f5;color:var(--ionian)}
+  .audit-split{display:grid;grid-template-columns:1fr 1.35fr;gap:1.1rem;align-items:stretch}
+  @media (max-width:900px){.audit-split{grid-template-columns:1fr}}
+  .audit-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--ink-soft);margin-bottom:.45rem}
+  .audit-frame{aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .ba-preview{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#111}
+  .ba-preview img{width:100%;height:100%;object-fit:contain}
+  .audit-meta{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line);display:grid;gap:.35rem;font-size:.9rem;color:var(--ink-soft)}
+  .audit-meta b{color:var(--ink)}
+  .file-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+  .file-pills span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.2rem .6rem;font-size:.78rem;font-weight:700;color:var(--ionian)}
+
+  /* WCAG Table */
+  .wcag-block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem;margin-bottom:1.2rem;box-shadow:var(--shadow)}
+  .wcag-block h4{font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;margin:0 0 .8rem}
+  .tbl-wrap{overflow-x:auto}
+  .wcag-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+  .wcag-tbl th,.wcag-tbl td{padding:.55rem .75rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  .wcag-tbl th{background:var(--ionian-deep);color:#fff;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+  .wcag-tbl td.ok{color:#0e6c38;font-weight:800}
+  .wcag-tbl td.fail{color:#a61c1c;font-weight:800}
+
+  footer.site{background:var(--etna);color:#e9e1cd;padding:2.2rem 0;font-size:.88rem}
+  .foot-in{width:min(1200px,100% - 40px);margin-inline:auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+</style>
+</head>
+<body data-mode="mp4" data-header="solid" data-scrim="on" data-hero="hero_main_34">
+
+<!-- Interactive Preview Control Dock -->
+<div class="studio-dock" role="region" aria-label="Showcase Controls">
+  <div class="dock-in">
+    <div class="dock-group">
+      <span class="dock-lbl">Hero</span>
+      <button class="pill-btn active" data-set-hero="hero_main_34">A · Coastal Aerial (#34)</button>
+      <button class="pill-btn" data-set-hero="hero_nadir_33">B · 90° Top-Down (#33)</button>
+      <button class="pill-btn" data-set-hero="area_etna_31">C · Mount Etna (#31)</button>
+    </div>
+    <div class="dock-group">
+      <span class="dock-lbl">Media</span>
+      <button class="pill-btn active" data-set-mode="mp4">Animated MP4</button>
+      <button class="pill-btn" data-set-mode="gif">Animated GIF</button>
+      <button class="pill-btn" data-set-mode="edited">Edited Still</button>
+      <button class="pill-btn" data-set-mode="raw">Original Raw</button>
+    </div>
+    <div class="dock-group">
+      <span class="dock-lbl">Header / Logo</span>
+      <button class="pill-btn active" data-set-header="solid">Draft A.1 Solid</button>
+      <button class="pill-btn" data-set-header="trans-white">Transparent + White Logo</button>
+      <button class="pill-btn" data-set-header="trans-color">Transparent + Color Logo</button>
+    </div>
+    <div class="dock-group">
+      <span class="dock-lbl">Scrim</span>
+      <button class="pill-btn active" data-set-scrim="on">ON</button>
+      <button class="pill-btn" data-set-scrim="off">OFF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Authentic Draft A.1 Header + Hero Shell -->
+<div class="hero-shell">
+  <header class="site" id="siteHeader">
+    <div class="header-in">
+      <a class="brand" href="#top">
+        <img class="brand-logo-img logo-white" src="preview-media/logo_white.png" alt="Lido Azzurro 1935" /><img class="brand-logo-img logo-color" src="preview-media/logo_color.png" alt="Lido Azzurro 1935" />
+        <span class="b-name">Lido Azzurro</span>
+        <span class="b-sub">Playa di Catania · dal 1935</span>
+      </a>
+      <nav class="main" aria-label="Navigazione">
+        <a href="#giornata" aria-current="page" data-i18n="nav_home">Home</a>
+        <a href="#cabane" data-i18n="nav_prezzi">Cabane &amp; Prezzi</a>
+        <a href="#eventi" data-i18n="nav_eventi">Eventi</a>
+        <a href="#libreria" data-i18n="nav_lib">Before / After</a>
+        <a href="#wcag">WCAG Audit</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="langIt" aria-pressed="true">IT</button>
+        <button type="button" id="langEn" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-gold btn-sm" href="#libreria" data-i18n="cta_book">Prenota</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-bg-wrap">
+      <div class="hero-opt active" data-hero-id="hero_main_34"><div class="media-slot " data-slug="hero_main_34">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="auto" poster="preview-media/hero_main_34/hero_main_34_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/hero_main_34/hero_main_34_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/hero_main_34/hero_main_34_animated.gif" alt="Lido Azzurro coastal aerial view" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/hero_main_34/hero_main_34_edited.jpg" alt="Lido Azzurro coastal aerial view" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/hero_main_34/hero_main_34_original.jpg" alt="Lido Azzurro coastal aerial view (Originale)" loading="lazy" />
+</div></div>
+      <div class="hero-opt" data-hero-id="hero_nadir_33"><div class="media-slot " data-slug="hero_nadir_33">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="auto" poster="preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/hero_nadir_33/hero_nadir_33_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/hero_nadir_33/hero_nadir_33_animated.gif" alt="Lido Azzurro 90 degree top down beach view" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" alt="Lido Azzurro 90 degree top down beach view" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/hero_nadir_33/hero_nadir_33_original.jpg" alt="Lido Azzurro 90 degree top down beach view (Originale)" loading="lazy" />
+</div></div>
+      <div class="hero-opt" data-hero-id="area_etna_31"><div class="media-slot " data-slug="area_etna_31">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="auto" poster="preview-media/area_etna_31/area_etna_31_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_etna_31/area_etna_31_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_etna_31/area_etna_31_animated.gif" alt="Lido Azzurro under Mount Etna" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_etna_31/area_etna_31_edited.jpg" alt="Lido Azzurro under Mount Etna" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_etna_31/area_etna_31_original.jpg" alt="Lido Azzurro under Mount Etna (Originale)" loading="lazy" />
+</div></div>
+    </div>
+    <div class="hero-in">
+      <p class="since" data-i18n="hero_since">Playa di Catania · dal 1935</p>
+      <h1>Lido <em>Azzurro</em></h1>
+      <p class="tagline" data-i18n="hero_tagline">La spiaggia di Catania, sotto il vulcano.</p>
+      <p class="sub" data-i18n="hero_sub">Un'ampia distesa di sabbia dorata, un mare che scende dolce e lo sguardo che arriva fino all'Etna. Il lido storico delle estati catanesi, dal primo caffè del mattino all'aperitivo al tramonto.</p>
+      <div><span class="hours-chip"><span class="dot"></span><span data-i18n="hero_hours">Aperto tutti i giorni · 08:00 – 20:00</span></span></div>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#libreria" data-i18n="cta_book">Prenota</a>
+        <a class="btn btn-ghost-light" href="#wcag">WhatsApp</a>
+        <a class="btn btn-ghost-light" href="#cabane" data-i18n="cta_find">Come arrivare</a>
+      </div>
+    </div>
+    <div class="hero-wcag-pill" id="heroWcagPill">WCAG 2.1 (with scrim) · H1 8.7:1 · Gold 3.0:1 · Body 8.3:1 · Top Logo 8.9:1</div>
+  </section>
+</div>
+
+<!-- Fact Strip -->
+<div class="facts">
+  <div class="facts-in">
+    <div class="fact"><b data-i18n="f1t">Orari</b><span data-i18n="f1s">Tutti i giorni 08:00 – 20:00</span></div>
+    <div class="fact"><b>Playa di Catania</b><span>Viale Presidente Kennedy 11</span></div>
+    <div class="fact"><b data-i18n="f3t">Ampio parcheggio</b><span data-i18n="f3s">Parcheggio privato custodito in loco</span></div>
+    <div class="fact"><b data-i18n="f4t">Mare basso e sabbioso</b><span data-i18n="f4s">Fondale dolce, ideale per i bambini</span></div>
+    <div class="fact"><b>4,2 / 5 su Google</b><span data-i18n="f5s">Da 5.206 recensioni dei nostri ospiti</span></div>
+  </div>
+</div>
+
+<!-- Section 3: La giornata al lido (3 animated 4:3 cards) -->
+<section class="block" id="giornata">
+  <div class="wrap">
+    <p class="kicker" data-i18n="day_kicker">La giornata al lido</p>
+    <h2 class="title" data-i18n="day_title">Tre momenti, <em>una sola giornata</em></h2>
+    <p class="lede" data-i18n="day_lede">Dal primo bagno del mattino allo spritz con l'Etna che si accende di rosa: il ritmo lento della Playa, ora per ora.</p>
+    <div class="day-grid">
+      <article class="day-card">
+        <div class="ph"><div class="media-slot " data-slug="area_morning_08">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_morning_08/area_morning_08_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_morning_08/area_morning_08_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_morning_08/area_morning_08_animated.gif" alt="La Mattina — ombrelloni VIP verso il mare" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_morning_08/area_morning_08_edited.jpg" alt="La Mattina — ombrelloni VIP verso il mare" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_morning_08/area_morning_08_original.jpg" alt="La Mattina — ombrelloni VIP verso il mare (Originale)" loading="lazy" />
+</div></div>
+        <div class="tx">
+          <span class="time">08:00 – 12:00</span>
+          <h3>La Mattina</h3>
+          <p data-i18n="day1">La spiaggia si sveglia presto: acqua piatta e trasparente, sabbia ancora fresca e il primo caffè al bar vista mare. Il momento migliore per nuotare.</p>
+        </div>
+      </article>
+      <article class="day-card">
+        <div class="ph"><div class="media-slot " data-slug="area_pranzo_30">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_pranzo_30/area_pranzo_30_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_pranzo_30/area_pranzo_30_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_pranzo_30/area_pranzo_30_animated.gif" alt="Il Pranzo — piscina, ristorante e clubhouse" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_pranzo_30/area_pranzo_30_edited.jpg" alt="Il Pranzo — piscina, ristorante e clubhouse" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_pranzo_30/area_pranzo_30_original.jpg" alt="Il Pranzo — piscina, ristorante e clubhouse (Originale)" loading="lazy" />
+</div></div>
+        <div class="tx">
+          <span class="time">12:00 – 15:00</span>
+          <h3>Il Pranzo</h3>
+          <p data-i18n="day2">Si pranza senza lasciare la spiaggia: pesce del giorno, insalate e granite al ristorante, oppure un panino al bar e si torna sotto l'ombrellone.</p>
+        </div>
+      </article>
+      <article class="day-card">
+        <div class="ph"><div class="media-slot " data-slug="area_aperitivo_20">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_aperitivo_20/area_aperitivo_20_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_aperitivo_20/area_aperitivo_20_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_aperitivo_20/area_aperitivo_20_animated.gif" alt="L&#x27;Aperitivo — lounge rattan vista mare" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_aperitivo_20/area_aperitivo_20_edited.jpg" alt="L&#x27;Aperitivo — lounge rattan vista mare" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_aperitivo_20/area_aperitivo_20_original.jpg" alt="L&#x27;Aperitivo — lounge rattan vista mare (Originale)" loading="lazy" />
+</div></div>
+        <div class="tx">
+          <span class="time">17:00 – 20:00</span>
+          <h3>L'Aperitivo</h3>
+          <p data-i18n="day3">La luce si fa dorata, il caldo lascia il posto alla brezza e la giornata si chiude con un aperitivo in riva al mare, guardando l'Etna.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Cabane & Stagione 2026 (300px panoramic banner with bottom caption) -->
+<section class="block tint" id="cabane">
+  <div class="wrap">
+    <p class="kicker" data-i18n="cab_kicker">Cabane &amp; Stagione 2026</p>
+    <h2 class="title" data-i18n="cab_title">La tua cabana, <em>per tutta l'estate</em></h2>
+    <p class="lede" data-i18n="cab_lede">Quattro formule stagionali, un solo prezzo chiaro per tutta la stagione 2026. La cabana resta tua: arrivi, apri e la giornata è già pronta.</p>
+    <figure class="cabana-hero">
+      <div class="media-slot " data-slug="area_cabane_25">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_cabane_25/area_cabane_25_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_cabane_25/area_cabane_25_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_cabane_25/area_cabane_25_animated.gif" alt="Cabine storiche blu e bianche del Lido Azzurro" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_cabane_25/area_cabane_25_edited.jpg" alt="Cabine storiche blu e bianche del Lido Azzurro" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_cabane_25/area_cabane_25_original.jpg" alt="Cabine storiche blu e bianche del Lido Azzurro (Originale)" loading="lazy" />
+</div>
+      <figcaption data-i18n="cab_caption">Postazioni ampie e ordinate, passerelle in piastrelle fino al bagnasciuga: niente sabbia rovente sotto i piedi.</figcaption>
+    </figure>
+    <div class="daily-card">
+      <div>
+        <p class="kicker" style="margin-bottom:.3rem" data-i18n="daily_kicker">Ingresso giornaliero</p>
+        <h3 data-i18n="daily_title">Solo per oggi? <em>La postazione giornaliera</em></h3>
+        <p data-i18n="daily_text">Ombrellone e lettini per la giornata, senza impegno stagionale: Pacchetto per due <b>€27</b> · Premium <b>€35</b> · Singolo <b>€18</b>.</p>
+      </div>
+      <a class="btn btn-gold" href="#libreria" data-i18n="daily_cta">Prenota la giornata</a>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: Eventi — Le notti della Playa -->
+<section class="block" id="eventi">
+  <div class="wrap">
+    <p class="kicker" data-i18n="ev_kicker">Eventi</p>
+    <h2 class="title" data-i18n="ev_title">Le notti <em>della Playa</em></h2>
+    <p class="lede" data-i18n="ev_lede">Quando il sole cala, la spiaggia cambia ritmo: musica, cena sulla sabbia e il cielo dell'Etna sopra la testa.</p>
+    <div class="event-feature">
+      <div class="ph"><div class="media-slot " data-slug="area_eventi_21">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_eventi_21/area_eventi_21_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_eventi_21/area_eventi_21_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_eventi_21/area_eventi_21_animated.gif" alt="Terrazza lounge al crepuscolo per eventi privati" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_eventi_21/area_eventi_21_edited.jpg" alt="Terrazza lounge al crepuscolo per eventi privati" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_eventi_21/area_eventi_21_original.jpg" alt="Terrazza lounge al crepuscolo per eventi privati (Originale)" loading="lazy" />
+</div></div>
+      <div class="tx">
+        <span class="date-chip" data-i18n="ev_date">14 Agosto · Notte di Ferragosto</span>
+        <h3 data-i18n="ev_h">Ferragosto <em>sotto le stelle</em></h3>
+        <p data-i18n="ev_text">La notte più attesa dell'estate catanese: cena in spiaggia, musica dal vivo e dj set fino a tardi, con i fuochi sul mare a mezzanotte. Posti limitati — la prenotazione è consigliata.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#libreria" data-i18n="cta_book">Prenota</a>
+          <a class="btn btn-ghost-light" href="#libreria" data-i18n="ev_private">Il tuo evento privato</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bonus Areas Showcase -->
+<section class="block tint" id="bonus">
+  <div class="wrap">
+    <p class="kicker">Aree Aggiuntive · Sub-pages &amp; Famiglie</p>
+    <h2 class="title">L'Etna all'orizzonte, <em>spazio per tutti</em></h2>
+    <p class="lede">Due viste extra pronte per la pagina Storia/Eventi e la sezione Famiglie &amp; Servizi.</p>
+    <div class="bonus-grid">
+      <article class="bonus-card">
+        <div class="ph-16x9"><div class="media-slot " data-slug="area_etna_31">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_etna_31/area_etna_31_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_etna_31/area_etna_31_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_etna_31/area_etna_31_animated.gif" alt="Lido Azzurro sotto l&#x27;Etna" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_etna_31/area_etna_31_edited.jpg" alt="Lido Azzurro sotto l&#x27;Etna" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_etna_31/area_etna_31_original.jpg" alt="Lido Azzurro sotto l&#x27;Etna (Originale)" loading="lazy" />
+</div></div>
+        <div class="tx">
+          <span class="kicker">Heritage · Catania &amp; Etna (#31)</span>
+          <h3>Sotto il vulcano, dal 1935</h3>
+          <p>Cabine storiche blu, piscina e clubhouse allineate sotto la silhouette completa dell'Etna — ideale anche come Hero alternativa.</p>
+        </div>
+      </article>
+      <article class="bonus-card">
+        <div class="ph-16x9"><div class="media-slot " data-slug="area_kids_27">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_kids_27/area_kids_27_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_kids_27/area_kids_27_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_kids_27/area_kids_27_animated.gif" alt="Kids Zone area famiglie Lido Azzurro" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_kids_27/area_kids_27_edited.jpg" alt="Kids Zone area famiglie Lido Azzurro" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_kids_27/area_kids_27_original.jpg" alt="Kids Zone area famiglie Lido Azzurro (Originale)" loading="lazy" />
+</div></div>
+        <div class="tx">
+          <span class="kicker">Famiglie · Kids Zone (#27)</span>
+          <h3>Spazio sicuro per i più piccoli</h3>
+          <p>Area recintata su prato morbido con vele ombreggianti e casette gioco, con cielo estivo recuperato e movimento leggero delle vele.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="wcag">
+          <div class="wrap">
+            <p class="kicker">Verifica Contrasto · WCAG 2.1</p>
+            <h2 class="title">Leggibilità verificata, <em>numero per numero</em></h2>
+            <p class="lede">Contrasto calcolato secondo lo standard W3C WCAG 2.1 sulle aree esatte di logo, titolo, sottotitolo, pillola orari e didascalia cabane.</p>
+            <div class="wcag-block">
+          <h4>Hero Option A — Coastal Aerial (#34 DJI_0678)</h4>
+          <div class="tbl-wrap">
+            <table class="wcag-tbl">
+              <thead><tr><th>Zone</th><th>Text</th><th>Raw Edited</th><th>With Draft A.1 Scrim</th><th>p90 Worst-Spot</th><th>Grade</th></tr></thead>
+              <tbody><tr><td><code>top_nav_logo</code></td><td><code>#ffffff</code></td><td>1.96:1 (FAIL)</td><td><b>8.88:1</b></td><td>7.66:1</td><td class='ok'>AAA (Large)</td></tr><tr><td><code>hero_kicker</code></td><td><code>#d9b878</code></td><td>1.03:1 (FAIL)</td><td><b>3.76:1</b></td><td>3.09:1</td><td class='ok'>AA-Large only</td></tr><tr><td><code>hero_h1_white</code></td><td><code>#ffffff</code></td><td>2.22:1 (FAIL)</td><td><b>8.66:1</b></td><td>7.34:1</td><td class='ok'>AAA (Large)</td></tr><tr><td><code>hero_h1_gold</code></td><td><code>#d9b878</code></td><td>1.01:1 (FAIL)</td><td><b>3.01:1</b></td><td>2.22:1</td><td class='ok'>AA (Large)</td></tr><tr><td><code>hero_tagline</code></td><td><code>#ffffff</code></td><td>2.45:1 (FAIL)</td><td><b>8.48:1</b></td><td>5.94:1</td><td class='ok'>AAA (Large)</td></tr><tr><td><code>hero_subtitle</code></td><td><code>#ebeef0</code></td><td>2.09:1 (FAIL)</td><td><b>8.31:1</b></td><td>5.69:1</td><td class='ok'>AAA</td></tr><tr><td><code>hero_hours_chip</code></td><td><code>#ffffff</code></td><td>11.69:1 (AAA)</td><td><b>17.33:1</b></td><td>16.96:1</td><td class='ok'>AAA</td></tr></tbody>
+            </table>
+          </div>
+        </div><div class="wcag-block">
+          <h4>Hero Option B — 90° Top-Down Nadir (#33 DJI_0666)</h4>
+          <div class="tbl-wrap">
+            <table class="wcag-tbl">
+              <thead><tr><th>Zone</th><th>Text</th><th>Raw Edited</th><th>With Draft A.1 Scrim</th><th>p90 Worst-Spot</th><th>Grade</th></tr></thead>
+              <tbody><tr><td><code>top_nav_logo</code></td><td><code>#ffffff</code></td><td>2.13:1 (FAIL)</td><td><b>9.40:1</b></td><td>7.36:1</td><td class='ok'>AAA (Large)</td></tr><tr><td><code>hero_kicker</code></td><td><code>#d9b878</code></td><td>1.35:1 (FAIL)</td><td><b>4.65:1</b></td><td>3.65:1</td><td class='ok'>AA</td></tr><tr><td><code>hero_h1_white</code></td><td><code>#ffffff</code></td><td>2.26:1 (FAIL)</td><td><b>8.80:1</b></td><td>7.60:1</td><td class='ok'>AAA (Large)</td></tr><tr><td><code>hero_h1_gold</code></td><td><code>#d9b878</code></td><td>1.02:1 (FAIL)</td><td><b>3.01:1</b></td><td>2.38:1</td><td class='ok'>AA (Large)</td></tr><tr><td><code>hero_tagline</code></td><td><code>#ffffff</code></td><td>2.23:1 (FAIL)</td><td><b>8.22:1</b></td><td>6.14:1</td><td class='ok'>AAA (Large)</td></tr><tr><td><code>hero_subtitle</code></td><td><code>#ebeef0</code></td><td>2.29:1 (FAIL)</td><td><b>8.70:1</b></td><td>6.29:1</td><td class='ok'>AAA</td></tr><tr><td><code>hero_hours_chip</code></td><td><code>#ffffff</code></td><td>9.72:1 (AAA)</td><td><b>16.85:1</b></td><td>16.36:1</td><td class='ok'>AAA</td></tr></tbody>
+            </table>
+          </div>
+        </div><div class="wcag-block">
+          <h4>Hero Option C — Mount Etna Panorama (#31 DJI_0641)</h4>
+          <div class="tbl-wrap">
+            <table class="wcag-tbl">
+              <thead><tr><th>Zone</th><th>Text</th><th>Raw Edited</th><th>With Draft A.1 Scrim</th><th>p90 Worst-Spot</th><th>Grade</th></tr></thead>
+              <tbody><tr><td><code>top_nav_logo</code></td><td><code>#ffffff</code></td><td>2.20:1 (FAIL)</td><td><b>9.25:1</b></td><td>6.46:1</td><td class='ok'>AAA (Large)</td></tr><tr><td><code>hero_kicker</code></td><td><code>#d9b878</code></td><td>2.83:1 (FAIL)</td><td><b>6.59:1</b></td><td>4.31:1</td><td class='ok'>AA</td></tr><tr><td><code>hero_h1_white</code></td><td><code>#ffffff</code></td><td>2.65:1 (FAIL)</td><td><b>9.53:1</b></td><td>6.17:1</td><td class='ok'>AAA (Large)</td></tr><tr><td><code>hero_h1_gold</code></td><td><code>#d9b878</code></td><td>1.44:1 (FAIL)</td><td><b>4.07:1</b></td><td>2.37:1</td><td class='ok'>AA (Large)</td></tr><tr><td><code>hero_tagline</code></td><td><code>#ffffff</code></td><td>3.72:1 (AA (Large))</td><td><b>10.86:1</b></td><td>6.40:1</td><td class='ok'>AAA (Large)</td></tr><tr><td><code>hero_subtitle</code></td><td><code>#ebeef0</code></td><td>1.65:1 (FAIL)</td><td><b>7.78:1</b></td><td>5.92:1</td><td class='ok'>AAA</td></tr><tr><td><code>hero_hours_chip</code></td><td><code>#ffffff</code></td><td>4.50:1 (AA)</td><td><b>14.96:1</b></td><td>14.04:1</td><td class='ok'>AAA</td></tr></tbody>
+            </table>
+          </div>
+        </div><div class="wcag-block">
+          <h4>Cabane &amp; Stagione 2026 Banner (#25 A0002719)</h4>
+          <div class="tbl-wrap">
+            <table class="wcag-tbl">
+              <thead><tr><th>Zone</th><th>Text</th><th>Raw Edited</th><th>With Draft A.1 Scrim</th><th>p90 Worst-Spot</th><th>Grade</th></tr></thead>
+              <tbody><tr><td><code>cabane_caption</code></td><td><code>#ffffff</code></td><td>2.23:1 (FAIL)</td><td><b>6.23:1</b></td><td>4.18:1</td><td class='ok'>AA</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+          </div>
+        </section>
+
+<!-- All 9 Curated Assets: Live + Before/After -->
+<section class="block tint" id="libreria">
+  <div class="wrap">
+    <p class="kicker">Libreria Completa · 9 Aree Curate</p>
+    <h2 class="title">Prima &amp; Dopo, <em>ogni area animata</em></h2>
+    <p class="lede">Tutte le 9 selezioni finali da “Foto 4 Giugno” con anteprima animata/editata sincronizzata, confronto Original vs. Edited e dimensioni file.</p>
+    <div class="audit-stack">
+      <article class="audit-card">
+          <div class="audit-top">
+            <div>
+              <span class="kicker">Hero — Option A (Primary) · #34 (DJI_0678.jpg)</span>
+              <h3>Hero Principale · Vista Aerea Costiera</h3>
+            </div>
+            <div class="audit-badges">
+              <span class="badge">16:9 · 1600×900</span>
+              <span class="badge badge-pass">WCAG 2.1 (with scrim) · H1 8.7:1 · Gold 3.0:1 · Body 8.3:1 · Top Logo 8.9:1</span>
+            </div>
+          </div>
+          <div class="audit-split">
+            <div class="audit-live">
+              <div class="audit-label">Live Animated / Edited Preview</div>
+              <div class="audit-frame"><div class="media-slot " data-slug="hero_main_34">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/hero_main_34/hero_main_34_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/hero_main_34/hero_main_34_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/hero_main_34/hero_main_34_animated.gif" alt="Primary Hero · Coastal Aerial" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/hero_main_34/hero_main_34_edited.jpg" alt="Primary Hero · Coastal Aerial" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/hero_main_34/hero_main_34_original.jpg" alt="Primary Hero · Coastal Aerial (Originale)" loading="lazy" />
+</div></div>
+            </div>
+            <div class="audit-ba">
+              <div class="audit-label">Before vs. After Color &amp; Retouching</div>
+              <div class="ba-preview">
+              <img src="preview-media/hero_main_34/hero_main_34_before_after.jpg" alt="Before / After Primary Hero · Coastal Aerial" loading="lazy" />
+            </div>
+            </div>
+          </div>
+          <div class="audit-meta">
+            <div><b>Color &amp; Edit:</b> Luxury Ionian emerald/teal sea grade, warm Sicilian sand, subtle feathered bottom-left &amp; top luminance control for white/gold text legibility.</div>
+            <div><b>Animation (5s seamless loop):</b> Masked Ionian Sea wave ripples &amp; sunlight shimmer + soft curved-shore surf breathing + 3% sinusoidal aerial glide.</div>
+            <div class="file-pills">
+              <span>MP4: 4.14 MB</span>
+              <span>GIF: 1.52 MB</span>
+              <span>Edited JPG: 865 KB</span>
+            </div>
+          </div>
+        </article><article class="audit-card">
+          <div class="audit-top">
+            <div>
+              <span class="kicker">Hero — Option B (90° Top-Down) · #33 (DJI_0666.jpg)</span>
+              <h3>Hero Alternativa · Vista Zenitale 90°</h3>
+            </div>
+            <div class="audit-badges">
+              <span class="badge">16:9 · 1600×900</span>
+              <span class="badge badge-pass">WCAG 2.1 (with scrim) · H1 8.8:1 · Gold 3.0:1 · Body 8.7:1 · Top Logo 9.4:1</span>
+            </div>
+          </div>
+          <div class="audit-split">
+            <div class="audit-live">
+              <div class="audit-label">Live Animated / Edited Preview</div>
+              <div class="audit-frame"><div class="media-slot " data-slug="hero_nadir_33">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/hero_nadir_33/hero_nadir_33_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/hero_nadir_33/hero_nadir_33_animated.gif" alt="Alternate Hero · 90° Top-Down Nadir" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" alt="Alternate Hero · 90° Top-Down Nadir" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/hero_nadir_33/hero_nadir_33_original.jpg" alt="Alternate Hero · 90° Top-Down Nadir (Originale)" loading="lazy" />
+</div></div>
+            </div>
+            <div class="audit-ba">
+              <div class="audit-label">Before vs. After Color &amp; Retouching</div>
+              <div class="ba-preview">
+              <img src="preview-media/hero_nadir_33/hero_nadir_33_before_after.jpg" alt="Before / After Alternate Hero · 90° Top-Down Nadir" loading="lazy" />
+            </div>
+            </div>
+          </div>
+          <div class="audit-meta">
+            <div><b>Color &amp; Edit:</b> Bottom-anchored 16:9 crop removing top concrete pad, luminous turquoise water lift, warm sand &amp; crisp yellow boardwalk.</div>
+            <div><b>Animation (5s seamless loop):</b> Mesmerizing overhead shoreline waves &amp; gently rolling white surf foam + 2.5% sinusoidal overhead drone zoom.</div>
+            <div class="file-pills">
+              <span>MP4: 4.45 MB</span>
+              <span>GIF: 2.28 MB</span>
+              <span>Edited JPG: 817 KB</span>
+            </div>
+          </div>
+        </article><article class="audit-card">
+          <div class="audit-top">
+            <div>
+              <span class="kicker">Hero — Option C / Heritage · #31 (DJI_0641.jpg)</span>
+              <h3>Panorama Etna · Sotto il Vulcano</h3>
+            </div>
+            <div class="audit-badges">
+              <span class="badge">16:9 · 1600×900</span>
+              <span class="badge badge-pass">WCAG 2.1 (with scrim) · H1 9.5:1 · Gold 4.1:1 · Body 7.8:1 · Top Logo 9.2:1</span>
+            </div>
+          </div>
+          <div class="audit-split">
+            <div class="audit-live">
+              <div class="audit-label">Live Animated / Edited Preview</div>
+              <div class="audit-frame"><div class="media-slot " data-slug="area_etna_31">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_etna_31/area_etna_31_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_etna_31/area_etna_31_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_etna_31/area_etna_31_animated.gif" alt="Mount Etna Panorama · Under the Volcano" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_etna_31/area_etna_31_edited.jpg" alt="Mount Etna Panorama · Under the Volcano" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_etna_31/area_etna_31_original.jpg" alt="Mount Etna Panorama · Under the Volcano (Originale)" loading="lazy" />
+</div></div>
+            </div>
+            <div class="audit-ba">
+              <div class="audit-label">Before vs. After Color &amp; Retouching</div>
+              <div class="ba-preview">
+              <img src="preview-media/area_etna_31/area_etna_31_before_after.jpg" alt="Before / After Mount Etna Panorama · Under the Volcano" loading="lazy" />
+            </div>
+            </div>
+          </div>
+          <div class="audit-meta">
+            <div><b>Color &amp; Edit:</b> Targeted dehaze &amp; clarity on Mount Etna, rich Mediterranean azure sky, golden light on blue cabins, bottom-right trim.</div>
+            <div><b>Animation (5s seamless loop):</b> Slow drifting clouds above Mount Etna + sparkling turquoise swimming pool shimmer + 3% sinusoidal aerial glide.</div>
+            <div class="file-pills">
+              <span>MP4: 3.81 MB</span>
+              <span>GIF: 2.49 MB</span>
+              <span>Edited JPG: 775 KB</span>
+            </div>
+          </div>
+        </article><article class="audit-card">
+          <div class="audit-top">
+            <div>
+              <span class="kicker">Slot 2A — La Mattina · #08 (A0002547.jpg)</span>
+              <h3>La Mattina · Spiaggia &amp; Ombrelloni VIP</h3>
+            </div>
+            <div class="audit-badges">
+              <span class="badge">4:3 · 1200×900</span>
+              <span class="badge badge-info">No text overlay on media</span>
+            </div>
+          </div>
+          <div class="audit-split">
+            <div class="audit-live">
+              <div class="audit-label">Live Animated / Edited Preview</div>
+              <div class="audit-frame"><div class="media-slot " data-slug="area_morning_08">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_morning_08/area_morning_08_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_morning_08/area_morning_08_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_morning_08/area_morning_08_animated.gif" alt="The Morning · VIP Beach Corridor" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_morning_08/area_morning_08_edited.jpg" alt="The Morning · VIP Beach Corridor" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_morning_08/area_morning_08_original.jpg" alt="The Morning · VIP Beach Corridor (Originale)" loading="lazy" />
+</div></div>
+            </div>
+            <div class="audit-ba">
+              <div class="audit-label">Before vs. After Color &amp; Retouching</div>
+              <div class="ba-preview">
+              <img src="preview-media/area_morning_08/area_morning_08_before_after.jpg" alt="Before / After The Morning · VIP Beach Corridor" loading="lazy" />
+            </div>
+            </div>
+          </div>
+          <div class="audit-meta">
+            <div><b>Color &amp; Edit:</b> Fresh sunlit morning Mediterranean grade, golden sand &amp; warm straw thatch, deeper turquoise sea strip, balanced under-bed shadows.</div>
+            <div><b>Animation (5s seamless loop):</b> Shimmering morning sea sparkles + drifting clouds in center sky portal + subtle thatch breeze + 3.5% forward dolly.</div>
+            <div class="file-pills">
+              <span>MP4: 2.65 MB</span>
+              <span>GIF: 4.88 MB</span>
+              <span>Edited JPG: 467 KB</span>
+            </div>
+          </div>
+        </article><article class="audit-card">
+          <div class="audit-top">
+            <div>
+              <span class="kicker">Slot 2B — Il Pranzo · #30 (DJI_0640.jpg)</span>
+              <h3>Il Pranzo · Piscina, Ristorante &amp; Clubhouse</h3>
+            </div>
+            <div class="audit-badges">
+              <span class="badge">4:3 · 1200×900</span>
+              <span class="badge badge-info">No text overlay on media</span>
+            </div>
+          </div>
+          <div class="audit-split">
+            <div class="audit-live">
+              <div class="audit-label">Live Animated / Edited Preview</div>
+              <div class="audit-frame"><div class="media-slot " data-slug="area_pranzo_30">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_pranzo_30/area_pranzo_30_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_pranzo_30/area_pranzo_30_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_pranzo_30/area_pranzo_30_animated.gif" alt="Lunch · Pool, Restaurant &amp; Clubhouse" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_pranzo_30/area_pranzo_30_edited.jpg" alt="Lunch · Pool, Restaurant &amp; Clubhouse" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_pranzo_30/area_pranzo_30_original.jpg" alt="Lunch · Pool, Restaurant &amp; Clubhouse (Originale)" loading="lazy" />
+</div></div>
+            </div>
+            <div class="audit-ba">
+              <div class="audit-label">Before vs. After Color &amp; Retouching</div>
+              <div class="ba-preview">
+              <img src="preview-media/area_pranzo_30/area_pranzo_30_before_after.jpg" alt="Before / After Lunch · Pool, Restaurant &amp; Clubhouse" loading="lazy" />
+            </div>
+            </div>
+          </div>
+          <div class="audit-meta">
+            <div><b>Color &amp; Edit:</b> Luminous turquoise swimming pool, warm sunlit dining pergola, crisp white/azure clubhouse, red tractor retouched out.</div>
+            <div><b>Animation (5s seamless loop):</b> Animated turquoise pool ripples &amp; sunlit caustics + gentle palm/sail breeze + 3% sinusoidal aerial drift.</div>
+            <div class="file-pills">
+              <span>MP4: 6.38 MB</span>
+              <span>GIF: 1.30 MB</span>
+              <span>Edited JPG: 612 KB</span>
+            </div>
+          </div>
+        </article><article class="audit-card">
+          <div class="audit-top">
+            <div>
+              <span class="kicker">Slot 2C — L&#x27;Aperitivo · #20 (A0002656.jpg)</span>
+              <h3>L&#x27;Aperitivo · Lounge Rattan &amp; Lettini VIP</h3>
+            </div>
+            <div class="audit-badges">
+              <span class="badge">4:3 · 1200×900</span>
+              <span class="badge badge-info">No text overlay on media</span>
+            </div>
+          </div>
+          <div class="audit-split">
+            <div class="audit-live">
+              <div class="audit-label">Live Animated / Edited Preview</div>
+              <div class="audit-frame"><div class="media-slot " data-slug="area_aperitivo_20">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_aperitivo_20/area_aperitivo_20_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_aperitivo_20/area_aperitivo_20_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_aperitivo_20/area_aperitivo_20_animated.gif" alt="Aperitivo · Rattan Lounge &amp; VIP Daybeds" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_aperitivo_20/area_aperitivo_20_edited.jpg" alt="Aperitivo · Rattan Lounge &amp; VIP Daybeds" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_aperitivo_20/area_aperitivo_20_original.jpg" alt="Aperitivo · Rattan Lounge &amp; VIP Daybeds (Originale)" loading="lazy" />
+</div></div>
+            </div>
+            <div class="audit-ba">
+              <div class="audit-label">Before vs. After Color &amp; Retouching</div>
+              <div class="ba-preview">
+              <img src="preview-media/area_aperitivo_20/area_aperitivo_20_before_after.jpg" alt="Before / After Aperitivo · Rattan Lounge &amp; VIP Daybeds" loading="lazy" />
+            </div>
+            </div>
+          </div>
+          <div class="audit-meta">
+            <div><b>Color &amp; Edit:</b> Golden-hour late-afternoon Sicilian glow, amber warmth on terrace &amp; Aperol accents, sculpted coastal clouds, upper-right umbrella sliver cropped.</div>
+            <div><b>Animation (5s seamless loop):</b> Golden-hour light breathing + sea horizon shimmer + drifting clouds + subtle palm breeze + 3% cinematic push-in.</div>
+            <div class="file-pills">
+              <span>MP4: 2.16 MB</span>
+              <span>GIF: 4.68 MB</span>
+              <span>Edited JPG: 415 KB</span>
+            </div>
+          </div>
+        </article><article class="audit-card">
+          <div class="audit-top">
+            <div>
+              <span class="kicker">Slot 3 — Cabane Banner · #25 (A0002719.jpg)</span>
+              <h3>Cabane &amp; Stagione 2026 · Cabine Storiche</h3>
+            </div>
+            <div class="audit-badges">
+              <span class="badge">16:9 (4:1 crop) · 1600×900</span>
+              <span class="badge badge-pass">WCAG 2.1 Bottom Caption · 6.2:1 (AA)</span>
+            </div>
+          </div>
+          <div class="audit-split">
+            <div class="audit-live">
+              <div class="audit-label">Live Animated / Edited Preview</div>
+              <div class="audit-frame"><div class="media-slot " data-slug="area_cabane_25">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_cabane_25/area_cabane_25_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_cabane_25/area_cabane_25_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_cabane_25/area_cabane_25_animated.gif" alt="Cabanas &amp; Season 2026 · Iconic Blue Cabins" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_cabane_25/area_cabane_25_edited.jpg" alt="Cabanas &amp; Season 2026 · Iconic Blue Cabins" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_cabane_25/area_cabane_25_original.jpg" alt="Cabanas &amp; Season 2026 · Iconic Blue Cabins (Originale)" loading="lazy" />
+</div></div>
+            </div>
+            <div class="audit-ba">
+              <div class="audit-label">Before vs. After Color &amp; Retouching</div>
+              <div class="ba-preview">
+              <img src="preview-media/area_cabane_25/area_cabane_25_before_after.jpg" alt="Before / After Cabanas &amp; Season 2026 · Iconic Blue Cabins" loading="lazy" />
+            </div>
+            </div>
+          </div>
+          <div class="audit-meta">
+            <div><b>Color &amp; Edit:</b> Middle-band panoramic framing for 300px banner, royal-blue timber &amp; pink oleander pop, broom retouched out, bottom 22% tonal control for white caption.</div>
+            <div><b>Animation (5s seamless loop):</b> Drifting upper clouds + gentle breeze sway on pink oleander blooms &amp; striped awnings + 2.5% lateral glide.</div>
+            <div class="file-pills">
+              <span>MP4: 1.99 MB</span>
+              <span>GIF: 4.58 MB</span>
+              <span>Edited JPG: 492 KB</span>
+            </div>
+          </div>
+        </article><article class="audit-card">
+          <div class="audit-top">
+            <div>
+              <span class="kicker">Slot 4 — Eventi / Ferragosto · #21 (A0002664.jpg)</span>
+              <h3>Le Notti della Playa · Terrazza Eventi</h3>
+            </div>
+            <div class="audit-badges">
+              <span class="badge">3:2 · 1200×800</span>
+              <span class="badge badge-info">No text overlay on media</span>
+            </div>
+          </div>
+          <div class="audit-split">
+            <div class="audit-live">
+              <div class="audit-label">Live Animated / Edited Preview</div>
+              <div class="audit-frame"><div class="media-slot " data-slug="area_eventi_21">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_eventi_21/area_eventi_21_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_eventi_21/area_eventi_21_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_eventi_21/area_eventi_21_animated.gif" alt="Playa Nights · Twilight Event Lounge" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_eventi_21/area_eventi_21_edited.jpg" alt="Playa Nights · Twilight Event Lounge" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_eventi_21/area_eventi_21_original.jpg" alt="Playa Nights · Twilight Event Lounge (Originale)" loading="lazy" />
+</div></div>
+            </div>
+            <div class="audit-ba">
+              <div class="audit-label">Before vs. After Color &amp; Retouching</div>
+              <div class="ba-preview">
+              <img src="preview-media/area_eventi_21/area_eventi_21_before_after.jpg" alt="Before / After Playa Nights · Twilight Event Lounge" loading="lazy" />
+            </div>
+            </div>
+          </div>
+          <div class="audit-meta">
+            <div><b>Color &amp; Edit:</b> Midday-to-golden-dusk transformation harmonized with #1d1a16 Etna charcoal panel, warm amber horizon &amp; twilight sky, subtle table retouching.</div>
+            <div><b>Animation (5s seamless loop):</b> Twilight cloud drift + golden horizon sea shimmer + warm ambient evening terrace glow + 3% cinematic push-in.</div>
+            <div class="file-pills">
+              <span>MP4: 1.59 MB</span>
+              <span>GIF: 4.58 MB</span>
+              <span>Edited JPG: 245 KB</span>
+            </div>
+          </div>
+        </article><article class="audit-card">
+          <div class="audit-top">
+            <div>
+              <span class="kicker">Bonus — Kids Zone · #27 (A0002743.jpg)</span>
+              <h3>Area Famiglie · Kids Zone</h3>
+            </div>
+            <div class="audit-badges">
+              <span class="badge">4:3 · 1200×900</span>
+              <span class="badge badge-info">No text overlay on media</span>
+            </div>
+          </div>
+          <div class="audit-split">
+            <div class="audit-live">
+              <div class="audit-label">Live Animated / Edited Preview</div>
+              <div class="audit-frame"><div class="media-slot " data-slug="area_kids_27">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_kids_27/area_kids_27_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_kids_27/area_kids_27_animated.mp4" type="video/mp4" />
+  </video>
+  <img class="m-layer m-gif" src="preview-media/area_kids_27/area_kids_27_animated.gif" alt="Family Area · Kids Zone" loading="lazy" />
+  <img class="m-layer m-edited" src="preview-media/area_kids_27/area_kids_27_edited.jpg" alt="Family Area · Kids Zone" loading="lazy" />
+  <img class="m-layer m-raw" src="preview-media/area_kids_27/area_kids_27_original.jpg" alt="Family Area · Kids Zone (Originale)" loading="lazy" />
+</div></div>
+            </div>
+            <div class="audit-ba">
+              <div class="audit-label">Before vs. After Color &amp; Retouching</div>
+              <div class="ba-preview">
+              <img src="preview-media/area_kids_27/area_kids_27_before_after.jpg" alt="Before / After Family Area · Kids Zone" loading="lazy" />
+            </div>
+            </div>
+          </div>
+          <div class="audit-meta">
+            <div><b>Color &amp; Edit:</b> Natural summer sky recovery from blown-out highlights, cheerful crisp contrast, vibrant editorial greens/blues/reds.</div>
+            <div><b>Animation (5s seamless loop):</b> Gentle coastal breeze billow on fabric shade sails + soft palm/oleander sway + 2.5% sinusoidal drift.</div>
+            <div class="file-pills">
+              <span>MP4: 2.77 MB</span>
+              <span>GIF: 4.38 MB</span>
+              <span>Edited JPG: 389 KB</span>
+            </div>
+          </div>
+        </article>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="foot-in">
+    <span>© 2026 Lido Azzurro S.R.L. — Draft A.1 “Etna Dolce Vita” Animated Media Showcase</span>
+    <span>9 Curated Areas · MP4 (24fps) + Animated GIF (15fps) + Edited Stills</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const HERO_WCAG = {"hero_main_34": "WCAG 2.1 (with scrim) \u00b7 H1 8.7:1 \u00b7 Gold 3.0:1 \u00b7 Body 8.3:1 \u00b7 Top Logo 8.9:1", "hero_nadir_33": "WCAG 2.1 (with scrim) \u00b7 H1 8.8:1 \u00b7 Gold 3.0:1 \u00b7 Body 8.7:1 \u00b7 Top Logo 9.4:1", "area_etna_31": "WCAG 2.1 (with scrim) \u00b7 H1 9.5:1 \u00b7 Gold 4.1:1 \u00b7 Body 7.8:1 \u00b7 Top Logo 9.2:1"};
+
+  function bindGroup(selector, attr, targetAttr, onChange){
+    document.querySelectorAll(selector).forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute(attr);
+        document.querySelectorAll(selector).forEach(b => b.classList.toggle("active", b === btn));
+        document.body.setAttribute(targetAttr, val);
+        if (onChange) onChange(val);
+      });
+    });
+  }
+
+  bindGroup("[data-set-hero]", "data-set-hero", "data-hero", val => {
+    document.querySelectorAll(".hero-opt").forEach(el => {
+      el.classList.toggle("active", el.getAttribute("data-hero-id") === val);
+    });
+    const pill = document.getElementById("heroWcagPill");
+    if (pill && HERO_WCAG[val]) pill.textContent = HERO_WCAG[val];
+    playVisibleVideos();
+  });
+
+  bindGroup("[data-set-mode]", "data-set-mode", "data-mode", () => {
+    playVisibleVideos();
+  });
+
+  bindGroup("[data-set-header]", "data-set-header", "data-header");
+  bindGroup("[data-set-scrim]", "data-set-scrim", "data-scrim");
+
+  function playVisibleVideos(){
+    document.querySelectorAll("video.m-mp4").forEach(v => {
+      if (document.body.getAttribute("data-mode") === "mp4") {
+        v.play().catch(() => {});
+      }
+    });
+  }
+
+  const EN = {
+    nav_home:"Home", nav_prezzi:"Cabanas & Prices", nav_eventi:"Events", nav_lib:"Before / After",
+    cta_book:"Book now", cta_find:"How to get here",
+    hero_since:"Playa di Catania · since 1935",
+    hero_tagline:"Catania's beach, under the volcano.",
+    hero_sub:"A wide sweep of golden sand, a sea that shelves gently away, and Mount Etna on the horizon. Catania's historic beach club, from the first morning coffee to the sunset aperitivo.",
+    hero_hours:"Open every day · 08:00 – 20:00",
+    f1t:"Hours", f1s:"Every day 08:00 – 20:00",
+    f3t:"Large car park", f3s:"Private, attended parking on site",
+    f4t:"Shallow, sandy sea", f4s:"A gentle seabed, ideal for children",
+    f5s:"From 5,206 reviews by our guests",
+    day_kicker:"The day at the lido", day_title:"Three moments, <em>one long day</em>",
+    day_lede:"From the first swim of the morning to a spritz as Etna turns pink: the slow rhythm of the Playa, hour by hour.",
+    day1:"The beach wakes early: flat, clear water, cool sand and the first coffee at the seafront bar. The best moment for a swim.",
+    day2:"Lunch without leaving the beach: catch of the day, salads and granita at the restaurant, or a sandwich from the bar and straight back under your umbrella.",
+    day3:"The light turns golden, the heat gives way to the breeze, and the day ends with an aperitivo by the water, looking up at Etna.",
+    cab_kicker:"Cabanas & Season 2026", cab_title:"Your cabana, <em>all summer long</em>",
+    cab_lede:"Four seasonal options, one clear price for the whole 2026 season. The cabana is yours: arrive, unlock, and the day is already set up.",
+    cab_caption:"Generous, orderly pitches with tiled walkways down to the water — no hot sand under your feet.",
+    daily_kicker:"Daily entry", daily_title:"Just for today? <em>The daily spot</em>",
+    daily_text:"Umbrella and sunbeds for the day, no season commitment: Package for two <b>€27</b> · Premium <b>€35</b> · Single <b>€18</b>.",
+    daily_cta:"Book your day",
+    ev_kicker:"Events", ev_title:"Nights <em>on the Playa</em>",
+    ev_lede:"When the sun goes down the beach changes tempo: music, dinner on the sand and Etna's sky overhead.",
+    ev_date:"14 August · Ferragosto Night", ev_h:"Ferragosto <em>under the stars</em>",
+    ev_text:"The most awaited night of the Catania summer: dinner on the beach, live music and a DJ set into the night, with fireworks over the sea at midnight. Places are limited — booking is recommended.",
+    ev_private:"Your private event"
+  };
+  const orig = {};
+  function setLang(lang){
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (!(k in orig)) orig[k] = el.innerHTML;
+      el.innerHTML = (lang === "en" && EN[k]) ? EN[k] : orig[k];
+    });
+    document.documentElement.lang = lang;
+    document.getElementById("langIt").setAttribute("aria-pressed", lang === "it" ? "true" : "false");
+    document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+  }
+  document.getElementById("langIt").addEventListener("click", () => setLang("it"));
+  document.getElementById("langEn").addEventListener("click", () => setLang("en"));
+  playVisibleVideos();
+})();
+</script>
+</body>
+</html>
