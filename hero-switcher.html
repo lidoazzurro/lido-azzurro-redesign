@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark light" />
-<title>Lido Azzurro — Top-of-Site Hero Switcher (Draft A.1)</title>
+<title>Lido Azzurro — Top-of-Site Hero Switcher (9 Options · Draft A.1)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -47,28 +47,28 @@
   .switcher-bar{
     background:#121518;
     border-bottom:1px solid rgba(217,184,120,.22);
-    padding:.45rem .85rem;
+    padding:.4rem .8rem;
     display:flex;
     align-items:center;
-    gap:.6rem;
+    gap:.5rem;
     z-index:40;
   }
   .brand-mini{
-    display:flex;align-items:center;gap:.5rem;padding-right:.4rem;
+    display:flex;align-items:center;gap:.45rem;padding-right:.45rem;
     border-right:1px solid rgba(255,255,255,.12);flex-shrink:0;
   }
   .brand-mini strong{
-    font-family:"Playfair Display",Georgia,serif;font-size:.98rem;font-weight:700;color:#fff;white-space:nowrap;
+    font-family:"Playfair Display",Georgia,serif;font-size:.96rem;font-weight:700;color:#fff;white-space:nowrap;
   }
   .brand-mini span{
-    font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-weight:800;white-space:nowrap;
+    font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-weight:800;white-space:nowrap;
   }
-  @media (max-width:1120px){.brand-mini{display:none}}
+  @media (max-width:1220px){.brand-mini{display:none}}
 
   .nav-arrow{
-    width:36px;height:36px;border-radius:999px;flex-shrink:0;
+    width:34px;height:34px;border-radius:999px;flex-shrink:0;
     background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
-    color:#f4ede0;font-size:1rem;font-weight:800;cursor:pointer;
+    color:#f4ede0;font-size:.98rem;font-weight:800;cursor:pointer;
     display:grid;place-items:center;transition:background .15s,border-color .15s,transform .1s;
   }
   .nav-arrow:hover{background:rgba(217,184,120,.18);border-color:var(--gold-soft);color:#fff}
@@ -76,7 +76,7 @@
 
   .hero-tablist{
     flex:1;min-width:0;
-    display:flex;align-items:center;gap:.45rem;
+    display:flex;align-items:center;gap:.38rem;
     overflow-x:auto;scrollbar-width:none;
     scroll-snap-type:inline proximity;
     padding:2px 2px;
@@ -86,18 +86,20 @@
   .hero-tab{
     position:relative;
     flex:1 0 auto;
-    min-width:168px;
+    min-width:146px;
+    max-width:210px;
     scroll-snap-align:start;
-    display:flex;align-items:center;gap:.55rem;
+    display:flex;align-items:center;gap:.46rem;
     background:rgba(255,255,255,.05);
     border:1px solid rgba(255,255,255,.14);
-    border-radius:12px;
-    padding:.32rem .68rem .32rem .34rem;
+    border-radius:11px;
+    padding:.26rem .56rem .26rem .28rem;
     color:#dce5e9;
     cursor:pointer;
     text-align:left;
     transition:background .16s,border-color .16s,color .16s;
   }
+  .hero-tab[hidden]{display:none}
   .hero-tab:hover{background:rgba(255,255,255,.11);border-color:rgba(217,184,120,.55);color:#fff}
   .hero-tab[aria-selected="true"]{
     background:rgba(179,133,63,.22);
@@ -108,28 +110,41 @@
   .hero-tab[aria-selected="true"]::after{
     content:"";
     position:absolute;
-    left:12px;right:12px;bottom:0;
+    left:10px;right:10px;bottom:0;
     border-bottom:3px solid var(--gold-soft);
     border-radius:3px 3px 0 0;
   }
   .hero-tab .thumb{
-    width:50px;height:32px;aspect-ratio:16/10;border-radius:7px;overflow:hidden;
+    width:44px;height:28px;aspect-ratio:16/10;border-radius:6px;overflow:hidden;
     flex-shrink:0;background:#072f3e;border:1px solid rgba(255,255,255,.18);
   }
   .hero-tab .thumb img{width:100%;height:100%;object-fit:cover}
-  .hero-tab .t-meta{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .hero-tab .t-meta{display:flex;flex-direction:column;line-height:1.15;min-width:0;gap:1px}
+  .hero-tab .t-top{
+    display:flex;align-items:center;gap:.28rem;min-width:0;
+  }
   .hero-tab .t-num{
-    font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);
+    font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap;
+  }
+  .hero-tab .t-cat{
+    font-size:.55rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    padding:.04rem .3rem;border-radius:999px;white-space:nowrap;line-height:1.25;
+  }
+  .hero-tab .t-cat.cat-aerial{
+    background:rgba(18,112,142,.34);color:#9ee3f7;border:1px solid rgba(114,205,232,.35);
+  }
+  .hero-tab .t-cat.cat-detail{
+    background:rgba(179,133,63,.28);color:#f3d79e;border:1px solid rgba(217,184,120,.42);
   }
   .hero-tab .t-name{
-    font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-size:.77rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
 
   .counter-pill{
     flex-shrink:0;
-    font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--gold-soft);
+    font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--gold-soft);
     background:rgba(255,255,255,.06);border:1px solid rgba(217,184,120,.28);
-    border-radius:999px;padding:.28rem .65rem;
+    border-radius:999px;padding:.24rem .6rem;
   }
   @media (max-width:680px){.counter-pill{display:none}}
 
@@ -137,28 +152,31 @@
   .toggle-bar{
     background:var(--etna-2);
     border-bottom:1px solid rgba(255,255,255,.11);
-    padding:.38rem .85rem;
+    padding:.34rem .8rem;
     display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
-    gap:.4rem .9rem;
+    gap:.34rem .72rem;
     z-index:35;
   }
-  .ctrl-group{display:flex;align-items:center;gap:.24rem;flex-wrap:nowrap}
-  .ctrl-sep{width:1px;height:18px;background:rgba(255,255,255,.16);flex-shrink:0}
-  @media (max-width:980px){.ctrl-sep{display:none}}
+  .ctrl-group{display:flex;align-items:center;gap:.22rem;flex-wrap:nowrap}
+  .ctrl-sep{width:1px;height:16px;background:rgba(255,255,255,.16);flex-shrink:0}
+  @media (max-width:1100px){.ctrl-sep{display:none}}
 
   .t-btn{
     background:rgba(255,255,255,.06);
     color:#d8e4e8;
     border:1px solid rgba(255,255,255,.15);
     border-radius:999px;
-    padding:.24rem .64rem;
-    font-size:.74rem;font-weight:700;line-height:1.25;
+    padding:.2rem .58rem;
+    font-size:.72rem;font-weight:700;line-height:1.25;
     cursor:pointer;white-space:nowrap;
     transition:background .14s,border-color .14s,color .14s;
   }
   .t-btn:hover{border-color:rgba(217,184,120,.65);color:#fff}
   .t-btn[aria-pressed="true"]{
     background:var(--gold);border-color:var(--gold);color:var(--ink-on-gold);
+  }
+  .t-btn.filter-btn[aria-pressed="true"]{
+    background:rgba(217,184,120,.22);border-color:var(--gold-soft);color:#fff;
   }
 
   /* ==================== ROW 3: MAIN LIVE PREVIEW STAGE ==================== */
@@ -357,10 +375,16 @@
   body[data-viewport="mobile"] .stage-badge{top:10px;right:14px;font-size:.66rem;padding:.22rem .6rem}
   body[data-viewport="mobile"][data-header="transparent"] .stage-badge{top:88px}
   .stage-badge .s-dot{width:6px;height:6px;border-radius:50%;background:var(--gold-soft)}
+  .stage-badge .cat-pill{
+    font-size:.62rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    padding:.08rem .42rem;border-radius:999px;
+  }
+  .stage-badge .cat-pill.cat-aerial{background:rgba(18,112,142,.42);color:#9ee3f7}
+  .stage-badge .cat-pill.cat-detail{background:rgba(179,133,63,.38);color:#f4da9f}
   .stage-badge .portrait-tag{
     display:none;
     background:var(--gold);color:var(--ink-on-gold);
-    border-radius:999px;padding:.08rem .45rem;font-size:.63rem;font-weight:800;margin-left:.2rem;
+    border-radius:999px;padding:.08rem .45rem;font-size:.63rem;font-weight:800;margin-left:.15rem;
   }
   .stage-badge.is-native-portrait .portrait-tag{display:inline-block}
 
@@ -446,18 +470,18 @@
   .info-strip{
     background:#121518;
     border-top:1px solid rgba(217,184,120,.26);
-    padding:.48rem .95rem;
+    padding:.44rem .95rem;
     display:flex;align-items:center;justify-content:space-between;gap:.8rem;
     flex-wrap:wrap;
-    font-size:.78rem;
+    font-size:.77rem;
     z-index:40;
   }
-  .info-left{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;min-width:0}
+  .info-left{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0}
   .info-title{font-weight:800;color:#fff;white-space:nowrap}
-  .wcag-pills{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+  .wcag-pills{display:flex;align-items:center;gap:.32rem;flex-wrap:wrap}
   .w-pill{
-    display:inline-flex;align-items:center;gap:.25rem;
-    border-radius:999px;padding:.14rem .52rem;font-size:.7rem;font-weight:800;
+    display:inline-flex;align-items:center;gap:.24rem;
+    border-radius:999px;padding:.13rem .5rem;font-size:.69rem;font-weight:800;
     background:rgba(67,209,124,.15);color:#7cf0ac;border:1px solid rgba(67,209,124,.35);
     white-space:nowrap;
   }
@@ -485,65 +509,105 @@
   }
 </style>
 </head>
-<body data-hero="hero_main_34" data-mode="mp4" data-header="transparent" data-viewport="desktop" data-scrim="on" data-lang="it">
+<body data-hero="hero_main_34" data-mode="mp4" data-header="transparent" data-viewport="desktop" data-scrim="on" data-lang="it" data-filter="all">
 
-<!-- ROW 1: Compact Top Switcher Bar -->
+<!-- ROW 1: Compact Top 9-Option Switcher Bar -->
 <div class="switcher-bar" role="region" aria-label="Hero candidate switcher">
   <div class="brand-mini">
     <strong>Draft A.1</strong>
-    <span>Hero Picker</span>
+    <span>9 Heroes</span>
   </div>
 
   <button type="button" class="nav-arrow" id="btn-prev" aria-label="Previous hero candidate" title="Previous (←)">←</button>
 
   <div class="hero-tablist" role="tablist" aria-label="Hero image candidates">
-    <button type="button" class="hero-tab" role="tab" id="tab-hero_main_34" data-hero="hero_main_34" aria-selected="true" tabindex="0">
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_main_34" data-hero="hero_main_34" data-cat="aerial" aria-selected="true" tabindex="0">
       <span class="thumb"><img src="./preview-media/hero_main_34/hero_main_34_edited.jpg" alt="" loading="eager" /></span>
       <span class="t-meta">
-        <span class="t-num">#34 · Option 1</span>
+        <span class="t-top"><span class="t-num">1 · #34</span><span class="t-cat cat-aerial">Aerial</span></span>
         <span class="t-name">Full Coastline</span>
       </span>
     </button>
 
-    <button type="button" class="hero-tab" role="tab" id="tab-hero_umbrellas_39" data-hero="hero_umbrellas_39" aria-selected="false" tabindex="-1">
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_umbrellas_39" data-hero="hero_umbrellas_39" data-cat="aerial" aria-selected="false" tabindex="-1">
       <span class="thumb"><img src="./preview-media/hero_umbrellas_39/hero_umbrellas_39_edited.jpg" alt="" loading="eager" /></span>
       <span class="t-meta">
-        <span class="t-num">#39 · Option 2</span>
+        <span class="t-top"><span class="t-num">2 · #39</span><span class="t-cat cat-aerial">Aerial</span></span>
         <span class="t-name">Umbrella Corridor</span>
       </span>
     </button>
 
-    <button type="button" class="hero-tab" role="tab" id="tab-hero_diagonal_38" data-hero="hero_diagonal_38" aria-selected="false" tabindex="-1">
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_diagonal_38" data-hero="hero_diagonal_38" data-cat="aerial" aria-selected="false" tabindex="-1">
       <span class="thumb"><img src="./preview-media/hero_diagonal_38/hero_diagonal_38_edited.jpg" alt="" loading="eager" /></span>
       <span class="t-meta">
-        <span class="t-num">#38 · Option 3</span>
+        <span class="t-top"><span class="t-num">3 · #38</span><span class="t-cat cat-aerial">Aerial</span></span>
         <span class="t-name">Diagonal Umbrellas</span>
       </span>
     </button>
 
-    <button type="button" class="hero-tab" role="tab" id="tab-hero_nadir_33" data-hero="hero_nadir_33" aria-selected="false" tabindex="-1">
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_thatch_corridor_08" data-hero="hero_thatch_corridor_08" data-cat="detail" aria-selected="false" tabindex="-1">
+      <span class="thumb"><img src="./preview-media/hero_thatch_corridor_08/hero_thatch_corridor_08_edited.jpg" alt="" loading="eager" /></span>
+      <span class="t-meta">
+        <span class="t-top"><span class="t-num">4 · #08</span><span class="t-cat cat-detail">Detail</span></span>
+        <span class="t-name">Thatch to Sea</span>
+      </span>
+    </button>
+
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_thatch_beach_07" data-hero="hero_thatch_beach_07" data-cat="detail" aria-selected="false" tabindex="-1">
+      <span class="thumb"><img src="./preview-media/hero_thatch_beach_07/hero_thatch_beach_07_edited.jpg" alt="" loading="eager" /></span>
+      <span class="t-meta">
+        <span class="t-top"><span class="t-num">5 · #07</span><span class="t-cat cat-detail">Detail</span></span>
+        <span class="t-name">Beach &amp; Boardwalk</span>
+      </span>
+    </button>
+
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_vip_detail_37" data-hero="hero_vip_detail_37" data-cat="detail" aria-selected="false" tabindex="-1">
+      <span class="thumb"><img src="./preview-media/hero_vip_detail_37/hero_vip_detail_37_edited.jpg" alt="" loading="eager" /></span>
+      <span class="t-meta">
+        <span class="t-top"><span class="t-num">6 · #37</span><span class="t-cat cat-detail">Detail</span></span>
+        <span class="t-name">VIP Straw Close-Up</span>
+      </span>
+    </button>
+
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_classic_detail_11" data-hero="hero_classic_detail_11" data-cat="detail" aria-selected="false" tabindex="-1">
+      <span class="thumb"><img src="./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg" alt="" loading="eager" /></span>
+      <span class="t-meta">
+        <span class="t-top"><span class="t-num">7 · #11</span><span class="t-cat cat-detail">Detail</span></span>
+        <span class="t-name">Classic Taupe</span>
+      </span>
+    </button>
+
+    <button type="button" class="hero-tab" role="tab" id="tab-hero_nadir_33" data-hero="hero_nadir_33" data-cat="aerial" aria-selected="false" tabindex="-1">
       <span class="thumb"><img src="./preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" alt="" loading="eager" /></span>
       <span class="t-meta">
-        <span class="t-num">#33 · Option 4</span>
+        <span class="t-top"><span class="t-num">8 · #33</span><span class="t-cat cat-aerial">Aerial</span></span>
         <span class="t-name">90° Bird's-Eye</span>
       </span>
     </button>
 
-    <button type="button" class="hero-tab" role="tab" id="tab-area_etna_31" data-hero="area_etna_31" aria-selected="false" tabindex="-1">
+    <button type="button" class="hero-tab" role="tab" id="tab-area_etna_31" data-hero="area_etna_31" data-cat="aerial" aria-selected="false" tabindex="-1">
       <span class="thumb"><img src="./preview-media/area_etna_31/area_etna_31_edited.jpg" alt="" loading="eager" /></span>
       <span class="t-meta">
-        <span class="t-num">#31 · Option 5</span>
+        <span class="t-top"><span class="t-num">9 · #31</span><span class="t-cat cat-aerial">Aerial</span></span>
         <span class="t-name">Mount Etna</span>
       </span>
     </button>
   </div>
 
   <button type="button" class="nav-arrow" id="btn-next" aria-label="Next hero candidate" title="Next (→)">→</button>
-  <span class="counter-pill" id="hero-counter" aria-live="polite">1 / 5</span>
+  <span class="counter-pill" id="hero-counter" aria-live="polite">1 / 9</span>
 </div>
 
 <!-- ROW 2: Clean Compact Toggle Row -->
 <div class="toggle-bar" role="region" aria-label="Preview controls">
+  <div class="ctrl-group" role="group" aria-label="Hero category filter">
+    <button type="button" class="t-btn filter-btn" data-set-filter="all" aria-pressed="true">All (9)</button>
+    <button type="button" class="t-btn filter-btn" data-set-filter="detail" aria-pressed="false">Beach Detail (4)</button>
+    <button type="button" class="t-btn filter-btn" data-set-filter="aerial" aria-pressed="false">Aerial (5)</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
   <div class="ctrl-group" role="group" aria-label="Media format">
     <button type="button" class="t-btn" data-set-mode="mp4" aria-pressed="true">Animated MP4</button>
     <button type="button" class="t-btn" data-set-mode="gif" aria-pressed="false">Animated GIF</button>
@@ -629,6 +693,7 @@
       <div class="stage-badge" id="stage-badge">
         <span class="s-dot" aria-hidden="true"></span>
         <span id="stage-badge-text">#34 Full Coastline · Animated MP4</span>
+        <span class="cat-pill cat-aerial" id="stage-cat-pill">Aerial</span>
         <span class="portrait-tag">Native 3:4 Portrait</span>
       </div>
 
@@ -665,7 +730,7 @@
     <div class="wcag-pills" id="wcag-pills"></div>
   </div>
   <div class="info-why" id="info-why"></div>
-  <div class="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to switch</div>
+  <div class="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> or <kbd>1</kbd>–<kbd>9</kbd> to switch</div>
 </footer>
 
 <script>
@@ -673,8 +738,10 @@
   const HEROES = [
     {
       slug: "hero_main_34",
+      category: "aerial",
+      catLabel: "Aerial",
       shortTitle: "#34 Full Coastline",
-      fullTitle: "#34 Full Coastline (DJI_0678)",
+      fullTitle: "#34 Full Coastline & Emerald Sea (DJI_0678)",
       desktopPos: "50% 50%",
       mobilePos: "28% 50%",
       hasNativeMobile: false,
@@ -697,6 +764,8 @@
     },
     {
       slug: "hero_umbrellas_39",
+      category: "aerial",
+      catLabel: "Aerial",
       shortTitle: "#39 Umbrella Corridor",
       fullTitle: "#39 Umbrella Corridor (DJI_0729)",
       desktopPos: "50% 50%",
@@ -721,6 +790,8 @@
     },
     {
       slug: "hero_diagonal_38",
+      category: "aerial",
+      catLabel: "Aerial",
       shortTitle: "#38 Diagonal Umbrellas",
       fullTitle: "#38 Diagonal Umbrellas (DJI_0722)",
       desktopPos: "50% 50%",
@@ -753,7 +824,113 @@
       }
     },
     {
+      slug: "hero_thatch_corridor_08",
+      category: "detail",
+      catLabel: "Beach Detail",
+      shortTitle: "#08 Thatched Umbrellas to Sea",
+      fullTitle: "#08 Thatched Umbrellas to Sea (A0002547)",
+      desktopPos: "50% 50%",
+      mobilePos: "47% 50%",
+      hasNativeMobile: false,
+      media: {
+        mp4: "./preview-media/hero_thatch_corridor_08/hero_thatch_corridor_08_animated.mp4",
+        gif: "./preview-media/hero_thatch_corridor_08/hero_thatch_corridor_08_animated.gif",
+        edited: "./preview-media/hero_thatch_corridor_08/hero_thatch_corridor_08_edited.jpg",
+        raw: "./preview-media/hero_thatch_corridor_08/hero_thatch_corridor_08_original.jpg"
+      },
+      wcag: {
+        logo: "10.5:1 AAA",
+        h1White: "11.3:1 AAA",
+        h1Gold: "4.8:1 AAA",
+        subtitle: "10.4:1 AAA"
+      },
+      why: {
+        it: "Prospettiva intima ad altezza sguardo tra ombrelloni in paglia intrecciata e sabbia dorata che incorniciano il mare Ionio turchese.",
+        en: "Intimate eye-level thatched-umbrella corridor over golden sand framing a calm turquoise Ionian Sea portal beneath clean sky."
+      }
+    },
+    {
+      slug: "hero_thatch_beach_07",
+      category: "detail",
+      catLabel: "Beach Detail",
+      shortTitle: "#07 Beach, Boardwalk & Thatch",
+      fullTitle: "#07 Beach, Boardwalk & Thatched Umbrellas (A0002529)",
+      desktopPos: "50% 50%",
+      mobilePos: "42% 50%",
+      hasNativeMobile: false,
+      media: {
+        mp4: "./preview-media/hero_thatch_beach_07/hero_thatch_beach_07_animated.mp4",
+        gif: "./preview-media/hero_thatch_beach_07/hero_thatch_beach_07_animated.gif",
+        edited: "./preview-media/hero_thatch_beach_07/hero_thatch_beach_07_edited.jpg",
+        raw: "./preview-media/hero_thatch_beach_07/hero_thatch_beach_07_original.jpg"
+      },
+      wcag: {
+        logo: "10.7:1 AAA",
+        h1White: "11.9:1 AAA",
+        h1Gold: "5.0:1 AAA",
+        subtitle: "11.9:1 AAA"
+      },
+      why: {
+        it: "Dettaglio editoriale caldo con lettini in legno, passerella e paglia dorata; palo superiore rimosso per un orizzonte impeccabile.",
+        en: "Warm editorial close-up of twin sunbeds, boardwalk edge & tiered thatch — upper mast spotlessly removed for a clean horizon."
+      }
+    },
+    {
+      slug: "hero_vip_detail_37",
+      category: "detail",
+      catLabel: "Beach Detail",
+      shortTitle: "#37 VIP Straw Close-Up",
+      fullTitle: "#37 VIP Straw Umbrellas Close-Up (DJI_0719)",
+      desktopPos: "50% 50%",
+      mobilePos: "48% 50%",
+      hasNativeMobile: false,
+      media: {
+        mp4: "./preview-media/hero_vip_detail_37/hero_vip_detail_37_animated.mp4",
+        gif: "./preview-media/hero_vip_detail_37/hero_vip_detail_37_animated.gif",
+        edited: "./preview-media/hero_vip_detail_37/hero_vip_detail_37_edited.jpg",
+        raw: "./preview-media/hero_vip_detail_37/hero_vip_detail_37_original.jpg"
+      },
+      wcag: {
+        logo: "9.4:1 AAA",
+        h1White: "11.5:1 AAA",
+        h1Gold: "4.5:1 AA",
+        subtitle: "10.7:1 AAA"
+      },
+      why: {
+        it: "Inquadratura VIP ravvicinata con ombrelloni in paglia multilivello, corridoio sabbioso e mare azzurro con cielo recuperato dal riverbero.",
+        en: "Elevated VIP straw-umbrella close-up down a sandy aisle to the turquoise sea, with upper-right sky glare recovered cleanly."
+      }
+    },
+    {
+      slug: "hero_classic_detail_11",
+      category: "detail",
+      catLabel: "Beach Detail",
+      shortTitle: "#11 Classic Taupe & Sand",
+      fullTitle: "#11 Classic Taupe Umbrellas & Golden Sand (A0002570)",
+      desktopPos: "50% 50%",
+      mobilePos: "45% 50%",
+      hasNativeMobile: false,
+      media: {
+        mp4: "./preview-media/hero_classic_detail_11/hero_classic_detail_11_animated.mp4",
+        gif: "./preview-media/hero_classic_detail_11/hero_classic_detail_11_animated.gif",
+        edited: "./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg",
+        raw: "./preview-media/hero_classic_detail_11/hero_classic_detail_11_original.jpg"
+      },
+      wcag: {
+        logo: "10.6:1 AAA",
+        h1White: "10.9:1 AAA",
+        h1Gold: "4.4:1 AA",
+        subtitle: "10.4:1 AAA"
+      },
+      why: {
+        it: "Dettaglio architettonico pulito sugli iconici ombrelloni tortora e sabbia scolpita, sotto il cielo estivo più limpido dello shooting.",
+        en: "Architectural eye-level focus on signature dove-taupe umbrellas & sculpted golden sand beneath the cleanest sky of the shoot."
+      }
+    },
+    {
       slug: "hero_nadir_33",
+      category: "aerial",
+      catLabel: "Aerial",
       shortTitle: "#33 90° Bird's-Eye",
       fullTitle: "#33 90° Bird's-Eye Shoreline (DJI_0666)",
       desktopPos: "50% 50%",
@@ -778,6 +955,8 @@
     },
     {
       slug: "area_etna_31",
+      category: "aerial",
+      catLabel: "Aerial",
       shortTitle: "#31 Mount Etna",
       fullTitle: "#31 Blue Cabins & Full Mount Etna (DJI_0641)",
       desktopPos: "50% 50%",
@@ -797,7 +976,7 @@
       },
       why: {
         it: "Massimo contrasto su oro e bianco: l'Etna completo all'orizzonte realizza letteralmente il payoff «sotto il vulcano».",
-        en: "Highest gold & white contrast of all candidates: full Mount Etna on the horizon literally fulfills «under the volcano»."
+        en: "Iconic landmark vista: full Mount Etna on the horizon literally fulfills «under the volcano» with crisp AAA/AA contrast."
       }
     }
   ];
@@ -846,6 +1025,7 @@
 
   const state = {
     idx: 0,
+    filter: "all",
     mode: "mp4",
     header: "transparent",
     viewport: "desktop",
@@ -860,12 +1040,21 @@
   const heroImage = document.getElementById("hero-image");
   const badgeEl = document.getElementById("stage-badge");
   const badgeText = document.getElementById("stage-badge-text");
+  const stageCatPill = document.getElementById("stage-cat-pill");
   const counterEl = document.getElementById("hero-counter");
   const infoTitle = document.getElementById("info-title");
   const wcagPills = document.getElementById("wcag-pills");
   const infoWhy = document.getElementById("info-why");
 
   let activeVideoSrc = "";
+
+  function getVisibleIndices() {
+    const out = [];
+    HEROES.forEach((h, i) => {
+      if (state.filter === "all" || h.category === state.filter) out.push(i);
+    });
+    return out;
+  }
 
   function getMediaTarget(hero) {
     const useNativePortrait = state.viewport === "mobile" && hero.hasNativeMobile;
@@ -900,8 +1089,14 @@
   }
 
   function render() {
+    const visible = getVisibleIndices();
+    if (!visible.includes(state.idx)) {
+      state.idx = visible[0] ?? 0;
+    }
+
     const hero = HEROES[state.idx];
     body.dataset.hero = hero.slug;
+    body.dataset.filter = state.filter;
     body.dataset.mode = state.mode;
     body.dataset.header = state.header;
     body.dataset.viewport = state.viewport;
@@ -909,8 +1104,10 @@
     body.dataset.lang = state.lang;
     document.documentElement.lang = state.lang;
 
-    // Update tabs & aria-selected
+    // Update tabs visibility & aria-selected
     tabs.forEach((tab, i) => {
+      const shown = state.filter === "all" || HEROES[i].category === state.filter;
+      tab.hidden = !shown;
       const sel = i === state.idx;
       tab.setAttribute("aria-selected", sel ? "true" : "false");
       tab.tabIndex = sel ? 0 : -1;
@@ -921,6 +1118,7 @@
     });
 
     // Update toggle pressed states
+    document.querySelectorAll("[data-set-filter]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setFilter === state.filter)));
     document.querySelectorAll("[data-set-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setMode === state.mode)));
     document.querySelectorAll("[data-set-header]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setHeader === state.header)));
     document.querySelectorAll("[data-set-viewport]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setViewport === state.viewport)));
@@ -945,7 +1143,6 @@
       const playPromise = heroVideo.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {
-          // Graceful GIF fallback if browser blocks or cannot decode MP4
           heroVideo.hidden = true;
           heroImage.src = target.fallbackGif;
           heroImage.hidden = false;
@@ -962,8 +1159,11 @@
 
     // Badge & counter
     badgeText.textContent = `${hero.shortTitle} · ${MODE_LABELS[state.mode]}`;
+    stageCatPill.textContent = hero.catLabel;
+    stageCatPill.className = `cat-pill ${hero.category === "detail" ? "cat-detail" : "cat-aerial"}`;
     badgeEl.classList.toggle("is-native-portrait", target.isNativePortrait);
-    counterEl.textContent = `${state.idx + 1} / ${HEROES.length}`;
+    const posInVisible = visible.indexOf(state.idx) + 1;
+    counterEl.textContent = `${posInVisible} / ${visible.length}`;
 
     // Language strings
     const dict = I18N[state.lang];
@@ -984,7 +1184,21 @@
   }
 
   function selectIndex(nextIdx, focusTab = false) {
-    state.idx = (nextIdx + HEROES.length) % HEROES.length;
+    const idx = (nextIdx + HEROES.length) % HEROES.length;
+    if (state.filter !== "all" && HEROES[idx].category !== state.filter) {
+      state.filter = "all";
+    }
+    state.idx = idx;
+    render();
+    if (focusTab) tabs[state.idx].focus();
+  }
+
+  function stepVisible(delta, focusTab = false) {
+    const visible = getVisibleIndices();
+    if (!visible.length) return;
+    const curPos = Math.max(0, visible.indexOf(state.idx));
+    const nextPos = (curPos + delta + visible.length) % visible.length;
+    state.idx = visible[nextPos];
     render();
     if (focusTab) tabs[state.idx].focus();
   }
@@ -993,25 +1207,29 @@
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => selectIndex(i));
   });
-  document.getElementById("btn-prev").addEventListener("click", () => selectIndex(state.idx - 1));
-  document.getElementById("btn-next").addEventListener("click", () => selectIndex(state.idx + 1));
+  document.getElementById("btn-prev").addEventListener("click", () => stepVisible(-1));
+  document.getElementById("btn-next").addEventListener("click", () => stepVisible(1));
 
+  document.querySelectorAll("[data-set-filter]").forEach(b => b.addEventListener("click", () => {
+    state.filter = b.dataset.setFilter;
+    render();
+  }));
   document.querySelectorAll("[data-set-mode]").forEach(b => b.addEventListener("click", () => { state.mode = b.dataset.setMode; render(); }));
   document.querySelectorAll("[data-set-header]").forEach(b => b.addEventListener("click", () => { state.header = b.dataset.setHeader; render(); }));
   document.querySelectorAll("[data-set-viewport]").forEach(b => b.addEventListener("click", () => { state.viewport = b.dataset.setViewport; render(); }));
   document.querySelectorAll("[data-set-scrim]").forEach(b => b.addEventListener("click", () => { state.scrim = b.dataset.setScrim; render(); }));
   document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => { state.lang = b.dataset.setLang; render(); }));
 
-  // Keyboard shortcuts: Left/Right arrows + 1..5
+  // Keyboard shortcuts: Left/Right arrows + 1..9
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "ArrowRight") {
       e.preventDefault();
-      selectIndex(state.idx + 1, document.activeElement?.classList.contains("hero-tab"));
+      stepVisible(1, document.activeElement?.classList.contains("hero-tab"));
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      selectIndex(state.idx - 1, document.activeElement?.classList.contains("hero-tab"));
-    } else if (e.key >= "1" && e.key <= "5") {
+      stepVisible(-1, document.activeElement?.classList.contains("hero-tab"));
+    } else if (e.key >= "1" && e.key <= "9") {
       selectIndex(Number(e.key) - 1);
     }
   });
