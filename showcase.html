@@ -58,11 +58,55 @@
   /* ---------- Synchronized Multi-Mode Media Stack ---------- */
   .media-slot{position:relative;width:100%;height:100%;overflow:hidden;background:var(--ionian-deep)}
   .media-slot .m-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  body[data-mode="minivideo"] .media-slot.has-mini:not(.mp4-fallback) .m-mini{display:block}
+  body[data-mode="minivideo"] .media-slot:not(.has-mini):not(.mp4-fallback) .m-mp4{display:block}
+  body[data-mode="minivideo"] .media-slot.mp4-fallback .m-gif{display:block}
   body[data-mode="mp4"] .media-slot:not(.mp4-fallback) .m-mp4{display:block}
   body[data-mode="mp4"] .media-slot.mp4-fallback .m-gif{display:block}
   body[data-mode="gif"] .media-slot .m-gif{display:block}
   body[data-mode="edited"] .media-slot .m-edited{display:block}
   body[data-mode="raw"] .media-slot .m-raw{display:block}
+
+  /* ---------- Mini-Video Cinema Reel Section ---------- */
+  section.block.cinema{background:var(--etna);color:#f3ecdc}
+  section.block.cinema .kicker{color:var(--gold-soft)}
+  section.block.cinema h2.title em{color:var(--gold-soft)}
+  section.block.cinema .lede{color:rgba(243,236,220,.78)}
+  .mv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  @media (max-width:980px){.mv-grid{grid-template-columns:1fr}}
+  .mv-card{
+    background:rgba(255,255,255,.04);border:1px solid rgba(217,184,120,.26);
+    border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 22px 48px rgba(0,0,0,.35);
+  }
+  .mv-stage{position:relative;aspect-ratio:16/10;background:#071b24;overflow:hidden}
+  .mv-stage video,.mv-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .mv-stage .mv-gif-cmp{display:none}
+  .mv-card[data-compare="gif"] .mv-stage video{display:none}
+  .mv-card[data-compare="gif"] .mv-stage .mv-gif-cmp{display:block}
+  .mv-badge{
+    position:absolute;top:.75rem;left:.75rem;z-index:3;
+    background:rgba(11,24,30,.78);border:1px solid rgba(217,184,120,.48);color:var(--gold-soft);
+    border-radius:999px;padding:.24rem .68rem;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    backdrop-filter:blur(6px);pointer-events:none;
+  }
+  .mv-body{padding:1.25rem 1.35rem 1.4rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
+  .mv-body h3{font-family:"Playfair Display",Georgia,serif;font-size:1.38rem;font-weight:600;margin:0;color:#fff;line-height:1.18}
+  .mv-body p{margin:0;font-size:.9rem;color:rgba(243,236,220,.8);line-height:1.5}
+  .mv-specs{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.15rem}
+  .mv-specs span{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    padding:.18rem .58rem;font-size:.72rem;font-weight:700;color:#e8dfd0;
+  }
+  .mv-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto;padding-top:.55rem;border-top:1px solid rgba(255,255,255,.1)}
+  .mv-btn{
+    background:rgba(255,255,255,.08);color:#f3ecdc;border:1px solid rgba(255,255,255,.22);
+    border-radius:999px;padding:.38rem .78rem;font:700 .78rem/1.1 "Manrope",sans-serif;cursor:pointer;
+    transition:all .16s ease;
+  }
+  .mv-btn:hover{border-color:var(--gold-soft);color:#fff}
+  .mv-btn.active{background:var(--gold);border-color:var(--gold);color:var(--ink-on-gold)}
+
 
   /* ---------- Authentic Draft A.1 Header ---------- */
   .hero-shell{position:relative}
@@ -152,7 +196,7 @@
   @media (max-width:900px){.facts-in{grid-template-columns:repeat(2,1fr)}.fact{border-left:0;padding-left:0}}
 
   /* ---------- Editorial Sections ---------- */
-  section.block{padding:4.6rem 0}
+  section.block{padding:4.6rem 0;scroll-margin-top:100px}
   section.block.tint{background:var(--sand)}
   .kicker{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:var(--gold-text);margin:0 0 .6rem}
   h2.title{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(1.95rem,4.4vw,3rem);line-height:1.08;margin:0 0 .75rem}
@@ -240,7 +284,7 @@
   .foot-in{width:min(1200px,100% - 40px);margin-inline:auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 </style>
 </head>
-<body data-mode="mp4" data-header="solid" data-scrim="on" data-hero="hero_main_34">
+<body data-mode="minivideo" data-header="solid" data-scrim="on" data-hero="hero_main_34">
 
 <!-- Interactive Preview Control Dock -->
 <div class="studio-dock" role="region" aria-label="Showcase Controls">
@@ -253,7 +297,8 @@
     </div>
     <div class="dock-group">
       <span class="dock-lbl">Media</span>
-      <button class="pill-btn active" data-set-mode="mp4">Animated MP4</button>
+      <button class="pill-btn active" data-set-mode="minivideo">Mini Video (12s)</button>
+      <button class="pill-btn" data-set-mode="mp4">Animated MP4 (5s)</button>
       <button class="pill-btn" data-set-mode="gif">Animated GIF</button>
       <button class="pill-btn" data-set-mode="edited">Edited Still</button>
       <button class="pill-btn" data-set-mode="raw">Original Raw</button>
@@ -282,7 +327,8 @@
         <span class="b-sub">Playa di Catania · dal 1935</span>
       </a>
       <nav class="main" aria-label="Navigazione">
-        <a href="#giornata" aria-current="page" data-i18n="nav_home">Home</a>
+        <a href="#minivideos" aria-current="page">Mini Video</a>
+        <a href="#giornata" data-i18n="nav_home">Home</a>
         <a href="#cabane" data-i18n="nav_prezzi">Cabane &amp; Prezzi</a>
         <a href="#eventi" data-i18n="nav_eventi">Eventi</a>
         <a href="#libreria" data-i18n="nav_lib">Before / After</a>
@@ -298,8 +344,11 @@
 
   <section class="hero" id="top">
     <div class="hero-bg-wrap">
-      <div class="hero-opt active" data-hero-id="hero_main_34"><div class="media-slot " data-slug="hero_main_34">
-  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="auto" poster="preview-media/hero_main_34/hero_main_34_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+      <div class="hero-opt active" data-hero-id="hero_main_34"><div class="media-slot has-mini" data-slug="hero_main_34">
+  <video class="m-layer m-mini" autoplay loop muted playsinline preload="auto" poster="preview-media/hero_main_34/hero_main_34_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/hero_main_34/hero_main_34_minivideo.mp4" type="video/mp4" />
+  </video>
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/hero_main_34/hero_main_34_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
     <source src="preview-media/hero_main_34/hero_main_34_animated.mp4" type="video/mp4" />
   </video>
   <img class="m-layer m-gif" src="preview-media/hero_main_34/hero_main_34_animated.gif" alt="Lido Azzurro coastal aerial view" loading="lazy" />
@@ -307,15 +356,18 @@
   <img class="m-layer m-raw" src="preview-media/hero_main_34/hero_main_34_original.jpg" alt="Lido Azzurro coastal aerial view (Originale)" loading="lazy" />
 </div></div>
       <div class="hero-opt" data-hero-id="hero_nadir_33"><div class="media-slot " data-slug="hero_nadir_33">
-  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="auto" poster="preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
     <source src="preview-media/hero_nadir_33/hero_nadir_33_animated.mp4" type="video/mp4" />
   </video>
   <img class="m-layer m-gif" src="preview-media/hero_nadir_33/hero_nadir_33_animated.gif" alt="Lido Azzurro 90 degree top down beach view" loading="lazy" />
   <img class="m-layer m-edited" src="preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" alt="Lido Azzurro 90 degree top down beach view" loading="lazy" />
   <img class="m-layer m-raw" src="preview-media/hero_nadir_33/hero_nadir_33_original.jpg" alt="Lido Azzurro 90 degree top down beach view (Originale)" loading="lazy" />
 </div></div>
-      <div class="hero-opt" data-hero-id="area_etna_31"><div class="media-slot " data-slug="area_etna_31">
-  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="auto" poster="preview-media/area_etna_31/area_etna_31_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+      <div class="hero-opt" data-hero-id="area_etna_31"><div class="media-slot has-mini" data-slug="area_etna_31">
+  <video class="m-layer m-mini" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_etna_31/area_etna_31_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_etna_31/area_etna_31_minivideo.mp4" type="video/mp4" />
+  </video>
+  <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_etna_31/area_etna_31_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
     <source src="preview-media/area_etna_31/area_etna_31_animated.mp4" type="video/mp4" />
   </video>
   <img class="m-layer m-gif" src="preview-media/area_etna_31/area_etna_31_animated.gif" alt="Lido Azzurro under Mount Etna" loading="lazy" />
@@ -349,6 +401,91 @@
     <div class="fact"><b>4,2 / 5 su Google</b><span data-i18n="f5s">Da 5.206 recensioni dei nostri ospiti</span></div>
   </div>
 </div>
+
+<!-- Dedicated Mini-Video Cinema Showcase (3 Flagship Scenes) -->
+<section class="block cinema" id="minivideos">
+  <div class="wrap">
+    <p class="kicker">Oltre la GIF animata · 3 Mini Video Cinematografici (12s · 30fps)</p>
+    <h2 class="title">Tre scene chiave, <em>trasformate in mini video</em></h2>
+    <p class="lede">Profondità 2.5D con parallasse di camera, transizioni temporali di luce (mattina → golden hour → tramonto rosa → notte di Ferragosto), onde, nuvole e fuochi sul mare, più audio ambientale stereo attivabile.</p>
+    <div class="mv-grid">
+      <article class="mv-card" data-compare="video">
+        <div class="mv-stage">
+          <span class="mv-badge">Mini Video · 12s · 30fps</span>
+          <video class="mv-video" autoplay loop muted playsinline controls preload="metadata" poster="preview-media/hero_main_34/hero_main_34_edited.jpg">
+            <source src="preview-media/hero_main_34/hero_main_34_minivideo.mp4" type="video/mp4" />
+          </video>
+          <img class="mv-gif-cmp" src="preview-media/hero_main_34/hero_main_34_animated.gif" alt="Hero #34 5s Animated GIF comparison" loading="lazy" />
+        </div>
+        <div class="mv-body">
+          <span class="kicker" style="margin:0">Hero Principale · #34 (DJI_0678)</span>
+          <h3>Approccio Drone Costiero · Mattina → Golden Hour</h3>
+          <p>Volo drone diagonale con parallasse 2.5D, onde e risacca sulla battigia curva, ombre di nuvole in movimento sulla sabbia e passaggio progressivo alla luce dorata siciliana.</p>
+          <div class="mv-specs">
+            <span>1600×900 · 16:9</span>
+            <span>6.09 MB</span>
+            <span>Stereo Surf Audio</span>
+          </div>
+          <div class="mv-actions">
+            <button type="button" class="mv-btn active" data-mv-view="video">Mini Video (12s)</button>
+            <button type="button" class="mv-btn" data-mv-view="gif">Confronta GIF (5s)</button>
+            <button type="button" class="mv-btn" data-mv-audio="toggle">Audio: OFF</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="mv-card" data-compare="video">
+        <div class="mv-stage">
+          <span class="mv-badge">Mini Video · 12s · 30fps</span>
+          <video class="mv-video" autoplay loop muted playsinline controls preload="metadata" poster="preview-media/area_etna_31/area_etna_31_edited.jpg">
+            <source src="preview-media/area_etna_31/area_etna_31_minivideo.mp4" type="video/mp4" />
+          </video>
+          <img class="mv-gif-cmp" src="preview-media/area_etna_31/area_etna_31_animated.gif" alt="Etna #31 5s Animated GIF comparison" loading="lazy" />
+        </div>
+        <div class="mv-body">
+          <span class="kicker" style="margin:0">Hero C / Heritage · #31 (DJI_0641)</span>
+          <h3>Sotto l'Etna · Pomeriggio → Tramonto Rosa</h3>
+          <p>Hyperlapse in tre atti («l'Etna che si accende di rosa») con parallasse tra cabine blu in primo piano e vulcano, nuvole in deriva, sbuffo vulcanico e luci serali di piscina e clubhouse.</p>
+          <div class="mv-specs">
+            <span>1600×900 · 16:9</span>
+            <span>4.23 MB</span>
+            <span>Dusk Ambience Audio</span>
+          </div>
+          <div class="mv-actions">
+            <button type="button" class="mv-btn active" data-mv-view="video">Mini Video (12s)</button>
+            <button type="button" class="mv-btn" data-mv-view="gif">Confronta GIF (5s)</button>
+            <button type="button" class="mv-btn" data-mv-audio="toggle">Audio: OFF</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="mv-card" data-compare="video">
+        <div class="mv-stage">
+          <span class="mv-badge">Mini Video · 12s · 30fps</span>
+          <video class="mv-video" autoplay loop muted playsinline controls preload="metadata" poster="preview-media/area_eventi_21/area_eventi_21_edited.jpg">
+            <source src="preview-media/area_eventi_21/area_eventi_21_minivideo.mp4" type="video/mp4" />
+          </video>
+          <img class="mv-gif-cmp" src="preview-media/area_eventi_21/area_eventi_21_animated.gif" alt="Eventi #21 5s Animated GIF comparison" loading="lazy" />
+        </div>
+        <div class="mv-body">
+          <span class="kicker" style="margin:0">Eventi &amp; Ferragosto · #21 (A0002664)</span>
+          <h3>Notte di Ferragosto · Luci Calde &amp; Fuochi sul Mare</h3>
+          <p>Dal crepuscolo alla notte stellata: si accendono le catene di lampadine calde sotto gli ombrelloni e le lanterne sui tavoli, mentre in lontananza sbocciano i fuochi riflessi sullo Ionio.</p>
+          <div class="mv-specs">
+            <span>1200×800 · 3:2</span>
+            <span>2.02 MB</span>
+            <span>Night Surf + Fireworks</span>
+          </div>
+          <div class="mv-actions">
+            <button type="button" class="mv-btn active" data-mv-view="video">Mini Video (12s)</button>
+            <button type="button" class="mv-btn" data-mv-view="gif">Confronta GIF (5s)</button>
+            <button type="button" class="mv-btn" data-mv-audio="toggle">Audio: OFF</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- Section 3: La giornata al lido (3 animated 4:3 cards) -->
 <section class="block" id="giornata">
@@ -441,7 +578,10 @@
     <h2 class="title" data-i18n="ev_title">Le notti <em>della Playa</em></h2>
     <p class="lede" data-i18n="ev_lede">Quando il sole cala, la spiaggia cambia ritmo: musica, cena sulla sabbia e il cielo dell'Etna sopra la testa.</p>
     <div class="event-feature">
-      <div class="ph"><div class="media-slot " data-slug="area_eventi_21">
+      <div class="ph"><div class="media-slot has-mini" data-slug="area_eventi_21">
+  <video class="m-layer m-mini" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_eventi_21/area_eventi_21_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_eventi_21/area_eventi_21_minivideo.mp4" type="video/mp4" />
+  </video>
   <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_eventi_21/area_eventi_21_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
     <source src="preview-media/area_eventi_21/area_eventi_21_animated.mp4" type="video/mp4" />
   </video>
@@ -470,7 +610,10 @@
     <p class="lede">Due viste extra pronte per la pagina Storia/Eventi e la sezione Famiglie &amp; Servizi.</p>
     <div class="bonus-grid">
       <article class="bonus-card">
-        <div class="ph-16x9"><div class="media-slot " data-slug="area_etna_31">
+        <div class="ph-16x9"><div class="media-slot has-mini" data-slug="area_etna_31">
+  <video class="m-layer m-mini" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_etna_31/area_etna_31_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
+    <source src="preview-media/area_etna_31/area_etna_31_minivideo.mp4" type="video/mp4" />
+  </video>
   <video class="m-layer m-mp4" autoplay loop muted playsinline preload="metadata" poster="preview-media/area_etna_31/area_etna_31_edited.jpg" onerror="this.closest('.media-slot').classList.add('mp4-fallback')">
     <source src="preview-media/area_etna_31/area_etna_31_animated.mp4" type="video/mp4" />
   </video>
@@ -909,8 +1052,8 @@
 
 <footer class="site">
   <div class="foot-in">
-    <span>© 2026 Lido Azzurro S.R.L. — Draft A.1 “Etna Dolce Vita” Animated Media Showcase</span>
-    <span>9 Curated Areas · MP4 (24fps) + Animated GIF (15fps) + Edited Stills</span>
+    <span>© 2026 Lido Azzurro S.R.L. — Draft A.1 “Etna Dolce Vita” Animated Media &amp; Mini-Video Showcase</span>
+    <span>3 Cinematic Mini-Videos (12s · 30fps · Stereo Audio) + 9 Curated Areas</span>
   </div>
 </footer>
 
@@ -946,12 +1089,66 @@
   bindGroup("[data-set-scrim]", "data-set-scrim", "data-scrim");
 
   function playVisibleVideos(){
-    document.querySelectorAll("video.m-mp4").forEach(v => {
-      if (document.body.getAttribute("data-mode") === "mp4") {
+    const mode = document.body.getAttribute("data-mode");
+    document.querySelectorAll(".media-slot video").forEach(v => {
+      const slot = v.closest(".media-slot");
+      const hasMini = slot && slot.classList.contains("has-mini");
+      const shouldPlay =
+        (mode === "minivideo" && ((hasMini && v.classList.contains("m-mini")) || (!hasMini && v.classList.contains("m-mp4")))) ||
+        (mode === "mp4" && v.classList.contains("m-mp4"));
+      if (shouldPlay) {
         v.play().catch(() => {});
+      } else {
+        v.pause();
       }
     });
   }
+
+  // Mini-Video Cinema Reel: Compare vs 5s GIF + Stereo Sound Toggle
+  document.querySelectorAll(".mv-card").forEach(card => {
+    const vid = card.querySelector("video.mv-video");
+    const badge = card.querySelector(".mv-badge");
+    const viewBtns = card.querySelectorAll("[data-mv-view]");
+    const audioBtn = card.querySelector("[data-mv-audio]");
+
+    viewBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const view = btn.getAttribute("data-mv-view");
+        card.setAttribute("data-compare", view);
+        viewBtns.forEach(b => b.classList.toggle("active", b === btn));
+        if (badge) badge.textContent = view === "gif" ? "Animated GIF · 5s loop" : "Mini Video · 12s · 30fps";
+        if (vid) {
+          if (view === "video") vid.play().catch(() => {});
+          else vid.pause();
+        }
+      });
+    });
+
+    if (audioBtn && vid) {
+      audioBtn.addEventListener("click", () => {
+        const unmuting = vid.muted;
+        // Mute other cinema cards when unmuting this one so audio stays clean
+        if (unmuting) {
+          document.querySelectorAll(".mv-card").forEach(other => {
+            if (other !== card) {
+              const ov = other.querySelector("video.mv-video");
+              const ob = other.querySelector("[data-mv-audio]");
+              if (ov) ov.muted = true;
+              if (ob) { ob.textContent = "Audio: OFF"; ob.classList.remove("active"); }
+            }
+          });
+        }
+        vid.muted = !unmuting;
+        audioBtn.textContent = vid.muted ? "Audio: OFF" : "Audio: ON";
+        audioBtn.classList.toggle("active", !vid.muted);
+        if (!vid.muted) {
+          card.setAttribute("data-compare", "video");
+          viewBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-mv-view") === "video"));
+          vid.play().catch(() => {});
+        }
+      });
+    }
+  });
 
   const EN = {
     nav_home:"Home", nav_prezzi:"Cabanas & Prices", nav_eventi:"Events", nav_lib:"Before / After",

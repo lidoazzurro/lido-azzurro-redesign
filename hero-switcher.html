@@ -609,10 +609,12 @@
   <span class="ctrl-sep" aria-hidden="true"></span>
 
   <div class="ctrl-group" role="group" aria-label="Media format">
-    <button type="button" class="t-btn" data-set-mode="mp4" aria-pressed="true">Animated MP4</button>
+    <button type="button" class="t-btn" data-set-mode="minivideo" aria-pressed="true">Mini Video (12s)</button>
+    <button type="button" class="t-btn" data-set-mode="mp4" aria-pressed="false">Animated MP4 (5s)</button>
     <button type="button" class="t-btn" data-set-mode="gif" aria-pressed="false">Animated GIF</button>
     <button type="button" class="t-btn" data-set-mode="edited" aria-pressed="false">Edited Still</button>
     <button type="button" class="t-btn" data-set-mode="raw" aria-pressed="false">Raw Original</button>
+    <button type="button" class="t-btn" id="btn-audio" aria-pressed="false" title="Toggle ambient audio for 12s Mini Videos">Audio: OFF</button>
   </div>
 
   <span class="ctrl-sep" aria-hidden="true"></span>
@@ -746,6 +748,7 @@
       mobilePos: "28% 50%",
       hasNativeMobile: false,
       media: {
+        minivideo: "./preview-media/hero_main_34/hero_main_34_minivideo.mp4",
         mp4: "./preview-media/hero_main_34/hero_main_34_animated.mp4",
         gif: "./preview-media/hero_main_34/hero_main_34_animated.gif",
         edited: "./preview-media/hero_main_34/hero_main_34_edited.jpg",
@@ -963,6 +966,7 @@
       mobilePos: "44% 50%",
       hasNativeMobile: false,
       media: {
+        minivideo: "./preview-media/area_etna_31/area_etna_31_minivideo.mp4",
         mp4: "./preview-media/area_etna_31/area_etna_31_animated.mp4",
         gif: "./preview-media/area_etna_31/area_etna_31_animated.gif",
         edited: "./preview-media/area_etna_31/area_etna_31_edited.jpg",
@@ -1017,7 +1021,8 @@
   };
 
   const MODE_LABELS = {
-    mp4: "Animated MP4",
+    minivideo: "Mini Video (12s · 30fps)",
+    mp4: "Animated MP4 (5s)",
     gif: "Animated GIF",
     edited: "Edited Still",
     raw: "Raw Original"
@@ -1026,7 +1031,8 @@
   const state = {
     idx: 0,
     filter: "all",
-    mode: "mp4",
+    mode: "minivideo",
+    audio: false,
     header: "transparent",
     viewport: "desktop",
     scrim: "on",
@@ -1045,6 +1051,7 @@
   const infoTitle = document.getElementById("info-title");
   const wcagPills = document.getElementById("wcag-pills");
   const infoWhy = document.getElementById("info-why");
+  const audioBtn = document.getElementById("btn-audio");
 
   let activeVideoSrc = "";
 
@@ -1058,9 +1065,30 @@
 
   function getMediaTarget(hero) {
     const useNativePortrait = state.viewport === "mobile" && hero.hasNativeMobile;
+    if (state.mode === "minivideo") {
+      if (hero.media.minivideo && !useNativePortrait) {
+        return {
+          isVideo: true,
+          isMini: true,
+          src: hero.media.minivideo,
+          fallbackGif: hero.media.gif,
+          poster: hero.media.edited,
+          isNativePortrait: false
+        };
+      }
+      return {
+        isVideo: true,
+        isMini: false,
+        src: useNativePortrait ? hero.media.mobileMp4 : hero.media.mp4,
+        fallbackGif: useNativePortrait ? hero.media.mobileGif : hero.media.gif,
+        poster: useNativePortrait ? hero.media.mobileEdited : hero.media.edited,
+        isNativePortrait: useNativePortrait
+      };
+    }
     if (state.mode === "mp4") {
       return {
         isVideo: true,
+        isMini: false,
         src: useNativePortrait ? hero.media.mobileMp4 : hero.media.mp4,
         fallbackGif: useNativePortrait ? hero.media.mobileGif : hero.media.gif,
         poster: useNativePortrait ? hero.media.mobileEdited : hero.media.edited,
@@ -1131,10 +1159,17 @@
     heroVideo.style.objectPosition = objPos;
     heroImage.style.objectPosition = objPos;
 
+    if (audioBtn) {
+      audioBtn.hidden = !target.isMini;
+      audioBtn.setAttribute("aria-pressed", String(state.audio && target.isMini));
+      audioBtn.textContent = (state.audio && target.isMini) ? "Audio: ON" : "Audio: OFF";
+    }
+
     if (target.isVideo) {
       heroImage.hidden = true;
       heroVideo.hidden = false;
       heroVideo.poster = target.poster;
+      heroVideo.muted = !(state.audio && target.isMini);
       if (activeVideoSrc !== target.src) {
         activeVideoSrc = target.src;
         heroVideo.src = target.src;
@@ -1158,7 +1193,8 @@
     }
 
     // Badge & counter
-    badgeText.textContent = `${hero.shortTitle} · ${MODE_LABELS[state.mode]}`;
+    const modeLabel = (state.mode === "minivideo" && !target.isMini) ? "Animated MP4 (5s loop)" : MODE_LABELS[state.mode];
+    badgeText.textContent = `${hero.shortTitle} · ${modeLabel}`;
     stageCatPill.textContent = hero.catLabel;
     stageCatPill.className = `cat-pill ${hero.category === "detail" ? "cat-detail" : "cat-aerial"}`;
     badgeEl.classList.toggle("is-native-portrait", target.isNativePortrait);
@@ -1219,6 +1255,12 @@
   document.querySelectorAll("[data-set-viewport]").forEach(b => b.addEventListener("click", () => { state.viewport = b.dataset.setViewport; render(); }));
   document.querySelectorAll("[data-set-scrim]").forEach(b => b.addEventListener("click", () => { state.scrim = b.dataset.setScrim; render(); }));
   document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => { state.lang = b.dataset.setLang; render(); }));
+  if (audioBtn) {
+    audioBtn.addEventListener("click", () => {
+      state.audio = !state.audio;
+      render();
+    });
+  }
 
   // Keyboard shortcuts: Left/Right arrows + 1..9
   document.addEventListener("keydown", (e) => {
@@ -1236,7 +1278,7 @@
 
   // Fallback if MP4 fails to load
   heroVideo.addEventListener("error", () => {
-    if (state.mode === "mp4") {
+    if (state.mode === "mp4" || state.mode === "minivideo") {
       const target = getMediaTarget(HEROES[state.idx]);
       heroVideo.hidden = true;
       heroImage.src = target.fallbackGif;
