@@ -696,7 +696,7 @@
         <span class="s-dot" aria-hidden="true"></span>
         <span id="stage-badge-text">#34 Full Coastline · Animated MP4</span>
         <span class="cat-pill cat-aerial" id="stage-cat-pill">Aerial</span>
-        <span class="portrait-tag">Native 3:4 Portrait</span>
+        <span class="portrait-tag" id="portrait-tag">Native 3:4 Portrait</span>
       </div>
 
       <div class="hero-in">
@@ -963,14 +963,20 @@
       shortTitle: "#31 Mount Etna",
       fullTitle: "#31 Blue Cabins & Full Mount Etna (DJI_0641)",
       desktopPos: "50% 50%",
-      mobilePos: "44% 50%",
-      hasNativeMobile: false,
+      mobilePos: "50% 50%",
+      hasNativeMobile: true,
+      portraitBadge: "Custom 3:4 Mobile Cut",
+      mobileInfoSuffix: "Custom 3:4 Mobile Cut",
       media: {
         minivideo: "./preview-media/area_etna_31/area_etna_31_minivideo.mp4",
         mp4: "./preview-media/area_etna_31/area_etna_31_animated.mp4",
         gif: "./preview-media/area_etna_31/area_etna_31_animated.gif",
         edited: "./preview-media/area_etna_31/area_etna_31_edited.jpg",
-        raw: "./preview-media/area_etna_31/area_etna_31_original.jpg"
+        raw: "./preview-media/area_etna_31/area_etna_31_original.jpg",
+        mobileMp4: "./preview-media/area_etna_31/area_etna_31_mobile_animated.mp4",
+        mobileGif: "./preview-media/area_etna_31/area_etna_31_mobile_animated.gif",
+        mobileEdited: "./preview-media/area_etna_31/area_etna_31_mobile_edited.jpg",
+        mobileRaw: "./preview-media/area_etna_31/area_etna_31_mobile_original.jpg"
       },
       wcag: {
         logo: "9.3:1 AAA",
@@ -978,9 +984,15 @@
         h1Gold: "4.1:1 AA",
         subtitle: "7.8:1 AAA"
       },
+      mobileWcag: {
+        logo: "7.0:1 AAA",
+        h1White: "9.9:1 AAA",
+        h1Gold: "5.3:1 AAA",
+        subtitle: "10.7:1 AAA"
+      },
       why: {
-        it: "Massimo contrasto su oro e bianco: l'Etna completo all'orizzonte realizza letteralmente il payoff «sotto il vulcano».",
-        en: "Iconic landmark vista: full Mount Etna on the horizon literally fulfills «under the volcano» with crisp AAA/AA contrast."
+        it: "L'Etna completo all'orizzonte realizza il payoff «sotto il vulcano», con taglio verticale 3:4 dedicato su Mobile (vulcano centrato, piscina turchese e cabine blu).",
+        en: "Full Mount Etna fulfills «under the volcano» on desktop, plus a bespoke 3:4 Mobile Cut framing the peak, turquoise pool & royal-blue cabins cleanly on phones."
       }
     }
   ];
@@ -1047,6 +1059,7 @@
   const badgeEl = document.getElementById("stage-badge");
   const badgeText = document.getElementById("stage-badge-text");
   const stageCatPill = document.getElementById("stage-cat-pill");
+  const portraitTag = document.getElementById("portrait-tag");
   const counterEl = document.getElementById("hero-counter");
   const infoTitle = document.getElementById("info-title");
   const wcagPills = document.getElementById("wcag-pills");
@@ -1109,10 +1122,11 @@
         isNativePortrait: useNativePortrait
       };
     }
+    const useMobileRaw = useNativePortrait && Boolean(hero.media.mobileRaw);
     return {
       isVideo: false,
-      src: hero.media.raw,
-      isNativePortrait: false
+      src: useMobileRaw ? hero.media.mobileRaw : hero.media.raw,
+      isNativePortrait: useMobileRaw
     };
   }
 
@@ -1197,6 +1211,7 @@
     badgeText.textContent = `${hero.shortTitle} · ${modeLabel}`;
     stageCatPill.textContent = hero.catLabel;
     stageCatPill.className = `cat-pill ${hero.category === "detail" ? "cat-detail" : "cat-aerial"}`;
+    portraitTag.textContent = hero.portraitBadge || "Native 3:4 Portrait";
     badgeEl.classList.toggle("is-native-portrait", target.isNativePortrait);
     const posInVisible = visible.indexOf(state.idx) + 1;
     counterEl.textContent = `${posInVisible} / ${visible.length}`;
@@ -1210,7 +1225,7 @@
 
     // Bottom info strip
     const w = (target.isNativePortrait && hero.mobileWcag) ? hero.mobileWcag : hero.wcag;
-    infoTitle.textContent = target.isNativePortrait ? `${hero.fullTitle} · Mobile 3:4` : hero.fullTitle;
+    infoTitle.textContent = target.isNativePortrait ? `${hero.fullTitle} · ${hero.mobileInfoSuffix || "Mobile 3:4"}` : hero.fullTitle;
     wcagPills.innerHTML =
       `<span class="w-pill">Logo ${w.logo}</span>` +
       `<span class="w-pill">H1 ${w.h1White}</span>` +
