@@ -26,7 +26,7 @@
   }
 
   *{box-sizing:border-box}
-  html,body{height:100%;margin:0;padding:0}
+  html,body{width:100%;max-width:100%;height:100%;margin:0;padding:0}
   body{
     background:var(--etna);
     color:#f4ede0;
@@ -35,6 +35,7 @@
     line-height:1.45;
     -webkit-font-smoothing:antialiased;
     display:grid;
+    grid-template-columns:minmax(0,1fr);
     grid-template-rows:auto auto 1fr auto;
     height:100dvh;
     overflow:hidden;
@@ -45,6 +46,8 @@
 
   /* ==================== ROW 1: TOP HERO SWITCHER BAR ==================== */
   .switcher-bar{
+    min-width:0;width:100%;max-width:100%;
+    overflow:hidden;
     background:#121518;
     border-bottom:1px solid rgba(217,184,120,.22);
     padding:.4rem .8rem;
@@ -75,19 +78,31 @@
   .nav-arrow:active{transform:scale(.95)}
 
   .hero-tablist{
-    flex:1;min-width:0;
+    flex:1 1 0%;min-width:0;
     display:flex;align-items:center;gap:.38rem;
-    overflow-x:auto;scrollbar-width:none;
+    overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-x;
+    overscroll-behavior-x:contain;
     scroll-snap-type:inline proximity;
-    padding:2px 2px;
+    padding:2px 4px 5px;
+    --scrollbar-thumb:rgba(217,184,120,.52);
+    --scrollbar-track:rgba(255,255,255,.06);
+    scrollbar-width:thin;
+    scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);
   }
-  .hero-tablist::-webkit-scrollbar{display:none}
+  @supports not (scrollbar-color:auto){
+    .hero-tablist{scrollbar-width:auto}
+    .hero-tablist::-webkit-scrollbar{height:5px}
+    .hero-tablist::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:999px}
+    .hero-tablist::-webkit-scrollbar-track{background:var(--scrollbar-track);border-radius:999px}
+  }
 
   .hero-tab{
     position:relative;
-    flex:1 0 auto;
-    min-width:146px;
-    max-width:210px;
+    flex:0 0 auto;
+    min-width:130px;
+    max-width:185px;
     scroll-snap-align:start;
     display:flex;align-items:center;gap:.46rem;
     background:rgba(255,255,255,.05);
@@ -150,6 +165,7 @@
 
   /* ==================== ROW 2: COMPACT TOGGLE BAR ==================== */
   .toggle-bar{
+    min-width:0;width:100%;max-width:100%;
     background:var(--etna-2);
     border-bottom:1px solid rgba(255,255,255,.11);
     padding:.34rem .8rem;
@@ -157,7 +173,7 @@
     gap:.34rem .72rem;
     z-index:35;
   }
-  .ctrl-group{display:flex;align-items:center;gap:.22rem;flex-wrap:nowrap}
+  .ctrl-group{display:flex;align-items:center;justify-content:center;gap:.22rem;flex-wrap:wrap;max-width:100%}
   .ctrl-sep{width:1px;height:16px;background:rgba(255,255,255,.16);flex-shrink:0}
   @media (max-width:1100px){.ctrl-sep{display:none}}
 
@@ -181,6 +197,7 @@
 
   /* ==================== ROW 3: MAIN LIVE PREVIEW STAGE ==================== */
   .stage{
+    min-width:0;width:100%;max-width:100%;
     position:relative;
     min-height:0;
     overflow:hidden;
@@ -468,6 +485,7 @@
 
   /* ==================== ROW 4: 1-LINE CONTRAST & WHY-IT-WORKS STRIP ==================== */
   .info-strip{
+    min-width:0;width:100%;max-width:100%;
     background:#121518;
     border-top:1px solid rgba(217,184,120,.26);
     padding:.44rem .95rem;
@@ -476,7 +494,7 @@
     font-size:.77rem;
     z-index:40;
   }
-  .info-left{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0}
+  .info-left{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0;max-width:100%}
   .info-title{font-weight:800;color:#fff;white-space:nowrap}
   .wcag-pills{display:flex;align-items:center;gap:.32rem;flex-wrap:wrap}
   .w-pill{
@@ -489,7 +507,7 @@
     background:rgba(217,184,120,.16);color:#f2d89f;border-color:rgba(217,184,120,.4);
   }
   .info-why{
-    color:#cbd6db;flex:1;min-width:220px;
+    color:#cbd6db;flex:1 1 200px;min-width:0;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .info-why strong{color:var(--gold-soft)}
@@ -502,10 +520,36 @@
     color:#e4ecef;font-family:inherit;font-size:.67rem;
   }
   @media (max-width:760px){
-    body{height:auto;min-height:100dvh;overflow:auto}
+    body{height:auto;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
     .stage{min-height:72dvh}
-    .info-why{white-space:normal}
+    .info-title{white-space:normal}
+    .info-why{white-space:normal;flex-basis:100%}
     .kbd-hint{display:none}
+  }
+  @media (max-width:640px){
+    .switcher-bar{padding:.36rem .5rem;gap:.36rem}
+    .nav-arrow{width:30px;height:30px;font-size:.9rem}
+    .toggle-bar{
+      justify-content:flex-start;
+      flex-wrap:nowrap;
+      overflow-x:auto;overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;
+      touch-action:pan-x;
+      overscroll-behavior-x:contain;
+      padding:.34rem .55rem .42rem;
+      gap:.42rem;
+      --scrollbar-thumb:rgba(217,184,120,.48);
+      --scrollbar-track:rgba(255,255,255,.05);
+      scrollbar-width:thin;
+      scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+    .toggle-bar .ctrl-group{flex-wrap:nowrap;flex-shrink:0;max-width:none}
+    @supports not (scrollbar-color:auto){
+      .toggle-bar{scrollbar-width:auto}
+      .toggle-bar::-webkit-scrollbar{height:4px}
+      .toggle-bar::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:999px}
+      .toggle-bar::-webkit-scrollbar-track{background:var(--scrollbar-track);border-radius:999px}
+    }
   }
 </style>
 </head>
@@ -1052,6 +1096,7 @@
   };
 
   const body = document.body;
+  const tablist = document.querySelector(".hero-tablist");
   const tabs = Array.from(document.querySelectorAll(".hero-tab"));
   const heroPanel = document.getElementById("hero-panel");
   const heroVideo = document.getElementById("hero-video");
@@ -1155,7 +1200,7 @@
       tab.tabIndex = sel ? 0 : -1;
       if (sel) {
         heroPanel.setAttribute("aria-labelledby", tab.id);
-        tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+        tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
       }
     });
 
@@ -1261,6 +1306,16 @@
   document.getElementById("btn-prev").addEventListener("click", () => stepVisible(-1));
   document.getElementById("btn-next").addEventListener("click", () => stepVisible(1));
 
+  // Vertical mouse-wheel -> horizontal scroll on the tablist
+  if (tablist) {
+    tablist.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        tablist.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+  }
+
   document.querySelectorAll("[data-set-filter]").forEach(b => b.addEventListener("click", () => {
     state.filter = b.dataset.setFilter;
     render();
@@ -1301,6 +1356,49 @@
     }
   });
 
+  // Optional URL query params (e.g. ?hero=9&viewport=mobile or ?hero=area_etna_31&viewport=mobile)
+  function applyQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+    const heroParam = params.get("hero");
+    if (heroParam) {
+      const asNum = Number(heroParam);
+      if (Number.isInteger(asNum) && asNum >= 1 && asNum <= HEROES.length) {
+        state.idx = asNum - 1;
+      } else {
+        const slugIdx = HEROES.findIndex(h => h.slug === heroParam);
+        if (slugIdx !== -1) state.idx = slugIdx;
+      }
+    }
+    const filterParam = params.get("filter");
+    if (filterParam && ["all", "detail", "aerial"].includes(filterParam)) {
+      state.filter = filterParam;
+    }
+    const modeParam = params.get("mode");
+    if (modeParam && ["minivideo", "mp4", "gif", "edited", "raw"].includes(modeParam)) {
+      state.mode = modeParam;
+    }
+    const headerParam = params.get("header");
+    if (headerParam && ["solid", "transparent"].includes(headerParam)) {
+      state.header = headerParam;
+    }
+    const viewportParam = params.get("viewport");
+    if (viewportParam && ["desktop", "mobile"].includes(viewportParam)) {
+      state.viewport = viewportParam;
+    }
+    const scrimParam = params.get("scrim");
+    if (scrimParam && ["on", "off"].includes(scrimParam)) {
+      state.scrim = scrimParam;
+    }
+    const langParam = params.get("lang");
+    if (langParam && ["it", "en"].includes(langParam)) {
+      state.lang = langParam;
+    }
+    if (heroParam && state.filter !== "all" && HEROES[state.idx].category !== state.filter) {
+      state.filter = "all";
+    }
+  }
+
+  applyQueryParams();
   render();
 })();
 </script>
