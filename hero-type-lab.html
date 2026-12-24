@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" href="data:," />
+<title>Lido Azzurro — Hero Typography &amp; Color Lab (Draft A.1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="./preview-media/hero_main_34/hero_main_34_edited.jpg" fetchpriority="high" />
+<style>
+  :root{
+    --paper:#faf5ea;
+    --sand:#f1e7d2;
+    --ink:#182530;
+    --ionian:#0d4a5f;
+    --ionian-deep:#072f3e;
+    --etna:#121518;
+    --etna-2:#0d232e;
+    --gold:#b3853f;
+    --gold-soft:#d9b878;
+    --kicker-gold:#e8cf9a;
+    --ink-on-gold:#0b181e;
+    --green:#43d17c;
+    --header-h:68px;
+    --hero-duration:8500ms;
+    --h1-base:clamp(2.85rem, 1.4rem + 5.2vw, 6.2rem);
+    --tag-base:clamp(1.15rem, .85rem + 1.05vw, 1.85rem);
+    --h1-scale:1;
+    --tag-scale:1;
+  }
+
+  *{box-sizing:border-box}
+  html,body{width:100%;max-width:100%;height:100%;margin:0;padding:0}
+  body{
+    background:var(--etna);
+    color:#f4ede0;
+    font-family:"Manrope",system-ui,-apple-system,sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto 1fr auto;
+    height:100dvh;
+    overflow:hidden;
+  }
+  img,video{display:block;max-width:100%}
+  button{font:inherit}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+
+  /* ==================== ROW 1: 4 CURATED PRESET CARDS ==================== */
+  .preset-bar{
+    min-width:0;width:100%;max-width:100%;
+    overflow:hidden;
+    background:#121518;
+    border-bottom:1px solid rgba(217,184,120,.22);
+    padding:.42rem .85rem;
+    display:flex;
+    align-items:center;
+    gap:.52rem;
+    z-index:40;
+  }
+  .brand-mini{
+    display:flex;align-items:center;gap:.48rem;padding-right:.55rem;
+    border-right:1px solid rgba(255,255,255,.12);flex-shrink:0;
+  }
+  .brand-mini strong{
+    font-family:"Playfair Display",Georgia,serif;font-size:.96rem;font-weight:700;color:#fff;white-space:nowrap;
+  }
+  .brand-mini span{
+    font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-weight:800;white-space:nowrap;
+  }
+  @media (max-width:1240px){.brand-mini{display:none}}
+
+  .nav-arrow{
+    width:34px;height:34px;border-radius:999px;flex-shrink:0;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+    color:#f4ede0;font-size:.98rem;font-weight:800;cursor:pointer;
+    display:grid;place-items:center;
+    transition:background .15s,border-color .15s,transform .1s;
+  }
+  .nav-arrow:hover{background:rgba(217,184,120,.18);border-color:var(--gold-soft);color:#fff}
+  .nav-arrow:active{transform:scale(.95)}
+
+  .preset-tablist{
+    flex:1 1 0%;min-width:0;
+    display:flex;align-items:stretch;gap:.45rem;
+    overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-x;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:inline proximity;
+    padding:2px 2px 4px;
+    --scrollbar-thumb:rgba(217,184,120,.52);
+    --scrollbar-track:rgba(255,255,255,.06);
+    scrollbar-width:thin;
+    scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+  @supports not (scrollbar-color:auto){
+    .preset-tablist{scrollbar-width:auto}
+    .preset-tablist::-webkit-scrollbar{height:5px}
+    .preset-tablist::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:999px}
+    .preset-tablist::-webkit-scrollbar-track{background:var(--scrollbar-track);border-radius:999px}
+  }
+
+  .preset-card{
+    position:relative;
+    flex:1 1 0%;
+    min-width:205px;
+    scroll-snap-align:start;
+    display:flex;align-items:center;gap:.58rem;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:11px;
+    padding:.32rem .66rem .38rem .4rem;
+    color:#dce5e9;
+    cursor:pointer;
+    text-align:left;
+    transition:background .16s,border-color .16s,color .16s;
+  }
+  .preset-card:hover{background:rgba(255,255,255,.1);border-color:rgba(217,184,120,.55);color:#fff}
+  .preset-card[aria-selected="true"]{
+    background:rgba(179,133,63,.22);
+    border-color:var(--gold-soft);
+    color:#fff;
+  }
+  /* Shape indicator (WCAG 1.4.1 — not color alone, zero layout shift) */
+  .preset-card[aria-selected="true"]::after{
+    content:"";
+    position:absolute;
+    left:10px;right:10px;bottom:0;
+    border-bottom:3px solid var(--gold-soft);
+    border-radius:3px 3px 0 0;
+  }
+
+  .p-specimen{
+    width:54px;height:34px;border-radius:7px;flex-shrink:0;
+    background:linear-gradient(145deg,#082d3c 0%,#0c4358 100%);
+    border:1px solid rgba(255,255,255,.18);
+    display:flex;align-items:center;justify-content:center;gap:1px;
+    font-size:1.05rem;line-height:1;overflow:hidden;
+  }
+  .p-spec-1{font-family:"Playfair Display",Georgia,serif;font-weight:600}
+  .p-spec-1 i{font-style:italic;color:#e2c17f}
+  .p-spec-2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:1.22rem;color:#fdfbf7}
+  .p-spec-2 i{font-style:italic;color:#bce6f5}
+  .p-spec-3{font-family:"Bodoni Moda",Georgia,serif;font-optical-sizing:auto;font-weight:500;font-size:1.08rem;color:#faf5ea}
+  .p-spec-3 i{
+    font-style:italic;
+    background:linear-gradient(135deg,#fff1cc 0%,#e4c178 48%,#f7e3b2 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    padding-inline-end:2px;
+  }
+  .p-spec-4{font-family:"Plus Jakarta Sans",sans-serif;font-weight:300;font-size:.96rem;letter-spacing:-.03em;color:rgba(255,255,255,.94)}
+  .p-spec-4 b{font-weight:700;color:#a6e1f6}
+
+  .p-meta{display:flex;flex-direction:column;min-width:0;line-height:1.18;gap:2px}
+  .p-top{display:flex;align-items:center;gap:.32rem;min-width:0}
+  .p-num{font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap}
+  .p-tag{
+    font-size:.55rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    padding:.05rem .32rem;border-radius:999px;white-space:nowrap;
+    background:rgba(255,255,255,.09);color:#cde2ea;border:1px solid rgba(255,255,255,.16);
+  }
+  .p-tag.tag-ionian{background:rgba(18,112,142,.36);color:#bce6f5;border-color:rgba(166,225,246,.35)}
+  .p-tag.tag-gold{background:rgba(179,133,63,.28);color:#f3d79e;border-color:rgba(217,184,120,.42)}
+  .p-name{font-size:.79rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .counter-pill{
+    flex-shrink:0;
+    font-size:.71rem;font-weight:800;letter-spacing:.07em;color:var(--gold-soft);
+    background:rgba(255,255,255,.06);border:1px solid rgba(217,184,120,.28);
+    border-radius:999px;padding:.24rem .62rem;white-space:nowrap;
+  }
+  .counter-pill.is-custom{
+    background:rgba(166,225,246,.14);border-color:rgba(166,225,246,.46);color:#bce6f5;
+  }
+  @media (max-width:720px){.counter-pill{display:none}}
+
+  /* ==================== ROW 2: MIX-AND-MATCH + SCENE CONTROLS ==================== */
+  .toggle-bar{
+    min-width:0;width:100%;max-width:100%;
+    background:var(--etna-2);
+    border-bottom:1px solid rgba(255,255,255,.11);
+    padding:.32rem .8rem;
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+    gap:.3rem .65rem;
+    z-index:35;
+  }
+  .ctrl-group{display:flex;align-items:center;justify-content:center;gap:.2rem;flex-wrap:wrap;max-width:100%}
+  .ctrl-lbl{
+    font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:#8eaab5;margin-right:.16rem;white-space:nowrap;
+  }
+  .ctrl-sep{width:1px;height:16px;background:rgba(255,255,255,.16);flex-shrink:0}
+  @media (max-width:1280px){.ctrl-sep{display:none}}
+
+  .t-btn{
+    display:inline-flex;align-items:center;gap:.3rem;
+    background:rgba(255,255,255,.06);
+    color:#d8e4e8;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:999px;
+    padding:.18rem .54rem;
+    font-size:.71rem;font-weight:700;line-height:1.25;
+    cursor:pointer;white-space:nowrap;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .t-btn:hover{border-color:rgba(217,184,120,.65);color:#fff}
+  .t-btn[aria-pressed="true"]{
+    background:var(--gold);border-color:var(--gold);color:var(--ink-on-gold);
+  }
+  .t-btn.scene-btn[aria-pressed="true"]{
+    background:rgba(217,184,120,.22);border-color:var(--gold-soft);color:#fff;
+  }
+  .swatch-pair{
+    display:inline-flex;align-items:center;
+    border-radius:999px;overflow:hidden;border:1px solid rgba(0,0,0,.35);
+    width:16px;height:9px;flex-shrink:0;
+  }
+  .swatch-pair i{display:block;width:50%;height:100%}
+  .auto-dot{
+    width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;
+  }
+
+  /* ==================== ROW 3: MAIN LIVE PREVIEW STAGE ==================== */
+  .stage{
+    min-width:0;width:100%;max-width:100%;
+    position:relative;
+    min-height:0;
+    overflow:hidden;
+    background:#071b24;
+    display:flex;
+    flex-direction:column;
+    container-type:size;
+    container-name:preview-stage;
+  }
+  body[data-viewport="mobile"] .stage{
+    align-items:center;
+    justify-content:center;
+    padding:10px 14px;
+    background:radial-gradient(ellipse at 50% 25%, #0f3d4f 0%, #061820 72%);
+  }
+
+  .preview-frame{
+    position:relative;
+    width:100%;height:100%;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    background:var(--ionian-deep);
+    transition:width .24s ease,height .24s ease,border-radius .24s ease,box-shadow .24s ease;
+    container-type:inline-size;
+    container-name:hero-frame;
+  }
+  body[data-viewport="mobile"] .preview-frame{
+    width:min(390px, 100%);
+    height:min(780px, 100%);
+    border-radius:40px;
+    border:8px solid #161c21;
+    box-shadow:0 24px 60px rgba(0,0,0,.58), 0 0 0 1px rgba(217,184,120,.32);
+  }
+
+  /* Mobile Phone Status Bar */
+  .phone-status{
+    display:none;
+    height:30px;padding:0 22px;align-items:center;justify-content:space-between;
+    font-size:.72rem;font-weight:800;color:#fff;
+    position:absolute;top:0;left:0;right:0;z-index:30;flex-shrink:0;
+    background:transparent;
+  }
+  body[data-viewport="mobile"] .phone-status{display:flex}
+  .phone-island{
+    width:86px;height:18px;border-radius:999px;background:#080b0e;
+    position:absolute;left:50%;top:6px;transform:translateX(-50%);
+  }
+  .phone-batt{display:inline-flex;align-items:center;gap:4px;font-size:.66rem;opacity:.92}
+  .phone-batt i{
+    display:inline-block;width:19px;height:9px;border:1.5px solid #fff;border-radius:3px;position:relative;
+  }
+  .phone-batt i::before{
+    content:"";position:absolute;inset:1.5px 3px 1.5px 1.5px;background:#fff;border-radius:1px;
+  }
+
+  /* Authentic Draft A.1 Transparent Top-Gradient Header + Official White Logo */
+  header.site{
+    height:var(--header-h);
+    display:flex;align-items:center;
+    position:absolute;top:0;left:0;right:0;z-index:22;
+    color:#fff;
+    background:linear-gradient(180deg, rgba(5,24,34,.62) 0%, rgba(5,24,34,.22) 68%, rgba(5,24,34,0) 100%);
+  }
+  body[data-viewport="mobile"] header.site{
+    height:54px;top:28px;
+    background:linear-gradient(180deg, rgba(5,24,34,.48) 0%, rgba(5,24,34,0) 100%);
+  }
+  .header-in{
+    width:min(1240px, 100% - 40px);margin-inline:auto;
+    display:flex;align-items:center;gap:1rem;
+  }
+  body[data-viewport="mobile"] .header-in{width:calc(100% - 32px);gap:.6rem}
+
+  .brand{
+    display:inline-flex;align-items:center;line-height:1;
+    text-decoration:none;color:inherit;margin-right:auto;flex-shrink:0;
+  }
+  .brand .logo-white{
+    display:block;height:40px;width:auto;
+    filter:drop-shadow(0 2px 6px rgba(4,18,26,.55));
+  }
+  body[data-viewport="mobile"] .brand .logo-white{height:28px}
+
+  nav.main{display:flex;gap:.3rem;align-items:center}
+  nav.main a{
+    color:inherit;text-decoration:none;font-weight:600;font-size:.9rem;
+    padding:.44rem .72rem;border-radius:999px;
+  }
+  nav.main a:hover{background:rgba(255,255,255,.12)}
+  nav.main a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--gold-soft);border-radius:4px}
+
+  .hdr-lang{display:flex;align-items:center;gap:.1rem}
+  .hdr-lang button{
+    background:transparent;border:0;color:inherit;font-weight:800;font-size:.78rem;
+    padding:.35rem .5rem;cursor:pointer;letter-spacing:.06em;
+  }
+  .hdr-lang button[aria-pressed="true"]{color:var(--gold-soft);box-shadow:inset 0 -2px 0 var(--gold-soft)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    border-radius:999px;font-weight:800;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;line-height:1;
+    transition:transform .12s,filter .14s;
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn-gold{background:var(--gold);color:var(--ink-on-gold)}
+  .btn-glass{border-color:rgba(255,255,255,.68);color:#fff;background:rgba(255,255,255,.07);backdrop-filter:blur(4px)}
+  .btn-nav{padding:.52rem 1.15rem;font-size:.86rem}
+  .btn-hero{padding:.76rem 1.45rem;font-size:.92rem}
+
+  .hamburger{
+    display:none;width:36px;height:36px;border-radius:999px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+    align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;
+  }
+  .hamburger span{display:block;width:16px;height:2px;background:#fff;border-radius:2px}
+
+  body[data-viewport="mobile"] nav.main,
+  body[data-viewport="mobile"] .btn-nav{display:none}
+  body[data-viewport="mobile"] .hamburger{display:inline-flex}
+  @media (max-width:860px){nav.main{display:none}}
+
+  /* Authentic Draft A.1 Rotating Animated Hero */
+  .hero{
+    position:relative;
+    flex:1;
+    min-height:0;
+    display:flex;align-items:flex-end;
+    color:#fff;
+    overflow:hidden;
+    background:var(--ionian-deep);
+  }
+  .hero-stage{
+    position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--ionian-deep);
+  }
+  .hero-slide{
+    position:absolute;inset:0;opacity:0;z-index:0;pointer-events:none;
+    transition:opacity 1.05s cubic-bezier(.37,0,.22,1);
+  }
+  .hero-slide.active{opacity:1;z-index:1}
+  .hero-slide .hero-poster,
+  .hero-slide .hero-gif,
+  .hero-slide .hero-video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  }
+  .hero-slide .hero-poster{z-index:0}
+  .hero-slide .hero-gif{z-index:1;opacity:0;transition:opacity .35s ease}
+  .hero-slide .hero-gif.is-visible{opacity:1}
+  .hero-slide .hero-video{z-index:2;opacity:0;transition:opacity .45s ease}
+  .hero-slide .hero-video.is-playing{opacity:1}
+
+  body[data-viewport="mobile"] .hero-slide[data-slide="0"] .hero-poster,
+  body[data-viewport="mobile"] .hero-slide[data-slide="0"] .hero-gif,
+  body[data-viewport="mobile"] .hero-slide[data-slide="0"] .hero-video{
+    object-position:28% 50%;
+  }
+
+  /* Exact Draft A.1 dual hero CSS scrim */
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+    transition:opacity .22s ease;
+    background:
+      linear-gradient(75deg, rgba(6,18,24,.72) 0%, rgba(6,18,24,.35) 50%, rgba(6,18,24,0) 100%),
+      linear-gradient(180deg, rgba(5,28,38,.42) 0%, rgba(5,28,38,.05) 34%, rgba(5,28,38,.18) 62%, rgba(4,22,30,.78) 100%);
+  }
+  body[data-scrim="off"] .hero::after{opacity:0}
+
+  /* Subtle floating typography + hex chip (top-right inside Hero) */
+  .type-chip{
+    position:absolute;top:calc(var(--header-h) + 12px);right:20px;z-index:4;
+    display:inline-flex;align-items:center;gap:.55rem;flex-wrap:wrap;justify-content:flex-end;
+    max-width:calc(100% - 40px);
+    background:rgba(7,28,38,.74);
+    border:1px solid rgba(217,184,120,.42);
+    color:#f6efe0;
+    border-radius:999px;
+    padding:.3rem .8rem;
+    font-size:.72rem;font-weight:700;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 8px 24px rgba(4,18,26,.34);
+  }
+  body[data-viewport="mobile"] .type-chip{
+    top:86px;right:14px;left:14px;max-width:none;
+    flex-direction:column;align-items:flex-start;justify-content:flex-start;
+    font-size:.63rem;padding:.28rem .66rem;gap:.18rem;border-radius:14px;
+  }
+  body[data-viewport="mobile"] .type-chip > .tc-sep{display:none}
+  .tc-font{color:#fff;font-weight:800}
+  .tc-sep{opacity:.42}
+  .tc-tokens{display:inline-flex;align-items:center;gap:.42rem}
+  .tc-tok{display:inline-flex;align-items:center;gap:.24rem;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#e7eff2}
+  .tc-dot{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.45);flex-shrink:0}
+  .tc-scene{
+    font-size:.64rem;font-weight:800;letter-spacing:.04em;
+    padding:.08rem .45rem;border-radius:999px;
+    background:rgba(18,112,142,.42);color:#bce6f5;border:1px solid rgba(166,225,246,.32);
+  }
+  body[data-viewport="mobile"] .tc-scene{display:none}
+
+  /* Bottom-right subtle Draft A.1 rotator progress strip (Desktop only) */
+  .hero-rotator-mini{
+    position:absolute;right:20px;bottom:22px;z-index:4;
+    display:inline-flex;align-items:center;gap:.25rem;
+    padding:.22rem .28rem;border-radius:999px;
+    background:rgba(6,24,33,.54);
+    border:1px solid rgba(232,207,154,.26);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  body[data-viewport="mobile"] .hero-rotator-mini{display:none}
+  .rot-dot-btn{
+    position:relative;appearance:none;border:1px solid transparent;border-radius:999px;
+    background:transparent;color:rgba(255,255,255,.78);
+    padding:.24rem .62rem .34rem;font-size:.69rem;font-weight:700;cursor:pointer;
+    display:inline-flex;flex-direction:column;align-items:center;gap:.18rem;
+    transition:color .2s,background .2s,border-color .2s;
+  }
+  .rot-dot-btn:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .rot-dot-btn[aria-current="true"]{
+    color:#fff;background:rgba(232,207,154,.17);border-color:rgba(232,207,154,.44);
+  }
+  .rot-bar{width:100%;height:2px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.22);display:block}
+  .rot-fill{display:block;width:100%;height:100%;background:#e8cf9a;transform-origin:left center;transform:scaleX(0)}
+  .rot-dot-btn[aria-current="true"] .rot-fill{transform:scaleX(1)}
+  @keyframes heroProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion: no-preference){
+    .hero-rotator-mini.is-auto .rot-dot-btn[aria-current="true"].is-running .rot-fill{
+      transform:scaleX(0);
+      animation:heroProgress var(--hero-duration,8500ms) linear forwards;
+    }
+  }
+  @media (max-width:980px){.hero-rotator-mini{display:none}}
+
+  /* Bottom-left Draft A.1 Hero Content Stack */
+  .hero-in{
+    position:relative;z-index:3;
+    width:min(1200px, 100% - 48px);
+    margin-inline:auto;
+    padding:2rem 0 clamp(1.4rem, 4cqh, 3.1rem);
+  }
+  .hero .since{
+    font-size:clamp(.68rem, .55rem + .28vw, .8rem);
+    letter-spacing:.34em;text-transform:uppercase;font-weight:800;
+    color:var(--kicker-gold);
+    text-shadow:0 1px 10px rgba(4,22,30,.48);
+    margin:0;
+    transition:color .2s ease;
+  }
+  .hero h1{
+    font-size:calc(var(--h1-base) * var(--h1-scale));
+    margin:.28rem 0 .35rem;
+    transition:color .2s ease,letter-spacing .2s ease;
+  }
+  .hero h1 .w-lido,
+  .hero h1 .w-azzurro{
+    transition:color .2s ease,filter .2s ease;
+  }
+  .hero .tagline{
+    font-size:calc(var(--tag-base) * var(--tag-scale));
+    margin:0 0 .42rem;
+    color:#fff;
+    text-shadow:0 2px 14px rgba(4,20,28,.35);
+    transition:color .2s ease;
+  }
+  .hero .sub{
+    max-width:34rem;
+    font-size:clamp(.86rem, .78rem + .22vw, 1rem);
+    color:rgba(255,255,255,.88);
+    margin:0 0 1.05rem;line-height:1.5;
+  }
+  .hero .hours-chip{
+    display:inline-flex;align-items:center;gap:.48rem;
+    border:1px solid rgba(255,255,255,.52);
+    border-radius:999px;padding:.34rem .88rem;
+    font-weight:700;font-size:.82rem;margin-bottom:.95rem;
+    background:rgba(4,22,30,.38);backdrop-filter:blur(4px);
+  }
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+  .hero-ctas{display:flex;gap:.65rem;flex-wrap:wrap}
+
+  /* ==================== 4 FONT DIRECTIONS ==================== */
+  /* 1. Playfair Display — Sicilian Editorial */
+  body[data-font="playfair"]{--h1-scale:1;--tag-scale:1}
+  body[data-font="playfair"] .hero h1{
+    font-family:"Playfair Display",Georgia,serif;
+    font-weight:600;letter-spacing:-0.02em;line-height:0.98;
+  }
+  body[data-font="playfair"] .hero h1 .w-lido{font-weight:600;font-style:normal}
+  body[data-font="playfair"] .hero h1 .w-azzurro{font-weight:600;font-style:italic}
+  body[data-font="playfair"] .hero .tagline{
+    font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;
+  }
+
+  /* 2. Cormorant Garamond — Ionian Couture */
+  body[data-font="cormorant"]{--h1-scale:1.14;--tag-scale:1.12}
+  body[data-font="cormorant"] .hero h1{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-weight:500;letter-spacing:-0.025em;line-height:0.92;
+  }
+  body[data-font="cormorant"] .hero h1 .w-lido{font-weight:500;font-style:normal}
+  body[data-font="cormorant"] .hero h1 .w-azzurro{font-weight:500;font-style:italic}
+  body[data-font="cormorant"] .hero .tagline{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0.005em;
+  }
+
+  /* 3. Bodoni Moda — Milano Didone */
+  body[data-font="bodoni"]{--h1-scale:1.02;--tag-scale:1.02}
+  body[data-font="bodoni"] .hero h1{
+    font-family:"Bodoni Moda",Georgia,serif;
+    font-optical-sizing:auto;
+    font-weight:500;letter-spacing:-0.028em;line-height:0.95;
+  }
+  body[data-font="bodoni"] .hero h1 .w-lido{font-weight:500;font-style:normal}
+  body[data-font="bodoni"] .hero h1 .w-azzurro{font-weight:500;font-style:italic}
+  body[data-font="bodoni"] .hero .tagline{
+    font-family:"Bodoni Moda",Georgia,serif;font-optical-sizing:auto;font-style:italic;font-weight:400;
+  }
+
+  /* 4. Plus Jakarta Sans — Architectural Modern */
+  body[data-font="jakarta"]{--h1-scale:0.92;--tag-scale:1.12}
+  body[data-font="jakarta"] .hero h1{
+    font-family:"Plus Jakarta Sans","Manrope",system-ui,sans-serif;
+    font-weight:300;letter-spacing:-0.03em;line-height:0.98;
+  }
+  body[data-font="jakarta"] .hero h1 .w-lido{font-weight:300;font-style:normal;letter-spacing:-0.03em}
+  body[data-font="jakarta"] .hero h1 .w-azzurro{font-weight:700;font-style:normal;letter-spacing:-0.035em}
+  body[data-font="jakarta"] .hero .tagline{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0.008em;
+  }
+
+  /* ==================== 5 CURATED COLOR MIXES ==================== */
+  /* 1. White + Gold (Sicilian Editorial) */
+  body[data-color="white-gold"] .hero .since{color:#e8cf9a}
+  body[data-color="white-gold"] .hero h1 .w-lido{color:#ffffff;text-shadow:0 2px 18px rgba(4,18,26,.35)}
+  body[data-color="white-gold"] .hero h1 .w-azzurro{color:#e2c17f;text-shadow:0 2px 18px rgba(4,18,26,.38)}
+  body[data-color="white-gold"] .hero .tagline{color:#ffffff}
+
+  /* 2. White + Ionian Mist (Ionian Couture) */
+  body[data-color="white-ionian"] .hero .since{color:#e8cf9a}
+  body[data-color="white-ionian"] .hero h1 .w-lido{color:#fdfbf7;text-shadow:0 2px 18px rgba(4,18,26,.35)}
+  body[data-color="white-ionian"] .hero h1 .w-azzurro{color:#bce6f5;text-shadow:0 2px 20px rgba(4,22,32,.44)}
+  body[data-color="white-ionian"] .hero .tagline{color:#f5f2eb}
+
+  /* 3. Pearl + Champagne Metallic Gradient (Milano Didone) */
+  body[data-color="pearl-champagne"] .hero .since{color:#ebd39f}
+  body[data-color="pearl-champagne"] .hero h1 .w-lido{color:#faf5ea;text-shadow:0 2px 18px rgba(4,18,26,.36)}
+  body[data-color="pearl-champagne"] .hero h1 .w-azzurro{
+    display:inline-block;
+    padding-inline-start:.12em;
+    margin-inline-start:-.12em;
+    padding-inline-end:.14em;
+    margin-inline-end:-.14em;
+    background:linear-gradient(135deg, #fff1cc 0%, #e4c178 48%, #f7e3b2 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 2px 14px rgba(4,18,26,.54));
+  }
+  body[data-color="pearl-champagne"] .hero .tagline{color:#faf5ea}
+
+  /* 4. Alabaster + Ionian Aqua-Pearl (Architectural Modern) */
+  body[data-color="white-sky"] .hero .since{
+    color:#e2c17f;
+    display:inline-flex;align-items:center;gap:.55rem;
+  }
+  body[data-color="white-sky"] .hero .since::before{
+    content:"";display:inline-block;width:24px;height:1.5px;background:#e2c17f;flex-shrink:0;
+  }
+  body[data-color="white-sky"] .hero h1 .w-lido{color:rgba(255,255,255,.94);text-shadow:0 2px 18px rgba(4,18,26,.36)}
+  body[data-color="white-sky"] .hero h1 .w-azzurro{color:#a6e1f6;text-shadow:0 2px 20px rgba(4,22,32,.44)}
+  body[data-color="white-sky"] .hero .tagline{color:#f4f7f8}
+
+  /* 5. Pure Monochrome White */
+  body[data-color="monochrome-white"] .hero .since{color:rgba(255,255,255,.88)}
+  body[data-color="monochrome-white"] .hero h1 .w-lido{color:#ffffff;text-shadow:0 2px 18px rgba(4,18,26,.4)}
+  body[data-color="monochrome-white"] .hero h1 .w-azzurro{color:#ffffff;text-shadow:0 2px 18px rgba(4,18,26,.4)}
+  body[data-color="monochrome-white"] .hero .tagline{color:rgba(255,255,255,.95)}
+
+  /* Compact vertical fit on shorter viewports */
+  @container preview-stage (max-height: 560px){
+    .hero-in{padding:1rem 0 1.25rem}
+    .hero{--h1-base:clamp(2.25rem, 1.1rem + 4.3vw, 4.35rem);--tag-base:1.2rem}
+    .hero .tagline{margin-bottom:.25rem}
+    .hero .sub{font-size:.86rem;margin-bottom:.72rem}
+    .hero .hours-chip{margin-bottom:.65rem;padding:.26rem .74rem;font-size:.76rem}
+    .btn-hero{padding:.58rem 1.15rem;font-size:.84rem}
+  }
+
+  /* Mobile Phone Interior Typography & Sticky Bottom Bar */
+  body[data-viewport="mobile"] .hero{
+    --h1-base:2.85rem;
+    --tag-base:1.12rem;
+  }
+  body[data-viewport="mobile"][data-font="cormorant"]{--h1-scale:1.10;--tag-scale:1.10}
+  body[data-viewport="mobile"][data-font="jakarta"]{--h1-scale:0.86;--tag-scale:1.10}
+  body[data-viewport="mobile"] .hero-in{
+    width:calc(100% - 36px);
+    padding:1rem 0 1.15rem;
+  }
+  body[data-viewport="mobile"] .hero .since{font-size:.63rem;letter-spacing:.24em}
+  body[data-viewport="mobile"] .hero h1{margin:.22rem 0 .28rem}
+  body[data-viewport="mobile"] .hero .tagline{margin:0 0 .35rem}
+  body[data-viewport="mobile"] .hero .sub{font-size:.81rem;line-height:1.42;margin:0 0 .75rem}
+  body[data-viewport="mobile"] .hero .hours-chip{font-size:.72rem;padding:.28rem .7rem;margin-bottom:.75rem}
+  body[data-viewport="mobile"] .hero-ctas .btn-glass{display:none}
+  body[data-viewport="mobile"] .hero-ctas .btn-hero{padding:.68rem 1.4rem;font-size:.88rem}
+
+  .mobile-bar{
+    display:none;
+    background:var(--ionian-deep);
+    border-top:1px solid rgba(255,255,255,.15);
+    padding:.5rem .65rem .65rem;
+    grid-template-columns:repeat(3,1fr);gap:.45rem;
+    flex-shrink:0;z-index:20;
+  }
+  body[data-viewport="mobile"] .mobile-bar{display:grid}
+  .mobile-bar span{
+    display:flex;align-items:center;justify-content:center;
+    border-radius:999px;padding:.45rem .4rem;font-size:.74rem;font-weight:800;
+    border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.07);
+  }
+  .mobile-bar span.m-gold{background:var(--gold);color:var(--ink-on-gold);border-color:var(--gold)}
+
+  /* ==================== ROW 4: COMPACT EDITORIAL NOTE STRIP ==================== */
+  .info-strip{
+    min-width:0;width:100%;max-width:100%;
+    background:#121518;
+    border-top:1px solid rgba(217,184,120,.26);
+    padding:.44rem .95rem;
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    flex-wrap:wrap;
+    font-size:.76rem;
+    z-index:40;
+  }
+  .info-left{display:flex;align-items:center;gap:.48rem;flex-wrap:wrap;min-width:0;max-width:100%}
+  .info-title{font-weight:800;color:#fff;white-space:nowrap}
+  .token-pills{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+  .t-pill{
+    display:inline-flex;align-items:center;gap:.26rem;
+    border-radius:999px;padding:.12rem .48rem;font-size:.68rem;font-weight:800;
+    background:rgba(255,255,255,.07);color:#e4ecef;border:1px solid rgba(255,255,255,.18);
+    white-space:nowrap;
+  }
+  .t-pill.wcag-pass{
+    background:rgba(67,209,124,.15);color:#7cf0ac;border-color:rgba(67,209,124,.35);
+  }
+  .t-pill .mini-sw{
+    width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.4);flex-shrink:0;
+  }
+  .info-why{
+    color:#cbd6db;flex:1 1 220px;min-width:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .info-why strong{color:var(--gold-soft)}
+  .kbd-hint{
+    flex-shrink:0;font-size:.69rem;color:#8fa3ad;font-weight:700;white-space:nowrap;
+  }
+  .kbd-hint kbd{
+    display:inline-block;padding:.05rem .34rem;border-radius:4px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+    color:#e4ecef;font-family:inherit;font-size:.67rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-slide{transition:none}
+    .hero-slide .hero-video,.hero-slide .hero-gif{display:none !important}
+    .rot-fill{animation:none !important}
+  }
+  @media (max-width:760px){
+    body{height:auto;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+    .stage{min-height:72dvh}
+    .hero-slide[data-slide="0"] .hero-poster,
+    .hero-slide[data-slide="0"] .hero-gif,
+    .hero-slide[data-slide="0"] .hero-video{object-position:28% 50%}
+    .info-title{white-space:normal}
+    .info-why{white-space:normal;flex-basis:100%}
+    .kbd-hint{display:none}
+  }
+  @media (max-width:640px){
+    .preset-bar{padding:.36rem .5rem;gap:.36rem}
+    .nav-arrow{width:30px;height:30px;font-size:.9rem}
+    .type-chip{
+      right:14px;left:14px;max-width:none;
+      flex-direction:column;align-items:flex-start;justify-content:flex-start;
+      font-size:.66rem;padding:.28rem .68rem;gap:.18rem;border-radius:14px;
+    }
+    .type-chip > .tc-sep,
+    .type-chip .tc-scene{display:none}
+    .toggle-bar{
+      justify-content:flex-start;
+      flex-wrap:nowrap;
+      overflow-x:auto;overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;
+      touch-action:pan-x;
+      overscroll-behavior-x:contain;
+      padding:.34rem .55rem .42rem;
+      gap:.44rem;
+      --scrollbar-thumb:rgba(217,184,120,.48);
+      --scrollbar-track:rgba(255,255,255,.05);
+      scrollbar-width:thin;
+      scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+    .toggle-bar .ctrl-group{flex-wrap:nowrap;flex-shrink:0;max-width:none}
+    @supports not (scrollbar-color:auto){
+      .toggle-bar{scrollbar-width:auto}
+      .toggle-bar::-webkit-scrollbar{height:4px}
+      .toggle-bar::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:999px}
+      .toggle-bar::-webkit-scrollbar-track{background:var(--scrollbar-track);border-radius:999px}
+    }
+  }
+</style>
+</head>
+<body data-preset="1" data-font="playfair" data-color="white-gold" data-scene="auto" data-viewport="desktop" data-scrim="on" data-lang="it">
+
+<!-- ROW 1: 4 Curated Modern & Premium Presets -->
+<div class="preset-bar" role="region" aria-label="Hero typography presets">
+  <div class="brand-mini">
+    <strong>Type Lab</strong>
+    <span>Draft A.1</span>
+  </div>
+
+  <button type="button" class="nav-arrow" id="btn-prev" aria-label="Previous preset" title="Previous (←)">←</button>
+
+  <div class="preset-tablist" role="tablist" aria-label="Curated typography and color presets">
+    <button type="button" class="preset-card" role="tab" id="tab-preset-1" data-preset-btn="1" aria-selected="true" tabindex="0">
+      <span class="p-specimen p-spec-1" aria-hidden="true"><span>L</span><i>a</i></span>
+      <span class="p-meta">
+        <span class="p-top"><span class="p-num">1 · Baseline</span><span class="p-tag tag-gold">Heritage</span></span>
+        <span class="p-name">Sicilian Editorial</span>
+      </span>
+    </button>
+
+    <button type="button" class="preset-card" role="tab" id="tab-preset-2" data-preset-btn="2" aria-selected="false" tabindex="-1">
+      <span class="p-specimen p-spec-2" aria-hidden="true"><span>L</span><i>a</i></span>
+      <span class="p-meta">
+        <span class="p-top"><span class="p-num">2 · Serif</span><span class="p-tag tag-ionian">Ionian</span></span>
+        <span class="p-name">Ionian Couture</span>
+      </span>
+    </button>
+
+    <button type="button" class="preset-card" role="tab" id="tab-preset-3" data-preset-btn="3" aria-selected="false" tabindex="-1">
+      <span class="p-specimen p-spec-3" aria-hidden="true"><span>L</span><i>a</i></span>
+      <span class="p-meta">
+        <span class="p-top"><span class="p-num">3 · Didone</span><span class="p-tag tag-gold">Champagne</span></span>
+        <span class="p-name">Milano Didone</span>
+      </span>
+    </button>
+
+    <button type="button" class="preset-card" role="tab" id="tab-preset-4" data-preset-btn="4" aria-selected="false" tabindex="-1">
+      <span class="p-specimen p-spec-4" aria-hidden="true"><span>L</span><b>a</b></span>
+      <span class="p-meta">
+        <span class="p-top"><span class="p-num">4 · Sans</span><span class="p-tag tag-ionian">2026 Resort</span></span>
+        <span class="p-name">Architectural Modern</span>
+      </span>
+    </button>
+  </div>
+
+  <button type="button" class="nav-arrow" id="btn-next" aria-label="Next preset" title="Next (→)">→</button>
+  <span class="counter-pill" id="preset-counter" aria-live="polite">1 / 4</span>
+</div>
+
+<!-- ROW 2: Independent Mix-and-Match + Live Scene & Viewport Controls -->
+<div class="toggle-bar" role="region" aria-label="Typography, color and scene controls">
+  <div class="ctrl-group" role="group" aria-label="Font override">
+    <span class="ctrl-lbl">Font</span>
+    <button type="button" class="t-btn" data-set-font="playfair" aria-pressed="true">Playfair</button>
+    <button type="button" class="t-btn" data-set-font="cormorant" aria-pressed="false">Cormorant</button>
+    <button type="button" class="t-btn" data-set-font="bodoni" aria-pressed="false">Bodoni Moda</button>
+    <button type="button" class="t-btn" data-set-font="jakarta" aria-pressed="false">Jakarta Sans</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" role="group" aria-label="Color mix override">
+    <span class="ctrl-lbl">Color</span>
+    <button type="button" class="t-btn" data-set-color="white-gold" aria-pressed="true">
+      <span class="swatch-pair" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#e2c17f"></i></span>
+      White + Gold
+    </button>
+    <button type="button" class="t-btn" data-set-color="white-ionian" aria-pressed="false">
+      <span class="swatch-pair" aria-hidden="true"><i style="background:#fdfbf7"></i><i style="background:#bce6f5"></i></span>
+      White + Ionian Mist
+    </button>
+    <button type="button" class="t-btn" data-set-color="pearl-champagne" aria-pressed="false">
+      <span class="swatch-pair" aria-hidden="true"><i style="background:#faf5ea"></i><i style="background:linear-gradient(135deg,#fff1cc,#e4c178,#f7e3b2)"></i></span>
+      Pearl + Champagne Grad
+    </button>
+    <button type="button" class="t-btn" data-set-color="white-sky" aria-pressed="false">
+      <span class="swatch-pair" aria-hidden="true"><i style="background:#f5f5f5"></i><i style="background:#a6e1f6"></i></span>
+      Alabaster + Aqua-Pearl
+    </button>
+    <button type="button" class="t-btn" data-set-color="monochrome-white" aria-pressed="false">
+      <span class="swatch-pair" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#ffffff"></i></span>
+      Pure Monochrome White
+    </button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" role="group" aria-label="Hero scene">
+    <span class="ctrl-lbl">Scene</span>
+    <button type="button" class="t-btn scene-btn" data-set-scene="auto" aria-pressed="true"><span class="auto-dot" aria-hidden="true"></span>Auto (1→2→3)</button>
+    <button type="button" class="t-btn scene-btn" data-set-scene="1" aria-pressed="false">1 · Coastline (#34)</button>
+    <button type="button" class="t-btn scene-btn" data-set-scene="2" aria-pressed="false">2 · Umbrellas (#39)</button>
+    <button type="button" class="t-btn scene-btn" data-set-scene="3" aria-pressed="false">3 · Etna Summer (#31)</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" role="group" aria-label="Viewport size">
+    <button type="button" class="t-btn" data-set-viewport="desktop" aria-pressed="true">Desktop</button>
+    <button type="button" class="t-btn" data-set-viewport="mobile" aria-pressed="false">Mobile Phone</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" role="group" aria-label="Hero scrim">
+    <button type="button" class="t-btn" data-set-scrim="on" aria-pressed="true">Scrim ON</button>
+    <button type="button" class="t-btn" data-set-scrim="off" aria-pressed="false">Scrim OFF</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" role="group" aria-label="Language">
+    <button type="button" class="t-btn" data-set-lang="it" aria-pressed="true">IT</button>
+    <button type="button" class="t-btn" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<!-- ROW 3: Live Draft A.1 Hero Stage -->
+<main class="stage" id="lab-panel" role="tabpanel" aria-labelledby="tab-preset-1">
+  <div class="preview-frame">
+    <!-- Mobile Status Bar (Mobile Phone mode only) -->
+    <div class="phone-status" aria-hidden="true">
+      <span>9:41</span>
+      <span class="phone-island"></span>
+      <span class="phone-batt">5G <i></i></span>
+    </div>
+
+    <!-- Authentic Draft A.1 Transparent Top-Gradient Header + Official White Logo -->
+    <header class="site">
+      <div class="header-in">
+        <a href="#top" class="brand" onclick="return false" aria-label="Lido Azzurro Home">
+          <img class="logo-white" src="./preview-media/logo_white.png" alt="Lido Azzurro 1935" width="560" height="120" />
+        </a>
+
+        <nav class="main" aria-label="Site navigation">
+          <a href="#home" aria-current="page" onclick="return false" data-i18n="navHome">Home</a>
+          <a href="#prezzi" onclick="return false" data-i18n="navPrices">Prezzi</a>
+          <a href="#eventi" onclick="return false" data-i18n="navEvents">Eventi Privati</a>
+          <a href="#contatti" onclick="return false" data-i18n="navContacts">Contatti</a>
+        </nav>
+
+        <div class="hdr-lang" role="group" aria-label="Header language">
+          <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="#prenota" class="btn btn-gold btn-nav" onclick="return false" data-i18n="navBook">Prenota</a>
+
+        <button type="button" class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Authentic Draft A.1 Rotating 1 -> 2 -> 9 Animated Hero -->
+    <section class="hero" aria-label="Draft A.1 Hero typography preview">
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-slide active" data-slide="0" data-slug="hero_main_34">
+          <img class="hero-poster" src="./preview-media/hero_main_34/hero_main_34_edited.jpg" alt="" fetchpriority="high" decoding="async" />
+          <img class="hero-gif" alt="" hidden decoding="async" />
+          <video class="hero-video" muted playsinline loop preload="auto" poster="./preview-media/hero_main_34/hero_main_34_edited.jpg" src="./preview-media/hero_main_34/hero_main_34_minivideo.mp4" aria-hidden="true" tabindex="-1"></video>
+        </div>
+
+        <div class="hero-slide" data-slide="1" data-slug="hero_umbrellas_39">
+          <img class="hero-poster" src="./preview-media/hero_umbrellas_39/hero_umbrellas_39_edited.jpg" alt="" fetchpriority="low" decoding="async" />
+          <img class="hero-gif" alt="" hidden decoding="async" />
+          <video class="hero-video" muted playsinline loop preload="metadata" poster="./preview-media/hero_umbrellas_39/hero_umbrellas_39_edited.jpg" src="./preview-media/hero_umbrellas_39/hero_umbrellas_39_animated.mp4" aria-hidden="true" tabindex="-1"></video>
+        </div>
+
+        <div class="hero-slide" data-slide="2" data-slug="area_etna_31">
+          <img class="hero-poster" src="./preview-media/area_etna_31/area_etna_31_edited.jpg" alt="" fetchpriority="low" decoding="async" />
+          <img class="hero-gif" alt="" hidden decoding="async" />
+          <video class="hero-video" muted playsinline loop preload="metadata" poster="./preview-media/area_etna_31/area_etna_31_edited.jpg" src="./preview-media/area_etna_31/area_etna_31_minivideo.mp4" aria-hidden="true" tabindex="-1"></video>
+        </div>
+      </div>
+
+      <!-- Subtle floating active Font + Color Hex chip -->
+      <div class="type-chip" id="type-chip" aria-live="polite">
+        <span class="tc-font" id="chip-font">Playfair Display 600 / 600i</span>
+        <span class="tc-sep" aria-hidden="true">·</span>
+        <span class="tc-tokens" id="chip-tokens"></span>
+        <span class="tc-scene" id="chip-scene">Auto · #34 Coastline</span>
+      </div>
+
+      <!-- Authentic Draft A.1 Hero Text Stack -->
+      <div class="hero-in">
+        <p class="since" data-i18n="kicker">PLAYA DI CATANIA · DAL 1935</p>
+        <h1><span class="w-lido">Lido</span> <em class="w-azzurro">Azzurro</em></h1>
+        <p class="tagline" data-i18n="tagline">La spiaggia di Catania, sotto il vulcano.</p>
+        <p class="sub" data-i18n="subtitle">Un'ampia distesa di sabbia dorata, un mare che scende dolce e lo sguardo che arriva fino all'Etna. Il lido storico delle estati catanesi, dal primo caffè del mattino all'aperitivo al tramonto.</p>
+        <div class="hours-chip">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="hours">Aperto tutti i giorni · 08:00 – 20:00</span>
+        </div>
+        <div class="hero-ctas">
+          <a href="#prenota" class="btn btn-gold btn-hero" onclick="return false" data-i18n="ctaBook">Prenota</a>
+          <a href="#wa" class="btn btn-glass btn-hero" onclick="return false">WhatsApp</a>
+          <a href="#map" class="btn btn-glass btn-hero" onclick="return false" data-i18n="ctaDirections">Come arrivare</a>
+        </div>
+      </div>
+
+      <!-- Subtle Draft A.1 bottom-right rotator progress strip -->
+      <div class="hero-rotator-mini is-auto" id="rotator-mini" aria-label="Active hero scene indicator">
+        <button type="button" class="rot-dot-btn is-running" data-rot-slide="0" aria-current="true">
+          <span data-i18n="slide0">La Playa</span>
+          <span class="rot-bar" aria-hidden="true"><span class="rot-fill"></span></span>
+        </button>
+        <button type="button" class="rot-dot-btn" data-rot-slide="1" aria-current="false">
+          <span data-i18n="slide1">La Spiaggia</span>
+          <span class="rot-bar" aria-hidden="true"><span class="rot-fill"></span></span>
+        </button>
+        <button type="button" class="rot-dot-btn" data-rot-slide="2" aria-current="false">
+          <span data-i18n="slide2">Sotto l'Etna</span>
+          <span class="rot-bar" aria-hidden="true"><span class="rot-fill"></span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Draft A.1 Mobile Sticky Bottom Bar (Mobile Phone mode only) -->
+    <div class="mobile-bar" aria-hidden="true">
+      <span data-i18n="mobCall">Chiama</span>
+      <span>WhatsApp</span>
+      <span class="m-gold" data-i18n="navBook">Prenota</span>
+    </div>
+  </div>
+</main>
+
+<!-- ROW 4: Compact Editorial Note Strip -->
+<footer class="info-strip" aria-live="polite">
+  <div class="info-left">
+    <span class="info-title" id="info-title">Preset 1 · Sicilian Editorial</span>
+    <div class="token-pills" id="token-pills"></div>
+  </div>
+  <div class="info-why" id="info-why"></div>
+  <div class="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> or <kbd>1</kbd>–<kbd>4</kbd></div>
+</footer>
+
+<script>
+(() => {
+  const HERO_DURATION = 8500;
+  const HERO_FADE_MS = 1100;
+
+  const PRESETS = {
+    1: {
+      id: 1,
+      name: "Sicilian Editorial",
+      font: "playfair",
+      color: "white-gold",
+      rationale: {
+        it: "Eredità grand-hotel siciliana (Belmond / Taormina): Playfair Display 600 + corsivo dorato caldo #E2C17F, caldo e riconoscibile.",
+        en: "Classic Italian grand-hotel heritage (Belmond / Taormina): Playfair Display 600 + warm Sicilian gold italic #E2C17F."
+      }
+    },
+    2: {
+      id: 2,
+      name: "Ionian Couture",
+      font: "cormorant",
+      color: "white-ionian",
+      rationale: {
+        it: "Couture mediterranea ariosa (Aman / Four Seasons): Cormorant Garamond 500 a scala ottica 1.14× con azzurro pallido #BCE6F5 ad altissima leggibilità AAA.",
+        en: "Airy contemporary Mediterranean couture (Aman / Four Seasons): 1.14× Cormorant Garamond 500 + luminous Ionian Mist #BCE6F5 (>8.5:1 AAA)."
+      }
+    },
+    3: {
+      id: 3,
+      name: "Milano Didone",
+      font: "bodoni",
+      color: "pearl-champagne",
+      rationale: {
+        it: "Editoriale di alta moda milanese (Vogue Italia): Bodoni Moda a contrasto scultoreo con sfumatura champagne metallica (#FFF1CC → #E4C178 → #F7E3B2).",
+        en: "Razor-sharp Milanese luxury editorial (Vogue Italia): sculptural Bodoni Moda + brushed champagne-gold metallic gradient."
+      }
+    },
+    4: {
+      id: 4,
+      name: "Architectural Modern",
+      font: "jakarta",
+      color: "white-sky",
+      rationale: {
+        it: "Minimalismo resort 2026 (Edition / Scorpios): Plus Jakarta Sans 300 Light + 700 Bold non corsivo, acqua-perla #A6E1F6 e tagline in Cormorant corsivo.",
+        en: "Bold 2026 luxury resort minimalism (Edition / Scorpios): Plus Jakarta Sans 300 Light + 700 Bold contrast, Aqua-Pearl #A6E1F6 & Cormorant italic tagline."
+      }
+    }
+  };
+
+  const FONTS = {
+    playfair: {
+      label: "Playfair Display",
+      short: "Playfair Display · 600 / 600i",
+      spec: "Playfair Display (600 Roman / 600 Italic · -0.02em)",
+      tagline: "Playfair Display Italic"
+    },
+    cormorant: {
+      label: "Cormorant Garamond",
+      short: "Cormorant Garamond · 500 / 500i (1.14×)",
+      spec: "Cormorant Garamond (500 Roman / 500 Italic · 1.14×)",
+      tagline: "Cormorant Garamond Italic (1.12×)"
+    },
+    bodoni: {
+      label: "Bodoni Moda",
+      short: "Bodoni Moda · 500 / 500i (opsz)",
+      spec: "Bodoni Moda (500 Roman / 500 Italic · opsz auto)",
+      tagline: "Bodoni Moda Italic"
+    },
+    jakarta: {
+      label: "Plus Jakarta Sans",
+      short: "Plus Jakarta Sans · 300 / 700",
+      spec: "Plus Jakarta Sans (300 Light + 700 Bold · non-italic)",
+      tagline: "Cormorant Garamond Italic"
+    }
+  };
+
+  const COLORS = {
+    "white-gold": {
+      name: "White + Gold",
+      lidoHex: "#FFFFFF",
+      lidoSwatch: "#ffffff",
+      azzurroHex: "#E2C17F",
+      azzurroSwatch: "#e2c17f",
+      wcag: "8.7:1 / 5.4:1 AA+",
+      note: {
+        it: "Bianco puro #FFFFFF + Oro Siciliano caldo #E2C17F.",
+        en: "Pure White #FFFFFF + Warm Sicilian Gold #E2C17F."
+      }
+    },
+    "white-ionian": {
+      name: "White + Ionian Mist",
+      lidoHex: "#FDFBF7",
+      lidoSwatch: "#fdfbf7",
+      azzurroHex: "#BCE6F5",
+      azzurroSwatch: "#bce6f5",
+      wcag: "> 8.5:1 AAA",
+      note: {
+        it: "Bianco gesso #FDFBF7 + Nebbia Ionia luminosa #BCE6F5 (>8.5:1 AAA).",
+        en: "Chalk White #FDFBF7 + Luminous Ionian Mist #BCE6F5 (>8.5:1 AAA)."
+      }
+    },
+    "pearl-champagne": {
+      name: "Pearl + Champagne Grad",
+      lidoHex: "#FAF5EA",
+      lidoSwatch: "#faf5ea",
+      azzurroHex: "#FFF1CC → #E4C178 → #F7E3B2",
+      azzurroShort: "Grad #FFF1CC→#E4C178",
+      azzurroSwatch: "linear-gradient(135deg,#fff1cc 0%,#e4c178 48%,#f7e3b2 100%)",
+      wcag: "7.8:1 AAA",
+      note: {
+        it: "Avorio perla #FAF5EA + gradiente metallico champagne spazzolato con drop-shadow nitido.",
+        en: "Warm Pearl Ivory #FAF5EA + brushed champagne-gold metallic gradient with crisp drop-shadow."
+      }
+    },
+    "white-sky": {
+      name: "Alabaster + Aqua-Pearl",
+      lidoHex: "rgba(255,255,255,.94)",
+      lidoShort: "#FFFFFF 94%",
+      lidoSwatch: "rgba(255,255,255,.94)",
+      azzurroHex: "#A6E1F6",
+      azzurroSwatch: "#a6e1f6",
+      wcag: "> 8.2:1 AAA",
+      note: {
+        it: "Alabastro nitido + Acqua-Perla Ionia #A6E1F6 con filetto superiore oro #E2C17F.",
+        en: "Crisp Alabaster + Luminous Ionian Aqua-Pearl #A6E1F6 with sleek #E2C17F gold eyebrow."
+      }
+    },
+    "monochrome-white": {
+      name: "Pure Monochrome White",
+      lidoHex: "#FFFFFF",
+      lidoSwatch: "#ffffff",
+      azzurroHex: "#FFFFFF",
+      azzurroSwatch: "#ffffff",
+      wcag: "> 9.5:1 AAA",
+      note: {
+        it: "Monocromatico bianco puro #FFFFFF: contrasto massimo e purezza editoriale assoluta.",
+        en: "Pure Monochrome White #FFFFFF: maximum AAA legibility and pure typographic contrast."
+      }
+    }
+  };
+
+  const SCENES = [
+    {
+      index: 0,
+      num: "1",
+      shortLabel: "#34 Coastline",
+      mp4: "./preview-media/hero_main_34/hero_main_34_minivideo.mp4",
+      gif: "./preview-media/hero_main_34/hero_main_34_animated.gif",
+      still: "./preview-media/hero_main_34/hero_main_34_edited.jpg"
+    },
+    {
+      index: 1,
+      num: "2",
+      shortLabel: "#39 Umbrellas",
+      mp4: "./preview-media/hero_umbrellas_39/hero_umbrellas_39_animated.mp4",
+      gif: "./preview-media/hero_umbrellas_39/hero_umbrellas_39_animated.gif",
+      still: "./preview-media/hero_umbrellas_39/hero_umbrellas_39_edited.jpg"
+    },
+    {
+      index: 2,
+      num: "3",
+      shortLabel: "#31 Etna Summer",
+      mobileLabel: "#31 Etna 3:4 Cut",
+      mp4: "./preview-media/area_etna_31/area_etna_31_minivideo.mp4",
+      gif: "./preview-media/area_etna_31/area_etna_31_animated.gif",
+      still: "./preview-media/area_etna_31/area_etna_31_edited.jpg",
+      mobileMp4: "./preview-media/area_etna_31/area_etna_31_mobile_animated.mp4",
+      mobileGif: "./preview-media/area_etna_31/area_etna_31_mobile_animated.gif",
+      mobileStill: "./preview-media/area_etna_31/area_etna_31_mobile_edited.jpg"
+    }
+  ];
+
+  const I18N = {
+    it: {
+      navHome: "Home",
+      navPrices: "Prezzi",
+      navEvents: "Eventi Privati",
+      navContacts: "Contatti",
+      navBook: "Prenota",
+      kicker: "PLAYA DI CATANIA · DAL 1935",
+      tagline: "La spiaggia di Catania, sotto il vulcano.",
+      subtitle: "Un'ampia distesa di sabbia dorata, un mare che scende dolce e lo sguardo che arriva fino all'Etna. Il lido storico delle estati catanesi, dal primo caffè del mattino all'aperitivo al tramonto.",
+      hours: "Aperto tutti i giorni · 08:00 – 20:00",
+      ctaBook: "Prenota",
+      ctaDirections: "Come arrivare",
+      mobCall: "Chiama",
+      slide0: "La Playa",
+      slide1: "La Spiaggia",
+      slide2: "Sotto l'Etna",
+      notePrefix: "Direzione:",
+      customTitle: "Mix Personalizzato"
+    },
+    en: {
+      navHome: "Home",
+      navPrices: "Prices",
+      navEvents: "Private Events",
+      navContacts: "Contact",
+      navBook: "Book",
+      kicker: "PLAYA DI CATANIA · SINCE 1935",
+      tagline: "Catania's beach, under the volcano.",
+      subtitle: "A wide stretch of golden sand, a gentle Ionian shoreline, and views reaching all the way to Mount Etna. Catania's historic beach club, from morning espresso to sunset aperitivo.",
+      hours: "Open daily · 08:00 – 20:00",
+      ctaBook: "Book Now",
+      ctaDirections: "Directions",
+      mobCall: "Call",
+      slide0: "La Playa",
+      slide1: "The Beach",
+      slide2: "Under Etna",
+      notePrefix: "Direction:",
+      customTitle: "Custom Mix"
+    }
+  };
+
+  const state = {
+    preset: 1,
+    font: "playfair",
+    color: "white-gold",
+    sceneMode: "auto", // "auto" | "1" | "2" | "3"
+    activeSlide: 0,
+    viewport: "desktop",
+    scrim: "on",
+    lang: "it"
+  };
+
+  const body = document.body;
+  const presetTablist = document.querySelector(".preset-tablist");
+  const presetTabs = Array.from(document.querySelectorAll(".preset-card"));
+  const labPanel = document.getElementById("lab-panel");
+  const counterEl = document.getElementById("preset-counter");
+  const chipFont = document.getElementById("chip-font");
+  const chipTokens = document.getElementById("chip-tokens");
+  const chipScene = document.getElementById("chip-scene");
+  const infoTitle = document.getElementById("info-title");
+  const tokenPills = document.getElementById("token-pills");
+  const infoWhy = document.getElementById("info-why");
+  const rotatorMini = document.getElementById("rotator-mini");
+  const rotBtns = Array.from(document.querySelectorAll("[data-rot-slide]"));
+  const slideEls = Array.from(document.querySelectorAll(".hero-slide"));
+  const videoEls = slideEls.map(el => el.querySelector(".hero-video"));
+  const posterEls = slideEls.map(el => el.querySelector(".hero-poster"));
+  const gifEls = slideEls.map(el => el.querySelector(".hero-gif"));
+
+  const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mqNarrow = window.matchMedia("(max-width: 760px)");
+  let reducedMotion = mqReduced.matches;
+  let rotTimer = null;
+  const pauseTimers = slideEls.map(() => null);
+  const videoErrored = slideEls.map(() => false);
+
+  function findMatchingPreset(font, color) {
+    for (const key of [1, 2, 3, 4]) {
+      if (PRESETS[key].font === font && PRESETS[key].color === color) return key;
+    }
+    return null;
+  }
+
+  function isMobileCutActive() {
+    return state.viewport === "mobile" || mqNarrow.matches;
+  }
+
+  function getSlideMedia(idx) {
+    const cfg = SCENES[idx];
+    if (isMobileCutActive() && cfg.mobileMp4) {
+      return {
+        mp4: cfg.mobileMp4,
+        gif: cfg.mobileGif,
+        still: cfg.mobileStill,
+        isMobileCut: true
+      };
+    }
+    return {
+      mp4: cfg.mp4,
+      gif: cfg.gif,
+      still: cfg.still,
+      isMobileCut: false
+    };
+  }
+
+  function activateGifFallback(idx) {
+    const gif = gifEls[idx];
+    const media = getSlideMedia(idx);
+    if (!gif || reducedMotion || !media.gif) return;
+    gif.hidden = false;
+    gif.onload = () => gif.classList.add("is-visible");
+    gif.onerror = () => { gif.classList.remove("is-visible"); gif.hidden = true; };
+    gif.src = media.gif;
+  }
+
+  function playSlideVideo(idx) {
+    const video = videoEls[idx];
+    if (!video || reducedMotion || document.hidden) return;
+    if (videoErrored[idx]) {
+      activateGifFallback(idx);
+      return;
+    }
+    video.muted = true;
+    video.playsInline = true;
+    if (video.preload !== "auto") video.preload = "auto";
+    try {
+      const p = video.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          if (idx === state.activeSlide && !reducedMotion && !document.hidden) {
+            video.classList.add("is-playing");
+          }
+        }).catch(() => {
+          video.classList.remove("is-playing");
+        });
+      }
+    } catch {
+      video.classList.remove("is-playing");
+    }
+  }
+
+  function pauseSlideVideo(idx) {
+    const video = videoEls[idx];
+    if (!video) return;
+    try { video.pause(); } catch {}
+  }
+
+  function syncResponsiveSlides() {
+    SCENES.forEach((cfg, idx) => {
+      if (!cfg.mobileMp4) return;
+      const media = getSlideMedia(idx);
+      const video = videoEls[idx];
+      const poster = posterEls[idx];
+      const gif = gifEls[idx];
+      if (poster && poster.getAttribute("src") !== media.still) {
+        poster.setAttribute("src", media.still);
+      }
+      if (gif && !gif.hidden && gif.getAttribute("src") !== media.gif) {
+        gif.setAttribute("src", media.gif);
+      }
+      if (video && video.getAttribute("src") !== media.mp4) {
+        videoErrored[idx] = false;
+        video.classList.remove("is-playing");
+        video.setAttribute("poster", media.still);
+        video.setAttribute("src", media.mp4);
+        video.preload = idx === state.activeSlide ? "auto" : "metadata";
+        video.load();
+        if (idx === state.activeSlide) {
+          playSlideVideo(idx);
+        }
+      }
+    });
+  }
+
+  function clearRotTimer() {
+    if (rotTimer !== null) {
+      clearTimeout(rotTimer);
+      rotTimer = null;
+    }
+  }
+
+  function restartRotProgress() {
+    const isAuto = state.sceneMode === "auto" && !reducedMotion && !document.hidden;
+    rotatorMini.classList.toggle("is-auto", isAuto);
+    rotBtns.forEach((btn, i) => {
+      const active = i === state.activeSlide;
+      btn.setAttribute("aria-current", active ? "true" : "false");
+      btn.classList.remove("is-running");
+      if (active && isAuto) {
+        void btn.offsetWidth;
+        btn.classList.add("is-running");
+      }
+    });
+  }
+
+  function scheduleAutoRotation() {
+    clearRotTimer();
+    restartRotProgress();
+    if (state.sceneMode !== "auto" || reducedMotion || document.hidden) return;
+    rotTimer = setTimeout(() => {
+      goToSlide((state.activeSlide + 1) % SCENES.length);
+    }, HERO_DURATION);
+  }
+
+  function goToSlide(nextIdx) {
+    if (nextIdx < 0 || nextIdx >= SCENES.length) return;
+    const prevIdx = state.activeSlide;
+    if (pauseTimers[nextIdx] !== null) {
+      clearTimeout(pauseTimers[nextIdx]);
+      pauseTimers[nextIdx] = null;
+    }
+    state.activeSlide = nextIdx;
+    slideEls.forEach((el, i) => el.classList.toggle("active", i === state.activeSlide));
+    playSlideVideo(state.activeSlide);
+    if (prevIdx !== nextIdx) {
+      pauseTimers[prevIdx] = setTimeout(() => {
+        pauseTimers[prevIdx] = null;
+        if (state.activeSlide !== prevIdx) pauseSlideVideo(prevIdx);
+      }, reducedMotion ? 0 : HERO_FADE_MS);
+    }
+    scheduleAutoRotation();
+    updateSceneChip();
+  }
+
+  function updateSceneChip() {
+    const sc = SCENES[state.activeSlide];
+    const sceneText = (isMobileCutActive() && sc.mobileLabel) ? sc.mobileLabel : sc.shortLabel;
+    chipScene.textContent = state.sceneMode === "auto" ? `Auto · ${sceneText}` : sceneText;
+  }
+
+  function render() {
+    const matchedPreset = findMatchingPreset(state.font, state.color);
+    state.preset = matchedPreset;
+
+    body.dataset.preset = matchedPreset ? String(matchedPreset) : "custom";
+    body.dataset.font = state.font;
+    body.dataset.color = state.color;
+    body.dataset.scene = state.sceneMode;
+    body.dataset.viewport = state.viewport;
+    body.dataset.scrim = state.scrim;
+    body.dataset.lang = state.lang;
+    document.documentElement.lang = state.lang;
+
+    // Row 1 Preset tabs
+    presetTabs.forEach((tab) => {
+      const id = Number(tab.dataset.presetBtn);
+      const sel = matchedPreset === id;
+      tab.setAttribute("aria-selected", sel ? "true" : "false");
+      tab.tabIndex = sel || (!matchedPreset && id === 1) ? 0 : -1;
+      if (sel) {
+        labPanel.setAttribute("aria-labelledby", tab.id);
+        tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+      }
+    });
+
+    if (matchedPreset) {
+      counterEl.textContent = `${matchedPreset} / 4`;
+      counterEl.classList.remove("is-custom");
+    } else {
+      counterEl.textContent = "Custom";
+      counterEl.classList.add("is-custom");
+    }
+
+    // Row 2 Toggle states
+    document.querySelectorAll("[data-set-font]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setFont === state.font)));
+    document.querySelectorAll("[data-set-color]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setColor === state.color)));
+    document.querySelectorAll("[data-set-scene]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setScene === state.sceneMode)));
+    document.querySelectorAll("[data-set-viewport]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setViewport === state.viewport)));
+    document.querySelectorAll("[data-set-scrim]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setScrim === state.scrim)));
+    document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === state.lang)));
+
+    // Sync responsive video cut (especially #31 Etna Desktop vs 3:4 Mobile Cut)
+    syncResponsiveSlides();
+    updateSceneChip();
+
+    // Floating Hero Type + Hex chip
+    const f = FONTS[state.font];
+    const c = COLORS[state.color];
+    chipFont.textContent = f.short;
+    const lidoDisp = c.lidoShort || c.lidoHex;
+    const azzurroDisp = c.azzurroShort || c.azzurroHex;
+    chipTokens.innerHTML =
+      `<span class="tc-tok"><span class="tc-dot" style="background:${c.lidoSwatch}"></span>${lidoDisp}</span>` +
+      `<span class="tc-sep" aria-hidden="true">+</span>` +
+      `<span class="tc-tok"><span class="tc-dot" style="background:${c.azzurroSwatch}"></span>${azzurroDisp}</span>`;
+
+    // Language strings
+    const dict = I18N[state.lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.textContent = dict[k];
+    });
+
+    // Row 4 Compact Editorial Note Strip
+    if (matchedPreset) {
+      const p = PRESETS[matchedPreset];
+      infoTitle.textContent = `Preset ${p.id} · ${p.name}`;
+      infoWhy.innerHTML = `<strong>${dict.notePrefix}</strong> ${p.rationale[state.lang]}`;
+    } else {
+      infoTitle.textContent = `${dict.customTitle} · ${f.label} + ${c.name}`;
+      infoWhy.innerHTML = `<strong>${dict.notePrefix}</strong> ${f.spec} — ${c.note[state.lang]}`;
+    }
+
+    tokenPills.innerHTML =
+      `<span class="t-pill">${f.label}</span>` +
+      `<span class="t-pill"><span class="mini-sw" style="background:${c.lidoSwatch}"></span>Lido ${lidoDisp}</span>` +
+      `<span class="t-pill"><span class="mini-sw" style="background:${c.azzurroSwatch}"></span>Azzurro ${c.azzurroHex}</span>` +
+      `<span class="t-pill wcag-pass">WCAG ${c.wcag}</span>`;
+  }
+
+  function applyPreset(num, focusTab = false) {
+    const id = ((num - 1) % 4 + 4) % 4 + 1;
+    const p = PRESETS[id];
+    state.preset = id;
+    state.font = p.font;
+    state.color = p.color;
+    render();
+    if (focusTab) {
+      const tab = document.getElementById(`tab-preset-${id}`);
+      if (tab) tab.focus();
+    }
+  }
+
+  function setSceneMode(mode) {
+    state.sceneMode = mode;
+    if (mode === "auto") {
+      scheduleAutoRotation();
+    } else {
+      const idx = Number(mode) - 1;
+      clearRotTimer();
+      goToSlide(idx);
+    }
+    render();
+  }
+
+  // Event listeners: Row 1 presets & arrows
+  presetTabs.forEach(tab => {
+    tab.addEventListener("click", () => applyPreset(Number(tab.dataset.presetBtn)));
+  });
+  document.getElementById("btn-prev").addEventListener("click", () => {
+    const cur = state.preset || 1;
+    applyPreset(cur - 1);
+  });
+  document.getElementById("btn-next").addEventListener("click", () => {
+    const cur = state.preset || 1;
+    applyPreset(cur + 1);
+  });
+
+  if (presetTablist) {
+    presetTablist.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        presetTablist.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+  }
+
+  // Event listeners: Row 2 overrides & toggles
+  document.querySelectorAll("[data-set-font]").forEach(b => b.addEventListener("click", () => {
+    state.font = b.dataset.setFont;
+    render();
+  }));
+  document.querySelectorAll("[data-set-color]").forEach(b => b.addEventListener("click", () => {
+    state.color = b.dataset.setColor;
+    render();
+  }));
+  document.querySelectorAll("[data-set-scene]").forEach(b => b.addEventListener("click", () => {
+    setSceneMode(b.dataset.setScene);
+  }));
+  rotBtns.forEach(b => b.addEventListener("click", () => {
+    const idx = Number(b.dataset.rotSlide);
+    setSceneMode(String(idx + 1));
+  }));
+  document.querySelectorAll("[data-set-viewport]").forEach(b => b.addEventListener("click", () => {
+    state.viewport = b.dataset.setViewport;
+    render();
+  }));
+  document.querySelectorAll("[data-set-scrim]").forEach(b => b.addEventListener("click", () => {
+    state.scrim = b.dataset.setScrim;
+    render();
+  }));
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => {
+    state.lang = b.dataset.setLang;
+    render();
+  }));
+
+  // Video event handlers
+  videoEls.forEach((video, idx) => {
+    if (!video) return;
+    video.addEventListener("playing", () => {
+      if (idx === state.activeSlide && !reducedMotion) {
+        video.classList.add("is-playing");
+      }
+    });
+    video.addEventListener("error", () => {
+      videoErrored[idx] = true;
+      video.classList.remove("is-playing");
+      if (idx === state.activeSlide) activateGifFallback(idx);
+    });
+  });
+
+  // Visibility & reduced motion
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      clearRotTimer();
+      pauseSlideVideo(state.activeSlide);
+    } else {
+      playSlideVideo(state.activeSlide);
+      scheduleAutoRotation();
+    }
+  });
+
+  const onReducedChange = (ev) => {
+    reducedMotion = ev.matches;
+    if (reducedMotion) {
+      clearRotTimer();
+      slideEls.forEach((_, i) => pauseSlideVideo(i));
+      restartRotProgress();
+    } else {
+      playSlideVideo(state.activeSlide);
+      scheduleAutoRotation();
+    }
+  };
+  if (mqReduced.addEventListener) mqReduced.addEventListener("change", onReducedChange);
+  else if (mqReduced.addListener) mqReduced.addListener(onReducedChange);
+
+  const onNarrowChange = () => {
+    syncResponsiveSlides();
+    updateSceneChip();
+  };
+  if (mqNarrow.addEventListener) mqNarrow.addEventListener("change", onNarrowChange);
+  else if (mqNarrow.addListener) mqNarrow.addListener(onNarrowChange);
+
+  // Keyboard shortcuts: Left/Right arrows + 1..4
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const onTab = document.activeElement?.classList.contains("preset-card");
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      applyPreset((state.preset || 1) + 1, onTab);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      applyPreset((state.preset || 1) - 1, onTab);
+    } else if (e.key >= "1" && e.key <= "4") {
+      applyPreset(Number(e.key), onTab);
+    }
+  });
+
+  // URL Query Params: ?preset=1..4&scene=auto|1..3&viewport=desktop|mobile&font=...&color=...&scrim=on|off&lang=it|en
+  function applyQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+
+    const presetParam = params.get("preset");
+    if (presetParam) {
+      const n = Number(presetParam);
+      if (Number.isInteger(n) && n >= 1 && n <= 4) {
+        state.preset = n;
+        state.font = PRESETS[n].font;
+        state.color = PRESETS[n].color;
+      }
+    }
+
+    const fontParam = params.get("font");
+    if (fontParam && FONTS[fontParam]) {
+      state.font = fontParam;
+    }
+
+    const colorParam = params.get("color");
+    if (colorParam && COLORS[colorParam]) {
+      state.color = colorParam;
+    }
+
+    const viewportParam = params.get("viewport");
+    if (viewportParam && ["desktop", "mobile"].includes(viewportParam)) {
+      state.viewport = viewportParam;
+    }
+
+    const scrimParam = params.get("scrim");
+    if (scrimParam && ["on", "off"].includes(scrimParam)) {
+      state.scrim = scrimParam;
+    }
+
+    const langParam = params.get("lang");
+    if (langParam && ["it", "en"].includes(langParam)) {
+      state.lang = langParam;
+    }
+
+    const sceneParam = params.get("scene");
+    if (sceneParam) {
+      if (sceneParam === "auto") {
+        state.sceneMode = "auto";
+        state.activeSlide = 0;
+      } else if (["1", "2", "3"].includes(sceneParam)) {
+        state.sceneMode = sceneParam;
+        state.activeSlide = Number(sceneParam) - 1;
+      }
+    }
+  }
+
+  applyQueryParams();
+  slideEls.forEach((el, i) => el.classList.toggle("active", i === state.activeSlide));
+  render();
+  playSlideVideo(state.activeSlide);
+  scheduleAutoRotation();
+})();
+</script>
+</body>
+</html>
