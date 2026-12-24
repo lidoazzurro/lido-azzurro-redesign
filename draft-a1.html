@@ -9,7 +9,7 @@
     <meta name="description" content="Lido Azzurro, Playa di Catania. Spiaggia ampia di sabbia dorata con vista sull'Etna, cabanas stagionali, ristorante e bar. Aperto tutti i giorni 08:00–20:00." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="./preview-media/hero_main_34/hero_main_34_edited.jpg" fetchpriority="high" />
     <style>
       :root{
@@ -174,13 +174,30 @@
         background:linear-gradient(75deg,rgba(6,18,24,.72) 0%,rgba(6,18,24,.35) 50%,rgba(6,18,24,0) 100%),linear-gradient(180deg,rgba(5,28,38,.42) 0%,rgba(5,28,38,.05) 34%,rgba(5,28,38,.18) 62%,rgba(4,22,30,.78) 100%);
       }
       .hero-in{position:relative;z-index:3;width:min(1200px,100% - 40px);margin-inline:auto;padding:5rem 0 4.2rem}
-      .hero .since{font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;font-weight:800;color:#e8cf9a;text-shadow:0 1px 10px rgba(4,22,30,.45)}
-      .hero h1{
-        font-family:"Playfair Display",Georgia,serif;font-weight:600;
-        font-size:clamp(3.4rem,10vw,7.2rem);line-height:.98;margin:.35rem 0 .4rem;letter-spacing:-.01em;
+      .hero .since{
+        display:inline-flex;align-items:center;gap:.75rem;margin:0 0 .25rem;
+        font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;font-weight:800;
+        color:#e2c17f;text-shadow:0 1px 10px rgba(4,22,30,.45);
       }
-      .hero h1 em{font-style:italic;color:var(--gold-soft)}
-      .hero .tagline{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(1.3rem,3.4vw,2rem);margin:0 0 .4rem}
+      .hero .since::before{
+        content:"";width:28px;height:1px;background:rgba(226,193,127,.78);flex-shrink:0;
+      }
+      .hero h1{
+        font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:300;
+        font-size:clamp(2.65rem,1.3rem + 4.8vw,5.75rem);line-height:1.02;
+        margin:.35rem 0 .45rem;letter-spacing:-0.03em;
+        color:rgba(255,255,255,.94);text-shadow:0 2px 18px rgba(4,18,26,.36);
+      }
+      .hero h1 em{
+        font-style:normal;font-weight:700;color:#a6e1f6;letter-spacing:-0.035em;
+        text-shadow:0 2px 20px rgba(4,22,32,.44);
+      }
+      .hero .tagline{
+        font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;
+        font-size:clamp(1.45rem,3.6vw,2.2rem);letter-spacing:0.005em;
+        color:rgba(255,255,255,.95);text-shadow:0 2px 14px rgba(4,20,28,.35);
+        margin:0 0 .45rem;
+      }
       .hero .sub{max-width:34rem;font-size:1.02rem;color:rgba(255,255,255,.88);margin:0 0 1.6rem}
       .hero .hours-chip{
         display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.5);
@@ -275,7 +292,7 @@
         .hero-pill{padding:.3rem .54rem .38rem;min-height:2.1rem;font-size:.71rem;letter-spacing:.02em}
         .hero-pause{width:2.1rem;height:2.1rem;min-width:2.1rem;min-height:2.1rem}
       }
-      @media (max-width:640px){.hero-in{padding-bottom:8.6rem}.hero-ctas a:not(.btn-gold){display:none}}
+      @media (max-width:640px){.hero-in{padding-bottom:8.6rem}.hero .since{font-size:.68rem;letter-spacing:.22em;gap:.55rem}.hero .since::before{width:20px}.hero-ctas a:not(.btn-gold){display:none}}
 
       /* ---------- Fact strip ---------- */
       .facts{background:var(--ionian-deep);color:#eef6f8}
