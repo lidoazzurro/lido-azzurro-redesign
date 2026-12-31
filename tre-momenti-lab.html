@@ -1,0 +1,3572 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" href="data:," />
+<title>Lido Azzurro — Laboratorio Tre Momenti (Bozza A.1)</title>
+<meta name="description" content="Interactive comparison lab presenting three competing visual, animation, and bilingual editorial directions for Lido Azzurro's Tre momenti section." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* Metric-adjusted local font fallbacks to minimize webfont swap CLS */
+  @font-face{
+    font-family:"Manrope Fallback";
+    src:local("Arial"),local("Liberation Sans"),local("DejaVu Sans");
+    size-adjust:103%;
+    ascent-override:103%;
+    descent-override:29%;
+    line-gap-override:0%;
+  }
+  @font-face{
+    font-family:"Playfair Fallback";
+    src:local("Georgia"),local("Liberation Serif"),local("DejaVu Serif");
+    size-adjust:98%;
+    ascent-override:108%;
+    descent-override:25%;
+    line-gap-override:0%;
+  }
+  @font-face{
+    font-family:"Cormorant Fallback";
+    src:local("Georgia"),local("Liberation Serif"),local("DejaVu Serif");
+    size-adjust:82%;
+    ascent-override:112%;
+    descent-override:28%;
+    line-gap-override:0%;
+  }
+
+  :root{
+    /* Draft A.1 light editorial tokens */
+    --paper:#faf5ea;
+    --sand:#f1e7d2;
+    --sand-2:#e7d9bd;
+    --ink:#182530;
+    --ink-soft:#43525c;
+    --ionian:#0d4a5f;
+    --ionian-deep:#072f3e;
+    --ionian-bright:#12708e;
+    --etna:#1d1a16;
+    --gold:#b3853f;
+    --gold-text:#855d1f;
+    --ink-on-gold:#0b181e;
+    --gold-soft:#d9b878;
+    --line:rgba(24,37,48,.14);
+    --card:#fffdf7;
+    --shadow:0 18px 44px rgba(7,47,62,.14);
+    --radius:18px;
+    /* Studio lab chrome tokens */
+    --studio-bg:#121518;
+    --studio-bar:#0d232e;
+    --studio-green:#43d17c;
+  }
+
+  *{box-sizing:border-box}
+  html,body{width:100%;max-width:100%;height:100%;margin:0;padding:0}
+  body{
+    background:var(--studio-bg);
+    color:#f4ede0;
+    font-family:"Manrope","Manrope Fallback",system-ui,-apple-system,sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto 1fr auto;
+    height:100dvh;
+    overflow:hidden;
+  }
+  img,video{display:block;max-width:100%}
+  button{font:inherit}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  [hidden]{display:none !important}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+
+  /* ==================== ROW 1: STUDIO OPTION BAR ==================== */
+  .option-bar{
+    min-width:0;width:100%;max-width:100%;
+    overflow:hidden;
+    background:#121518;
+    border-bottom:1px solid rgba(217,184,120,.22);
+    padding:.36rem .85rem;
+    display:flex;align-items:center;gap:.55rem;
+    z-index:40;
+  }
+  .brand-mini{
+    display:flex;align-items:center;gap:.5rem;padding-right:.6rem;
+    border-right:1px solid rgba(255,255,255,.12);flex-shrink:0;
+    text-decoration:none;color:inherit;
+  }
+  .brand-mini strong{
+    font-family:"Playfair Display","Playfair Fallback",Georgia,serif;font-size:.98rem;font-weight:700;color:#fff;white-space:nowrap;
+  }
+  .brand-mini span{
+    font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-weight:800;white-space:nowrap;
+  }
+  @media (max-width:1180px){.brand-mini{display:none}}
+
+  .nav-arrow{
+    width:36px;height:36px;border-radius:999px;flex-shrink:0;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+    color:#f4ede0;font-size:.98rem;font-weight:800;cursor:pointer;
+    display:grid;place-items:center;
+    transition:background .15s,border-color .15s,transform .1s;
+  }
+  .nav-arrow:hover{background:rgba(217,184,120,.18);border-color:var(--gold-soft);color:#fff}
+  .nav-arrow:active{transform:scale(.95)}
+
+  .option-tablist{
+    flex:1 1 0%;min-width:0;
+    display:flex;align-items:stretch;gap:.48rem;
+    overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-x;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:inline proximity;
+    scroll-padding-inline:8px;
+    padding:6px 8px 8px;
+    --scrollbar-thumb:rgba(217,184,120,.52);
+    --scrollbar-track:rgba(255,255,255,.06);
+    scrollbar-width:thin;
+    scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+  @supports not (scrollbar-color:auto){
+    .option-tablist{scrollbar-width:auto}
+    .option-tablist::-webkit-scrollbar{height:5px}
+    .option-tablist::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:999px}
+    .option-tablist::-webkit-scrollbar-track{background:var(--scrollbar-track);border-radius:999px}
+  }
+
+  .option-card{
+    position:relative;
+    flex:1 1 0%;
+    min-width:220px;
+    scroll-snap-align:start;
+    display:flex;align-items:center;gap:.62rem;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:11px;
+    padding:.34rem .72rem .4rem .42rem;
+    color:#dce5e9;
+    cursor:pointer;
+    text-align:left;
+    transition:background .16s,border-color .16s,color .16s;
+  }
+  .option-card:hover{background:rgba(255,255,255,.1);border-color:rgba(217,184,120,.55);color:#fff}
+  .option-card[aria-selected="true"]{
+    background:rgba(179,133,63,.22);
+    border-color:var(--gold-soft);
+    color:#fff;
+  }
+  /* WCAG 1.4.1 non-color active indicator */
+  .option-card[aria-selected="true"]::after{
+    content:"";
+    position:absolute;left:10px;right:10px;bottom:0;
+    border-bottom:3px solid var(--gold-soft);
+    border-radius:3px 3px 0 0;
+  }
+
+  .opt-thumb{
+    width:56px;height:36px;border-radius:7px;flex-shrink:0;
+    background:linear-gradient(145deg,#082d3c 0%,#0d4a5f 100%);
+    border:1px solid rgba(255,255,255,.2);
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .opt-thumb svg{width:46px;height:28px;display:block}
+
+  .opt-meta{display:flex;flex-direction:column;min-width:0;line-height:1.18;gap:2px}
+  .opt-top{display:flex;align-items:center;gap:.34rem;min-width:0}
+  .opt-num{font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap}
+  .opt-badge{
+    font-size:.55rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    padding:.06rem .34rem;border-radius:999px;white-space:nowrap;
+    background:rgba(255,255,255,.09);color:#cde2ea;border:1px solid rgba(255,255,255,.16);
+  }
+  .opt-badge.b-gold{background:rgba(179,133,63,.28);color:#f3d79e;border-color:rgba(217,184,120,.42)}
+  .opt-badge.b-ionian{background:rgba(18,112,142,.38);color:#bce6f5;border-color:rgba(166,225,246,.35)}
+  .opt-name{font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .counter-pill{
+    flex-shrink:0;
+    font-size:.72rem;font-weight:800;letter-spacing:.07em;color:var(--gold-soft);
+    background:rgba(255,255,255,.06);border:1px solid rgba(217,184,120,.28);
+    border-radius:999px;padding:.24rem .64rem;white-space:nowrap;
+  }
+  @media (max-width:720px){.counter-pill{display:none}}
+
+  /* ==================== ROW 2: TOGGLE BAR ==================== */
+  .toggle-bar{
+    min-width:0;width:100%;max-width:100%;
+    background:var(--studio-bar);
+    border-bottom:1px solid rgba(255,255,255,.11);
+    padding:.34rem .8rem;
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+    gap:.32rem .62rem;
+    z-index:35;
+  }
+  .ctrl-group{display:flex;align-items:center;justify-content:center;gap:.2rem;flex-wrap:wrap;max-width:100%}
+  .ctrl-lbl{
+    font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:#97b5c0;margin-right:.16rem;white-space:nowrap;
+  }
+  .ctrl-sep{width:1px;height:16px;background:rgba(255,255,255,.16);flex-shrink:0}
+  @media (max-width:1280px){.ctrl-sep{display:none}}
+
+  .t-btn{
+    display:inline-flex;align-items:center;gap:.3rem;
+    background:rgba(255,255,255,.06);
+    color:#dce7eb;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:999px;
+    padding:.22rem .58rem;
+    min-height:1.85rem;
+    font-size:.71rem;font-weight:700;line-height:1.2;
+    cursor:pointer;white-space:nowrap;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .t-btn:hover{border-color:rgba(217,184,120,.65);color:#fff}
+  .t-btn[aria-pressed="true"]{
+    background:var(--gold);border-color:var(--gold);color:var(--ink-on-gold);
+  }
+  .motion-dot{
+    width:6px;height:6px;border-radius:50%;background:var(--studio-green);flex-shrink:0;
+  }
+  .t-btn[aria-pressed="true"] .motion-dot{background:#0b3b24}
+
+  /* ==================== ROW 3: SCROLLABLE PREVIEW STAGE ==================== */
+  .stage{
+    min-width:0;width:100%;max-width:100%;
+    position:relative;
+    min-height:0;
+    overflow:hidden;
+    background:#071b24;
+    display:flex;flex-direction:column;
+  }
+  body[data-viewport="mobile"] .stage{
+    align-items:center;justify-content:center;
+    padding:12px 14px;
+    background:radial-gradient(ellipse at 50% 25%, #0f3d4f 0%, #061820 72%);
+  }
+
+  .preview-frame{
+    --header-h:0px;
+    position:relative;
+    width:100%;height:100%;
+    overflow-y:auto;overflow-x:hidden;
+    background:var(--paper);
+    color:var(--ink);
+    color-scheme:light;
+    font-size:16.5px;
+    line-height:1.6;
+    transition:width .24s ease,height .24s ease,border-radius .24s ease,box-shadow .24s ease;
+    container-type:inline-size;
+    container-name:preview-frame;
+    -webkit-overflow-scrolling:touch;
+  }
+  .preview-frame :focus-visible{outline:2px solid var(--gold-text);outline-offset:3px}
+
+  body[data-viewport="mobile"] .preview-frame{
+    width:min(390px, 100%);
+    height:min(780px, 100%);
+    border-radius:40px;
+    border:8px solid #161c21;
+    box-shadow:0 24px 60px rgba(0,0,0,.58), 0 0 0 1px rgba(217,184,120,.32);
+    scroll-padding-top:38px;
+  }
+
+  /* Mobile Phone Status Bar inside Bezel */
+  .phone-status{
+    display:none;
+    height:34px;padding:0 22px;align-items:center;justify-content:space-between;
+    font-size:.72rem;font-weight:800;color:#fff;
+    position:sticky;top:0;left:0;right:0;z-index:30;
+    background:var(--ionian-deep);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  body[data-viewport="mobile"] .phone-status{display:flex}
+  .phone-island{
+    width:86px;height:18px;border-radius:999px;background:#080b0e;
+    position:absolute;left:50%;top:8px;transform:translateX(-50%);
+  }
+  .phone-batt{display:inline-flex;align-items:center;gap:4px;font-size:.66rem;opacity:.92}
+  .phone-batt i{
+    display:inline-block;width:19px;height:9px;border:1.5px solid #fff;border-radius:3px;position:relative;
+  }
+  .phone-batt i::before{
+    content:"";position:absolute;inset:1.5px 3px 1.5px 1.5px;background:#fff;border-radius:1px;
+  }
+
+  /* ==================== AUTHENTIC DRAFT A.1 CONTEXT & TOKENS ==================== */
+  .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+  body[data-viewport="mobile"] .wrap{width:calc(100% - 32px)}
+  @container preview-frame (max-width: 640px){
+    .wrap{width:calc(100% - 32px)}
+  }
+
+  /* Draft A.1 Fact Strip above */
+  .ctx-facts{background:var(--ionian-deep);color:#eef6f8}
+  body[data-context="focus"] .ctx-facts,
+  body[data-context="focus"] .ctx-cabane{display:none}
+
+  .facts-in{
+    width:min(1200px,100% - 40px);margin-inline:auto;
+    display:grid;grid-template-columns:repeat(5,1fr);
+  }
+  .fact{padding:1.25rem 1.05rem;border-left:1px solid rgba(255,255,255,.14);display:flex;gap:.75rem;align-items:flex-start}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact svg{width:22px;height:22px;flex:none;color:var(--gold-soft);margin-top:.15rem}
+  .fact b{display:block;font-size:.94rem;line-height:1.3;color:#fff}
+  .fact span{font-size:.8rem;color:rgba(238,246,248,.82);line-height:1.35;display:block}
+
+  @media (max-width:900px){
+    .facts-in{grid-template-columns:repeat(2,1fr)}
+    .fact{border-left:0;padding:.85rem .5rem .85rem 0}
+    .fact:last-child{grid-column:1 / -1}
+  }
+  @container preview-frame (max-width: 900px){
+    .facts-in{width:calc(100% - 32px);grid-template-columns:repeat(2,1fr)}
+    .fact{border-left:0;padding:.8rem .4rem .8rem 0}
+    .fact:last-child{grid-column:1 / -1}
+  }
+  body[data-viewport="mobile"] .facts-in{width:calc(100% - 32px);grid-template-columns:repeat(2,1fr)}
+  body[data-viewport="mobile"] .fact{border-left:0;padding:.8rem .4rem .8rem 0}
+  body[data-viewport="mobile"] .fact:last-child{grid-column:1 / -1}
+
+  /* Draft A.1 Shared Section Typography */
+  section.block{padding:3.4rem 0 4.4rem;background:var(--paper)}
+  section.block.tint{background:var(--sand)}
+  .kicker{
+    font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;
+    font-weight:800;color:var(--gold-text);margin:0 0 .62rem;
+  }
+  h2.title{
+    font-family:"Playfair Display","Playfair Fallback",Georgia,serif;font-weight:600;
+    font-size:clamp(2rem,4.4vw,3.05rem);line-height:1.08;
+    color:var(--ink);margin:0 0 .74rem;letter-spacing:-.01em;
+  }
+  h2.title em{font-style:italic;color:var(--ionian-bright)}
+  .lede{max-width:40rem;color:var(--ink-soft);margin:0 0 1.9rem;font-size:1.02rem;line-height:1.6}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+
+  @media (max-width:640px){
+    section.block{padding:3.2rem 0}
+    h2.title{font-size:clamp(1.75rem,7vw,2.25rem)}
+    .lede{font-size:.96rem;margin-bottom:1.7rem}
+  }
+  @container preview-frame (max-width: 640px){
+    section.block{padding:3rem 0}
+    h2.title{font-size:1.95rem}
+    .lede{font-size:.95rem;margin-bottom:1.6rem}
+  }
+  body[data-viewport="mobile"] section.block{padding:3rem 0}
+  body[data-viewport="mobile"] h2.title{font-size:1.95rem}
+  body[data-viewport="mobile"] .lede{font-size:.95rem;margin-bottom:1.6rem}
+
+  /* Draft A.1 Cabane Preview Band below */
+  .ctx-cabane{padding:4.2rem 0 4.6rem}
+  .cabana-hero{
+    border-radius:var(--radius);overflow:hidden;margin:0;position:relative;
+    height:260px;background:var(--sand-2);box-shadow:var(--shadow);
+  }
+  .cabana-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .cabana-hero figcaption{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;padding:2.5rem 1.5rem 1.1rem;
+    color:#fff;font-weight:600;font-size:.96rem;
+    text-shadow:0 1px 4px rgba(4,22,30,.68);
+    background:linear-gradient(180deg,transparent 0%,rgba(4,22,30,.56) 34%,rgba(4,22,30,.9) 100%);
+  }
+  .ctx-btn-ghost{
+    display:inline-flex;align-items:center;justify-content:center;
+    border-radius:999px;padding:.62rem 1.35rem;font-weight:800;font-size:.9rem;
+    border:1px solid var(--line);color:var(--ink);background:transparent;
+    text-decoration:none;min-height:2.75rem;
+  }
+  @container preview-frame (max-width: 640px){
+    .cabana-hero{height:215px}
+    .cabana-hero figcaption{font-size:.86rem;padding:2.4rem 1.1rem .95rem}
+  }
+  body[data-viewport="mobile"] .cabana-hero{height:215px}
+  body[data-viewport="mobile"] .cabana-hero figcaption{font-size:.86rem;padding:2.4rem 1.1rem .95rem}
+
+  /* Scoped option panel containers — NOTE: NO overflow:hidden so Option 2 sticky works cleanly */
+  .tm-opt-panel[hidden]{display:none !important}
+
+  /* Shared editorial copy micro-elements */
+  .tm-hook{
+    font-family:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;
+    font-style:italic;font-weight:500;
+    font-size:1.18rem;line-height:1.35;
+    color:var(--ionian);
+    margin:0 0 .55rem;
+  }
+  .tm-tags{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.85rem}
+  .tm-tag{
+    display:inline-flex;align-items:center;
+    font-size:.72rem;font-weight:700;letter-spacing:.03em;
+    padding:.22rem .58rem;border-radius:999px;
+    background:var(--sand);color:var(--ink);
+    border:1px solid rgba(24,37,48,.12);
+  }
+  .tm-specs{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .8rem;
+    margin-top:.9rem;padding-top:.78rem;
+    border-top:1px solid var(--line);
+    font-size:.8rem;line-height:1.38;color:var(--ink-soft);
+  }
+  .tm-spec b{
+    display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:800;color:var(--gold-text);margin-bottom:.12rem;
+  }
+
+  /* =========================================================================
+     OPTION 1 — "LUCE CONTINUA" (Continuous Animated Blending Canvas)
+     Prefix: .tm-opt1-*
+     ========================================================================= */
+  .tm-opt1-head{margin-bottom:1.55rem}
+  .tm-opt1-stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    max-height:520px;
+    border-radius:calc(var(--radius) + 6px);
+    overflow:hidden;
+    background:var(--ionian-deep);
+    box-shadow:0 24px 60px rgba(7,47,62,.18);
+    contain:layout style paint;
+  }
+  .tm-opt1-frame{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;
+    opacity:0;
+    z-index:0;
+    --crop-scale:1;
+    transform:scale(var(--crop-scale));
+    transition:none;
+  }
+  .tm-opt1-frame.is-current,
+  .tm-opt1-frame.is-prev{will-change:opacity,transform}
+  .tm-opt1-frame.is-prev{opacity:1;z-index:1;transition:none}
+  .tm-opt1-frame.is-current{opacity:1;z-index:2}
+
+  /* Focal crops per frame (6 curated local stills) */
+  .tm-opt1-frame[data-frame="0"]{object-position:50% 48%;transform-origin:50% 50%}
+  .tm-opt1-frame[data-frame="1"]{object-position:48% 55%;transform-origin:48% 55%}
+  .tm-opt1-frame[data-frame="2"]{object-position:50% 52%;transform-origin:50% 52%}
+  /* Mandatory Moment 2 crop: turquoise pool + wooden restaurant pergola, zero mall dome */
+  .tm-opt1-frame[data-frame="3"]{
+    object-position:66% 52%;
+    transform-origin:88% 58%;
+    --crop-scale:1.80;
+  }
+  /* Moment 3: same stone terrace afternoon -> Sicilian rose-amber twilight */
+  .tm-opt1-frame[data-frame="4"]{object-position:52% 62%;transform-origin:52% 62%}
+  .tm-opt1-frame[data-frame="5"]{object-position:55% 56%;transform-origin:55% 56%}
+
+  @keyframes tmOpt1DriftA{
+    from{transform:scale(var(--crop-scale)) translate3d(0,0,0)}
+    to{transform:scale(calc(var(--crop-scale) * 1.055)) translate3d(-1.1%,-0.5%,0)}
+  }
+  @keyframes tmOpt1DriftB{
+    from{transform:scale(calc(var(--crop-scale) * 1.05)) translate3d(0.9%,-0.4%,0)}
+    to{transform:scale(var(--crop-scale)) translate3d(-0.6%,0.3%,0)}
+  }
+
+  /* Extraction-ready motion gating: animates by default (including Draft A.1), pauses on data-motion="off" or OS reduce */
+  body:not([data-motion="off"]) .tm-opt1-frame.is-current{
+    transition:opacity 2.2s cubic-bezier(.42, 0, .2, 1);
+  }
+  body:not([data-motion="off"]) .tm-opt1-frame.is-drifting-a{
+    animation:tmOpt1DriftA 8.5s linear forwards;
+  }
+  body:not([data-motion="off"]) .tm-opt1-frame.is-drifting-b{
+    animation:tmOpt1DriftB 8.5s linear forwards;
+  }
+  body:not([data-motion="off"]) .tm-opt1-stage.is-paused .tm-opt1-frame{
+    animation-play-state:paused;
+  }
+  body[data-motion="off"] .tm-opt1-frame{
+    animation:none;
+    transform:scale(var(--crop-scale));
+  }
+  body[data-motion="off"] .tm-opt1-frame.is-current{
+    transition:opacity .22s ease;
+  }
+  @media (prefers-reduced-motion: reduce){
+    body:not([data-motion="on"]) .tm-opt1-frame,
+    body:not([data-motion="on"]) .tm-opt1-frame.is-drifting-a,
+    body:not([data-motion="on"]) .tm-opt1-frame.is-drifting-b{
+      transition:none;
+      animation:none;
+      transform:scale(var(--crop-scale));
+    }
+    body:not([data-motion="on"]) .tm-opt1-frame.is-current{
+      transition:none;
+    }
+  }
+
+  /* Feathered solar color-temperature glazes (3 opacity-stacked compositor layers) */
+  .tm-opt1-glaze{
+    position:absolute;inset:0;z-index:3;pointer-events:none;
+    opacity:0;
+  }
+  body:not([data-motion="off"]) .tm-opt1-glaze{transition:opacity 1.8s ease}
+  @media (prefers-reduced-motion: reduce){
+    body:not([data-motion="on"]) .tm-opt1-glaze{transition:none}
+  }
+  .tm-opt1-glaze-0{background:radial-gradient(ellipse at 22% 18%, rgba(18,112,142,.13) 0%, transparent 66%)}
+  .tm-opt1-glaze-1{background:radial-gradient(ellipse at 52% 12%, rgba(217,184,120,.15) 0%, transparent 68%)}
+  .tm-opt1-glaze-2{background:radial-gradient(ellipse at 78% 28%, rgba(190,94,64,.19) 0%, transparent 72%)}
+  .tm-opt1-stage[data-moment="0"] .tm-opt1-glaze-0,
+  .tm-opt1-stage[data-moment="1"] .tm-opt1-glaze-1,
+  .tm-opt1-stage[data-moment="2"] .tm-opt1-glaze-2{opacity:1}
+
+  /* Verified high-contrast dark bottom HUD over canvas */
+  .tm-opt1-hud{
+    position:absolute;left:0;right:0;bottom:0;z-index:4;
+    padding:4.6rem 1.8rem 1.45rem;
+    background:linear-gradient(180deg, rgba(4,22,30,0) 0%, rgba(4,22,30,.52) 42%, rgba(4,22,30,.88) 100%);
+    display:flex;align-items:flex-end;justify-content:space-between;gap:1.2rem;
+    color:#fff;
+  }
+  .tm-opt1-hud-left{min-width:0;max-width:36rem}
+  .tm-opt1-timecode{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.28rem .78rem;border-radius:999px;
+    background:rgba(6,24,33,.78);
+    border:1px solid rgba(217,184,120,.44);
+    font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:#f3d79e;margin-bottom:.52rem;
+  }
+  .tm-opt1-beats{display:inline-flex;align-items:center;gap:3px;margin-left:.2rem}
+  .tm-opt1-beat-dot{
+    width:12px;height:6px;border-radius:999px;
+    background:rgba(255,255,255,.36);
+    transform:scaleX(.5);
+    transition:background .3s ease;
+  }
+  body:not([data-motion="off"]) .tm-opt1-beat-dot{transition:background .3s ease,transform .3s ease}
+  @media (prefers-reduced-motion: reduce){
+    body:not([data-motion="on"]) .tm-opt1-beat-dot{transition:none}
+  }
+  .tm-opt1-beat-dot.is-on{transform:scaleX(1);background:#f3d79e}
+
+  .tm-opt1-hud-title{
+    font-family:"Playfair Display","Playfair Fallback",Georgia,serif;font-weight:600;
+    font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.15;
+    margin:0 0 .22rem;color:#ffffff;
+    text-shadow:0 2px 10px rgba(4,20,28,.55);
+  }
+  .tm-opt1-hud-cue{
+    font-family:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;font-style:italic;font-weight:500;
+    font-size:1.22rem;line-height:1.3;margin:0;color:#f5ebd6;
+    text-shadow:0 1px 6px rgba(4,20,28,.6);
+  }
+
+  /* WCAG 2.2.2 Visible Pause/Play Control (NO aria-pressed — label swaps cleanly!) */
+  .tm-opt1-pause{
+    flex-shrink:0;
+    display:inline-flex;align-items:center;gap:.48rem;
+    padding:.54rem 1.05rem;min-height:2.65rem;
+    border-radius:999px;
+    background:rgba(6,24,33,.86);
+    border:1px solid rgba(217,184,120,.56);
+    color:#ffffff;font-size:.82rem;font-weight:800;letter-spacing:.04em;
+    cursor:pointer;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:background .18s,border-color .18s,color .18s;
+  }
+  .tm-opt1-pause:hover{background:var(--ionian-deep);border-color:var(--gold-soft);color:#f7e2b5}
+  .tm-opt1-pause:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+  .tm-opt1-pause svg{width:14px;height:14px;flex-shrink:0}
+
+  /* Synchronized 3-Column Interactive Solar Rail */
+  .tm-opt1-rail{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;
+    margin-top:1.35rem;
+  }
+  .tm-opt1-tab{
+    position:relative;
+    display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.25rem 1.35rem 1.4rem;
+    color:var(--ink);
+    cursor:pointer;
+    transition:border-color .22s ease,box-shadow .22s ease,background .22s ease;
+    overflow:hidden;
+  }
+  .tm-opt1-tab:hover{border-color:rgba(179,133,63,.55);box-shadow:0 12px 30px rgba(7,47,62,.09)}
+  .tm-opt1-tab[aria-selected="true"]{
+    border-color:var(--gold);
+    background:#fffefb;
+    box-shadow:0 16px 38px rgba(7,47,62,.13);
+  }
+  .tm-opt1-prog-track{
+    position:absolute;top:0;left:0;right:0;height:3px;
+    background:rgba(24,37,48,.08);overflow:hidden;
+  }
+  .tm-opt1-prog-fill{
+    display:block;width:100%;height:100%;
+    background:linear-gradient(90deg, var(--ionian-bright), var(--gold));
+    transform-origin:left center;
+    transform:scaleX(0);
+  }
+  .tm-opt1-tab[aria-selected="true"] .tm-opt1-prog-fill{transform:scaleX(1)}
+
+  @keyframes tmOpt1Progress{
+    from{transform:scaleX(0)}
+    to{transform:scaleX(1)}
+  }
+  body:not([data-motion="off"]) .tm-opt1-tab[aria-selected="true"].is-running .tm-opt1-prog-fill{
+    transform:scaleX(0);
+    animation:tmOpt1Progress 11000ms linear forwards;
+  }
+  body:not([data-motion="off"]) .tm-opt1-rail.is-paused .tm-opt1-tab[aria-selected="true"].is-running .tm-opt1-prog-fill{
+    animation-play-state:paused;
+  }
+  @media (prefers-reduced-motion: reduce){
+    body:not([data-motion="on"]) .tm-opt1-tab[aria-selected="true"].is-running .tm-opt1-prog-fill{
+      animation:none;
+      transform:scaleX(1);
+    }
+  }
+
+  .tm-opt1-tab-top{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+    margin-bottom:.42rem;
+  }
+  .tm-opt1-tab-phase{
+    font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold-text);
+  }
+  .tm-opt1-tab-num{
+    font-family:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;font-style:italic;font-weight:500;
+    font-size:1.15rem;color:var(--ionian-bright);line-height:1;
+  }
+  .tm-opt1-tab-title{
+    display:block;
+    font-family:"Playfair Display","Playfair Fallback",Georgia,serif;font-weight:600;
+    font-size:1.42rem;line-height:1.2;margin:0 0 .45rem;color:var(--ink);
+  }
+  .tm-opt1-tab-hook{display:block;font-size:1.06rem;margin:0 0 .42rem}
+  .tm-opt1-tab-body{display:block;margin:0;font-size:.93rem;line-height:1.58;color:var(--ink-soft)}
+  .tm-opt1-tab-tags{display:flex;margin-top:auto;padding-top:.85rem}
+
+  /* Option 1 Responsive: real viewport + @container + mobile bezel */
+  @media (max-width:900px){
+    .tm-opt1-rail{grid-template-columns:1fr;gap:.85rem}
+  }
+  @media (max-width:640px){
+    .tm-opt1-stage{aspect-ratio:4 / 5;max-height:none;border-radius:18px}
+    .tm-opt1-hud{min-height:256px;padding:3.8rem 1.05rem 1.05rem;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.8rem}
+    .tm-opt1-hud-title{font-size:1.42rem}
+    .tm-opt1-hud-cue{font-size:1.08rem}
+  }
+  @container preview-frame (max-width: 900px){
+    .tm-opt1-rail{grid-template-columns:1fr;gap:.85rem}
+  }
+  @container preview-frame (max-width: 640px){
+    .tm-opt1-stage{aspect-ratio:4 / 5;max-height:none;border-radius:18px}
+    .tm-opt1-hud{min-height:256px;padding:3.8rem 1.05rem 1.05rem;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.8rem}
+    .tm-opt1-hud-title{font-size:1.42rem}
+    .tm-opt1-hud-cue{font-size:1.08rem}
+  }
+  body[data-viewport="mobile"] .tm-opt1-rail{grid-template-columns:1fr;gap:.85rem}
+  body[data-viewport="mobile"] .tm-opt1-stage{aspect-ratio:4 / 5;max-height:none;border-radius:18px}
+  body[data-viewport="mobile"] .tm-opt1-hud{min-height:256px;padding:3.8rem 1.05rem 1.05rem;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.8rem}
+  body[data-viewport="mobile"] .tm-opt1-hud-title{font-size:1.42rem}
+  body[data-viewport="mobile"] .tm-opt1-hud-cue{font-size:1.08rem}
+
+  /* =========================================================================
+     OPTION 2 — "IL DIARIO DEL SOLE" (Scroll-Driven Editorial Scrollytelling)
+     Prefix: .tm-opt2-*
+     ========================================================================= */
+  .tm-opt2-layout{
+    display:grid;
+    grid-template-columns:minmax(0, 1.32fr) 44px minmax(0, 1fr);
+    gap:1.5rem;
+    align-items:start;
+    position:relative;
+  }
+
+  /* Left Sticky Visual Stage */
+  .tm-opt2-sticky{
+    position:sticky;
+    top:calc(var(--header-h, 0px) + 24px);
+    align-self:start;
+  }
+  .tm-opt2-canvas{
+    position:relative;
+    width:100%;
+    aspect-ratio:4 / 3;
+    border-radius:22px;
+    overflow:hidden;
+    background:var(--ionian-deep);
+    box-shadow:0 22px 54px rgba(7,47,62,.18);
+  }
+  .tm-opt2-layer{
+    position:absolute;inset:0;
+    opacity:0;
+    z-index:1;
+    transition:none;
+  }
+  body:not([data-motion="off"]) .tm-opt2-layer{
+    transition:opacity .65s cubic-bezier(.37, 0, .22, 1);
+  }
+  .tm-opt2-layer[data-layer="0"]{opacity:1;z-index:1}
+  .tm-opt2-layer[data-layer="1"]{z-index:2}
+  .tm-opt2-layer[data-layer="2"]{z-index:3}
+
+  /* Fallback & explicit click/active-step state visibility */
+  .tm-opt2-layout[data-active-step="0"] .tm-opt2-layer[data-layer="0"]{opacity:1}
+  .tm-opt2-layout[data-active-step="0"] .tm-opt2-layer[data-layer="1"],
+  .tm-opt2-layout[data-active-step="0"] .tm-opt2-layer[data-layer="2"]{opacity:0}
+  .tm-opt2-layout[data-active-step="1"] .tm-opt2-layer[data-layer="1"]{opacity:1}
+  .tm-opt2-layout[data-active-step="1"] .tm-opt2-layer[data-layer="2"]{opacity:0}
+  .tm-opt2-layout[data-active-step="2"] .tm-opt2-layer[data-layer="1"],
+  .tm-opt2-layout[data-active-step="2"] .tm-opt2-layer[data-layer="2"]{opacity:1}
+
+  .tm-opt2-main-img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;
+    --crop-scale:1;
+    transform:scale(var(--crop-scale));
+  }
+  body:not([data-motion="off"]) .tm-opt2-main-img{transition:opacity .55s ease,transform .7s ease}
+  .tm-opt2-layer[data-layer="0"] .tm-opt2-main-img{object-position:50% 48%}
+  /* Mandatory Moment 2 crop: turquoise pool & shaded restaurant pergola (zero mall dome) */
+  .tm-opt2-layer[data-layer="1"] .tm-opt2-main-img{
+    object-position:66% 58%;
+    transform-origin:96% 72%;
+    --crop-scale:1.92;
+  }
+  .tm-opt2-layer[data-layer="2"] .tm-opt2-main-img{object-position:52% 62%}
+
+  /* Swapped-in alt full photo when user clicks inset to inspect twilight/nadir/shade full-bleed */
+  .tm-opt2-alt-img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;opacity:0;pointer-events:none;
+  }
+  body:not([data-motion="off"]) .tm-opt2-alt-img{transition:opacity .65s ease}
+  .tm-opt2-layer[data-layer="0"] .tm-opt2-alt-img{object-position:50% 88%}
+  .tm-opt2-layer[data-layer="1"] .tm-opt2-alt-img{object-position:50% 52%}
+  .tm-opt2-layer[data-layer="2"] .tm-opt2-alt-img{object-position:55% 56%}
+  .tm-opt2-layer.is-swapped .tm-opt2-alt-img{opacity:1}
+
+  /* Native CSS Scroll-Driven Animation (Modern Web Guidance scrollytelling) */
+  @keyframes tmOpt2LayerIn{
+    from{opacity:0;transform:scale(1.05)}
+    to{opacity:1;transform:scale(1)}
+  }
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)){
+    body:not([data-motion="off"]) .tm-opt2-layout:not(.tm-opt2-manual){
+      timeline-scope:--tm-step-1, --tm-step-2, --tm-step-3;
+    }
+    body:not([data-motion="off"]) .tm-opt2-layout:not(.tm-opt2-manual) .tm-opt2-step[data-step="0"]{view-timeline:--tm-step-1 block}
+    body:not([data-motion="off"]) .tm-opt2-layout:not(.tm-opt2-manual) .tm-opt2-step[data-step="1"]{view-timeline:--tm-step-2 block}
+    body:not([data-motion="off"]) .tm-opt2-layout:not(.tm-opt2-manual) .tm-opt2-step[data-step="2"]{view-timeline:--tm-step-3 block}
+    body:not([data-motion="off"]) .tm-opt2-layout:not(.tm-opt2-manual) .tm-opt2-layer[data-layer="1"]{
+      animation:tmOpt2LayerIn auto linear both;
+      animation-timeline:--tm-step-2;
+      animation-range:entry 48% entry 92%;
+    }
+    body:not([data-motion="off"]) .tm-opt2-layout:not(.tm-opt2-manual) .tm-opt2-layer[data-layer="2"]{
+      animation:tmOpt2LayerIn auto linear both;
+      animation-timeline:--tm-step-3;
+      animation-range:entry 48% entry 92%;
+    }
+  }
+  body[data-motion="off"] .tm-opt2-layer{transition:none;animation:none;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    body:not([data-motion="on"]) .tm-opt2-layer,
+    body:not([data-motion="on"]) .tm-opt2-layout:not(.tm-opt2-manual) .tm-opt2-layer[data-layer]{
+      transition:none;
+      animation:none;
+      animation-timeline:auto;
+      transform:none;
+    }
+    body:not([data-motion="on"]) .tm-opt2-main-img,
+    body:not([data-motion="on"]) .tm-opt2-alt-img{transition:none}
+  }
+
+  /* Editorial Inset Detail Frame (lower-right polaroid-style layer) */
+  .tm-opt2-canvas-scrim{
+    position:absolute;left:0;right:0;bottom:0;height:44%;z-index:4;pointer-events:none;
+    background:linear-gradient(180deg, rgba(4,22,30,0) 0%, rgba(4,22,30,.58) 54%, rgba(4,22,30,.9) 100%);
+  }
+  .tm-opt2-canvas-footer{
+    position:absolute;left:1.35rem;right:1.35rem;bottom:1.25rem;z-index:5;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;
+  }
+  .tm-opt2-canvas-meta{color:#fff;min-width:0;max-width:54%}
+  .tm-opt2-canvas-step{
+    display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:#f3d79e;margin-bottom:.25rem;
+  }
+  .tm-opt2-canvas-title{
+    font-family:"Playfair Display","Playfair Fallback",Georgia,serif;font-weight:600;
+    font-size:1.45rem;line-height:1.15;margin:0;color:#fff;
+    text-shadow:0 2px 8px rgba(4,20,28,.55);
+  }
+
+  .tm-opt2-inset-btn{
+    position:relative;flex-shrink:0;
+    width:clamp(148px, 36%, 220px);
+    aspect-ratio:3 / 2;
+    padding:0;border:3px solid #fffdf7;border-radius:13px;
+    background:var(--ionian-deep);
+    box-shadow:0 14px 34px rgba(4,20,28,.42);
+    overflow:hidden;cursor:pointer;
+    transition:border-color .24s ease;
+  }
+  body:not([data-motion="off"]) .tm-opt2-inset-btn{transition:transform .24s ease,border-color .24s ease}
+  .tm-opt2-inset-btn:hover{border-color:var(--gold-soft)}
+  body:not([data-motion="off"]) .tm-opt2-inset-btn:hover{transform:translateY(-3px)}
+  .tm-opt2-inset-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+  .tm-opt2-inset-img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;
+  }
+  body:not([data-motion="off"]) .tm-opt2-inset-img{transition:opacity .45s ease}
+  @media (prefers-reduced-motion: reduce){
+    body:not([data-motion="on"]) .tm-opt2-inset-btn,
+    body:not([data-motion="on"]) .tm-opt2-inset-img{transition:none}
+    body:not([data-motion="on"]) .tm-opt2-inset-btn:hover{transform:none}
+  }
+  .tm-opt2-inset-img.is-active{opacity:1}
+  .tm-opt2-inset-img[data-inset="0"]{object-position:28% 100%;transform:scale(1.52);transform-origin:28% 100%}
+  .tm-opt2-inset-img[data-inset-swap="1"]{object-position:66% 58%;transform:scale(1.92);transform-origin:96% 72%}
+  .tm-opt2-inset-cap{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;
+    min-height:2.35rem;
+    display:flex;align-items:center;
+    padding:.32rem .55rem;
+    background:rgba(4,20,28,.9);
+    border-top:1px solid rgba(217,184,120,.28);
+    color:#ffffff;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    text-align:left;line-height:1.22;
+  }
+
+  /* Quick Chapter Jump Strip below sticky canvas */
+  .tm-opt2-jumps{
+    display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
+    margin-top:.95rem;
+  }
+  .tm-opt2-jump-pills{display:flex;align-items:center;gap:.42rem;flex-wrap:wrap}
+  .tm-opt2-jump{
+    display:inline-flex;align-items:center;gap:.38rem;
+    padding:.4rem .82rem;min-height:2.35rem;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--ink-soft);font-size:.76rem;font-weight:700;cursor:pointer;
+    transition:background .18s,border-color .18s,color .18s;
+  }
+  .tm-opt2-jump:hover{border-color:var(--gold);color:var(--ink)}
+  .tm-opt2-jump[aria-current="step"]{
+    background:var(--ionian-deep);border-color:var(--ionian-deep);color:#fff;
+  }
+  .tm-opt2-jump[aria-current="step"] span{color:var(--gold-soft)}
+  .tm-opt2-scroll-cue{
+    font-size:.74rem;font-weight:700;color:var(--ink-soft);letter-spacing:.04em;
+  }
+
+  /* Center Column: Minimalist Vertical Solar Altitude Track */
+  .tm-opt2-track{
+    position:sticky;top:calc(var(--header-h, 0px) + 24px);
+    height:420px;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    padding:28px 0;
+    user-select:none;
+  }
+  .tm-opt2-track-line{
+    position:absolute;top:28px;bottom:28px;left:50%;width:1.5px;
+    transform:translateX(-50%);
+    background:linear-gradient(180deg, rgba(18,112,142,.28) 0%, rgba(179,133,63,.55) 50%, rgba(168,84,56,.42) 100%);
+  }
+  .tm-opt2-sun{
+    position:absolute;top:28px;left:50%;
+    width:18px;height:18px;border-radius:50%;
+    margin-left:-9px;margin-top:-9px;
+    background:radial-gradient(circle at 35% 35%, #fff5d6 0%, #d9b878 48%, #b3853f 100%);
+    border:2px solid var(--paper);
+    box-shadow:0 0 0 4px rgba(179,133,63,.22), 0 4px 12px rgba(133,93,31,.35);
+    z-index:2;
+    transition:none;
+  }
+  body:not([data-motion="off"]) .tm-opt2-sun{
+    transition:transform .55s cubic-bezier(.22, 1, .36, 1);
+  }
+  @media (prefers-reduced-motion: reduce){
+    body:not([data-motion="on"]) .tm-opt2-sun{transition:none}
+  }
+  .tm-opt2-layout[data-active-step="0"] .tm-opt2-sun{transform:translateY(0px)}
+  .tm-opt2-layout[data-active-step="1"] .tm-opt2-sun{transform:translateY(182px)}
+  .tm-opt2-layout[data-active-step="2"] .tm-opt2-sun{transform:translateY(364px)}
+
+  .tm-opt2-tick{
+    position:relative;z-index:1;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--sand-2);border:1.5px solid var(--gold-text);
+  }
+
+  /* Right Column: Narrative Chapters */
+  .tm-opt2-chapters{display:flex;flex-direction:column;gap:1.5rem;padding-bottom:48px}
+  body[data-context="focus"] .tm-opt2-chapters{padding-bottom:clamp(100px, 16dvh, 180px)}
+  .tm-opt2-step{
+    position:relative;
+    min-height:clamp(430px, 56dvh, 820px);
+    display:flex;flex-direction:column;justify-content:center;
+    padding:2rem 1.85rem;
+    border-radius:var(--radius);
+    background:rgba(255,253,247,.55);
+    border:1px solid var(--line);
+    transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
+  }
+  .tm-opt2-step:last-child{
+    min-height:max(540px, 56dvh);
+  }
+  .tm-opt2-step.is-active{
+    background:var(--card);
+    border-color:rgba(179,133,63,.55);
+    box-shadow:0 16px 40px rgba(7,47,62,.11);
+  }
+  .tm-opt2-step-num{
+    font-family:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;
+    font-style:italic;font-weight:500;
+    font-size:3.5rem;line-height:.88;
+    color:rgba(133,93,31,.26);
+    margin:0 0 .35rem;
+    transition:color .3s ease;
+  }
+  .tm-opt2-step.is-active .tm-opt2-step-num{color:rgba(133,93,31,.58)}
+  .tm-opt2-step-head{
+    display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+    margin-bottom:.42rem;
+  }
+  .tm-opt2-step-time{
+    font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold-text);
+  }
+  .tm-opt2-step-title{
+    font-family:"Playfair Display","Playfair Fallback",Georgia,serif;font-weight:600;
+    font-size:clamp(1.65rem,2.4vw,2.05rem);line-height:1.15;
+    margin:0 0 .45rem;color:var(--ink);
+  }
+  .tm-opt2-step-btn{
+    appearance:none;background:none;border:0;padding:0;margin:0;
+    text-align:left;cursor:pointer;color:inherit;width:100%;font:inherit;
+  }
+  .tm-opt2-step-btn:hover{color:var(--ionian)}
+  .tm-opt2-step-body{margin:0;color:var(--ink-soft);font-size:.97rem;line-height:1.65}
+
+  /* Mobile-only inline magazine photo stack inside each chapter */
+  .tm-opt2-mob-media{
+    display:none;
+    position:relative;
+    width:100%;aspect-ratio:4 / 3;
+    border-radius:14px;overflow:hidden;
+    margin-bottom:1.15rem;
+    background:var(--ionian-deep);
+  }
+  .tm-opt2-mob-main{width:100%;height:100%;object-fit:cover;--crop-scale:1;transform:scale(var(--crop-scale))}
+  .tm-opt2-step[data-step="0"] .tm-opt2-mob-main{object-position:50% 48%}
+  .tm-opt2-step[data-step="1"] .tm-opt2-mob-main{object-position:66% 58%;transform-origin:96% 72%;--crop-scale:1.92}
+  .tm-opt2-step[data-step="2"] .tm-opt2-mob-main{object-position:52% 62%}
+  .tm-opt2-mob-inset{
+    position:absolute;right:10px;bottom:10px;
+    width:38%;aspect-ratio:3 / 2;
+    border-radius:10px;border:2.5px solid #fffdf7;
+    overflow:hidden;box-shadow:0 8px 20px rgba(4,20,28,.36);
+  }
+  .tm-opt2-mob-inset img{width:100%;height:100%;object-fit:cover}
+  .tm-opt2-step[data-step="0"] .tm-opt2-mob-inset img{object-position:28% 100%;transform:scale(1.48);transform-origin:28% 100%}
+  .tm-opt2-step[data-step="1"] .tm-opt2-mob-inset img{object-position:50% 52%}
+  .tm-opt2-step[data-step="2"] .tm-opt2-mob-inset img{object-position:55% 56%}
+
+  /* Option 2 Mobile Stack (real viewport + @container + mobile bezel) */
+  @media (max-width:900px){
+    .tm-opt2-layout{grid-template-columns:1fr;gap:1.1rem}
+    .tm-opt2-sticky,.tm-opt2-track{display:none}
+    .tm-opt2-mob-media{display:block}
+    .tm-opt2-chapters,body[data-context="focus"] .tm-opt2-chapters{padding-bottom:0}
+    .tm-opt2-step,.tm-opt2-step:last-child{min-height:auto;padding:1.25rem;background:var(--card)}
+    .tm-opt2-step-num{font-size:2.4rem}
+  }
+  @container preview-frame (max-width: 900px){
+    .tm-opt2-layout{grid-template-columns:1fr;gap:1.1rem}
+    .tm-opt2-sticky,.tm-opt2-track{display:none}
+    .tm-opt2-mob-media{display:block}
+    .tm-opt2-chapters,body[data-context="focus"] .tm-opt2-chapters{padding-bottom:0}
+    .tm-opt2-step,.tm-opt2-step:last-child{min-height:auto;padding:1.2rem;background:var(--card)}
+    .tm-opt2-step-num{font-size:2.4rem}
+  }
+  body[data-viewport="mobile"] .tm-opt2-layout{grid-template-columns:1fr;gap:1.1rem}
+  body[data-viewport="mobile"] .tm-opt2-sticky,
+  body[data-viewport="mobile"] .tm-opt2-track{display:none}
+  body[data-viewport="mobile"] .tm-opt2-mob-media{display:block}
+  body[data-viewport="mobile"] .tm-opt2-chapters,
+  body[data-viewport="mobile"][data-context="focus"] .tm-opt2-chapters{padding-bottom:0}
+  body[data-viewport="mobile"] .tm-opt2-step,
+  body[data-viewport="mobile"] .tm-opt2-step:last-child{min-height:auto;padding:1.2rem;background:var(--card)}
+  body[data-viewport="mobile"] .tm-opt2-step-num{font-size:2.4rem}
+
+  /* =========================================================================
+     OPTION 3 — "TRITTICO VIVO" (Interactive Expanding Architectural Triptych)
+     Prefix: .tm-opt3-*
+     ========================================================================= */
+  .tm-opt3-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;
+    margin-bottom:1.9rem;
+  }
+  .tm-opt3-head .lede{margin-bottom:0}
+
+  /* Section-level WCAG 2.2.2 Pause/Play control (label swap, NO aria-pressed) */
+  .tm-opt3-pause{
+    display:inline-flex;align-items:center;gap:.45rem;
+    padding:.52rem 1.05rem;min-height:2.6rem;border-radius:999px;
+    background:var(--card);border:1px solid rgba(24,37,48,.22);
+    color:var(--ink);font-size:.8rem;font-weight:800;letter-spacing:.03em;
+    cursor:pointer;flex-shrink:0;
+    transition:background .18s,border-color .18s,color .18s;
+  }
+  .tm-opt3-pause:hover{border-color:var(--gold);background:var(--sand)}
+  .tm-opt3-pause svg{width:14px;height:14px;color:var(--ionian);flex-shrink:0}
+
+  .tm-opt3-triptych{
+    display:flex;
+    gap:1rem;
+    height:clamp(480px, 58vh, 575px);
+    contain:layout style;
+  }
+  /* Unclipped outer wrapper holds :focus-visible ring cleanly */
+  .tm-opt3-panel{
+    position:relative;
+    flex:1 1 0%;
+    min-width:0;
+    border-radius:22px;
+    box-shadow:0 18px 42px rgba(7,47,62,.16);
+    scroll-margin:14px;
+  }
+  body:not([data-motion="off"]) .tm-opt3-panel{
+    transition:flex-grow .38s cubic-bezier(.22, 1, .36, 1);
+  }
+  .tm-opt3-panel.is-active{flex:2.15 1 0%}
+  .tm-opt3-panel:has(.tm-opt3-trigger:focus-visible){
+    outline:3px solid var(--gold-text);
+    outline-offset:4px;
+  }
+
+  .tm-opt3-surface{
+    position:relative;width:100%;height:100%;
+    border-radius:22px;overflow:hidden;
+    background:var(--ionian-deep);
+    transition:box-shadow .24s ease;
+  }
+
+  .tm-opt3-img,.tm-opt3-alt,.tm-opt3-vid{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  }
+  .tm-opt3-img{z-index:0;--crop-scale:1;transform:scale(var(--crop-scale))}
+  .tm-opt3-alt{z-index:1;opacity:0;pointer-events:none;--crop-scale:1;transform:scale(var(--crop-scale))}
+  .tm-opt3-vid{z-index:2;opacity:0;pointer-events:none}
+  body:not([data-motion="off"]) .tm-opt3-img{transition:transform .65s ease,filter .45s ease}
+  body:not([data-motion="off"]) .tm-opt3-alt{transition:opacity 1.1s ease,transform 1.2s ease}
+  body:not([data-motion="off"]) .tm-opt3-vid{transition:opacity .55s ease}
+  .tm-opt3-vid.is-playing{opacity:1}
+
+  /* Resting slight editorial desaturation that blooms to full color when expanded */
+  .tm-opt3-panel:not(.is-active) .tm-opt3-img{filter:saturate(.82) brightness(.92)}
+  .tm-opt3-panel.is-active .tm-opt3-img{filter:saturate(1.04) brightness(1)}
+
+  /* Refined compositor-only hover preview on fine pointers (0.000 CLS — click/keyboard expands) */
+  @media (hover: hover) and (pointer: fine){
+    .tm-opt3-panel:not(.is-active):hover .tm-opt3-img{filter:saturate(.98) brightness(.99)}
+    .tm-opt3-panel:not(.is-active):hover .tm-opt3-surface{box-shadow:inset 0 0 0 1.5px rgba(217,184,120,.72)}
+    .tm-opt3-panel:not(.is-active):hover .tm-opt3-pill{border-color:var(--gold-soft);background:rgba(6,24,33,.92)}
+    .tm-opt3-panel:not(.is-active):hover .tm-opt3-veil{opacity:.45}
+    body:not([data-motion="off"]) .tm-opt3-panel:not(.is-active):hover .tm-opt3-img{
+      transform:scale(calc(var(--crop-scale) * 1.035));
+    }
+  }
+
+  /* Panel 1: Fresh unused thatch beach + single active MP4 */
+  .tm-opt3-panel[data-panel="0"] .tm-opt3-img,
+  .tm-opt3-panel[data-panel="0"] .tm-opt3-vid{object-position:45% 52%}
+
+  /* Panel 2: Classic midday shade resting -> crossfade into cropped pool & wooden pergola (0 MB MP4, 0 mall dome) */
+  .tm-opt3-panel[data-panel="1"] .tm-opt3-img{object-position:50% 52%}
+  .tm-opt3-panel[data-panel="1"] .tm-opt3-alt{
+    object-position:66% 58%;
+    transform-origin:96% 72%;
+    --crop-scale:1.92;
+  }
+  .tm-opt3-panel[data-panel="1"].is-active .tm-opt3-alt{opacity:1}
+  body:not([data-motion="off"]) .tm-opt3-panel[data-panel="1"].is-active .tm-opt3-alt{
+    transform:scale(1.98);
+  }
+
+  /* Panel 3: Aperitivo rattan terrace -> real same-terrace twilight dissolve */
+  .tm-opt3-panel[data-panel="2"] .tm-opt3-img{object-position:54% 62%}
+  .tm-opt3-panel[data-panel="2"] .tm-opt3-alt{object-position:55% 56%}
+  .tm-opt3-panel[data-panel="2"].is-active.is-twilight .tm-opt3-alt{opacity:1}
+
+  /* Resting atmospheric time-of-day veil */
+  .tm-opt3-veil{
+    position:absolute;inset:0;z-index:3;pointer-events:none;
+  }
+  body:not([data-motion="off"]) .tm-opt3-veil{transition:opacity .45s ease}
+  .tm-opt3-panel[data-panel="0"] .tm-opt3-veil{background:rgba(13,74,95,.16)}
+  .tm-opt3-panel[data-panel="1"] .tm-opt3-veil{background:rgba(179,133,63,.12)}
+  .tm-opt3-panel[data-panel="2"] .tm-opt3-veil{background:rgba(130,52,38,.18)}
+  .tm-opt3-panel.is-active .tm-opt3-veil{opacity:0}
+
+  /* Base protective photo scrim + content-anchored gradient guarantees WCAG AA across all 3 copy voices */
+  .tm-opt3-scrim{
+    position:absolute;inset:0;z-index:4;pointer-events:none;
+    background:linear-gradient(180deg, rgba(4,22,30,.46) 0%, rgba(4,22,30,.18) 22%, rgba(4,22,30,.52) 42%, rgba(4,22,30,.86) 62%, rgba(4,22,30,.96) 100%);
+  }
+
+  /* Full-panel layout wrapper with stretched heading button ::after (0 block elements inside <button>) */
+  .tm-opt3-card-inner{
+    position:relative;z-index:5;
+    width:100%;height:100%;
+    padding:1.3rem 1.45rem 0;
+    color:#fff;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .tm-opt3-top{
+    display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;
+  }
+  .tm-opt3-pill{
+    display:inline-flex;align-items:center;gap:.4rem;
+    padding:.3rem .72rem;border-radius:999px;
+    background:rgba(6,24,33,.78);
+    border:1px solid rgba(217,184,120,.45);
+    font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:#f3d79e;
+    transition:border-color .22s ease,background .22s ease;
+  }
+  .tm-opt3-live{
+    width:6px;height:6px;border-radius:50%;background:var(--gold-soft);opacity:.45;
+    transition:opacity .3s,background .3s;
+  }
+  .tm-opt3-panel.is-active .tm-opt3-live{opacity:1;background:var(--studio-green, #43d17c)}
+
+  .tm-opt3-content{
+    display:flex;flex-direction:column;gap:.35rem;
+    margin:0 -1.45rem;
+    padding:3.3rem 1.45rem 1.55rem;
+    background:linear-gradient(180deg, rgba(4,22,30,0) 0%, rgba(4,22,30,.78) 2.4rem, rgba(4,22,30,.90) 58%, rgba(4,22,30,.96) 100%);
+  }
+  .tm-opt3-phase{
+    font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:#f3d79e;text-shadow:0 1px 4px rgba(4,18,26,.65);
+  }
+  .tm-opt3-title{
+    font-family:"Playfair Display","Playfair Fallback",Georgia,serif;font-weight:600;
+    font-size:clamp(1.42rem,2.1vw,1.95rem);line-height:1.14;
+    margin:0;color:#ffffff;
+    text-shadow:0 2px 10px rgba(4,18,26,.65);
+  }
+  .tm-opt3-trigger{
+    appearance:none;background:none;border:0;padding:0;margin:0;
+    color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;
+  }
+  /* Stretched interactive overlay gives full-card click coverage while keeping <button> phrasing-only */
+  .tm-opt3-trigger::after{
+    content:"";
+    position:absolute;inset:0;z-index:6;
+  }
+  .tm-opt3-trigger:focus-visible{outline:none}
+
+  /* Expanded-state copy reveal triggered on discrete click/keyboard panel selection */
+  .tm-opt3-details{
+    display:grid;
+    grid-template-rows:0fr;
+    opacity:0;
+    transform:translateY(8px);
+  }
+  body:not([data-motion="off"]) .tm-opt3-details{
+    transition:grid-template-rows .36s ease,opacity .32s ease,transform .36s ease;
+  }
+  .tm-opt3-panel.is-active .tm-opt3-details{
+    grid-template-rows:1fr;
+    opacity:1;
+    transform:translateY(0);
+  }
+  .tm-opt3-details-in{overflow:hidden;min-height:0}
+  .tm-opt3-hook{
+    font-family:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;font-style:italic;font-weight:500;
+    font-size:1.18rem;line-height:1.3;color:#f5e6c5;margin:.35rem 0 .45rem;
+  }
+  .tm-opt3-body{
+    margin:0;font-size:.93rem;line-height:1.56;color:rgba(255,255,255,.94);
+    max-width:34rem;
+  }
+  .tm-opt3-specs{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .9rem;
+    margin-top:.85rem;padding-top:.72rem;
+    border-top:1px solid rgba(255,255,255,.22);
+    font-size:.8rem;color:rgba(255,255,255,.92);
+  }
+  .tm-opt3-specs b{
+    display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:800;color:#f3d79e;margin-bottom:.1rem;
+  }
+
+  /* Mobile horizontal scroll-snap controls (hidden on desktop) */
+  .tm-opt3-mob-nav{
+    display:none;
+    align-items:center;justify-content:space-between;gap:.8rem;
+    margin-top:.95rem;
+  }
+  .tm-opt3-mob-btn{
+    width:40px;height:40px;border-radius:999px;
+    background:var(--card);border:1px solid rgba(24,37,48,.22);
+    color:var(--ink);font-weight:800;cursor:pointer;
+    display:grid;place-items:center;
+  }
+  .tm-opt3-mob-dots{display:flex;align-items:center;gap:.45rem}
+  .tm-opt3-mob-dot{
+    min-width:34px;height:34px;padding:0 .55rem;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--ink-soft);font-size:.74rem;font-weight:800;cursor:pointer;
+  }
+  .tm-opt3-mob-dot[aria-current="true"]{
+    background:var(--ionian-deep);border-color:var(--ionian-deep);color:#f3d79e;
+  }
+
+  /* Progressive horizontal scroll-snap slide emphasis (Modern Web Guidance carousel-slide-effects) */
+  @keyframes tmOpt3SnapScale{
+    0%{scale:.95;opacity:.86}
+    50%{scale:1;opacity:1}
+    100%{scale:.95;opacity:.86}
+  }
+
+  /* Option 3 Mobile Scroll-Snap Gallery (real viewport + @container + mobile bezel) */
+  @media (max-width:900px){
+    .tm-opt3-triptych{
+      height:auto;
+      overflow-x:auto;overflow-y:hidden;
+      scroll-snap-type:x mandatory;
+      gap:.85rem;padding:10px 10px 12px;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .tm-opt3-triptych::-webkit-scrollbar{display:none}
+    .tm-opt3-panel,.tm-opt3-panel.is-active{
+      flex:0 0 84%;
+      min-height:530px;
+      scroll-snap-align:center;
+    }
+    .tm-opt3-card-inner{padding:1.15rem 1.1rem 0}
+    .tm-opt3-content{
+      margin:0 -1.1rem;
+      padding:3.1rem 1.1rem 1.35rem;
+      background:linear-gradient(180deg, rgba(4,22,30,0) 0%, rgba(4,22,30,.82) 2.2rem, rgba(4,22,30,.92) 55%, rgba(4,22,30,.97) 100%);
+    }
+    .tm-opt3-panel .tm-opt3-img{filter:none}
+    .tm-opt3-panel .tm-opt3-veil{opacity:0}
+    .tm-opt3-panel .tm-opt3-scrim{
+      background:linear-gradient(180deg, rgba(4,22,30,.48) 0%, rgba(4,22,30,.22) 18%, rgba(4,22,30,.66) 36%, rgba(4,22,30,.88) 58%, rgba(4,22,30,.96) 100%);
+    }
+    .tm-opt3-panel .tm-opt3-details{grid-template-rows:1fr;opacity:1;transform:none}
+    .tm-opt3-mob-nav{display:flex}
+  }
+  @container preview-frame (max-width: 900px){
+    .tm-opt3-triptych{
+      height:auto;
+      overflow-x:auto;overflow-y:hidden;
+      scroll-snap-type:x mandatory;
+      gap:.85rem;padding:10px 10px 12px;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .tm-opt3-triptych::-webkit-scrollbar{display:none}
+    .tm-opt3-panel,.tm-opt3-panel.is-active{
+      flex:0 0 84%;
+      min-height:530px;
+      scroll-snap-align:center;
+    }
+    .tm-opt3-card-inner{padding:1.15rem 1.1rem 0}
+    .tm-opt3-content{
+      margin:0 -1.1rem;
+      padding:3.1rem 1.1rem 1.35rem;
+      background:linear-gradient(180deg, rgba(4,22,30,0) 0%, rgba(4,22,30,.82) 2.2rem, rgba(4,22,30,.92) 55%, rgba(4,22,30,.97) 100%);
+    }
+    .tm-opt3-panel .tm-opt3-img{filter:none}
+    .tm-opt3-panel .tm-opt3-veil{opacity:0}
+    .tm-opt3-panel .tm-opt3-scrim{
+      background:linear-gradient(180deg, rgba(4,22,30,.48) 0%, rgba(4,22,30,.22) 18%, rgba(4,22,30,.66) 36%, rgba(4,22,30,.88) 58%, rgba(4,22,30,.96) 100%);
+    }
+    .tm-opt3-panel .tm-opt3-details{grid-template-rows:1fr;opacity:1;transform:none}
+    .tm-opt3-mob-nav{display:flex}
+  }
+  body[data-viewport="mobile"] .tm-opt3-triptych{
+    height:auto;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    gap:.85rem;padding:10px 10px 12px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  body[data-viewport="mobile"] .tm-opt3-triptych::-webkit-scrollbar{display:none}
+  body[data-viewport="mobile"] .tm-opt3-panel,
+  body[data-viewport="mobile"] .tm-opt3-panel.is-active{
+    flex:0 0 84%;
+    min-height:530px;
+    scroll-snap-align:center;
+  }
+  body[data-viewport="mobile"] .tm-opt3-card-inner{padding:1.15rem 1.1rem 0}
+  body[data-viewport="mobile"] .tm-opt3-content{
+    margin:0 -1.1rem;
+    padding:3.1rem 1.1rem 1.35rem;
+    background:linear-gradient(180deg, rgba(4,22,30,0) 0%, rgba(4,22,30,.82) 2.2rem, rgba(4,22,30,.92) 55%, rgba(4,22,30,.97) 100%);
+  }
+  body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-img{filter:none}
+  body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-veil{opacity:0}
+  body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-scrim{
+    background:linear-gradient(180deg, rgba(4,22,30,.48) 0%, rgba(4,22,30,.22) 18%, rgba(4,22,30,.66) 36%, rgba(4,22,30,.88) 58%, rgba(4,22,30,.96) 100%);
+  }
+  body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-details{grid-template-rows:1fr;opacity:1;transform:none}
+  body[data-viewport="mobile"] .tm-opt3-mob-nav{display:flex}
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)){
+    @container preview-frame (max-width: 900px){
+      body:not([data-motion="off"]) .tm-opt3-panel{
+        animation:tmOpt3SnapScale auto linear both;
+        animation-timeline:view(inline);
+      }
+    }
+    @media (max-width:900px){
+      body:not([data-motion="off"]) .tm-opt3-panel{
+        animation:tmOpt3SnapScale auto linear both;
+        animation-timeline:view(inline);
+      }
+    }
+  }
+  body[data-motion="off"] .tm-opt3-panel,
+  body[data-motion="off"] .tm-opt3-alt,
+  body[data-motion="off"] .tm-opt3-details{transition:none;animation:none}
+  body[data-motion="off"] .tm-opt3-panel[data-panel="1"].is-active .tm-opt3-alt{transform:scale(var(--crop-scale))}
+  body[data-motion="off"] .tm-opt3-vid{display:none}
+  @media (prefers-reduced-motion: reduce){
+    body:not([data-motion="on"]) .tm-opt3-panel,
+    body:not([data-motion="on"]) .tm-opt3-img,
+    body:not([data-motion="on"]) .tm-opt3-alt,
+    body:not([data-motion="on"]) .tm-opt3-veil,
+    body:not([data-motion="on"]) .tm-opt3-details{transition:none;animation:none}
+    body:not([data-motion="on"]) .tm-opt3-panel[data-panel="1"].is-active .tm-opt3-alt{transform:scale(var(--crop-scale))}
+    body:not([data-motion="on"]) .tm-opt3-panel:not(.is-active):hover .tm-opt3-img{transform:scale(var(--crop-scale))}
+    body:not([data-motion="on"]) .tm-opt3-vid{display:none;transition:none}
+  }
+
+  /* ==================== ROW 4: COMPACT EDITORIAL INFO STRIP ==================== */
+  .info-strip{
+    min-width:0;width:100%;max-width:100%;
+    background:#121518;
+    border-top:1px solid rgba(217,184,120,.26);
+    padding:.44rem .95rem;
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    flex-wrap:wrap;
+    font-size:.76rem;
+    z-index:40;
+  }
+  .info-left{display:flex;align-items:center;gap:.48rem;flex-wrap:wrap;min-width:0;max-width:100%}
+  .info-title{font-weight:800;color:#fff;white-space:nowrap}
+  .token-pills{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+  .t-pill{
+    display:inline-flex;align-items:center;gap:.26rem;
+    border-radius:999px;padding:.12rem .5rem;font-size:.68rem;font-weight:800;
+    background:rgba(255,255,255,.07);color:#e4ecef;border:1px solid rgba(255,255,255,.18);
+    white-space:nowrap;
+  }
+  .t-pill.wcag-pass{
+    background:rgba(67,209,124,.15);color:#7cf0ac;border-color:rgba(67,209,124,.35);
+  }
+  .info-why{
+    color:#cbd6db;flex:1 1 240px;min-width:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .info-why strong{color:var(--gold-soft)}
+  .kbd-hint{
+    flex-shrink:0;font-size:.69rem;color:#93aab4;font-weight:700;white-space:nowrap;
+  }
+  .kbd-hint kbd{
+    display:inline-block;padding:.05rem .34rem;border-radius:4px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+    color:#e4ecef;font-family:inherit;font-size:.67rem;
+  }
+
+  /* ==================== REAL SMALL VIEWPORT SHELL ADAPTATION ==================== */
+  @media (max-width:760px){
+    body{height:auto;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+    .stage{min-height:68dvh;overflow:visible}
+    .preview-frame{height:auto;overflow-y:visible}
+    body[data-viewport="mobile"] .stage{padding:10px 8px}
+    body[data-viewport="mobile"] .preview-frame{height:min(760px,82dvh);overflow-y:auto}
+    .info-title{white-space:normal}
+    .info-why{white-space:normal;flex-basis:100%}
+    .kbd-hint{display:none}
+  }
+  @media (max-width:640px){
+    .option-bar{padding:.36rem .5rem;gap:.36rem}
+    .nav-arrow{width:32px;height:32px;font-size:.9rem}
+    .option-card{min-width:196px}
+    .toggle-bar{
+      justify-content:flex-start;
+      flex-wrap:nowrap;
+      overflow-x:auto;overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;
+      touch-action:pan-x;
+      overscroll-behavior-x:contain;
+      scroll-padding-inline:8px;
+      padding:6px 8px 8px;
+      gap:.44rem;
+      scrollbar-width:thin;
+      scrollbar-color:rgba(217,184,120,.48) rgba(255,255,255,.05);
+    }
+    .toggle-bar .ctrl-group{flex-wrap:nowrap;flex-shrink:0;max-width:none}
+  }
+</style>
+</head>
+<body data-option="1" data-copy="matched" data-active-voice="1" data-viewport="desktop" data-lang="it" data-motion="on" data-context="page">
+<h1 class="sr-only" id="page-h1">Lido Azzurro — Laboratorio di confronto Tre Momenti (Bozza A.1)</h1>
+
+<!-- ROW 1: 3 Competing Visual / Motion Options -->
+<header class="option-bar" role="region" id="option-bar" aria-label="Opzioni di design Tre momenti">
+  <a class="brand-mini" id="brand-mini" href="index.html" title="Torna all'indice delle anteprime">
+    <strong>Tre Momenti</strong>
+    <span>Draft A.1</span>
+  </a>
+
+  <button type="button" class="nav-arrow" id="btn-prev" aria-label="Opzione precedente" title="Precedente (←)">←</button>
+
+  <div class="option-tablist" role="tablist" id="option-tablist" aria-label="Scegli l'opzione di design">
+    <button type="button" class="option-card" role="tab" id="tab-opt-1" data-opt-btn="1" aria-controls="opt-1" aria-selected="true" tabindex="0">
+      <span class="opt-thumb" aria-hidden="true">
+        <svg viewBox="0 0 46 28" fill="none">
+          <rect x="2" y="2" width="42" height="16" rx="3" fill="url(#g1)" stroke="rgba(255,255,255,.35)"/>
+          <rect x="2" y="21" width="12" height="4" rx="1.5" fill="#d9b878"/>
+          <rect x="17" y="21" width="12" height="4" rx="1.5" fill="rgba(255,255,255,.28)"/>
+          <rect x="32" y="21" width="12" height="4" rx="1.5" fill="rgba(255,255,255,.28)"/>
+          <defs>
+            <linearGradient id="g1" x1="2" y1="2" x2="44" y2="18" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#12708e"/><stop offset=".52" stop-color="#d9b878"/><stop offset="1" stop-color="#b86048"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="opt-meta">
+        <span class="opt-top"><span class="opt-num" data-ui="tab1Num">1 · Blend</span><span class="opt-badge b-gold" data-ui="tab1Badge">0 MB Video</span></span>
+        <span class="opt-name">Luce Continua</span>
+      </span>
+    </button>
+
+    <button type="button" class="option-card" role="tab" id="tab-opt-2" data-opt-btn="2" aria-controls="opt-2" aria-selected="false" tabindex="-1">
+      <span class="opt-thumb" aria-hidden="true">
+        <svg viewBox="0 0 46 28" fill="none">
+          <rect x="2" y="3" width="22" height="22" rx="3" fill="#12708e" stroke="rgba(255,255,255,.35)"/>
+          <rect x="14" y="15" width="8" height="7" rx="1.5" fill="#faf5ea"/>
+          <line x1="28" y1="4" x2="28" y2="24" stroke="#d9b878" stroke-width="1.2"/>
+          <circle cx="28" cy="11" r="2.2" fill="#f3d79e"/>
+          <rect x="32" y="4" width="12" height="5" rx="1.5" fill="rgba(255,255,255,.55)"/>
+          <rect x="32" y="11.5" width="12" height="5" rx="1.5" fill="rgba(255,255,255,.3)"/>
+          <rect x="32" y="19" width="12" height="5" rx="1.5" fill="rgba(255,255,255,.22)"/>
+        </svg>
+      </span>
+      <span class="opt-meta">
+        <span class="opt-top"><span class="opt-num" data-ui="tab2Num">2 · Scroll</span><span class="opt-badge b-ionian" data-ui="tab2Badge">Editoriale</span></span>
+        <span class="opt-name">Il Diario del Sole</span>
+      </span>
+    </button>
+
+    <button type="button" class="option-card" role="tab" id="tab-opt-3" data-opt-btn="3" aria-controls="opt-3" aria-selected="false" tabindex="-1">
+      <span class="opt-thumb" aria-hidden="true">
+        <svg viewBox="0 0 46 28" fill="none">
+          <rect x="2" y="3" width="20" height="22" rx="3" fill="#d9b878" fill-opacity=".85" stroke="#fff" stroke-opacity=".5"/>
+          <rect x="25" y="3" width="8.5" height="22" rx="2.5" fill="rgba(255,255,255,.28)"/>
+          <rect x="35.5" y="3" width="8.5" height="22" rx="2.5" fill="rgba(255,255,255,.22)"/>
+        </svg>
+      </span>
+      <span class="opt-meta">
+        <span class="opt-top"><span class="opt-num" data-ui="tab3Num">3 · Trittico</span><span class="opt-badge b-gold" data-ui="tab3Badge">Interattivo</span></span>
+        <span class="opt-name">Trittico Vivo</span>
+      </span>
+    </button>
+  </div>
+
+  <button type="button" class="nav-arrow" id="btn-next" aria-label="Opzione successiva" title="Successiva (→)">→</button>
+  <span class="counter-pill" id="opt-counter" aria-live="polite">1 / 3</span>
+</header>
+
+<!-- ROW 2: Viewport, Language, Motion, Copy Voice, Context Controls -->
+<div class="toggle-bar" role="region" id="toggle-bar" aria-label="Controlli anteprima">
+  <div class="ctrl-group" id="grp-viewport" role="group" aria-label="Formato">
+    <span class="ctrl-lbl" data-ui="lblViewport">Vista</span>
+    <button type="button" class="t-btn" data-set-viewport="desktop" aria-pressed="true" data-ui="btnDesktop">Desktop</button>
+    <button type="button" class="t-btn" data-set-viewport="mobile" aria-pressed="false" data-ui="btnMobile">Smartphone</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" id="grp-lang" role="group" aria-label="Lingua">
+    <span class="ctrl-lbl" data-ui="lblLang">Lingua</span>
+    <button type="button" class="t-btn" data-set-lang="it" aria-pressed="true">IT</button>
+    <button type="button" class="t-btn" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" id="grp-motion" role="group" aria-label="Movimento">
+    <span class="ctrl-lbl" data-ui="lblMotion">Moto</span>
+    <button type="button" class="t-btn" data-set-motion="on" aria-pressed="true"><span class="motion-dot" aria-hidden="true"></span><span data-ui="btnMotionOn">Attivo</span></button>
+    <button type="button" class="t-btn" data-set-motion="off" aria-pressed="false" data-ui="btnMotionOff">In pausa</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" id="grp-copy" role="group" aria-label="Stile testi">
+    <span class="ctrl-lbl" data-ui="lblCopy">Testi</span>
+    <button type="button" class="t-btn" data-set-copy="matched" aria-pressed="true" data-ui="btnCopyMatched">Abbinati</button>
+    <button type="button" class="t-btn" data-set-copy="1" aria-pressed="false" data-ui="btnCopy1">A: Poetica</button>
+    <button type="button" class="t-btn" data-set-copy="2" aria-pressed="false" data-ui="btnCopy2">B: Magazine</button>
+    <button type="button" class="t-btn" data-set-copy="3" aria-pressed="false" data-ui="btnCopy3">C: Architetturale</button>
+  </div>
+
+  <span class="ctrl-sep" aria-hidden="true"></span>
+
+  <div class="ctrl-group" id="grp-context" role="group" aria-label="Contesto pagina">
+    <span class="ctrl-lbl" data-ui="lblContext">Contesto</span>
+    <button type="button" class="t-btn" data-set-context="page" aria-pressed="true" data-ui="btnCtxPage">In Pagina</button>
+    <button type="button" class="t-btn" data-set-context="focus" aria-pressed="false" data-ui="btnCtxFocus">Solo Sezione</button>
+  </div>
+</div>
+
+<!-- ROW 3: Vertically Scrollable Authentic Draft A.1 Stage -->
+<main class="stage" id="lab-stage">
+  <div class="preview-frame" id="preview-frame" tabindex="0" aria-label="Anteprima sezione Tre momenti">
+    <!-- Mobile Phone Bezel Status Bar -->
+    <div class="phone-status" aria-hidden="true">
+      <span>9:41</span>
+      <span class="phone-island"></span>
+      <span class="phone-batt">5G <i></i></span>
+    </div>
+
+    <!-- Authentic Draft A.1 Top Context: Dark Ionian Fact Strip -->
+    <div class="ctx-facts" role="region" id="ctx-facts" aria-label="In sintesi">
+      <div class="facts-in">
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b data-ctx="f1t">Orari</b><span data-ctx="f1s">Tutti i giorni 08:00 – 20:00</span></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div><b>Playa di Catania</b><span>Viale Presidente Kennedy 11</span></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 5.5 9.5A2 2 0 0 1 7.5 8h9a2 2 0 0 1 2 1.5L20 16"/><path d="M3 16h18v4H3z"/><circle cx="7.5" cy="18" r=".4" fill="currentColor"/><circle cx="16.5" cy="18" r=".4" fill="currentColor"/></svg>
+          <div><b data-ctx="f3t">Ampio parcheggio</b><span data-ctx="f3s">Parcheggio privato custodito in loco</span></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 20c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2" transform="translate(0,-1)"/><circle cx="17" cy="6" r="3"/></svg>
+          <div><b data-ctx="f4t">Mare basso e sabbioso</b><span data-ctx="f4s">Fondale dolce, ideale per i bambini</span></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8Z"/></svg>
+          <div><b data-ctx="f5t">4,2 / 5 su Google</b><span data-ctx="f5s">Da 5.206 recensioni dei nostri ospiti</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TRE MOMENTI SECTION (#giornata) ==================== -->
+    <section class="block" id="giornata" aria-labelledby="tm-heading-1">
+
+      <!-- ===============================================================
+           OPTION 1 — "LUCE CONTINUA" (Continuous Animated Blending Canvas)
+           =============================================================== -->
+      <div class="tm-opt-panel" id="opt-1" role="tabpanel" aria-labelledby="tab-opt-1">
+        <div class="wrap">
+          <div class="tm-opt1-head">
+            <p class="kicker" data-slot="kicker"></p>
+            <h2 class="title" id="tm-heading-1" data-slot="titleHtml"></h2>
+            <p class="lede" data-slot="lede"></p>
+          </div>
+
+          <!-- Unified Continuous Blending Stage (6 curated local stills, 0 MB video) -->
+          <div class="tm-opt1-stage" id="opt1-stage" role="tabpanel" aria-labelledby="opt1-tab-0" data-moment="0">
+            <img class="tm-opt1-frame is-current" data-frame="0" src="./preview-media/hero_thatch_corridor_08/hero_thatch_corridor_08_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+            <img class="tm-opt1-frame" data-frame="1" src="./preview-media/hero_thatch_beach_07/hero_thatch_beach_07_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+            <img class="tm-opt1-frame" data-frame="2" src="./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+            <img class="tm-opt1-frame" data-frame="3" src="./preview-media/area_pranzo_30/area_pranzo_30_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+            <img class="tm-opt1-frame" data-frame="4" src="./preview-media/area_aperitivo_20/area_aperitivo_20_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+            <img class="tm-opt1-frame" data-frame="5" src="./preview-media/area_eventi_21/area_eventi_21_edited.jpg" width="1200" height="800" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+
+            <div class="tm-opt1-glaze tm-opt1-glaze-0" aria-hidden="true"></div>
+            <div class="tm-opt1-glaze tm-opt1-glaze-1" aria-hidden="true"></div>
+            <div class="tm-opt1-glaze tm-opt1-glaze-2" aria-hidden="true"></div>
+
+            <div class="tm-opt1-hud">
+              <div class="tm-opt1-hud-left">
+                <div class="tm-opt1-timecode" aria-live="off">
+                  <span id="opt1-hud-phase"></span>
+                  <span class="tm-opt1-beats" aria-hidden="true">
+                    <span class="tm-opt1-beat-dot is-on" data-beat="0"></span>
+                    <span class="tm-opt1-beat-dot" data-beat="1"></span>
+                  </span>
+                </div>
+                <p class="tm-opt1-hud-title" id="opt1-hud-title"></p>
+                <p class="tm-opt1-hud-cue" id="opt1-hud-cue"></p>
+              </div>
+
+              <!-- WCAG 2.2.2 Pause/Play control — swaps label, NO aria-pressed -->
+              <button type="button" class="tm-opt1-pause" id="opt1-pause-btn">
+                <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+                <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.2v13.6a.8.8 0 0 0 1.22.68l10.6-6.8a.8.8 0 0 0 0-1.36L9.22 4.52A.8.8 0 0 0 8 5.2Z"/></svg>
+                <span id="opt1-pause-lbl">Pausa</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Synchronized 3-Chapter Interactive Solar Rail (valid HTML5 phrasing-only tabs) -->
+          <div class="tm-opt1-rail" id="opt1-rail" role="tablist" aria-label="Momenti della giornata">
+            <button type="button" class="tm-opt1-tab" id="opt1-tab-0" role="tab" data-opt1-tab="0" aria-controls="opt1-stage" aria-labelledby="opt1-tab-lbl-0" aria-selected="true" tabindex="0">
+              <span class="tm-opt1-prog-track" aria-hidden="true"><span class="tm-opt1-prog-fill"></span></span>
+              <span class="tm-opt1-tab-top">
+                <span class="tm-opt1-tab-phase" data-m="0" data-field="phaseTime"></span>
+                <span class="tm-opt1-tab-num">01</span>
+              </span>
+              <span class="tm-opt1-tab-title" id="opt1-tab-lbl-0" data-m="0" data-field="title"></span>
+              <span class="tm-hook tm-opt1-tab-hook" data-m="0" data-field="hook"></span>
+              <span class="tm-opt1-tab-body" data-m="0" data-field="body"></span>
+              <span class="tm-tags tm-opt1-tab-tags" data-m="0" data-field="tags"></span>
+            </button>
+
+            <button type="button" class="tm-opt1-tab" id="opt1-tab-1" role="tab" data-opt1-tab="1" aria-controls="opt1-stage" aria-labelledby="opt1-tab-lbl-1" aria-selected="false" tabindex="-1">
+              <span class="tm-opt1-prog-track" aria-hidden="true"><span class="tm-opt1-prog-fill"></span></span>
+              <span class="tm-opt1-tab-top">
+                <span class="tm-opt1-tab-phase" data-m="1" data-field="phaseTime"></span>
+                <span class="tm-opt1-tab-num">02</span>
+              </span>
+              <span class="tm-opt1-tab-title" id="opt1-tab-lbl-1" data-m="1" data-field="title"></span>
+              <span class="tm-hook tm-opt1-tab-hook" data-m="1" data-field="hook"></span>
+              <span class="tm-opt1-tab-body" data-m="1" data-field="body"></span>
+              <span class="tm-tags tm-opt1-tab-tags" data-m="1" data-field="tags"></span>
+            </button>
+
+            <button type="button" class="tm-opt1-tab" id="opt1-tab-2" role="tab" data-opt1-tab="2" aria-controls="opt1-stage" aria-labelledby="opt1-tab-lbl-2" aria-selected="false" tabindex="-1">
+              <span class="tm-opt1-prog-track" aria-hidden="true"><span class="tm-opt1-prog-fill"></span></span>
+              <span class="tm-opt1-tab-top">
+                <span class="tm-opt1-tab-phase" data-m="2" data-field="phaseTime"></span>
+                <span class="tm-opt1-tab-num">03</span>
+              </span>
+              <span class="tm-opt1-tab-title" id="opt1-tab-lbl-2" data-m="2" data-field="title"></span>
+              <span class="tm-hook tm-opt1-tab-hook" data-m="2" data-field="hook"></span>
+              <span class="tm-opt1-tab-body" data-m="2" data-field="body"></span>
+              <span class="tm-tags tm-opt1-tab-tags" data-m="2" data-field="tags"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           OPTION 2 — "IL DIARIO DEL SOLE" (Scroll-Driven Editorial Scrollytelling)
+           =============================================================== -->
+      <div class="tm-opt-panel" id="opt-2" role="tabpanel" aria-labelledby="tab-opt-2" hidden>
+        <div class="wrap">
+          <div class="tm-opt2-head">
+            <p class="kicker" data-slot="kicker"></p>
+            <h2 class="title" id="tm-heading-2" data-slot="titleHtml"></h2>
+            <p class="lede" data-slot="lede"></p>
+          </div>
+
+          <div class="tm-opt2-layout" id="opt2-layout" data-active-step="0">
+            <!-- Left 58% Sticky Visual Stage -->
+            <div class="tm-opt2-sticky">
+              <div class="tm-opt2-canvas" id="opt2-canvas">
+                <div class="tm-opt2-layer" data-layer="0">
+                  <img class="tm-opt2-main-img" src="./preview-media/area_morning_08/area_morning_08_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="" />
+                  <img class="tm-opt2-alt-img" src="./preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                </div>
+                <div class="tm-opt2-layer" data-layer="1">
+                  <img class="tm-opt2-main-img" src="./preview-media/area_pranzo_30/area_pranzo_30_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <img class="tm-opt2-alt-img" src="./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                </div>
+                <div class="tm-opt2-layer" data-layer="2">
+                  <img class="tm-opt2-main-img" src="./preview-media/area_aperitivo_20/area_aperitivo_20_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <img class="tm-opt2-alt-img" src="./preview-media/area_eventi_21/area_eventi_21_edited.jpg" width="1200" height="800" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                </div>
+
+                <div class="tm-opt2-canvas-scrim" aria-hidden="true"></div>
+
+                <div class="tm-opt2-canvas-footer">
+                  <div class="tm-opt2-canvas-meta">
+                    <span class="tm-opt2-canvas-step" id="opt2-canvas-step"></span>
+                    <p class="tm-opt2-canvas-title" id="opt2-canvas-title"></p>
+                  </div>
+
+                  <!-- WCAG 2.5.3 Label in Name: decorative thumbnails (alt=""), visible caption IS exact accessible name -->
+                  <button type="button" class="tm-opt2-inset-btn" id="opt2-inset-btn">
+                    <img class="tm-opt2-inset-img is-active" data-inset="0" src="./preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+                    <img class="tm-opt2-inset-img" data-inset-swap="0" src="./preview-media/area_morning_08/area_morning_08_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:50% 48%" alt="" />
+                    <img class="tm-opt2-inset-img" data-inset="1" src="./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" style="object-position:50% 52%" alt="" />
+                    <img class="tm-opt2-inset-img" data-inset-swap="1" src="./preview-media/area_pranzo_30/area_pranzo_30_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="" />
+                    <img class="tm-opt2-inset-img" data-inset="2" src="./preview-media/area_eventi_21/area_eventi_21_edited.jpg" width="1200" height="800" loading="lazy" decoding="async" style="object-position:55% 56%" alt="" />
+                    <img class="tm-opt2-inset-img" data-inset-swap="2" src="./preview-media/area_aperitivo_20/area_aperitivo_20_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:52% 62%" alt="" />
+                    <span class="tm-opt2-inset-cap" id="opt2-inset-cap"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="tm-opt2-jumps" id="opt2-jumps" role="navigation" aria-label="Capitoli della giornata">
+                <div class="tm-opt2-jump-pills">
+                  <button type="button" class="tm-opt2-jump" data-opt2-jump="0" aria-current="step"><span>01</span> <em style="font-style:normal" data-m="0" data-field="shortTime">08:00</em></button>
+                  <button type="button" class="tm-opt2-jump" data-opt2-jump="1" aria-current="false"><span>02</span> <em style="font-style:normal" data-m="1" data-field="shortTime">12:00</em></button>
+                  <button type="button" class="tm-opt2-jump" data-opt2-jump="2" aria-current="false"><span>03</span> <em style="font-style:normal" data-m="2" data-field="shortTime">17:00</em></button>
+                </div>
+                <span class="tm-opt2-scroll-cue" data-ui="opt2ScrollCue">Scorri o scegli un capitolo</span>
+              </div>
+            </div>
+
+            <!-- Center Minimalist Solar Altitude Track -->
+            <div class="tm-opt2-track" aria-hidden="true">
+              <span class="tm-opt2-track-line"></span>
+              <span class="tm-opt2-sun"></span>
+              <span class="tm-opt2-tick"></span>
+              <span class="tm-opt2-tick"></span>
+              <span class="tm-opt2-tick"></span>
+            </div>
+
+            <!-- Right 42% Editorial Narrative Chapters -->
+            <div class="tm-opt2-chapters" id="opt2-chapters">
+              <article class="tm-opt2-step is-active" data-step="0" aria-current="step">
+                <div class="tm-opt2-mob-media">
+                  <img class="tm-opt2-mob-main" src="./preview-media/area_morning_08/area_morning_08_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="" />
+                  <div class="tm-opt2-mob-inset"><img src="./preview-media/hero_nadir_33/hero_nadir_33_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" /></div>
+                </div>
+                <p class="tm-opt2-step-num" aria-hidden="true">01</p>
+                <div class="tm-opt2-step-head">
+                  <span class="tm-opt2-step-time" data-m="0" data-field="phaseTime"></span>
+                </div>
+                <h3 class="tm-opt2-step-title">
+                  <button type="button" class="tm-opt2-step-btn" data-opt2-activate="0" data-m="0" data-field="title"></button>
+                </h3>
+                <p class="tm-hook" data-m="0" data-field="hook"></p>
+                <p class="tm-opt2-step-body" data-m="0" data-field="body"></p>
+                <div class="tm-specs" data-m="0" data-field="specs"></div>
+                <div class="tm-tags" data-m="0" data-field="tags"></div>
+              </article>
+
+              <article class="tm-opt2-step" data-step="1" aria-current="false">
+                <div class="tm-opt2-mob-media">
+                  <img class="tm-opt2-mob-main" src="./preview-media/area_pranzo_30/area_pranzo_30_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="" />
+                  <div class="tm-opt2-mob-inset"><img src="./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" /></div>
+                </div>
+                <p class="tm-opt2-step-num" aria-hidden="true">02</p>
+                <div class="tm-opt2-step-head">
+                  <span class="tm-opt2-step-time" data-m="1" data-field="phaseTime"></span>
+                </div>
+                <h3 class="tm-opt2-step-title">
+                  <button type="button" class="tm-opt2-step-btn" data-opt2-activate="1" data-m="1" data-field="title"></button>
+                </h3>
+                <p class="tm-hook" data-m="1" data-field="hook"></p>
+                <p class="tm-opt2-step-body" data-m="1" data-field="body"></p>
+                <div class="tm-specs" data-m="1" data-field="specs"></div>
+                <div class="tm-tags" data-m="1" data-field="tags"></div>
+              </article>
+
+              <article class="tm-opt2-step" data-step="2" aria-current="false">
+                <div class="tm-opt2-mob-media">
+                  <img class="tm-opt2-mob-main" src="./preview-media/area_aperitivo_20/area_aperitivo_20_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="" />
+                  <div class="tm-opt2-mob-inset"><img src="./preview-media/area_eventi_21/area_eventi_21_edited.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="" /></div>
+                </div>
+                <p class="tm-opt2-step-num" aria-hidden="true">03</p>
+                <div class="tm-opt2-step-head">
+                  <span class="tm-opt2-step-time" data-m="2" data-field="phaseTime"></span>
+                </div>
+                <h3 class="tm-opt2-step-title">
+                  <button type="button" class="tm-opt2-step-btn" data-opt2-activate="2" data-m="2" data-field="title"></button>
+                </h3>
+                <p class="tm-hook" data-m="2" data-field="hook"></p>
+                <p class="tm-opt2-step-body" data-m="2" data-field="body"></p>
+                <div class="tm-specs" data-m="2" data-field="specs"></div>
+                <div class="tm-tags" data-m="2" data-field="tags"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           OPTION 3 — "TRITTICO VIVO" (Interactive Expanding Architectural Triptych)
+           =============================================================== -->
+      <div class="tm-opt-panel" id="opt-3" role="tabpanel" aria-labelledby="tab-opt-3" hidden>
+        <div class="wrap">
+          <div class="tm-opt3-head">
+            <div>
+              <p class="kicker" data-slot="kicker"></p>
+              <h2 class="title" id="tm-heading-3" data-slot="titleHtml"></h2>
+              <p class="lede" data-slot="lede"></p>
+            </div>
+
+            <!-- Section-level WCAG 2.2.2 Pause/Play control (label swap, NO aria-pressed) -->
+            <button type="button" class="tm-opt3-pause" id="opt3-pause-btn">
+              <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+              <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.2v13.6a.8.8 0 0 0 1.22.68l10.6-6.8a.8.8 0 0 0 0-1.36L9.22 4.52A.8.8 0 0 0 8 5.2Z"/></svg>
+              <span id="opt3-pause-lbl">Pausa animazione</span>
+            </button>
+          </div>
+
+          <div class="tm-opt3-triptych" id="opt3-triptych" role="region" aria-label="Trittico interattivo dei tre momenti">
+            <!-- Panel 1: Morning (#07 unused beach + single on-demand MP4) -->
+            <article class="tm-opt3-panel is-active" data-panel="0">
+              <div class="tm-opt3-surface">
+                <img class="tm-opt3-img" src="./preview-media/hero_thatch_beach_07/hero_thatch_beach_07_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+                <video class="tm-opt3-vid" id="opt3-vid-0" data-src="./preview-media/hero_thatch_beach_07/hero_thatch_beach_07_animated.mp4" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                <div class="tm-opt3-veil" aria-hidden="true"></div>
+                <div class="tm-opt3-scrim" aria-hidden="true"></div>
+                <div class="tm-opt3-card-inner">
+                  <div class="tm-opt3-top">
+                    <span class="tm-opt3-pill"><span>01</span> · <span data-m="0" data-field="shortTime">08:00</span></span>
+                    <span class="tm-opt3-live" aria-hidden="true"></span>
+                  </div>
+                  <div class="tm-opt3-content">
+                    <span class="tm-opt3-phase" data-m="0" data-field="phaseTime"></span>
+                    <h3 class="tm-opt3-title">
+                      <button type="button" class="tm-opt3-trigger" data-opt3-btn="0" aria-expanded="true"><span data-m="0" data-field="title"></span></button>
+                    </h3>
+                    <div class="tm-opt3-details">
+                      <div class="tm-opt3-details-in">
+                        <p class="tm-opt3-hook" data-m="0" data-field="hook"></p>
+                        <p class="tm-opt3-body" data-m="0" data-field="body"></p>
+                        <div class="tm-opt3-specs" data-m="0" data-field="specs"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Panel 2: Midday (#11 resting -> cropped #30 pool & wooden pergola blend, 0 MB MP4) -->
+            <article class="tm-opt3-panel" data-panel="1">
+              <div class="tm-opt3-surface">
+                <img class="tm-opt3-img" src="./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+                <img class="tm-opt3-alt" src="./preview-media/area_pranzo_30/area_pranzo_30_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                <div class="tm-opt3-veil" aria-hidden="true"></div>
+                <div class="tm-opt3-scrim" aria-hidden="true"></div>
+                <div class="tm-opt3-card-inner">
+                  <div class="tm-opt3-top">
+                    <span class="tm-opt3-pill"><span>02</span> · <span data-m="1" data-field="shortTime">12:00</span></span>
+                    <span class="tm-opt3-live" aria-hidden="true"></span>
+                  </div>
+                  <div class="tm-opt3-content">
+                    <span class="tm-opt3-phase" data-m="1" data-field="phaseTime"></span>
+                    <h3 class="tm-opt3-title">
+                      <button type="button" class="tm-opt3-trigger" data-opt3-btn="1" aria-expanded="false"><span data-m="1" data-field="title"></span></button>
+                    </h3>
+                    <div class="tm-opt3-details">
+                      <div class="tm-opt3-details-in">
+                        <p class="tm-opt3-hook" data-m="1" data-field="hook"></p>
+                        <p class="tm-opt3-body" data-m="1" data-field="body"></p>
+                        <div class="tm-opt3-specs" data-m="1" data-field="specs"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Panel 3: Aperitivo (#20 afternoon terrace -> slow #21 same-terrace twilight dissolve) -->
+            <article class="tm-opt3-panel" data-panel="2">
+              <div class="tm-opt3-surface">
+                <img class="tm-opt3-img" src="./preview-media/area_aperitivo_20/area_aperitivo_20_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="" />
+                <img class="tm-opt3-alt" src="./preview-media/area_eventi_21/area_eventi_21_edited.jpg" width="1200" height="800" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                <div class="tm-opt3-veil" aria-hidden="true"></div>
+                <div class="tm-opt3-scrim" aria-hidden="true"></div>
+                <div class="tm-opt3-card-inner">
+                  <div class="tm-opt3-top">
+                    <span class="tm-opt3-pill"><span>03</span> · <span data-m="2" data-field="shortTime">17:00</span></span>
+                    <span class="tm-opt3-live" aria-hidden="true"></span>
+                  </div>
+                  <div class="tm-opt3-content">
+                    <span class="tm-opt3-phase" data-m="2" data-field="phaseTime"></span>
+                    <h3 class="tm-opt3-title">
+                      <button type="button" class="tm-opt3-trigger" data-opt3-btn="2" aria-expanded="false"><span data-m="2" data-field="title"></span></button>
+                    </h3>
+                    <div class="tm-opt3-details">
+                      <div class="tm-opt3-details-in">
+                        <p class="tm-opt3-hook" data-m="2" data-field="hook"></p>
+                        <p class="tm-opt3-body" data-m="2" data-field="body"></p>
+                        <div class="tm-opt3-specs" data-m="2" data-field="specs"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Accessible Mobile Scroll-Snap Controls -->
+          <div class="tm-opt3-mob-nav" id="opt3-mob-nav">
+            <button type="button" class="tm-opt3-mob-btn" id="opt3-mob-prev" aria-label="Momento precedente">←</button>
+            <div class="tm-opt3-mob-dots">
+              <button type="button" class="tm-opt3-mob-dot" data-opt3-dot="0" aria-current="true">01</button>
+              <button type="button" class="tm-opt3-mob-dot" data-opt3-dot="1" aria-current="false">02</button>
+              <button type="button" class="tm-opt3-mob-dot" data-opt3-dot="2" aria-current="false">03</button>
+            </div>
+            <button type="button" class="tm-opt3-mob-btn" id="opt3-mob-next" aria-label="Momento successivo">→</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Authentic Draft A.1 Bottom Context: Warm Sand Cabane Transition -->
+    <section class="block tint ctx-cabane" id="cabane" aria-labelledby="cab-heading">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:1.7rem">
+          <div>
+            <p class="kicker" data-ctx="cab_kicker">Cabane &amp; Stagione 2026</p>
+            <h2 class="title" id="cab-heading" data-ctx="cab_title">La tua cabana, <em>per tutta l'estate</em></h2>
+            <p class="lede" style="margin-bottom:0" data-ctx="cab_lede">Quattro formule stagionali, un solo prezzo chiaro per tutta la stagione 2026. La cabana resta tua: arrivi, apri e la giornata è già pronta.</p>
+          </div>
+          <a class="ctx-btn-ghost" href="draft-a1.html#cabane" data-ctx="cab_all">Tutti i prezzi</a>
+        </div>
+        <figure class="cabana-hero">
+          <img src="./preview-media/area_cabane_25/area_cabane_25_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+          <figcaption data-ctx="cab_caption">Postazioni ampie e ordinate, passerelle in piastrelle fino al bagnasciuga: niente sabbia rovente sotto i piedi.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ROW 4: Localized Rationale & Technical Spec Strip -->
+<footer class="info-strip" aria-live="polite">
+  <div class="info-left">
+    <span class="info-title" id="info-title">Opzione 1 · Luce Continua</span>
+    <div class="token-pills" id="token-pills"></div>
+  </div>
+  <div class="info-why" id="info-why"></div>
+  <div class="kbd-hint" id="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> · <kbd>1</kbd>–<kbd>3</kbd></div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  /* =========================================================================
+     UNIFIED BILINGUAL COPY STORE (3 COMPETING VOICES × IT / BRITISH EN)
+     Strict factual fidelity: Playa di Catania, dal 1935, 08:00 – 20:00
+     ========================================================================= */
+  const COPY_VOICES = {
+    1: {
+      it: {
+        voiceName: "Luce & Respiro",
+        voiceTag: "Voce A · Poetica",
+        kicker: "Dall'alba al tramonto · La giornata al lido",
+        titleHtml: "Tre momenti, <em>un solo respiro</em>",
+        lede: "La luce cambia passo sulla Playa, e con lei il mare, le ombre sotto la paglia e il profilo dell'Etna: dodici ore da vivere senza guardare l'orologio.",
+        moments: [
+          {
+            num: "01",
+            time: "08:00 – 12:00",
+            phase: "Prima luce",
+            shortTime: "08:00",
+            title: "Il Risveglio del Mare",
+            hook: "Sabbia fresca, acqua trasparente e caffè vista mare.",
+            body: "Lo Ionio è fermo come uno specchio, la sabbia trattiene il fresco della notte e lungo le passerelle sale il profumo di caffè. È l'ora più nitida della Playa, tutta per chi ama nuotare nel silenzio.",
+            spec1Label: "Luce",
+            spec1Value: "Primo mattino, azzurro Ionio",
+            spec2Label: "Rituale",
+            spec2Value: "Primo bagno e caffè vista mare",
+            tags: ["Fondale dolce", "Ombrelloni in paglia", "Bar sul mare"]
+          },
+          {
+            num: "02",
+            time: "12:00 – 15:30",
+            phase: "Alta luce",
+            shortTime: "12:00",
+            title: "Sotto la Pergola",
+            hook: "Ombra lunga, cucina di mare, granita e piscina.",
+            body: "Quando il sole sale a picco, la giornata entra nell'ombra fresca tra la piscina turchese e il ristorante: pescato del giorno, insalate e granita, o uno spuntino veloce al bar prima di tornare sotto la paglia.",
+            spec1Label: "Luce",
+            spec1Value: "Sole allo zenit, ombra fresca",
+            spec2Label: "Rituale",
+            spec2Value: "Pergola ristorante, bar e piscina",
+            tags: ["Pergola ristorante", "Piscina turchese", "Bar centrale"]
+          },
+          {
+            num: "03",
+            time: "17:00 – 20:00",
+            phase: "Luce d'oro",
+            shortTime: "17:00",
+            title: "L'Ora Rosa sull'Etna",
+            hook: "Brezza di sera, lounge in rattan ed Etna rosa.",
+            body: "Il caldo si scioglie nella brezza di mare e i colori si fanno miele e corallo. Dalle poltrone in rattan si alza un calice di spritz mentre alle spalle la cima dell'Etna si accende di rosa.",
+            spec1Label: "Luce",
+            spec1Value: "Miele caldo e crepuscolo rosa",
+            spec2Label: "Rituale",
+            spec2Value: "Spritz in terrazza vista Etna",
+            tags: ["Terrazza sul mare", "Poltrone in rattan", "Vista vulcano"]
+          }
+        ]
+      },
+      en: {
+        voiceName: "Light & Breath",
+        voiceTag: "Voice A · Poetic",
+        kicker: "Light to dusk · The day at the lido",
+        titleHtml: "Three moments, <em>one slow breath</em>",
+        lede: "Light shifts softly across the Playa — changing the sea, the shade beneath the thatch, and the silhouette of Etna: twelve hours meant to be lived off the clock.",
+        moments: [
+          {
+            num: "01",
+            time: "08:00 – 12:00",
+            phase: "First light",
+            shortTime: "08:00",
+            title: "The Quiet Sea",
+            hook: "Cool sand, glass-clear water and seafront espresso.",
+            body: "The Ionian lies flat as glass, the sand still holds the cool of the night, and the scent of coffee drifts down the walkways. The clearest hour on the Playa — made for an unhurried first swim.",
+            spec1Label: "Light",
+            spec1Value: "Clear morning light, pale Ionian blue",
+            spec2Label: "Ritual",
+            spec2Value: "First swim & seafront espresso",
+            tags: ["Gentle seabed", "Thatch umbrellas", "Seafront bar"]
+          },
+          {
+            num: "02",
+            time: "12:00 – 15:30",
+            phase: "High sun",
+            shortTime: "12:00",
+            title: "Beneath the Pergola",
+            hook: "Deep shade, sea-view kitchen, granita and pool.",
+            body: "As the midday sun climbs high, life gathers in the cool shade between the turquoise pool and the restaurant: catch of the day, crisp salads and granita, or a light bite at the bar before drifting back beneath the straw umbrellas.",
+            spec1Label: "Light",
+            spec1Value: "High zenith sun, cool shade",
+            spec2Label: "Ritual",
+            spec2Value: "Pergola kitchen, bar & pool",
+            tags: ["Dining pergola", "Turquoise pool", "Beach bar"]
+          },
+          {
+            num: "03",
+            time: "17:00 – 20:00",
+            phase: "Golden hour",
+            shortTime: "17:00",
+            title: "Rose Dusk over Etna",
+            hook: "Evening breeze, rattan terrace and pink-lit Etna.",
+            body: "Heat softens into an Ionian breeze as the sky warms to honey and coral. From the rattan lounge, glasses rise to a sunset spritz while Mount Etna glows pale rose behind the shore.",
+            spec1Label: "Light",
+            spec1Value: "Warm honey to rose twilight",
+            spec2Label: "Ritual",
+            spec2Value: "Sunset spritz on the terrace",
+            tags: ["Seafront terrace", "Rattan lounge", "Etna views"]
+          }
+        ]
+      }
+    },
+
+    2: {
+      it: {
+        voiceName: "Il Diario della Playa",
+        voiceTag: "Voce B · Magazine",
+        kicker: "La giornata al lido · Dal 1935",
+        titleHtml: "Tre momenti, <em>una sola giornata</em>",
+        lede: "Dal primo bagno a mare calmo allo spritz mentre l'Etna si tinge di rosa: così scorre l'estate catanese sulla Playa, senza mai dover andare via.",
+        moments: [
+          {
+            num: "01",
+            time: "08:00 – 12:00",
+            phase: "Mattina",
+            shortTime: "08:00",
+            title: "La Mattina",
+            hook: "Mare piatto, sabbia pettinata e il primo caffè.",
+            body: "La Playa si sveglia prima della città: acqua trasparente dal fondale dolce, ombrelloni in paglia ancora silenziosi e il rito della colazione al bar vista mare. L'ora perfetta per le prime nuotate.",
+            spec1Label: "Atmosfera",
+            spec1Value: "Mare piatto e spiaggia quieta",
+            spec2Label: "Dove",
+            spec2Value: "Fondale dolce e bar vista mare",
+            tags: ["Fondale dolce", "Bar vista mare"]
+          },
+          {
+            num: "02",
+            time: "12:00 – 15:00",
+            phase: "Mezzogiorno",
+            shortTime: "12:00",
+            title: "Il Pranzo",
+            hook: "A tavola in pareo, tra pergola e piscina.",
+            body: "Nessuna corsa verso la città: sotto la pergola del ristorante arrivano pescato del giorno, insalate fresche e granite siciliane; oppure un pranzo leggero al bar e in due passi si torna tra piscina, cabine e ombrellone.",
+            spec1Label: "Atmosfera",
+            spec1Value: "Pausa fresca senza lasciare il lido",
+            spec2Label: "Dove",
+            spec2Value: "Ristorante, pergola e piscina",
+            tags: ["Ristorante & Pergola", "Piscina"]
+          },
+          {
+            num: "03",
+            time: "17:00 – 20:00",
+            phase: "Tramonto",
+            shortTime: "17:00",
+            title: "L'Aperitivo",
+            hook: "Si alza la brezza, l'Etna si accende di rosa.",
+            body: "Quando il sole si abbassa, il caldo lascia spazio al vento dello Ionio e la terrazza in rattan diventa il salotto della spiaggia. Uno spritz con i piedi vicini alla sabbia, lo sguardo tra il mare e il vulcano.",
+            spec1Label: "Atmosfera",
+            spec1Value: "Brezza ionica e luce ambrata",
+            spec2Label: "Dove",
+            spec2Value: "Terrazza lounge vista mare",
+            tags: ["Terrazza Lounge", "Vista Etna"]
+          }
+        ]
+      },
+      en: {
+        voiceName: "The Playa Diary",
+        voiceTag: "Voice B · Magazine",
+        kicker: "The day at the lido · Since 1935",
+        titleHtml: "Three moments, <em>one effortless day</em>",
+        lede: "From an early swim in calm water to a sunset spritz as Etna blushes pink: how a Catania summer unfolds on the Playa, without ever needing to leave the sand.",
+        moments: [
+          {
+            num: "01",
+            time: "08:00 – 12:00",
+            phase: "Morning",
+            shortTime: "08:00",
+            title: "The Morning",
+            hook: "Flat water, combed sand and the first coffee.",
+            body: "The Playa wakes before the city: clear water over a gentle seabed, quiet rows of thatch umbrellas, and breakfast at the seafront bar. The finest hour for long, unhurried swims.",
+            spec1Label: "Atmosphere",
+            spec1Value: "Flat water & hushed shoreline",
+            spec2Label: "Where",
+            spec2Value: "Shallow sea & seafront bar",
+            tags: ["Shallow sea", "Seafront bar"]
+          },
+          {
+            num: "02",
+            time: "12:00 – 15:00",
+            phase: "Midday",
+            shortTime: "12:00",
+            title: "Lunch",
+            hook: "Barefoot dining, between pergola and pool.",
+            body: "No need to pack up for town: under the shaded pergola come catch of the day, fresh salads and Sicilian granita — or grab something light from the bar and stroll straight back to the pool, cabin and sunbed.",
+            spec1Label: "Atmosphere",
+            spec1Value: "Cool pause without leaving the beach",
+            spec2Label: "Where",
+            spec2Value: "Restaurant pergola & poolside",
+            tags: ["Restaurant & Pergola", "Poolside"]
+          },
+          {
+            num: "03",
+            time: "17:00 – 20:00",
+            phase: "Sunset",
+            shortTime: "17:00",
+            title: "Aperitivo",
+            hook: "The breeze rises, and Etna turns rose.",
+            body: "As the sun drops, the heat gives way to an Ionian breeze and the rattan terrace becomes the beach's open-air living room. A chilled spritz by the sand, suspended between sea and volcano.",
+            spec1Label: "Atmosphere",
+            spec1Value: "Ionian breeze & amber sky",
+            spec2Label: "Where",
+            spec2Value: "Rattan lounge by the water",
+            tags: ["Rattan Lounge", "Etna Sunset"]
+          }
+        ]
+      }
+    },
+
+    3: {
+      it: {
+        voiceName: "Cronaca di Luce · 08 → 20",
+        voiceTag: "Voce C · Architetturale",
+        kicker: "08:00 – 20:00 · Il ritmo della giornata",
+        titleHtml: "Tre momenti, <em>un'intera giornata</em>",
+        lede: "Dalla prima nuotata all'aperitivo davanti al vulcano: ogni fascia oraria ha la sua luce e il suo passo.",
+        moments: [
+          {
+            num: "01",
+            time: "08:00 – 12:00",
+            phase: "08:00 – 12:00",
+            shortTime: "08:00",
+            title: "Mattina · Prima Acqua",
+            hook: "La riva ancora quieta, il mare fermo come vetro.",
+            body: "Acqua calma, sabbia ancora fresca e il primo espresso fronte mare. Le ore più limpide per nuotare e godersi la spiaggia in silenzio.",
+            spec1Label: "Luce",
+            spec1Value: "Nitida, azzurro Ionio",
+            spec2Label: "Rituale",
+            spec2Value: "Primo bagno e caffè al bar",
+            tags: ["Nitida · Azzurro Ionio", "Primo bagno e caffè"]
+          },
+          {
+            num: "02",
+            time: "12:00 – 15:00",
+            phase: "12:00 – 15:00",
+            shortTime: "12:00",
+            title: "Mezzogiorno · La Tavola",
+            hook: "Pausa al fresco senza mai lasciare la spiaggia.",
+            body: "Si pranza a due passi dalla battigia: pescato del giorno, insalate e granite sotto la pergola, o un panino veloce prima del relax pomeridiano.",
+            spec1Label: "Luce",
+            spec1Value: "Piena, ombra sotto la pergola",
+            spec2Label: "Rituale",
+            spec2Value: "Ristorante, piscina o bar",
+            tags: ["Ombra sotto la pergola", "Ristorante, piscina o bar"]
+          },
+          {
+            num: "03",
+            time: "17:00 – 20:00",
+            phase: "17:00 – 20:00",
+            shortTime: "17:00",
+            title: "Tramonto · L'Aperitivo",
+            hook: "Il vento dello Ionio, i calici e l'Etna all'orizzonte.",
+            body: "Arriva la brezza, la luce diventa dorata e il lido rallenta sui divani vista mare. Uno spritz per chiudere la giornata con l'Etna sullo sfondo.",
+            spec1Label: "Luce",
+            spec1Value: "Oro caldo e crepuscolo rosa",
+            spec2Label: "Rituale",
+            spec2Value: "Spritz in terrazza lounge",
+            tags: ["Oro e crepuscolo rosa", "Spritz in terrazza"]
+          }
+        ]
+      },
+      en: {
+        voiceName: "Light Chronicle · 08 → 20",
+        voiceTag: "Voice C · Architectural",
+        kicker: "08:00 – 20:00 · The rhythm of the day",
+        titleHtml: "Three moments, <em>one seamless day</em>",
+        lede: "From the first swim to a sunset drink beneath the volcano: every hour on the Playa has its own light and tempo.",
+        moments: [
+          {
+            num: "01",
+            time: "08:00 – 12:00",
+            phase: "08:00 – 12:00",
+            shortTime: "08:00",
+            title: "Morning · First Water",
+            hook: "A quiet shoreline and water still as glass.",
+            body: "Calm water, cool sand and a seafront espresso. The clearest hours to swim and take in the quiet expanse of the beach.",
+            spec1Label: "Light",
+            spec1Value: "Crisp Ionian blue",
+            spec2Label: "Ritual",
+            spec2Value: "First swim & bar coffee",
+            tags: ["Crisp Ionian blue", "First swim & coffee"]
+          },
+          {
+            num: "02",
+            time: "12:00 – 15:00",
+            phase: "12:00 – 15:00",
+            shortTime: "12:00",
+            title: "Midday · The Table",
+            hook: "A cool midday pause without ever leaving the sand.",
+            body: "Lunch steps from the shoreline: catch of the day, salads and granita beneath the pergola, or a quick bar bite before the afternoon rest.",
+            spec1Label: "Light",
+            spec1Value: "Bright sun, deep pergola shade",
+            spec2Label: "Ritual",
+            spec2Value: "Restaurant, pool or bar",
+            tags: ["Deep pergola shade", "Restaurant, pool or bar"]
+          },
+          {
+            num: "03",
+            time: "17:00 – 20:00",
+            phase: "17:00 – 20:00",
+            shortTime: "17:00",
+            title: "Sunset · Aperitivo",
+            hook: "An Ionian breeze, chilled glasses and Etna on the horizon.",
+            body: "The breeze arrives, light turns to gold, and the lido slows down on the seafront lounge. A spritz to close the day with Etna on the horizon.",
+            spec1Label: "Light",
+            spec1Value: "Warm gold to rose dusk",
+            spec2Label: "Ritual",
+            spec2Value: "Spritz on the rattan terrace",
+            tags: ["Warm gold to rose dusk", "Rattan terrace spritz"]
+          }
+        ]
+      }
+    }
+  };
+
+  /* =========================================================================
+     UI, CONTEXT & OPTION METADATA (100% IT <-> EN PARITY)
+     ========================================================================= */
+  const UI_STRINGS = {
+    it: {
+      docTitle: "Lido Azzurro — Laboratorio Tre Momenti (Bozza A.1)",
+      pageH1: "Lido Azzurro — Laboratorio di confronto Tre Momenti (Bozza A.1)",
+      brandTitle: "Torna all'indice delle anteprime",
+      optionBarAria: "Opzioni di design Tre momenti",
+      optionTablistAria: "Scegli l'opzione di design",
+      toggleBarAria: "Controlli anteprima",
+      previewAria: "Anteprima sezione Tre momenti",
+      prevOptAria: "Opzione precedente",
+      prevOptTitle: "Precedente (←)",
+      nextOptAria: "Opzione successiva",
+      nextOptTitle: "Successiva (→)",
+      grpViewportAria: "Formato",
+      grpLangAria: "Lingua",
+      grpMotionAria: "Movimento",
+      grpCopyAria: "Stile testi",
+      grpContextAria: "Contesto pagina",
+      tab1Num: "1 · Blend", tab1Badge: "0 MB Video",
+      tab2Num: "2 · Scroll", tab2Badge: "Editoriale",
+      tab3Num: "3 · Trittico", tab3Badge: "Interattivo",
+      lblViewport: "Vista", btnDesktop: "Desktop", btnMobile: "Smartphone",
+      lblLang: "Lingua",
+      lblMotion: "Moto", btnMotionOn: "Attivo", btnMotionOff: "In pausa",
+      lblCopy: "Testi", btnCopyMatched: "Abbinati", btnCopy1: "A: Poetica", btnCopy2: "B: Magazine", btnCopy3: "C: Architetturale",
+      lblContext: "Contesto", btnCtxPage: "In Pagina", btnCtxFocus: "Solo Sezione",
+      opt1Pause: "Pausa", opt1Resume: "Riprendi",
+      opt1RailAria: "Momenti della giornata",
+      opt2JumpsAria: "Capitoli della giornata",
+      opt2ScrollCue: "Scorri o scegli un capitolo",
+      opt2InsetCaps: ["Fondale limpido · Scambia", "Ombra a mezzogiorno · Scambia", "Crepuscolo in terrazza · Scambia"],
+      opt2InsetCapsSwapped: ["Torna al corridoio · Scambia", "Torna a pergola e piscina · Scambia", "Torna all'aperitivo · Scambia"],
+      opt3Pause: "Pausa animazione", opt3Resume: "Riprendi animazione",
+      opt3TriptychAria: "Trittico interattivo dei tre momenti",
+      opt3MobPrev: "Momento precedente", opt3MobNext: "Momento successivo",
+      notePrefix: "Direzione:",
+      ctx: {
+        factsAria: "In sintesi",
+        f1t: "Orari", f1s: "Tutti i giorni 08:00 – 20:00",
+        f3t: "Ampio parcheggio", f3s: "Parcheggio privato custodito in loco",
+        f4t: "Mare basso e sabbioso", f4s: "Fondale dolce, ideale per i bambini",
+        f5t: "4,2 / 5 su Google", f5s: "Da 5.206 recensioni dei nostri ospiti",
+        cab_kicker: "Cabane & Stagione 2026",
+        cab_title: "La tua cabana, <em>per tutta l'estate</em>",
+        cab_lede: "Quattro formule stagionali, un solo prezzo chiaro per tutta la stagione 2026. La cabana resta tua: arrivi, apri e la giornata è già pronta.",
+        cab_all: "Tutti i prezzi",
+        cab_caption: "Postazioni ampie e ordinate, passerelle in piastrelle fino al bagnasciuga: niente sabbia rovente sotto i piedi."
+      },
+      alts: {
+        m1a: "Corridoio di ombrelloni in paglia naturale verso lo Ionio calmo del mattino al Lido Azzurro",
+        m1b: "Lettini da spiaggia e ombrelloni in paglia sulla sabbia dorata del mattino alla Playa di Catania",
+        m2a: "Ombrelloni classici e lettini sotto la luce piena di mezzogiorno con palme sullo sfondo",
+        m2b: "Piscina turchese e pergolato ombreggiato del ristorante del Lido Azzurro",
+        m3a: "Terrazza lounge in rattan con Aperol Spritz vista mare nella luce dorata del pomeriggio",
+        m3b: "La stessa terrazza lounge al crepuscolo siciliano tra toni ambrati e rosa",
+        nadir: "Ripresa zenitale della riva sabbiosa e dell'acqua turchese trasparente della Playa",
+        cabane: "Cabine storiche in legno blu e bianco con tende a righe e oleandri rosa al Lido Azzurro"
+      }
+    },
+    en: {
+      docTitle: "Lido Azzurro — Tre Momenti Design Lab (Draft A.1)",
+      pageH1: "Lido Azzurro — Three Moments Design Comparison Lab (Draft A.1)",
+      brandTitle: "Back to preview index",
+      optionBarAria: "Three moments design options",
+      optionTablistAria: "Choose design option",
+      toggleBarAria: "Preview controls",
+      previewAria: "Three moments section preview",
+      prevOptAria: "Previous option",
+      prevOptTitle: "Previous (←)",
+      nextOptAria: "Next option",
+      nextOptTitle: "Next (→)",
+      grpViewportAria: "Viewport",
+      grpLangAria: "Language",
+      grpMotionAria: "Motion",
+      grpCopyAria: "Copy Voice",
+      grpContextAria: "Page Context",
+      tab1Num: "1 · Blend", tab1Badge: "0 MB Video",
+      tab2Num: "2 · Scroll", tab2Badge: "Editorial",
+      tab3Num: "3 · Triptych", tab3Badge: "Interactive",
+      lblViewport: "View", btnDesktop: "Desktop", btnMobile: "Mobile Phone",
+      lblLang: "Language",
+      lblMotion: "Motion", btnMotionOn: "ON", btnMotionOff: "Paused",
+      lblCopy: "Copy", btnCopyMatched: "Matched", btnCopy1: "A: Poetic", btnCopy2: "B: Magazine", btnCopy3: "C: Architectural",
+      lblContext: "Context", btnCtxPage: "In-Page", btnCtxFocus: "Focused",
+      opt1Pause: "Pause", opt1Resume: "Resume",
+      opt1RailAria: "Moments of the day",
+      opt2JumpsAria: "Chapters of the day",
+      opt2ScrollCue: "Scroll or choose a chapter",
+      opt2InsetCaps: ["Clear seabed · Swap view", "Midday shade · Swap view", "Terrace dusk · Swap view"],
+      opt2InsetCapsSwapped: ["Back to walkway · Swap view", "Back to pool & pergola · Swap view", "Back to aperitivo · Swap view"],
+      opt3Pause: "Pause motion", opt3Resume: "Resume motion",
+      opt3TriptychAria: "Interactive three-moment triptych",
+      opt3MobPrev: "Previous moment", opt3MobNext: "Next moment",
+      notePrefix: "Direction:",
+      ctx: {
+        factsAria: "At a glance",
+        f1t: "Hours", f1s: "Every day 08:00 – 20:00",
+        f3t: "Large car park", f3s: "Private, attended parking on site",
+        f4t: "Shallow, sandy sea", f4s: "A gentle seabed, ideal for children",
+        f5t: "4.2 / 5 on Google", f5s: "From 5,206 reviews by our guests",
+        cab_kicker: "Cabanas & Season 2026",
+        cab_title: "Your cabana, <em>all summer long</em>",
+        cab_lede: "Four seasonal options, one clear price for the whole 2026 season. The cabana is yours: arrive, unlock, and the day is already set up.",
+        cab_all: "All prices",
+        cab_caption: "Generous, orderly pitches with tiled walkways down to the water — no hot sand under your feet."
+      },
+      alts: {
+        m1a: "Natural straw-thatch umbrella walkway leading to the calm morning Ionian Sea at Lido Azzurro",
+        m1b: "Beach sunbeds and straw-thatch umbrellas over untouched golden morning sand on Catania's Playa",
+        m2a: "Classic taupe umbrellas and sunbeds under bright midday sun with clubhouse palms behind",
+        m2b: "Turquoise swimming pool and shaded wooden dining pergola at Lido Azzurro",
+        m3a: "Seafront rattan lounge terrace with Aperol Spritz in warm late-afternoon light",
+        m3b: "The same stone lounge terrace transitioning into rose-amber Sicilian twilight",
+        nadir: "Top-down view of the shallow crystal-clear turquoise shoreline and geometric umbrellas",
+        cabane: "Historic royal-blue and white timber cabins with striped awnings and pink oleanders"
+      }
+    }
+  };
+
+  const OPTION_META = {
+    1: {
+      name: "Luce Continua",
+      pills: {
+        it: ["Dissolvenza continua 6 foto", "~2,9 MB · 0 MB Video", "WCAG AA/AAA"],
+        en: ["6-Still Continuous Dissolve", "~2.9 MB · 0 MB Video", "WCAG AA/AAA"]
+      },
+      rationale: {
+        it: "Un'unica finestra cinematografica che fonde 6 scatti curati lungo l'arco del sole (08→20) con deriva Ken Burns su GPU, controllo Pausa WCAG 2.2.2 e barra interattiva.",
+        en: "One unified cinematic canvas cross-dissolving 6 curated stills across the solar arc (08→20) with compositor Ken Burns drift, WCAG 2.2.2 Pause control, and synced chapter rail."
+      }
+    },
+    2: {
+      name: "Il Diario del Sole",
+      pills: {
+        it: ["Scroll-Driven + Inset", "0 Timer automatici", "WCAG AA/AAA"],
+        en: ["Scroll-Driven + Inset", "Zero Auto Timers", "WCAG AA/AAA"]
+      },
+      rationale: {
+        it: "Scrollytelling editoriale asimmetrico (58/42) con tracciato solare verticale, riquadro dettaglio scambiabile (mare limpido, ombra, crepuscolo) e CSS Scroll-Driven Animations native.",
+        en: "Asymmetric magazine scrollytelling (58/42) with vertical Solar Altitude Track, swappable detail inset (clear sea, midday shade, terrace dusk), and native CSS Scroll-Driven Animations."
+      }
+    },
+    3: {
+      name: "Trittico Vivo",
+      pills: {
+        it: ["Trittico 50/25/25", "Max 1 MP4 attivo", "WCAG ≥6:1 Scrim"],
+        en: ["50/25/25 Triptych", "At Most 1 Active MP4", "WCAG ≥6:1 Scrim"]
+      },
+      rationale: {
+        it: "Tre pannelli architettonici leggibili a colpo d'occhio che si espandono su clic o tastiera (con anteprima al passaggio), un solo video attivo su richiesta e galleria scroll-snap nativa su mobile.",
+        en: "Three scannable architectural portals expanding smoothly on click or keyboard (with subtle hover preview), capping active video to 1 panel and adapting to native mobile scroll-snap."
+      }
+    }
+  };
+
+  /* =========================================================================
+     STATE & DOM REFERENCES
+     ========================================================================= */
+  const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const state = {
+    option: 1,
+    copy: "matched",
+    viewport: "desktop",
+    lang: "it",
+    motion: mqReduced.matches ? "off" : "on",
+    context: "page",
+    /* Option 1 internal state */
+    opt1Frame: 0,       // 0..5 (2 frames per moment)
+    opt1Paused: false,  // local pause button state
+    /* Option 2 internal state */
+    opt2Step: 0,        // 0..2
+    opt2Swapped: [false, false, false],
+    /* Option 3 internal state */
+    opt3Active: 0,      // 0..2
+    opt3Paused: false   // local pause button state
+  };
+
+  const previewFrame = document.getElementById("preview-frame");
+  const giornataSec = document.getElementById("giornata");
+  const optionTabs = Array.from(document.querySelectorAll(".option-card"));
+  const optionPanels = {
+    1: document.getElementById("opt-1"),
+    2: document.getElementById("opt-2"),
+    3: document.getElementById("opt-3")
+  };
+  const counterEl = document.getElementById("opt-counter");
+  const infoTitleEl = document.getElementById("info-title");
+  const infoWhyEl = document.getElementById("info-why");
+  const tokenPillsEl = document.getElementById("token-pills");
+
+  /* Option 1 elements */
+  const opt1Stage = document.getElementById("opt1-stage");
+  const opt1Frames = Array.from(opt1Stage.querySelectorAll(".tm-opt1-frame"));
+  const opt1Rail = document.getElementById("opt1-rail");
+  const opt1Tabs = Array.from(opt1Rail.querySelectorAll(".tm-opt1-tab"));
+  const opt1PauseBtn = document.getElementById("opt1-pause-btn");
+  const opt1PauseLbl = document.getElementById("opt1-pause-lbl");
+  const opt1HudPhase = document.getElementById("opt1-hud-phase");
+  const opt1HudTitle = document.getElementById("opt1-hud-title");
+  const opt1HudCue = document.getElementById("opt1-hud-cue");
+  const opt1BeatDots = Array.from(opt1Stage.querySelectorAll(".tm-opt1-beat-dot"));
+
+  /* Option 2 elements */
+  const opt2Layout = document.getElementById("opt2-layout");
+  const opt2Layers = Array.from(opt2Layout.querySelectorAll(".tm-opt2-layer"));
+  const opt2Steps = Array.from(opt2Layout.querySelectorAll(".tm-opt2-step"));
+  const opt2Jumps = Array.from(opt2Layout.querySelectorAll(".tm-opt2-jump"));
+  const opt2InsetBtn = document.getElementById("opt2-inset-btn");
+  const opt2InsetNormal = Array.from(opt2InsetBtn.querySelectorAll("[data-inset]"));
+  const opt2InsetSwap = Array.from(opt2InsetBtn.querySelectorAll("[data-inset-swap]"));
+  const opt2InsetCap = document.getElementById("opt2-inset-cap");
+  const opt2CanvasStep = document.getElementById("opt2-canvas-step");
+  const opt2CanvasTitle = document.getElementById("opt2-canvas-title");
+
+  /* Option 3 elements */
+  const opt3Triptych = document.getElementById("opt3-triptych");
+  const opt3Panels = Array.from(opt3Triptych.querySelectorAll(".tm-opt3-panel"));
+  const opt3Triggers = Array.from(opt3Triptych.querySelectorAll(".tm-opt3-trigger"));
+  const opt3PauseBtn = document.getElementById("opt3-pause-btn");
+  const opt3PauseLbl = document.getElementById("opt3-pause-lbl");
+  const opt3Vid0 = document.getElementById("opt3-vid-0");
+  const opt3MobDots = Array.from(document.querySelectorAll("[data-opt3-dot]"));
+
+  let opt1Timer = null;
+  let opt1PrevCleanup = null;
+  let opt1FrameStartedAt = 0;
+  let opt1RemainingMs = 5500;
+  let opt3TwilightTimer = null;
+  let opt3ScrollFallbackTimer = null;
+  let opt3ScrollRaf = 0;
+  let opt3UserTouching = false;
+  let opt3LastModality = null;
+  let opt3SuppressFocusScroll = false;
+  let opt2Observer = null;
+
+  function activeVoiceId() {
+    return state.copy === "matched" ? state.option : Number(state.copy);
+  }
+
+  function motionAllowed() {
+    return state.motion === "on" && !document.hidden;
+  }
+
+  function isNarrowMode() {
+    return state.viewport === "mobile" || previewFrame.clientWidth <= 900;
+  }
+
+  /* =========================================================================
+     COPY & UI TRANSLATION RENDERING (100% IT <-> EN PARITY)
+     ========================================================================= */
+  function renderCopyAndUI() {
+    const lang = state.lang;
+    const ui = UI_STRINGS[lang];
+    const voiceId = activeVoiceId();
+    const voice = COPY_VOICES[voiceId][lang];
+
+    document.documentElement.lang = lang;
+    document.title = ui.docTitle;
+    document.getElementById("page-h1").textContent = ui.pageH1;
+    document.getElementById("brand-mini").setAttribute("title", ui.brandTitle);
+    document.getElementById("option-bar").setAttribute("aria-label", ui.optionBarAria);
+    document.getElementById("option-tablist").setAttribute("aria-label", ui.optionTablistAria);
+    document.getElementById("toggle-bar").setAttribute("aria-label", ui.toggleBarAria);
+    document.getElementById("grp-viewport").setAttribute("aria-label", ui.grpViewportAria);
+    document.getElementById("grp-lang").setAttribute("aria-label", ui.grpLangAria);
+    document.getElementById("grp-motion").setAttribute("aria-label", ui.grpMotionAria);
+    document.getElementById("grp-copy").setAttribute("aria-label", ui.grpCopyAria);
+    document.getElementById("grp-context").setAttribute("aria-label", ui.grpContextAria);
+    previewFrame.setAttribute("aria-label", ui.previewAria);
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    btnPrev.setAttribute("aria-label", ui.prevOptAria);
+    btnPrev.setAttribute("title", ui.prevOptTitle);
+    btnNext.setAttribute("aria-label", ui.nextOptAria);
+    btnNext.setAttribute("title", ui.nextOptTitle);
+    document.getElementById("ctx-facts").setAttribute("aria-label", ui.ctx.factsAria);
+    opt1Rail.setAttribute("aria-label", ui.opt1RailAria);
+    document.getElementById("opt2-jumps").setAttribute("aria-label", ui.opt2JumpsAria);
+    opt3Triptych.setAttribute("aria-label", ui.opt3TriptychAria);
+    document.getElementById("opt3-mob-prev").setAttribute("aria-label", ui.opt3MobPrev);
+    document.getElementById("opt3-mob-next").setAttribute("aria-label", ui.opt3MobNext);
+
+    /* Static UI strings */
+    document.querySelectorAll("[data-ui]").forEach((el) => {
+      const k = el.dataset.ui;
+      if (ui[k] !== undefined) el.textContent = ui[k];
+    });
+
+    /* Draft A.1 Context strips */
+    document.querySelectorAll("[data-ctx]").forEach((el) => {
+      const k = el.dataset.ctx;
+      if (ui.ctx[k] !== undefined) el.innerHTML = ui.ctx[k];
+    });
+
+    /* Image alt localization (inset button thumbnails remain decorative alt="" for WCAG 2.5.3 Label in Name) */
+    const alts = ui.alts;
+    opt1Frames[0].alt = alts.m1a;
+    opt1Frames[1].alt = alts.m1b;
+    opt1Frames[2].alt = alts.m2a;
+    opt1Frames[3].alt = alts.m2b;
+    opt1Frames[4].alt = alts.m3a;
+    opt1Frames[5].alt = alts.m3b;
+
+    opt2Layers[0].querySelector(".tm-opt2-main-img").alt = alts.m1a;
+    opt2Layers[0].querySelector(".tm-opt2-alt-img").alt = alts.nadir;
+    opt2Layers[1].querySelector(".tm-opt2-main-img").alt = alts.m2b;
+    opt2Layers[1].querySelector(".tm-opt2-alt-img").alt = alts.m2a;
+    opt2Layers[2].querySelector(".tm-opt2-main-img").alt = alts.m3a;
+    opt2Layers[2].querySelector(".tm-opt2-alt-img").alt = alts.m3b;
+
+    opt2Steps[0].querySelector(".tm-opt2-mob-main").alt = alts.m1a;
+    opt2Steps[0].querySelector(".tm-opt2-mob-inset img").alt = alts.nadir;
+    opt2Steps[1].querySelector(".tm-opt2-mob-main").alt = alts.m2b;
+    opt2Steps[1].querySelector(".tm-opt2-mob-inset img").alt = alts.m2a;
+    opt2Steps[2].querySelector(".tm-opt2-mob-main").alt = alts.m3a;
+    opt2Steps[2].querySelector(".tm-opt2-mob-inset img").alt = alts.m3b;
+
+    opt3Panels[0].querySelector(".tm-opt3-img").alt = alts.m1b;
+    opt3Panels[1].querySelector(".tm-opt3-img").alt = alts.m2a;
+    opt3Panels[1].querySelector(".tm-opt3-alt").alt = alts.m2b;
+    opt3Panels[2].querySelector(".tm-opt3-img").alt = alts.m3a;
+    opt3Panels[2].querySelector(".tm-opt3-alt").alt = alts.m3b;
+    document.querySelector(".cabana-hero img").alt = alts.cabane;
+
+    /* Populate section headers across all 3 panels from active copy voice */
+    document.querySelectorAll('[data-slot="kicker"]').forEach((el) => { el.textContent = voice.kicker; });
+    document.querySelectorAll('[data-slot="titleHtml"]').forEach((el) => { el.innerHTML = voice.titleHtml; });
+    document.querySelectorAll('[data-slot="lede"]').forEach((el) => { el.textContent = voice.lede; });
+
+    /* Populate moment fields across all 3 panels */
+    document.querySelectorAll("[data-m][data-field]").forEach((el) => {
+      const m = voice.moments[Number(el.dataset.m)];
+      if (!m) return;
+      const field = el.dataset.field;
+      if (field === "phaseTime") {
+        el.textContent = m.phase === m.time ? m.time : `${m.phase} · ${m.time}`;
+      } else if (field === "tags") {
+        el.innerHTML = m.tags.map((t) => `<span class="tm-tag">${t}</span>`).join("");
+      } else if (field === "specs") {
+        el.innerHTML =
+          `<span class="tm-spec"><b>${m.spec1Label}</b>${m.spec1Value}</span>` +
+          `<span class="tm-spec"><b>${m.spec2Label}</b>${m.spec2Value}</span>`;
+      } else if (m[field] !== undefined) {
+        el.textContent = m[field];
+      }
+    });
+
+    /* Sync dynamic HUDs & pause labels */
+    updateOpt1Hud();
+    updateOpt1PauseUI();
+    updateOpt2Hud();
+    updateOpt3PauseUI();
+
+    /* Row 4 Info Strip */
+    const meta = OPTION_META[state.option];
+    const optWord = lang === "it" ? "Opzione" : "Option";
+    infoTitleEl.textContent = `${optWord} ${state.option} · ${meta.name}`;
+    const pills = meta.pills[lang];
+    tokenPillsEl.innerHTML =
+      `<span class="t-pill">${pills[0]}</span>` +
+      `<span class="t-pill">${pills[1]}</span>` +
+      `<span class="t-pill">${voice.voiceTag}</span>` +
+      `<span class="t-pill wcag-pass">${pills[2]}</span>`;
+    infoWhyEl.innerHTML = `<strong>${ui.notePrefix}</strong> ${meta.rationale[lang]}`;
+  }
+
+  /* =========================================================================
+     OPTION 1 — "LUCE CONTINUA" CONTROLLER (6-Still Continuous Blending)
+     ========================================================================= */
+  const OPT1_FRAME_MS = 5500;
+
+  function opt1IsRunning() {
+    return state.option === 1 && motionAllowed() && !state.opt1Paused;
+  }
+
+  function updateOpt1Hud() {
+    const voice = COPY_VOICES[activeVoiceId()][state.lang];
+    const mIdx = Math.floor(state.opt1Frame / 2);
+    const beat = state.opt1Frame % 2;
+    const m = voice.moments[mIdx];
+    opt1Stage.dataset.moment = String(mIdx);
+    opt1Stage.setAttribute("aria-labelledby", `opt1-tab-${mIdx}`);
+    opt1HudPhase.textContent = m.phase === m.time ? m.time : `${m.phase} · ${m.time}`;
+    opt1HudTitle.textContent = m.title;
+    opt1HudCue.textContent = m.hook;
+    opt1BeatDots.forEach((d, i) => d.classList.toggle("is-on", i === beat));
+  }
+
+  function updateOpt1PauseUI() {
+    const ui = UI_STRINGS[state.lang];
+    const paused = state.opt1Paused || !motionAllowed();
+    const icPause = opt1PauseBtn.querySelector(".ic-pause");
+    const icPlay = opt1PauseBtn.querySelector(".ic-play");
+    icPause.toggleAttribute("hidden", paused);
+    icPlay.toggleAttribute("hidden", !paused);
+    opt1PauseLbl.textContent = paused ? ui.opt1Resume : ui.opt1Pause;
+    opt1Stage.classList.toggle("is-paused", paused);
+    opt1Rail.classList.toggle("is-paused", paused);
+  }
+
+  function clearOpt1Timer(alsoCleanupPrev = false) {
+    if (opt1Timer) { clearTimeout(opt1Timer); opt1Timer = null; }
+    if (alsoCleanupPrev && opt1PrevCleanup) {
+      clearTimeout(opt1PrevCleanup);
+      opt1PrevCleanup = null;
+      opt1Frames.forEach((img, idx) => {
+        if (idx !== state.opt1Frame) img.classList.remove("is-prev", "is-drifting-a", "is-drifting-b");
+      });
+    }
+  }
+
+  function consumeOpt1Elapsed() {
+    if (!opt1FrameStartedAt) return;
+    const elapsed = Math.max(0, Date.now() - opt1FrameStartedAt);
+    opt1RemainingMs = Math.max(250, opt1RemainingMs - elapsed);
+    opt1FrameStartedAt = 0;
+  }
+
+  function restartOpt1ProgressBar(momentIdx, delayMs = 0) {
+    opt1Tabs.forEach((tab, idx) => {
+      const active = idx === momentIdx;
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.tabIndex = active ? 0 : -1;
+      tab.classList.remove("is-running");
+      const fill = tab.querySelector(".tm-opt1-prog-fill");
+      if (fill) fill.style.animationDelay = active && delayMs ? `${delayMs}ms` : "";
+    });
+    if (opt1IsRunning()) {
+      const activeTab = opt1Tabs[momentIdx];
+      if (activeTab) {
+        void activeTab.offsetWidth;
+        activeTab.classList.add("is-running");
+      }
+    }
+  }
+
+  function showOpt1Frame(nextFrame, restartMomentBar = false) {
+    const target = ((nextFrame % 6) + 6) % 6;
+    const prev = state.opt1Frame;
+    const prevMoment = Math.floor(prev / 2);
+    const nextMoment = Math.floor(target / 2);
+    const incoming = opt1Frames[target];
+
+    if (prev === target) {
+      /* Already on target frame (active-tab re-click or Home/End): preserve .is-current
+         and any in-flight .is-prev cleanup so stage opacity never drops to 0. */
+      incoming.classList.add("is-current");
+      if (opt1IsRunning() && !incoming.classList.contains("is-drifting-a") && !incoming.classList.contains("is-drifting-b")) {
+        incoming.classList.add(target % 2 === 0 ? "is-drifting-a" : "is-drifting-b");
+      }
+      opt1RemainingMs = OPT1_FRAME_MS;
+      updateOpt1Hud();
+      if (restartMomentBar) {
+        restartOpt1ProgressBar(nextMoment, 0);
+      }
+      return;
+    }
+
+    if (opt1PrevCleanup) { clearTimeout(opt1PrevCleanup); opt1PrevCleanup = null; }
+
+    opt1Frames.forEach((img, idx) => {
+      img.classList.remove("is-prev", "is-current");
+      if (idx !== target && idx !== prev) {
+        img.classList.remove("is-drifting-a", "is-drifting-b");
+      }
+    });
+
+    opt1Frames[prev].classList.add("is-prev");
+    opt1PrevCleanup = setTimeout(() => {
+      opt1PrevCleanup = null;
+      opt1Frames[prev].classList.remove("is-prev", "is-drifting-a", "is-drifting-b");
+    }, 2350);
+
+    incoming.classList.remove("is-drifting-a", "is-drifting-b");
+    void incoming.offsetWidth;
+    incoming.classList.add("is-current");
+    if (opt1IsRunning()) {
+      incoming.classList.add(target % 2 === 0 ? "is-drifting-a" : "is-drifting-b");
+    }
+
+    state.opt1Frame = target;
+    opt1RemainingMs = OPT1_FRAME_MS;
+    updateOpt1Hud();
+
+    if (restartMomentBar || prevMoment !== nextMoment) {
+      restartOpt1ProgressBar(nextMoment, 0);
+    }
+  }
+
+  function scheduleOpt1Next(delayMs = OPT1_FRAME_MS) {
+    clearOpt1Timer(false);
+    if (!opt1IsRunning()) {
+      opt1FrameStartedAt = 0;
+      return;
+    }
+    const waitMs = Math.max(250, delayMs);
+    opt1RemainingMs = waitMs;
+    opt1FrameStartedAt = Date.now();
+    opt1Timer = setTimeout(() => {
+      opt1Timer = null;
+      opt1FrameStartedAt = 0;
+      showOpt1Frame(state.opt1Frame + 1, false);
+      scheduleOpt1Next(OPT1_FRAME_MS);
+    }, waitMs);
+  }
+
+  function syncOpt1Lifecycle(options = {}) {
+    updateOpt1PauseUI();
+    const curMoment = Math.floor(state.opt1Frame / 2);
+
+    if (opt1IsRunning()) {
+      const curImg = opt1Frames[state.opt1Frame];
+      if (!curImg.classList.contains("is-drifting-a") && !curImg.classList.contains("is-drifting-b")) {
+        curImg.classList.add(state.opt1Frame % 2 === 0 ? "is-drifting-a" : "is-drifting-b");
+      }
+      const activeTab = opt1Tabs[curMoment];
+      const canResumeInPlace = !options.forceRestart && activeTab && activeTab.classList.contains("is-running");
+      if (canResumeInPlace) {
+        opt1Tabs.forEach((tab, idx) => {
+          const active = idx === curMoment;
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+          tab.tabIndex = active ? 0 : -1;
+          if (!active) tab.classList.remove("is-running");
+        });
+        /* Idempotent while actively running (e.g. Row 2 Copy/Lang/Context/Viewport toggle):
+           keep existing opt1Timer untouched for zero timing drift. */
+        if (opt1Timer === null) {
+          scheduleOpt1Next(opt1RemainingMs);
+        }
+      } else {
+        clearOpt1Timer(options.cleanupPrev === true);
+        const beatOffset = state.opt1Frame % 2 === 1 ? -OPT1_FRAME_MS : 0;
+        restartOpt1ProgressBar(curMoment, beatOffset);
+        scheduleOpt1Next(OPT1_FRAME_MS);
+      }
+    } else if (state.option === 1 && state.motion === "on" && (state.opt1Paused || document.hidden)) {
+      /* Suspended in place (local pause OR background tab while Option 1 & global motion are ON):
+         deduct elapsed beat time, stop JS timer, and keep .is-running so CSS
+         animation-play-state:paused freezes hairline and drift in exact lockstep. */
+      consumeOpt1Elapsed();
+      clearOpt1Timer(options.cleanupPrev === true);
+      opt1Tabs.forEach((tab, idx) => {
+        const active = idx === curMoment;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+        if (!active) tab.classList.remove("is-running");
+      });
+    } else {
+      clearOpt1Timer(true);
+      opt1RemainingMs = OPT1_FRAME_MS;
+      opt1FrameStartedAt = 0;
+      opt1Tabs.forEach((tab, idx) => {
+        const active = idx === curMoment;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+        tab.classList.remove("is-running");
+        const fill = tab.querySelector(".tm-opt1-prog-fill");
+        if (fill) fill.style.animationDelay = "";
+      });
+    }
+  }
+
+  opt1PauseBtn.addEventListener("click", () => {
+    if (state.motion === "off") {
+      state.motion = "on";
+      state.opt1Paused = false;
+      opt2Layout.classList.toggle("tm-opt2-manual", !motionAllowed());
+      renderShellState();
+      return;
+    }
+    if (!state.opt1Paused) {
+      consumeOpt1Elapsed();
+      state.opt1Paused = true;
+    } else {
+      state.opt1Paused = false;
+    }
+    syncOpt1Lifecycle();
+  });
+
+  opt1Tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const mIdx = Number(tab.dataset.opt1Tab);
+      showOpt1Frame(mIdx * 2, true);
+      scheduleOpt1Next(OPT1_FRAME_MS);
+    });
+  });
+
+  opt1Rail.addEventListener("keydown", (e) => {
+    const idx = opt1Tabs.indexOf(document.activeElement);
+    if (idx === -1) return;
+    let next = null;
+    if (e.key === "ArrowRight") next = (idx + 1) % 3;
+    else if (e.key === "ArrowLeft") next = (idx + 2) % 3;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = 2;
+    if (next !== null) {
+      e.preventDefault();
+      e.stopPropagation();
+      showOpt1Frame(next * 2, true);
+      scheduleOpt1Next(OPT1_FRAME_MS);
+      opt1Tabs[next].focus();
+    }
+  });
+
+  /* =========================================================================
+     OPTION 2 — "IL DIARIO DEL SOLE" CONTROLLER (Scroll-Driven + Click Sync)
+     ========================================================================= */
+  function updateOpt2Hud() {
+    const step = state.opt2Step;
+    const voice = COPY_VOICES[activeVoiceId()][state.lang];
+    const ui = UI_STRINGS[state.lang];
+    const m = voice.moments[step];
+    const swapped = state.opt2Swapped[step];
+
+    opt2Layout.dataset.activeStep = String(step);
+    opt2CanvasStep.textContent = `${m.num} · ${m.time}`;
+    opt2CanvasTitle.textContent = m.title;
+
+    opt2Layers.forEach((layer, idx) => {
+      layer.classList.toggle("is-swapped", Boolean(state.opt2Swapped[idx]));
+    });
+    opt2InsetNormal.forEach((img, idx) => {
+      img.classList.toggle("is-active", idx === step && !swapped);
+    });
+    opt2InsetSwap.forEach((img, idx) => {
+      img.classList.toggle("is-active", idx === step && swapped);
+    });
+    opt2InsetCap.textContent = swapped ? ui.opt2InsetCapsSwapped[step] : ui.opt2InsetCaps[step];
+
+    opt2Steps.forEach((el, idx) => {
+      const active = idx === step;
+      el.classList.toggle("is-active", active);
+      el.setAttribute("aria-current", active ? "step" : "false");
+    });
+    opt2Jumps.forEach((btn, idx) => {
+      btn.setAttribute("aria-current", idx === step ? "step" : "false");
+    });
+  }
+
+  function syncOpt2StepFromScroll() {
+    if (state.option !== 2) return;
+    const useViewportRoot = window.innerWidth <= 760 && state.viewport !== "mobile";
+    let target = state.opt2Step;
+    if (!useViewportRoot) {
+      const maxScroll = previewFrame.scrollHeight - previewFrame.clientHeight;
+      if (maxScroll <= 10) return;
+      if (previewFrame.scrollTop <= 12) {
+        target = 0;
+      } else if (previewFrame.scrollTop >= maxScroll - 12) {
+        target = 2;
+      } else {
+        const frameRect = previewFrame.getBoundingClientRect();
+        const focusY = frameRect.top + frameRect.height * 0.44;
+        if (opt2Steps[2].getBoundingClientRect().top <= focusY) target = 2;
+        else if (opt2Steps[1].getBoundingClientRect().top <= focusY) target = 1;
+        else target = 0;
+      }
+    } else {
+      const focusY = window.innerHeight * 0.44;
+      if (window.scrollY <= 12) target = 0;
+      else if (opt2Steps[2].getBoundingClientRect().top <= focusY) target = 2;
+      else if (opt2Steps[1].getBoundingClientRect().top <= focusY) target = 1;
+      else target = 0;
+    }
+    if (target !== state.opt2Step) {
+      state.opt2Step = target;
+      updateOpt2Hud();
+    }
+  }
+
+  function setOpt2Step(step, scrollIntoView = false) {
+    const target = Math.max(0, Math.min(2, step));
+    state.opt2Step = target;
+    updateOpt2Hud();
+    if (scrollIntoView) {
+      const stepEl = opt2Steps[target];
+      if (!stepEl) return;
+      if (!isNarrowMode()) {
+        const frameRect = previewFrame.getBoundingClientRect();
+        const stepRect = stepEl.getBoundingClientRect();
+        const stickyEl = opt2Layout.querySelector(".tm-opt2-sticky");
+        const layoutRect = opt2Layout.getBoundingClientRect();
+        const stickyH = stickyEl ? stickyEl.getBoundingClientRect().height : 530;
+        let desiredTop = 44;
+        if (target === 1) {
+          desiredTop = Math.max(44, Math.min(110, (frameRect.height - stepRect.height) * 0.42));
+        } else if (target === 2) {
+          desiredTop = 28;
+        }
+        let offsetTop = stepRect.top - frameRect.top + previewFrame.scrollTop - desiredTop;
+        const maxStickyScroll = (layoutRect.bottom - frameRect.top + previewFrame.scrollTop) - stickyH - 24;
+        if (target === 2 && maxStickyScroll > 0 && offsetTop > maxStickyScroll) {
+          offsetTop = maxStickyScroll;
+        }
+        previewFrame.scrollTo({
+          top: Math.max(0, offsetTop),
+          behavior: motionAllowed() ? "smooth" : "auto"
+        });
+      } else {
+        stepEl.scrollIntoView({ behavior: motionAllowed() ? "smooth" : "auto", block: "nearest" });
+      }
+    }
+  }
+
+  function setupOpt2Observer() {
+    if (opt2Observer) { opt2Observer.disconnect(); opt2Observer = null; }
+    if (state.option !== 2) return;
+    /* Use previewFrame as root on desktop, viewport on narrow auto-height shell */
+    const useViewportRoot = window.innerWidth <= 760 && state.viewport !== "mobile";
+    opt2Observer = new IntersectionObserver(() => {
+      syncOpt2StepFromScroll();
+    }, {
+      root: useViewportRoot ? null : previewFrame,
+      rootMargin: "-20% 0px -30% 0px",
+      threshold: [0, 0.25, 0.5, 0.75]
+    });
+    opt2Steps.forEach((el) => opt2Observer.observe(el));
+  }
+
+  previewFrame.addEventListener("scroll", syncOpt2StepFromScroll, { passive: true });
+  window.addEventListener("scroll", syncOpt2StepFromScroll, { passive: true });
+
+  opt2Jumps.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.opt2Jump);
+      /* When motion is off, switch cleanly without waiting for scroll timeline */
+      opt2Layout.classList.toggle("tm-opt2-manual", !motionAllowed());
+      setOpt2Step(idx, true);
+    });
+  });
+
+  opt2Layout.querySelectorAll("[data-opt2-activate]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.opt2Activate);
+      opt2Layout.classList.toggle("tm-opt2-manual", !motionAllowed());
+      setOpt2Step(idx, true);
+    });
+  });
+
+  opt2InsetBtn.addEventListener("click", () => {
+    state.opt2Swapped[state.opt2Step] = !state.opt2Swapped[state.opt2Step];
+    updateOpt2Hud();
+  });
+
+  /* =========================================================================
+     OPTION 3 — "TRITTICO VIVO" CONTROLLER (Single Active MP4 + Twilight Blend)
+     ========================================================================= */
+  function opt3MotionRunning() {
+    return state.option === 3 && motionAllowed() && !state.opt3Paused;
+  }
+
+  function updateOpt3PauseUI() {
+    const ui = UI_STRINGS[state.lang];
+    const paused = state.opt3Paused || !motionAllowed();
+    const icPause = opt3PauseBtn.querySelector(".ic-pause");
+    const icPlay = opt3PauseBtn.querySelector(".ic-play");
+    icPause.toggleAttribute("hidden", paused);
+    icPlay.toggleAttribute("hidden", !paused);
+    opt3PauseLbl.textContent = paused ? ui.opt3Resume : ui.opt3Pause;
+  }
+
+  function pauseOpt3Media() {
+    if (opt3TwilightTimer) { clearTimeout(opt3TwilightTimer); opt3TwilightTimer = null; }
+    if (opt3ScrollFallbackTimer) { clearTimeout(opt3ScrollFallbackTimer); opt3ScrollFallbackTimer = null; }
+    if (opt3ScrollRaf) { cancelAnimationFrame(opt3ScrollRaf); opt3ScrollRaf = 0; }
+    if (opt3Vid0) {
+      try { opt3Vid0.pause(); } catch (_) {}
+      opt3Vid0.classList.remove("is-playing");
+    }
+  }
+
+  function syncOpt3Media() {
+    pauseOpt3Media();
+    updateOpt3PauseUI();
+    if (state.option !== 3) return;
+
+    /* Panel 3 twilight state: cross-dissolve into real terrace twilight #21 */
+    const p3 = opt3Panels[2];
+    if (state.opt3Active === 2) {
+      if (opt3MotionRunning()) {
+        p3.classList.remove("is-twilight");
+        opt3TwilightTimer = setTimeout(() => {
+          if (state.option === 3 && state.opt3Active === 2 && opt3MotionRunning()) {
+            p3.classList.add("is-twilight");
+          }
+        }, 1200);
+      } else {
+        /* When paused / reduced motion, show rich twilight state cleanly */
+        p3.classList.add("is-twilight");
+      }
+    } else {
+      p3.classList.remove("is-twilight");
+    }
+
+    /* Panel 1 single active MP4 budget: play ONLY when Option 3 + Panel 0 + Motion ON */
+    if (state.opt3Active === 0 && opt3MotionRunning() && opt3Vid0) {
+      if (!opt3Vid0.getAttribute("src") && opt3Vid0.dataset.src) {
+        opt3Vid0.src = opt3Vid0.dataset.src;
+      }
+      const p = opt3Vid0.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => { opt3Vid0.classList.remove("is-playing"); });
+      }
+    }
+  }
+
+  if (opt3Vid0) {
+    opt3Vid0.addEventListener("playing", () => {
+      if (state.option === 3 && state.opt3Active === 0 && opt3MotionRunning()) {
+        opt3Vid0.classList.add("is-playing");
+      }
+    });
+    opt3Vid0.addEventListener("error", () => {
+      opt3Vid0.classList.remove("is-playing");
+    });
+  }
+
+  /* Capture-phase input modality tracking so pointer taps/clicks never trigger focus-scroll */
+  document.addEventListener("pointerdown", () => { opt3LastModality = "pointer"; }, true);
+  document.addEventListener("mousedown", () => { opt3LastModality = "pointer"; }, true);
+  document.addEventListener("touchstart", () => { opt3LastModality = "pointer"; }, { capture: true, passive: true });
+  document.addEventListener("keydown", (e) => {
+    if (!e.metaKey && !e.ctrlKey && !e.altKey) opt3LastModality = "keyboard";
+  }, true);
+  window.addEventListener("blur", () => { opt3LastModality = null; });
+
+  function isOpt3KeyboardFocus(el) {
+    return opt3LastModality !== "pointer" && el.matches(":focus-visible");
+  }
+
+  function applyOpt3ActiveState(target, forceMediaSync = false) {
+    const prev = state.opt3Active;
+    state.opt3Active = target;
+    opt3Panels.forEach((panel, i) => {
+      const active = i === target;
+      panel.classList.toggle("is-active", active);
+      opt3Triggers[i].setAttribute("aria-expanded", active ? "true" : "false");
+    });
+    opt3MobDots.forEach((dot, i) => {
+      dot.setAttribute("aria-current", i === target ? "true" : "false");
+    });
+    if (forceMediaSync || target !== prev) {
+      syncOpt3Media();
+    }
+  }
+
+  function cancelOpt3PendingScrollRaf() {
+    if (opt3ScrollRaf) {
+      cancelAnimationFrame(opt3ScrollRaf);
+      opt3ScrollRaf = 0;
+    }
+  }
+
+  function scrollOpt3PanelIntoView(target, inlineMode = "nearest", deferSmooth = false) {
+    cancelOpt3PendingScrollRaf();
+    const panel = opt3Panels[target];
+    if (!panel) return;
+    const behavior = motionAllowed() ? "smooth" : "instant";
+    const run = () => {
+      if (state.option !== 3) return;
+      panel.scrollIntoView({ behavior, inline: inlineMode, block: "nearest" });
+    };
+    /* Deferring smooth scroll by 1 rAF prevents WebKit post-focus reveal from cancelling it */
+    if (deferSmooth && behavior === "smooth") {
+      opt3ScrollRaf = requestAnimationFrame(() => {
+        opt3ScrollRaf = 0;
+        run();
+      });
+    } else {
+      run();
+    }
+  }
+
+  function alignOpt3MobileScroll() {
+    if (state.option !== 3 || !isNarrowMode()) return;
+    if (opt3Triptych.scrollWidth <= opt3Triptych.clientWidth + 2) return;
+    const panel = opt3Panels[state.opt3Active];
+    if (!panel) return;
+    const trRect = opt3Triptych.getBoundingClientRect();
+    const pRect = panel.getBoundingClientRect();
+    if (trRect.width <= 0 || pRect.width <= 0) return;
+    const delta = (pRect.left + pRect.width / 2) - (trRect.left + trRect.width / 2);
+    const maxLeft = opt3Triptych.scrollWidth - opt3Triptych.clientWidth;
+    const targetLeft = Math.max(0, Math.min(opt3Triptych.scrollLeft + delta, maxLeft));
+    if (Math.abs(opt3Triptych.scrollLeft - targetLeft) > 4) {
+      opt3Triptych.scrollTo({ left: targetLeft, behavior: "instant" });
+    }
+  }
+
+  function getCenteredOpt3Panel() {
+    const trRect = opt3Triptych.getBoundingClientRect();
+    if (trRect.width <= 0) return state.opt3Active;
+    const centerX = trRect.left + trRect.width / 2;
+    let bestIdx = state.opt3Active;
+    let bestDist = Infinity;
+    opt3Panels.forEach((panel, i) => {
+      const r = panel.getBoundingClientRect();
+      const dist = Math.abs((r.left + r.width / 2) - centerX);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    });
+    return bestIdx;
+  }
+
+  function syncOpt3FromScroll(preferredPanel = null) {
+    if (opt3ScrollFallbackTimer) {
+      clearTimeout(opt3ScrollFallbackTimer);
+      opt3ScrollFallbackTimer = null;
+    }
+    if (state.option !== 3 || !isNarrowMode()) return;
+    if (opt3Triptych.scrollWidth <= opt3Triptych.clientWidth + 2) return;
+    let idx = -1;
+    if (preferredPanel && preferredPanel.dataset && preferredPanel.dataset.panel !== undefined) {
+      idx = Number(preferredPanel.dataset.panel);
+    }
+    if (!Number.isInteger(idx) || idx < 0 || idx >= opt3Panels.length) {
+      idx = getCenteredOpt3Panel();
+    }
+    if (idx !== state.opt3Active) {
+      applyOpt3ActiveState(idx);
+    }
+  }
+
+  function scheduleOpt3ScrollFallback(delayMs = 140) {
+    if (opt3ScrollFallbackTimer) clearTimeout(opt3ScrollFallbackTimer);
+    if (opt3UserTouching) return;
+    opt3ScrollFallbackTimer = setTimeout(() => {
+      opt3ScrollFallbackTimer = null;
+      syncOpt3FromScroll();
+    }, delayMs);
+  }
+
+  function setOpt3Active(idx, scrollOnMobile = false, deferSmooth = false) {
+    const target = ((idx % 3) + 3) % 3;
+    applyOpt3ActiveState(target);
+    if (scrollOnMobile && isNarrowMode()) {
+      scrollOpt3PanelIntoView(target, "center", deferSmooth);
+    }
+  }
+
+  opt3Triggers.forEach((btn) => {
+    const idx = Number(btn.dataset.opt3Btn);
+    btn.addEventListener("click", () => {
+      /* Discrete click/tap expands on desktop (zero scroll jump) and centers peeking card on mobile */
+      setOpt3Active(idx, true, true);
+    });
+    btn.addEventListener("focus", () => {
+      if (opt3SuppressFocusScroll || state.option !== 3) return;
+      if (!isOpt3KeyboardFocus(btn)) return;
+      if (isNarrowMode()) {
+        /* Mobile/bezel keyboard Tab centers panel AND keeps active state, dots & video synced */
+        setOpt3Active(idx, true, true);
+      } else {
+        /* Desktop keyboard Tab frames full panel + 7px focus ring inside .preview-frame */
+        scrollOpt3PanelIntoView(idx, "nearest", true);
+      }
+    });
+  });
+
+  opt3Triptych.addEventListener("keydown", (e) => {
+    const idx = opt3Triggers.indexOf(document.activeElement);
+    if (idx === -1) return;
+    let next = null;
+    if (e.key === "ArrowRight") next = (idx + 1) % 3;
+    else if (e.key === "ArrowLeft") next = (idx + 2) % 3;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = 2;
+    if (next !== null) {
+      e.preventDefault();
+      e.stopPropagation();
+      setOpt3Active(next, true, true);
+      opt3SuppressFocusScroll = true;
+      try {
+        opt3Triggers[next].focus({ preventScroll: true });
+      } finally {
+        opt3SuppressFocusScroll = false;
+      }
+      if (!isNarrowMode()) {
+        scrollOpt3PanelIntoView(next, "nearest", true);
+      }
+    }
+  });
+
+  opt3PauseBtn.addEventListener("click", () => {
+    if (state.motion === "off") {
+      state.motion = "on";
+      state.opt3Paused = false;
+      opt2Layout.classList.toggle("tm-opt2-manual", !motionAllowed());
+      renderShellState();
+      return;
+    }
+    state.opt3Paused = !state.opt3Paused;
+    syncOpt3Media();
+  });
+
+  document.getElementById("opt3-mob-prev").addEventListener("click", () => setOpt3Active(state.opt3Active - 1, true));
+  document.getElementById("opt3-mob-next").addEventListener("click", () => setOpt3Active(state.opt3Active + 1, true));
+  opt3MobDots.forEach((dot) => {
+    dot.addEventListener("click", () => setOpt3Active(Number(dot.dataset.opt3Dot), true));
+  });
+
+  /* Race-free mobile scroll-snap settle sync (Modern Web Guidance: scrollsnapchange + scrollend + fallback) */
+  const opt3SupportsScrollEnd = "onscrollend" in window;
+  if ("onscrollsnapchange" in HTMLElement.prototype) {
+    opt3Triptych.addEventListener("scrollsnapchange", (ev) => {
+      syncOpt3FromScroll(ev.snapTargetInline || null);
+    });
+  }
+  if (opt3SupportsScrollEnd) {
+    opt3Triptych.addEventListener("scrollend", () => {
+      syncOpt3FromScroll();
+    });
+  }
+  opt3Triptych.addEventListener("scroll", () => {
+    if (state.option !== 3 || !isNarrowMode()) return;
+    scheduleOpt3ScrollFallback(opt3SupportsScrollEnd ? 220 : 140);
+  }, { passive: true });
+  opt3Triptych.addEventListener("wheel", cancelOpt3PendingScrollRaf, { passive: true });
+  opt3Triptych.addEventListener("pointerdown", cancelOpt3PendingScrollRaf, { passive: true });
+  opt3Triptych.addEventListener("touchstart", () => {
+    cancelOpt3PendingScrollRaf();
+    opt3UserTouching = true;
+    if (opt3ScrollFallbackTimer) {
+      clearTimeout(opt3ScrollFallbackTimer);
+      opt3ScrollFallbackTimer = null;
+    }
+  }, { passive: true });
+  const onOpt3TouchRelease = () => {
+    opt3UserTouching = false;
+    scheduleOpt3ScrollFallback(160);
+  };
+  opt3Triptych.addEventListener("touchend", onOpt3TouchRelease, { passive: true });
+  opt3Triptych.addEventListener("touchcancel", onOpt3TouchRelease, { passive: true });
+  previewFrame.addEventListener("transitionend", (ev) => {
+    if (ev.target === previewFrame && ev.propertyName === "width") {
+      alignOpt3MobileScroll();
+    }
+  });
+
+  /* =========================================================================
+     CENTRALIZED SHELL STATE, URL SYNC & LIFECYCLE ORCHESTRATION
+     ========================================================================= */
+  function syncUrlParams() {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("option", String(state.option));
+      url.searchParams.set("copy", String(state.copy));
+      url.searchParams.set("viewport", state.viewport);
+      url.searchParams.set("lang", state.lang);
+      url.searchParams.set("motion", state.motion);
+      url.searchParams.set("context", state.context);
+      window.history.replaceState(null, "", url.toString());
+    } catch (_) {}
+  }
+
+  function renderShellState(options = {}) {
+    const activeVoice = activeVoiceId();
+
+    /* Reflect all required live data-* attributes on <body> */
+    document.body.dataset.option = String(state.option);
+    document.body.dataset.copy = String(state.copy);
+    document.body.dataset.activeVoice = String(activeVoice);
+    document.body.dataset.viewport = state.viewport;
+    document.body.dataset.lang = state.lang;
+    document.body.dataset.motion = state.motion;
+    document.body.dataset.context = state.context;
+
+    /* Row 1 tabs & active panel */
+    optionTabs.forEach((tab) => {
+      const id = Number(tab.dataset.optBtn);
+      const selected = id === state.option;
+      tab.setAttribute("aria-selected", selected ? "true" : "false");
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    counterEl.textContent = `${state.option} / 3`;
+
+    [1, 2, 3].forEach((id) => {
+      optionPanels[id].hidden = id !== state.option;
+    });
+    giornataSec.setAttribute("aria-labelledby", `tm-heading-${state.option}`);
+
+    /* Row 2 toggle pills */
+    document.querySelectorAll("[data-set-viewport]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.setViewport === state.viewport)));
+    document.querySelectorAll("[data-set-lang]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.setLang === state.lang)));
+    document.querySelectorAll("[data-set-motion]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.setMotion === state.motion)));
+    document.querySelectorAll("[data-set-copy]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.setCopy === String(state.copy))));
+    document.querySelectorAll("[data-set-context]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.setContext === state.context)));
+
+    /* Update all bilingual copy & UI strings */
+    renderCopyAndUI();
+
+    /* Strict active-option lifecycle: pause inactive timers/videos immediately */
+    if (state.option !== 1) clearOpt1Timer(true);
+    if (state.option !== 3) pauseOpt3Media();
+
+    if (options.resetScroll) {
+      previewFrame.scrollTo({ top: 0, behavior: "auto" });
+      if (state.option === 2) {
+        state.opt2Step = 0;
+        opt2Layout.classList.toggle("tm-opt2-manual", !motionAllowed());
+        updateOpt2Hud();
+      }
+    }
+
+    syncOpt1Lifecycle();
+    setupOpt2Observer();
+    if (state.option === 2 && !options.resetScroll) {
+      syncOpt2StepFromScroll();
+    }
+    alignOpt3MobileScroll();
+    syncOpt3Media();
+    syncUrlParams();
+  }
+
+  const optionTablist = document.getElementById("option-tablist");
+  const toggleBar = document.getElementById("toggle-bar");
+
+  function ensureInlineVisible(scroller, el, pad = 8) {
+    if (!scroller || !el || scroller.scrollWidth <= scroller.clientWidth + 1) return;
+    const sRect = scroller.getBoundingClientRect();
+    const eRect = el.getBoundingClientRect();
+    const leftDelta = (eRect.left - pad) - sRect.left;
+    const rightDelta = (eRect.right + pad) - sRect.right;
+    if (leftDelta < 0) {
+      scroller.scrollLeft = Math.max(0, scroller.scrollLeft + leftDelta);
+    } else if (rightDelta > 0) {
+      scroller.scrollLeft = Math.min(scroller.scrollWidth - scroller.clientWidth, scroller.scrollLeft + rightDelta);
+    }
+  }
+
+  function selectOption(num, focusTab = false) {
+    const id = ((num - 1) % 3 + 3) % 3 + 1;
+    state.option = id;
+    renderShellState({ resetScroll: true });
+    const tab = document.getElementById(`tab-opt-${id}`);
+    if (tab) {
+      if (focusTab) tab.focus({ preventScroll: true });
+      ensureInlineVisible(optionTablist, tab, 8);
+    }
+  }
+
+  /* Row 1 & Row 2 Event Bindings */
+  optionTabs.forEach((tab) => {
+    tab.addEventListener("click", () => selectOption(Number(tab.dataset.optBtn)));
+    tab.addEventListener("focus", () => {
+      if (isOpt3KeyboardFocus(tab)) ensureInlineVisible(optionTablist, tab, 8);
+    });
+  });
+  toggleBar.querySelectorAll(".t-btn").forEach((btn) => {
+    btn.addEventListener("focus", () => {
+      if (isOpt3KeyboardFocus(btn)) ensureInlineVisible(toggleBar, btn, 8);
+    });
+    btn.addEventListener("click", () => ensureInlineVisible(toggleBar, btn, 8));
+  });
+  document.getElementById("btn-prev").addEventListener("click", () => selectOption(state.option - 1));
+  document.getElementById("btn-next").addEventListener("click", () => selectOption(state.option + 1));
+
+  document.querySelectorAll("[data-set-viewport]").forEach((b) => b.addEventListener("click", () => {
+    state.viewport = b.dataset.setViewport;
+    renderShellState();
+  }));
+  document.querySelectorAll("[data-set-lang]").forEach((b) => b.addEventListener("click", () => {
+    state.lang = b.dataset.setLang;
+    renderShellState();
+  }));
+  document.querySelectorAll("[data-set-motion]").forEach((b) => b.addEventListener("click", () => {
+    state.motion = b.dataset.setMotion;
+    if (state.motion === "on") {
+      state.opt1Paused = false;
+      state.opt3Paused = false;
+    }
+    opt2Layout.classList.toggle("tm-opt2-manual", !motionAllowed());
+    renderShellState();
+  }));
+  document.querySelectorAll("[data-set-copy]").forEach((b) => b.addEventListener("click", () => {
+    state.copy = b.dataset.setCopy;
+    renderShellState();
+  }));
+  document.querySelectorAll("[data-set-context]").forEach((b) => b.addEventListener("click", () => {
+    state.context = b.dataset.setContext;
+    renderShellState();
+  }));
+
+  /* Safe Keyboard Shortcuts (never hijack inputs or local moment tablists/triptych) */
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const activeEl = document.activeElement;
+    if (activeEl && (
+      ["INPUT", "TEXTAREA", "SELECT"].includes(activeEl.tagName) ||
+      activeEl.isContentEditable
+    )) return;
+
+    const insideLocalArrows = activeEl && (
+      activeEl.closest(".tm-opt1-rail") ||
+      activeEl.closest(".tm-opt3-triptych")
+    );
+    const onOptionTab = activeEl && activeEl.classList.contains("option-card");
+
+    if (e.key === "ArrowRight" && !insideLocalArrows) {
+      e.preventDefault();
+      selectOption(state.option + 1, onOptionTab);
+    } else if (e.key === "ArrowLeft" && !insideLocalArrows) {
+      e.preventDefault();
+      selectOption(state.option - 1, onOptionTab);
+    } else if (e.key === "Home" && onOptionTab) {
+      e.preventDefault();
+      selectOption(1, true);
+    } else if (e.key === "End" && onOptionTab) {
+      e.preventDefault();
+      selectOption(3, true);
+    } else if (e.key === "1" || e.key === "2" || e.key === "3") {
+      selectOption(Number(e.key), onOptionTab);
+    }
+  });
+
+  /* Visibility & Reduced Motion Live Listeners */
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      syncOpt1Lifecycle({ cleanupPrev: true });
+      pauseOpt3Media();
+    } else {
+      syncOpt1Lifecycle();
+      syncOpt3Media();
+    }
+  });
+
+  const onReducedChange = (ev) => {
+    if (ev.matches) {
+      state.motion = "off";
+    }
+    opt2Layout.classList.toggle("tm-opt2-manual", !motionAllowed());
+    renderShellState();
+  };
+  if (mqReduced.addEventListener) mqReduced.addEventListener("change", onReducedChange);
+  else if (mqReduced.addListener) mqReduced.addListener(onReducedChange);
+
+  window.addEventListener("resize", () => {
+    setupOpt2Observer();
+    alignOpt3MobileScroll();
+    if (state.option === 2) syncOpt2StepFromScroll();
+  });
+
+  /* =========================================================================
+     URL QUERY PARAMS PARSING (WITH GRACEFUL FALLBACKS)
+     ?option=1|2|3&copy=matched|1|2|3&viewport=desktop|mobile&lang=it|en&motion=on|off&context=page|focus
+     ========================================================================= */
+  function parseQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+
+    const optP = params.get("option");
+    if (optP && ["1", "2", "3"].includes(optP)) state.option = Number(optP);
+
+    const copyP = params.get("copy");
+    if (copyP && ["matched", "1", "2", "3"].includes(copyP)) state.copy = copyP;
+
+    const vpP = params.get("viewport");
+    if (vpP && ["desktop", "mobile"].includes(vpP)) state.viewport = vpP;
+
+    const langP = params.get("lang");
+    if (langP && ["it", "en"].includes(langP)) state.lang = langP;
+
+    const motionP = params.get("motion");
+    if (motionP && ["on", "off"].includes(motionP)) {
+      state.motion = mqReduced.matches ? "off" : motionP;
+    }
+
+    const ctxP = params.get("context");
+    if (ctxP && ["page", "focus"].includes(ctxP)) state.context = ctxP;
+  }
+
+  parseQueryParams();
+  opt2Layout.classList.toggle("tm-opt2-manual", !motionAllowed());
+  renderShellState();
+  ensureInlineVisible(optionTablist, document.getElementById(`tab-opt-${state.option}`), 8);
+})();
+</script>
+</body>
+</html>
