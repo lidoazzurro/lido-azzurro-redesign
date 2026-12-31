@@ -270,7 +270,7 @@
       .hero-pause[aria-pressed="true"]{background:rgba(232,207,154,.2);border-color:rgba(232,207,154,.48);color:#e8cf9a}
 
       @media (max-width:960px) and (min-width:769px){
-        .hero-rotator-ui{right:clamp(84px,9vw,96px);bottom:2.2rem}
+        .hero-rotator-ui{right:clamp(96px,10vw,104px);bottom:2.2rem}
         .hero-pill{padding:.34rem .64rem .44rem;font-size:.73rem}
       }
       @media (max-width:768px){
@@ -477,10 +477,87 @@
       .fact-block .btn{width:100%;margin-top:1.2rem}
       .fact-block a.val,.fact-block span{overflow-wrap:anywhere}
       .getting{margin-top:1.6rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-      .getting div{border-top:2px solid var(--gold);padding-top:.7rem}
-      .getting b{display:block;margin-bottom:.25rem}
-      .getting p{margin:0;font-size:.92rem;color:var(--ink-soft)}
-      @media (max-width:900px){.find-grid{grid-template-columns:minmax(0,1fr)}.getting{grid-template-columns:1fr}}
+      .getting > div{border-top:2px solid var(--gold);padding-top:.7rem}
+      .getting > div b{display:block;margin-bottom:.25rem}
+      .getting > div p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+      .getting > .getting-auto{grid-column:1;grid-row:1}
+      .getting > .getting-bus{grid-column:2;grid-row:1}
+      .getting > .getting-metro{grid-column:3;grid-row:1}
+      .getting > .bus-drawer{grid-column:1 / -1;grid-row:2}
+      .bus-drawer{
+        background:var(--card);border:1px solid var(--line);border-radius:14px;
+        overflow:hidden;box-shadow:0 8px 22px rgba(7,47,62,.07);
+      }
+      .bus-drawer summary{
+        list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+        padding:.75rem 1.05rem;font-weight:700;font-size:.92rem;color:var(--ionian);
+        user-select:none;transition:background .18s ease;
+      }
+      .bus-drawer summary::-webkit-details-marker{display:none}
+      .bus-drawer summary:hover{background:rgba(13,74,95,.04)}
+      .bus-drawer .bus-sum-l{display:inline-flex;align-items:center;gap:.55rem}
+      .bus-drawer .bus-sum-l svg{width:18px;height:18px;color:var(--gold-text);flex:none}
+      .bus-drawer .bus-chev{width:18px;height:18px;color:var(--ink-soft);flex:none;transition:transform .22s ease}
+      .bus-drawer[open] .bus-chev{transform:rotate(180deg)}
+      .bus-drawer-body{border-top:1px solid var(--line);padding:1rem 1.05rem 1.1rem;font-size:.89rem;color:var(--ink)}
+      .bus-meta{
+        display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem .9rem;
+        margin-bottom:.8rem;font-size:.82rem;color:var(--ink-soft);
+      }
+      .bus-cadence{
+        display:inline-flex;align-items:center;gap:.4rem;padding:.22rem .62rem;border-radius:999px;
+        background:var(--sand);color:var(--gold-text);font-weight:700;font-size:.78rem;
+      }
+      .bus-alerts{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+      .bus-alert-pill{
+        display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .72rem;border-radius:10px;
+        background:#fff6e2;border:1px solid rgba(179,133,63,.45);color:var(--gold-text);
+        font-size:.8rem;font-weight:700;text-decoration:none;
+      }
+      .bus-alert-pill:hover{background:#faeccb}
+      .bus-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+      .bus-dir{
+        background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;
+      }
+      .bus-dir-head{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;margin-bottom:.2rem}
+      .bus-dir-head b{font-size:.88rem;color:var(--ionian);margin:0}
+      .bus-stop-sub{font-size:.77rem;color:var(--ink-soft);margin:0 0 .6rem}
+      .bus-list{list-style:none;margin:0;padding:0;display:grid;gap:.42rem}
+      .bus-list li{
+        display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+        padding:.36rem .5rem;border-radius:8px;background:var(--card);border:1px solid rgba(24,37,48,.08);
+        font-size:.84rem;
+      }
+      .bus-times{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+      .bus-times span{color:var(--ink-soft);font-weight:500}
+      .bus-pill{
+        font-size:.74rem;font-weight:800;padding:.14rem .5rem;border-radius:999px;white-space:nowrap;
+        background:rgba(13,74,95,.1);color:var(--ionian);
+      }
+      .bus-pill.soon{background:rgba(179,133,63,.18);color:var(--gold-text)}
+      .bus-pill.tomorrow{background:rgba(24,37,48,.08);color:var(--ink-soft)}
+      .bus-note{margin:.75rem 0 0;font-size:.8rem;color:var(--ink-soft);line-height:1.45}
+      .bus-stale{margin:.55rem 0 0;font-size:.78rem;color:var(--gold-text);font-weight:600}
+      .bus-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem;align-items:center}
+      .bus-link-btn{
+        display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .78rem;border-radius:999px;
+        border:1px solid rgba(13,74,95,.28);background:var(--card);color:var(--ionian);
+        font-size:.8rem;font-weight:700;text-decoration:none;min-height:2.25rem;
+        transition:background .18s ease,border-color .18s ease;
+      }
+      .bus-link-btn:hover{background:var(--ionian);color:#fff;border-color:var(--ionian)}
+      .bus-link-plain{
+        font-size:.8rem;font-weight:700;color:var(--gold-text);text-decoration:underline;
+        padding:.3rem .25rem;display:inline-flex;align-items:center;min-height:2.25rem;
+      }
+      .bus-attr{margin:.65rem 0 0;font-size:.73rem;color:var(--ink-soft);opacity:.85}
+      .wa-note{font-size:.82em;font-weight:500;opacity:.78;white-space:nowrap}
+      @media (max-width:900px){
+        .find-grid{grid-template-columns:minmax(0,1fr)}
+        .getting{grid-template-columns:1fr}
+        .getting > .getting-auto,.getting > .getting-bus,.getting > .getting-metro,.getting > .bus-drawer{grid-column:auto;grid-row:auto}
+      }
+      @media (max-width:600px){.bus-cols{grid-template-columns:1fr}}
 
       /* ---------- Footer ---------- */
       footer.site{background:var(--etna);color:#e9e1cd;margin-top:0}
@@ -538,7 +615,18 @@
       .field textarea{min-height:7rem;resize:vertical}
       .field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
       @media (max-width:560px){.field-row{grid-template-columns:1fr}}
-      .form-msg{font-size:.92rem;font-weight:600;color:var(--ionian-bright);min-height:1.4em}
+      .form-msg{font-size:.92rem;font-weight:600;color:var(--ionian-bright);min-height:1.4em;margin:0}
+      .form-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+      .form-actions .btn{flex:1 1 200px}
+      .form-fallbacks{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.55rem}
+      .form-fallbacks a{
+        display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .82rem;border-radius:999px;
+        border:1px solid rgba(13,74,95,.28);background:var(--paper);color:var(--ionian);
+        font-size:.82rem;font-weight:700;text-decoration:none;min-height:2.25rem;
+      }
+      .form-fallbacks a.fb-wa{border-color:rgba(31,170,85,.38);color:#128c4b}
+      .form-fallbacks a:hover{background:var(--ionian);color:#fff;border-color:var(--ionian)}
+      .form-fallbacks a.fb-wa:hover{background:#1faa55;color:#fff;border-color:#1faa55}
       .choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
       .choice{
         background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;text-align:left;
@@ -561,7 +649,7 @@
       .note-box{border:1px dashed var(--gold);border-radius:var(--radius);padding:1.3rem 1.5rem;background:var(--sand);font-size:.96rem}
       .note-box b{color:var(--ionian)}
 
-      /* ---------- Sticky mobile bar + chat ---------- */
+      /* ---------- Sticky mobile bar + Crisp clearance ---------- */
       .mobile-bar{
         display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;
         background:var(--paper);border-top:1px solid var(--line);
@@ -575,29 +663,14 @@
       .mobile-bar a svg{width:21px;height:21px}
       .mobile-bar a.primary{background:var(--gold);color:var(--ink-on-gold)}
       .mobile-bar a.wa{color:#128c4b}
-      @media (max-width:760px){.mobile-bar{display:grid} body{padding-bottom:0}}
-      .chat-btn{
-        position:fixed;right:1.1rem;bottom:1.1rem;z-index:71;width:58px;height:58px;border-radius:50%;
-        background:var(--ionian);color:#fff;border:0;cursor:pointer;box-shadow:0 14px 34px rgba(7,47,62,.35);
-        display:grid;place-items:center;
+      @media (max-width:760px){
+        .mobile-bar{display:grid}
+        body{padding-bottom:0}
+        :root,.crisp-client{
+          --crisp-customization-mobile-button-vertical: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+          --crisp-customization-default-button-vertical: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+        }
       }
-      .chat-btn svg{width:27px;height:27px}
-      @media (max-width:760px){.chat-btn{display:none}}
-      .chat-panel{
-        position:fixed;right:1.1rem;bottom:5rem;z-index:72;width:min(340px,calc(100vw - 2rem));
-        background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
-        padding:1.3rem;display:none;
-      }
-      @media (max-width:760px){.chat-panel{bottom:9.6rem}}
-      .chat-panel.open{display:block}
-      .chat-panel h4{font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;margin:0 0 .3rem;font-weight:600}
-      .chat-panel p{font-size:.9rem;color:var(--ink-soft);margin:0 0 1rem}
-      .chat-panel .stack{display:grid;gap:.55rem}
-      .chat-panel .stack a,.chat-panel .stack button{
-        display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);background:var(--paper);
-        border-radius:12px;padding:.7rem .9rem;font-weight:700;color:var(--ink);text-decoration:none;cursor:pointer;min-height:3rem;text-align:left;width:100%;
-      }
-      .chat-close{position:absolute;top:.6rem;right:.6rem;background:transparent;border:0;font-size:1.3rem;cursor:pointer;color:var(--ink-soft);width:40px;height:40px}
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
         header.site,header.site::before,.brand-logo{transition:none}
@@ -630,7 +703,7 @@
           <button type="button" id="langIt" aria-pressed="true">IT</button>
           <button type="button" id="langEn" aria-pressed="false">EN</button>
         </div>
-        <a class="btn btn-gold btn-sm header-cta" href="#/prenota" data-nav="prenota" data-i18n="cta_book">Prenota</a>
+        <a class="btn btn-gold btn-sm header-cta" href="#/prenota" data-nav="prenota" data-tp-id="header_book" data-i18n="cta_book">Prenota</a>
         <button class="burger" id="burgerBtn" aria-label="Apri il menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -673,12 +746,12 @@
             <span class="hours-chip"><span class="dot"></span><span data-i18n="hero_hours">Aperto tutti i giorni · 08:00 – 20:00</span></span>
           </div>
           <div class="hero-ctas">
-            <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-i18n="cta_book">Prenota</a>
-            <a class="btn btn-ghost-light" href="https://wa.me/393899454837" target="_blank" rel="noopener">
+            <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-tp-id="hero_book" data-i18n="cta_book">Prenota</a>
+            <a class="btn btn-ghost-light" href="https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!%20Vorrei%20informazioni%20per%20la%20mia%20giornata%20al%20lido." data-wa-it="Ciao Lido Azzurro! Vorrei informazioni per la mia giornata al lido." data-wa-en="Hello Lido Azzurro! I would like information for my day at the beach." data-tp-id="hero_wa" target="_blank" rel="noopener">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
               WhatsApp
             </a>
-            <a class="btn btn-ghost-light" href="#trovarci" data-i18n="cta_find">Come arrivare</a>
+            <a class="btn btn-ghost-light" href="#trovarci" data-tp-id="hero_find" data-i18n="cta_find">Come arrivare</a>
           </div>
         </div>
         <div class="hero-rotator-ui" id="heroRotatorUi">
@@ -792,7 +865,7 @@
               <h3 data-i18n="daily_title">Solo per oggi? <em>La postazione giornaliera</em></h3>
               <p data-i18n="daily_text">Ombrellone e lettini per la giornata, senza impegno stagionale: Pacchetto per due <b>€27</b> · Premium <b>€35</b> · Singolo <b>€18</b>.</p>
             </div>
-            <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-i18n="daily_cta">Prenota la giornata</a>
+            <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="home_daily_book" data-i18n="daily_cta">Prenota la giornata</a>
           </div>
           <div class="cab-grid">
             <article class="cab reveal">
@@ -805,7 +878,7 @@
               </ul>
               <div class="price">
                 <span class="amt">€1.100</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
-                <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-i18n="cta_book">Prenota</a>
+                <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-book-item="cabana-mini" data-tp-id="home_cab_mini_book" data-i18n="cta_book">Prenota</a>
               </div>
             </article>
             <article class="cab reveal">
@@ -818,7 +891,7 @@
               </ul>
               <div class="price">
                 <span class="amt">€1.450</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
-                <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-i18n="cta_book">Prenota</a>
+                <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-book-item="cabana-basic" data-tp-id="home_cab_basic_book" data-i18n="cta_book">Prenota</a>
               </div>
             </article>
             <article class="cab featured reveal">
@@ -832,7 +905,7 @@
               </ul>
               <div class="price">
                 <span class="amt">€1.750</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
-                <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-i18n="cta_book">Prenota</a>
+                <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-book-item="cabana-standard" data-tp-id="home_cab_standard_book" data-i18n="cta_book">Prenota</a>
               </div>
             </article>
             <article class="cab reveal">
@@ -846,7 +919,7 @@
               </ul>
               <div class="price">
                 <span class="amt">€1.850</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
-                <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-i18n="cta_book">Prenota</a>
+                <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-book-item="cabana-classic" data-tp-id="home_cab_classic_book" data-i18n="cta_book">Prenota</a>
               </div>
             </article>
           </div>
@@ -856,7 +929,7 @@
               <p class="kicker" style="color:var(--gold-soft)">Azzurro Card</p>
               <h3 data-i18n="card_title">La stagione in tasca, <em>sul telefono</em></h3>
               <p data-i18n="card_text">L'Azzurro Card è il pass stagionale digitale del Lido: lo tieni nel wallet del telefono, entri senza code alla reception e hai sempre con te cabana, postazione e servizi inclusi.</p>
-              <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-i18n="card_cta">Richiedi la tua Azzurro Card</a>
+              <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-book-item="azzurro-card" data-tp-id="home_card_book" data-i18n="card_cta">Richiedi la tua Azzurro Card</a>
             </div>
             <div class="pass" aria-hidden="true">
               <div class="p-top">
@@ -906,8 +979,8 @@
               <h3 data-i18n="ev_h">Ferragosto <em>sotto le stelle</em></h3>
               <p data-i18n="ev_text">La notte più attesa dell'estate catanese: cena in spiaggia, musica dal vivo e dj set fino a tardi, con i fuochi sul mare a mezzanotte. Posti limitati — la prenotazione è consigliata.</p>
               <div class="row">
-                <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-i18n="cta_book">Prenota</a>
-                <a class="btn btn-ghost-light" href="#/eventi-privati" data-nav="eventi-privati" data-i18n="ev_private">Il tuo evento privato</a>
+                <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-tp-id="home_event_book" data-i18n="cta_book">Prenota</a>
+                <a class="btn btn-ghost-light" href="#/eventi-privati" data-nav="eventi-privati" data-tp-id="home_event_private" data-i18n="ev_private">Il tuo evento privato</a>
               </div>
             </div>
           </div>
@@ -975,9 +1048,21 @@
               </div>
               <p class="map-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
               <div class="getting">
-                <div><b data-i18n="g1t">In auto</b><p data-i18n="g1s">10–15 minuti dal centro di Catania lungo Viale Presidente Kennedy; ampio parcheggio privato in loco.</p></div>
-                <div><b data-i18n="g2t">In bus</b><p data-i18n="g2s">Le linee urbane per la Playa fermano a pochi passi dall'ingresso del lido.</p></div>
-                <div><b data-i18n="g3t">In metro + taxi</b><p data-i18n="g3s">Stazioni Galatea e Giovanni XXIII a 12–15 minuti; da lì taxi o bus locale fino al lido.</p></div>
+                <div class="getting-auto"><b data-i18n="g1t">In auto</b><p data-i18n="g1s">10–15 minuti dal centro di Catania lungo Viale Presidente Kennedy; ampio parcheggio privato in loco.</p></div>
+                <div class="getting-bus"><b data-i18n="g2t">In bus (AMTS Linea D)</b><p data-i18n="g2s">Diretta da <strong>Stazione Centrale</strong> e <strong>Piazza Borsellino</strong> in ~10 min fino a <strong>Kennedy Ovest (3)</strong> (80 m dall'ingresso; ritorno da <strong>Kennedy Est (18)</strong> a 35 m). In estate ogni 15–20 min (05:35–24:00); biglietto <strong>€1,40</strong> anche contactless <strong>Tap &amp; Go</strong> a bordo.</p></div>
+                <details class="bus-drawer" id="busDrawer">
+                  <summary data-tp-id="trovarci_bus_drawer" data-tp-channel="transit">
+                    <span class="bus-sum-l">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M7.5 14.5h.01M16.5 14.5h.01M6.5 17v2.5M17.5 17v2.5"/></svg>
+                      <span data-i18n="bus_drawer_btn">Vedi prossimi bus (Linea D)</span>
+                    </span>
+                    <svg class="bus-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="bus-drawer-body" id="busDrawerBody" aria-live="polite">
+                    <p style="margin:0;color:var(--ink-soft)" data-i18n="bus_loading">Caricamento orari AMTS Linea D…</p>
+                  </div>
+                </details>
+                <div class="getting-metro"><b data-i18n="g3t">Metro FCE &amp; Aeroporto</b><p data-i18n="g3s">Scendi a <strong>Metro Giovanni XXIII</strong> (Stazione Centrale) e prendi la <strong>Linea D</strong> davanti alla stazione (biglietto integrato <strong>€2,00</strong>). Dall'<strong>Aeroporto Fontanarossa</strong> siamo a 5–7 minuti di taxi (~2,5 km).</p></div>
               </div>
             </div>
             <aside class="fact-block">
@@ -992,17 +1077,17 @@
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-                <div><b data-i18n="fb_phone">Reception</b><a class="val" href="tel:+39095340972">+39 095 340972</a></div>
+                <div><b data-i18n="fb_phone">Reception</b><a class="val" href="tel:+39095340972" data-tp-id="trovarci_phone">+39 095 340972</a></div>
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-                <div><b>WhatsApp</b><a class="val" href="https://wa.me/393899454837" target="_blank" rel="noopener">+39 389 945 4837</a></div>
+                <div><b>WhatsApp</b><a class="val" href="https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!%20Vorrei%20informazioni%20su%20come%20arrivare%20e%20servizi%20del%20lido." data-wa-it="Ciao Lido Azzurro! Vorrei informazioni su come arrivare e servizi del lido." data-wa-en="Hello Lido Azzurro! I would like information on directions and beach services." data-tp-id="trovarci_wa" target="_blank" rel="noopener">+39 389 945 4837 <span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></a></div>
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                <div><b>Email</b><a class="val" href="mailto:customerservice@lidoazzurrocatania.com">customerservice@lidoazzurrocatania.com</a></div>
+                <div><b>Email</b><a class="val" href="mailto:website@lidoazzurrocatania.com" data-tp-id="trovarci_email">website@lidoazzurrocatania.com</a></div>
               </div>
-              <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania" target="_blank" rel="noopener" data-i18n="cta_directions">Indicazioni stradali</a>
+              <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania" target="_blank" rel="noopener" data-tp-id="trovarci_directions" data-i18n="cta_directions">Indicazioni stradali</a>
             </aside>
           </div>
         </div>
@@ -1023,21 +1108,21 @@
           <div class="choice-grid">
             <div class="choice">
               <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></div>
-              <h3>WhatsApp</h3>
+              <h3>WhatsApp <span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></h3>
               <p>Il modo più veloce: scrivici giorno, ospiti e cosa vuoi prenotare. Rispondiamo in giornata, 08:00–20:00.</p>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare." target="_blank" rel="noopener">Scrivici ora</a>
+              <a class="btn btn-wa btn-sm" href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare." data-wa-it="Buongiorno Lido Azzurro, vorrei prenotare." data-wa-en="Hello Lido Azzurro, I would like to make a booking." data-tp-id="prenota_choice_wa" data-i18n="wa_write_now" target="_blank" rel="noopener">Scrivici ora</a>
             </div>
             <div class="choice">
               <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div>
               <h3>Telefono</h3>
               <p>La reception risponde tutti i giorni dalle 08:00 alle 20:00 per giornate, cabane e abbonamenti stagionali.</p>
-              <a class="btn btn-ionian btn-sm" href="tel:+39095340972">+39 095 340972</a>
+              <a class="btn btn-ionian btn-sm" href="tel:+39095340972" data-tp-id="prenota_choice_phone">+39 095 340972</a>
             </div>
             <div class="choice">
               <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
               <h3>Email</h3>
               <p>Per richieste con calma, gruppi e preventivi stagionali: ti ricontattiamo noi con tutti i dettagli.</p>
-              <a class="btn btn-ghost btn-sm" href="mailto:customerservice@lidoazzurrocatania.com">customerservice@…</a>
+              <a class="btn btn-ghost btn-sm" href="mailto:website@lidoazzurrocatania.com" data-tp-id="prenota_choice_email">website@lidoazzurrocatania.com</a>
             </div>
           </div>
 
@@ -1052,14 +1137,14 @@
                 <div class="field-row">
                   <div class="field"><label for="bk-what">Cosa vuoi prenotare</label>
                     <select id="bk-what" name="what">
-                      <option>Postazione giornaliera (ombrellone + lettini)</option>
-                      <option>Cabana Mini — stagione 2026 · €1.100</option>
-                      <option>Cabana Basic — stagione 2026 · €1.450</option>
-                      <option>Cabana Standard — stagione 2026 · €1.750</option>
-                      <option>Cabana Classic — stagione 2026 · €1.850</option>
-                      <option>Azzurro Card — pass stagionale</option>
-                      <option>Tavolo al ristorante</option>
-                      <option>Area cani</option>
+                      <option value="daily">Postazione giornaliera (ombrellone + lettini)</option>
+                      <option value="cabana-mini">Cabana Mini — stagione 2026 · €1.100</option>
+                      <option value="cabana-basic">Cabana Basic — stagione 2026 · €1.450</option>
+                      <option value="cabana-standard">Cabana Standard — stagione 2026 · €1.750</option>
+                      <option value="cabana-classic">Cabana Classic — stagione 2026 · €1.850</option>
+                      <option value="azzurro-card">Azzurro Card — pass stagionale</option>
+                      <option value="restaurant">Tavolo al ristorante</option>
+                      <option value="dog-area">Area cani</option>
                     </select>
                   </div>
                   <div class="field"><label for="bk-date">Data (per le giornaliere)</label><input id="bk-date" name="date" type="date" /></div>
@@ -1068,8 +1153,11 @@
                   <div class="field"><label for="bk-guests">Ospiti</label><input id="bk-guests" name="guests" type="number" min="1" max="30" value="2" /></div>
                   <div class="field"><label for="bk-notes">Note</label><input id="bk-notes" name="notes" type="text" placeholder="Es. prima fila, vicino al bar…" /></div>
                 </div>
-                <button class="btn btn-wa" type="submit">Invia la richiesta su WhatsApp</button>
-                <p class="form-msg" id="bookMsg" role="status"></p>
+                <div class="form-actions">
+                  <button class="btn btn-wa" type="submit" data-tp-id="form_book_wa" data-i18n="bk_submit_wa">Invia la richiesta su WhatsApp</button>
+                  <button class="btn btn-ionian" type="button" id="bookCrispBtn" data-tp-id="form_book_crisp" data-i18n="bk_submit_crisp">Invia in Chat AI (Crisp)</button>
+                </div>
+                <div class="form-msg" id="bookMsg" role="status"></div>
               </form>
             </div>
             <div class="panel">
@@ -1108,25 +1196,25 @@
                   <td><b>Cabana Mini</b><span class="sub">Per 2 ospiti</span></td>
                   <td>Cabina privata con chiave · 1 ombrellone · 2 lettini</td>
                   <td class="amt">€1.100</td>
-                  <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota">Prenota</a></td>
+                  <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-mini" data-tp-id="prezzi_cab_mini_book" data-i18n="cta_book">Prenota</a></td>
                 </tr>
                 <tr>
                   <td><b>Cabana Basic</b><span class="sub">Per 4 ospiti</span></td>
                   <td>Cabina privata con chiave · 1 ombrellone · 4 lettini</td>
                   <td class="amt">€1.450</td>
-                  <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota">Prenota</a></td>
+                  <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-basic" data-tp-id="prezzi_cab_basic_book" data-i18n="cta_book">Prenota</a></td>
                 </tr>
                 <tr>
                   <td><b>Cabana Standard</b><span class="sub">Per 4–6 ospiti</span></td>
                   <td>Cabina privata ampia · 2 ombrelloni · 4 lettini</td>
                   <td class="amt">€1.750</td>
-                  <td><a class="btn btn-gold btn-sm" href="#/prenota" data-nav="prenota">Prenota</a></td>
+                  <td><a class="btn btn-gold btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-standard" data-tp-id="prezzi_cab_standard_book" data-i18n="cta_book">Prenota</a></td>
                 </tr>
                 <tr>
                   <td><b>Cabana Classic</b><span class="sub">Per 6 ospiti · fronte mare</span></td>
                   <td>Cabina privata ampia · postazione fronte mare · 2 ombrelloni · 4 lettini</td>
                   <td class="amt">€1.850</td>
-                  <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota">Prenota</a></td>
+                  <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-classic" data-tp-id="prezzi_cab_classic_book" data-i18n="cta_book">Prenota</a></td>
                 </tr>
               </tbody>
             </table>
@@ -1136,10 +1224,10 @@
             <div class="panel">
               <h3>Azzurro Card</h3>
               <p style="margin:0 0 1rem;color:var(--ink-soft)">Il pass stagionale digitale: accesso per tutta la stagione, ingresso rapido senza code e la tua postazione sempre pronta. Il prezzo dipende dalla postazione scelta — chiedi il preventivo alla reception o su WhatsApp.</p>
-              <a class="btn btn-gold" href="https://wa.me/393899454837?text=Buongiorno%2C%20vorrei%20informazioni%20sull%27Azzurro%20Card." target="_blank" rel="noopener">Chiedi su WhatsApp</a>
+              <a class="btn btn-gold" href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20informazioni%20sull%27Azzurro%20Card." data-wa-it="Buongiorno Lido Azzurro, vorrei informazioni sull'Azzurro Card." data-wa-en="Hello Lido Azzurro, I would like information about the Azzurro Card." data-tp-id="prezzi_card_wa" data-i18n="wa_ask" target="_blank" rel="noopener">Chiedi su WhatsApp</a>
             </div>
             <div class="note-box">
-              <b>Tariffe giornaliere.</b> Ingresso, ombrellone e lettini si pagano al giorno, con prezzi che variano tra bassa e alta stagione. Per il prezzo esatto del giorno che hai in mente, scrivici su WhatsApp al <a href="https://wa.me/393899454837" target="_blank" rel="noopener">+39 389 945 4837</a> o chiama la reception allo <a href="tel:+39095340972">095 340972</a>: rispondiamo dalle 08:00 alle 20:00. Il parcheggio privato è a pagamento in loco.
+              <b>Tariffe giornaliere.</b> Ingresso, ombrellone e lettini si pagano al giorno, con prezzi che variano tra bassa e alta stagione. Per il prezzo esatto del giorno che hai in mente, scrivici su WhatsApp al <a href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20conoscere%20le%20tariffe%20giornaliere%20disponibili." data-wa-it="Buongiorno Lido Azzurro, vorrei conoscere le tariffe giornaliere disponibili." data-wa-en="Hello Lido Azzurro, I would like to know today's daily beach rates." data-tp-id="prezzi_daily_wa" target="_blank" rel="noopener">+39 389 945 4837 <span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></a> o chiama la reception allo <a href="tel:+39095340972" data-tp-id="prezzi_daily_phone">095 340972</a>: rispondiamo dalle 08:00 alle 20:00. Il parcheggio privato è a pagamento in loco.
             </div>
           </div>
         </div>
@@ -1195,8 +1283,8 @@
                 </div>
                 <div class="field"><label for="ev-guests">Numero di ospiti previsto</label><input id="ev-guests" type="number" min="10" max="1000" placeholder="Es. 80" /></div>
                 <div class="field"><label for="ev-msg">La tua idea</label><textarea id="ev-msg" placeholder="Orari, allestimento, cena o solo aperitivo, musica…"></textarea></div>
-                <button class="btn btn-gold" type="submit">Invia la richiesta</button>
-                <p class="form-msg" id="eventMsg" role="status"></p>
+                <button class="btn btn-gold" type="submit" data-tp-id="form_event_submit" data-i18n="ev_submit">Invia la richiesta</button>
+                <div class="form-msg" id="eventMsg" role="status"></div>
               </form>
             </div>
             <div class="panel">
@@ -1207,7 +1295,7 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>3 · Il preventivo.</b> Una proposta unica e chiara: spazi, catering del nostro ristorante, musica e servizi.</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>4 · La serata.</b> Il giorno dell'evento pensiamo a tutto noi: tu arrivi con i tuoi ospiti.</span></li>
               </ul>
-              <p style="margin:1.2rem 0 0;color:var(--ink-soft);font-size:.94rem">Preferisci parlarne subito? Reception <a href="tel:+39095340972">+39 095 340972</a> · WhatsApp <a href="https://wa.me/393899454837" target="_blank" rel="noopener">+39 389 945 4837</a>.</p>
+              <p style="margin:1.2rem 0 0;color:var(--ink-soft);font-size:.94rem">Preferisci parlarne subito? Reception <a href="tel:+39095340972" data-tp-id="eventi_phone">+39 095 340972</a> · WhatsApp <a href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20informazioni%20per%20organizzare%20un%20evento%20privato." data-wa-it="Buongiorno Lido Azzurro, vorrei informazioni per organizzare un evento privato." data-wa-en="Hello Lido Azzurro, I would like information about hosting a private event." data-tp-id="eventi_wa" target="_blank" rel="noopener">+39 389 945 4837 <span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></a>.</p>
             </div>
           </div>
         </div>
@@ -1243,8 +1331,8 @@
                   </select>
                 </div>
                 <div class="field"><label for="ct-msg">Messaggio</label><textarea id="ct-msg" required placeholder="Come possiamo aiutarti?"></textarea></div>
-                <button class="btn btn-ionian" type="submit">Invia il messaggio</button>
-                <p class="form-msg" id="contactMsg" role="status"></p>
+                <button class="btn btn-ionian" type="submit" data-tp-id="form_contact_submit" data-i18n="ct_submit">Invia il messaggio</button>
+                <div class="form-msg" id="contactMsg" role="status"></div>
               </form>
             </div>
             <aside class="fact-block">
@@ -1259,17 +1347,17 @@
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-                <div><b>Reception</b><a class="val" href="tel:+39095340972">+39 095 340972</a></div>
+                <div><b>Reception</b><a class="val" href="tel:+39095340972" data-tp-id="contatti_phone">+39 095 340972</a></div>
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-                <div><b>WhatsApp</b><a class="val" href="https://wa.me/393899454837" target="_blank" rel="noopener">+39 389 945 4837</a></div>
+                <div><b>WhatsApp</b><a class="val" href="https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!%20Avrei%20bisogno%20di%20informazioni." data-wa-it="Ciao Lido Azzurro! Avrei bisogno di informazioni." data-wa-en="Hello Lido Azzurro! I have a quick question." data-tp-id="contatti_wa" target="_blank" rel="noopener">+39 389 945 4837 <span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></a></div>
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                <div><b>Email</b><a class="val" href="mailto:customerservice@lidoazzurrocatania.com">customerservice@lidoazzurrocatania.com</a></div>
+                <div><b>Email</b><a class="val" href="mailto:website@lidoazzurrocatania.com" data-tp-id="contatti_email">website@lidoazzurrocatania.com</a></div>
               </div>
-              <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania" target="_blank" rel="noopener">Get Directions · Indicazioni</a>
+              <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania" target="_blank" rel="noopener" data-tp-id="contatti_directions" data-i18n="cta_directions">Indicazioni stradali</a>
             </aside>
           </div>
         </div>
@@ -1304,9 +1392,9 @@
           <h4 data-i18n="foot_contact">Contatti</h4>
           <ul class="foot-links">
             <li>Viale Presidente Kennedy 11<br />95121 Catania (CT)</li>
-            <li><a href="tel:+39095340972">+39 095 340972</a></li>
-            <li><a href="https://wa.me/393899454837" target="_blank" rel="noopener">WhatsApp · +39 389 945 4837</a></li>
-            <li><a href="mailto:customerservice@lidoazzurrocatania.com">customerservice@lidoazzurrocatania.com</a></li>
+            <li><a href="tel:+39095340972" data-tp-id="footer_phone">+39 095 340972</a></li>
+            <li><a href="https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!%20Vorrei%20informazioni." data-wa-it="Ciao Lido Azzurro! Vorrei informazioni." data-wa-en="Hello Lido Azzurro! I would like some information." data-tp-id="footer_wa" target="_blank" rel="noopener">WhatsApp · +39 389 945 4837&nbsp;<span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></a></li>
+            <li><a href="mailto:website@lidoazzurrocatania.com" data-tp-id="footer_email">website@lidoazzurrocatania.com</a></li>
             <li data-i18n="fb_hours_v">Tutti i giorni · 08:00 – 20:00</li>
           </ul>
         </div>
@@ -1316,7 +1404,7 @@
           <form class="news-form" id="newsForm">
             <label class="sr" for="newsEmail" style="position:absolute;left:-9999px">Email</label>
             <input id="newsEmail" type="email" required placeholder="La tua email" autocomplete="email" />
-            <button class="btn btn-gold btn-sm" type="submit" data-i18n="news_btn">Iscriviti</button>
+            <button class="btn btn-gold btn-sm" type="submit" data-tp-id="form_newsletter_submit" data-i18n="news_btn">Iscriviti</button>
           </form>
           <p class="news-msg" id="newsMsg" role="status"></p>
           <p style="font-size:.82rem;color:rgba(233,225,205,.55);margin:.4rem 0 0"><a href="https://lidoazzurrocatania.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></p>
@@ -1329,44 +1417,91 @@
     </footer>
 
     <nav class="mobile-bar" aria-label="Azioni rapide">
-      <a class="primary" href="#/prenota" data-nav="prenota">
+      <a class="primary" href="#/prenota" data-nav="prenota" data-tp-id="mobile_bar_book">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-        Prenota
+        <span data-i18n="mb_book">Prenota</span>
       </a>
-      <a class="wa" href="https://wa.me/393899454837" target="_blank" rel="noopener">
+      <a class="wa" href="https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!%20Vorrei%20informazioni." data-wa-it="Ciao Lido Azzurro! Vorrei informazioni." data-wa-en="Hello Lido Azzurro! I would like some information." data-tp-id="mobile_bar_wa" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
         WhatsApp
       </a>
-      <a href="tel:+39095340972">
+      <a href="tel:+39095340972" data-tp-id="mobile_bar_phone">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-        Chiama
+        <span data-i18n="mb_call">Chiama</span>
       </a>
-      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania" target="_blank" rel="noopener">
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania" data-tp-id="mobile_bar_directions" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        Direzioni
+        <span data-i18n="mb_dir">Direzioni</span>
       </a>
     </nav>
-
-    <button class="chat-btn" id="chatBtn" aria-label="Apri la chat di assistenza" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-3.1A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg>
-    </button>
-    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat di assistenza">
-      <button class="chat-close" id="chatClose" aria-label="Chiudi la chat">×</button>
-      <h4 data-i18n="chat_title">Ciao, sono la reception</h4>
-      <p data-i18n="chat_text">Siamo al lido tutti i giorni dalle 08:00 alle 20:00. Come preferisci contattarci?</p>
-      <div class="stack">
-        <a href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20avrei%20una%20domanda." target="_blank" rel="noopener">Chat su WhatsApp — risposta rapida</a>
-        <a href="tel:+39095340972">Chiama la reception · 095 340972</a>
-        <a href="#/prenota" data-nav="prenota">Prenota una postazione o una cabana</a>
-        <a href="#/prezzi" data-nav="prezzi">Vedi i prezzi della stagione 2026</a>
-      </div>
-    </div>
 
     <script>
       (function(){
         "use strict";
         var WA = "393899454837";
-        var EMAIL = "customerservice@lidoazzurrocatania.com";
+        var EMAIL = "website@lidoazzurrocatania.com";
+
+        function currentLang(){
+          return document.documentElement.lang === "en" ? "en" : "it";
+        }
+        function escHtml(str){
+          return String(str == null ? "" : str).replace(/[&<>"']/g, function(ch){
+            return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+          });
+        }
+
+        /* ---------- Unified touchpoint tracking (GTM / Site Kit safe no-op) ---------- */
+        function trackTouchpoint(id, channel){
+          if (!id) return;
+          try {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: "lido_touchpoint",
+              touchpoint_id: id,
+              channel: channel || "web"
+            });
+          } catch (err){}
+        }
+        function inferChannel(el){
+          var explicit = el.getAttribute("data-tp-channel");
+          if (explicit) return explicit;
+          var href = (el.getAttribute("href") || "").toLowerCase();
+          if (href.indexOf("wa.me") > -1) return "whatsapp";
+          if (href.indexOf("tel:") === 0) return "phone";
+          if (href.indexOf("mailto:") === 0) return "email";
+          if (href.indexOf("google.com/maps") > -1) return "maps";
+          if (href.indexOf("moovle.me") > -1 || href.indexOf("amts.ct.it") > -1) return "transit";
+          return "web";
+        }
+        document.addEventListener("click", function(ev){
+          var el = ev.target && ev.target.closest ? ev.target.closest("[data-tp-id]") : null;
+          if (!el || el.tagName === "BUTTON") return;
+          trackTouchpoint(el.getAttribute("data-tp-id"), inferChannel(el));
+        });
+
+        /* ---------- Crisp AI Chat global helper ---------- */
+        window.lidoOpenCrisp = function(segment, message, userInfo){
+          if (window.__lidoCrispBlocked || !window.$crisp || typeof window.$crisp.push !== "function") {
+            return false;
+          }
+          var info = userInfo || {};
+          var nick = info.nickname || info.name || "";
+          try {
+            if (info.email) window.$crisp.push(["set", "user:email", [String(info.email)]]);
+            if (nick) window.$crisp.push(["set", "user:nickname", [String(nick)]]);
+            if (info.phone) window.$crisp.push(["set", "user:phone", [String(info.phone)]]);
+            var segs = Array.isArray(segment)
+              ? segment.slice()
+              : (segment ? ["web-form", String(segment)] : ["web-form"]);
+            window.$crisp.push(["set", "session:segments", [segs, true]]);
+            window.$crisp.push(["set", "session:data", [[["site_lang", currentLang()]]]]);
+            if (message) window.$crisp.push(["do", "message:send", ["text", String(message)]]);
+            window.$crisp.push(["do", "chat:open"]);
+          } catch (err) {
+            return false;
+          }
+          return typeof window.$crisp.is === "function" || (Boolean(window.$__CRISP_INCLUDED) && !window.__lidoCrispBlocked);
+        };
 
         /* ---------- View routing ---------- */
         var header = document.getElementById("siteHeader");
@@ -1405,10 +1540,12 @@
         }
         window.addEventListener("hashchange", render);
 
-        /* Links with data-nav work from any view */
-        document.querySelectorAll("[data-nav]").forEach(function(a){
+        /* Pre-select matching booking option when clicking Cabana / Daily / Card CTA */
+        document.querySelectorAll("[data-book-item]").forEach(function(a){
           a.addEventListener("click", function(){
-            document.getElementById("chatPanel").classList.remove("open");
+            var sel = document.getElementById("bk-what");
+            var val = a.getAttribute("data-book-item");
+            if (sel && val) sel.value = val;
           });
         });
 
@@ -1444,74 +1581,382 @@
         document.getElementById("revNext").addEventListener("click", function(){ step(1); });
         document.getElementById("revPrev").addEventListener("click", function(){ step(-1); });
 
-        /* ---------- Chat ---------- */
-        var chatBtn = document.getElementById("chatBtn");
-        var chatPanel = document.getElementById("chatPanel");
-        chatBtn.addEventListener("click", function(){
-          var open = chatPanel.classList.toggle("open");
-          chatBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-        document.getElementById("chatClose").addEventListener("click", function(){
-          chatPanel.classList.remove("open");
-          chatBtn.setAttribute("aria-expanded","false");
-        });
-
-        /* ---------- Booking form -> WhatsApp ---------- */
-        document.getElementById("bookForm").addEventListener("submit", function(ev){
-          ev.preventDefault();
+        /* ---------- Booking form -> WhatsApp (popup-safe) + Crisp AI Chat ---------- */
+        function buildBookingPayload(){
+          var isEn = currentLang() === "en";
           var name = document.getElementById("bk-name").value.trim();
           var phone = document.getElementById("bk-phone").value.trim();
-          var what = document.getElementById("bk-what").value;
+          var whatSel = document.getElementById("bk-what");
+          var whatLabel = whatSel && whatSel.selectedIndex >= 0 ? whatSel.options[whatSel.selectedIndex].text : "";
           var date = document.getElementById("bk-date").value;
           var guests = document.getElementById("bk-guests").value;
           var notes = document.getElementById("bk-notes").value.trim();
-          var lines = ["Buongiorno Lido Azzurro, vorrei prenotare:",
-            "• " + what,
-            "• Ospiti: " + guests];
-          if (date) lines.push("• Data: " + date);
-          if (notes) lines.push("• Note: " + notes);
-          lines.push("Nome: " + name + " · Tel: " + phone);
-          document.getElementById("bookMsg").textContent = "Ti stiamo portando su WhatsApp con la richiesta già compilata…";
-          window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+          var lines = isEn
+            ? ["Hello Lido Azzurro, I would like to book:", "• " + whatLabel, "• Guests: " + guests]
+            : ["Buongiorno Lido Azzurro, vorrei prenotare:", "• " + whatLabel, "• Ospiti: " + guests];
+          if (date) lines.push((isEn ? "• Date: " : "• Data: ") + date);
+          if (notes) lines.push((isEn ? "• Notes: " : "• Note: ") + notes);
+          lines.push((isEn ? "Name: " : "Nome: ") + name + " · Tel: " + phone);
+          var text = lines.join("\n");
+          return {
+            isEn: isEn,
+            name: name,
+            phone: phone,
+            text: text,
+            waUrl: "https://wa.me/" + WA + "?text=" + encodeURIComponent(text)
+          };
+        }
+
+        var bookForm = document.getElementById("bookForm");
+        bookForm.addEventListener("submit", function(ev){
+          ev.preventDefault();
+          var p = buildBookingPayload();
+          trackTouchpoint("form_book_wa", "whatsapp");
+          var msgEl = document.getElementById("bookMsg");
+          msgEl.innerHTML =
+            '<span>' + (p.isEn
+              ? "Opening WhatsApp with your request ready to send…"
+              : "Apriamo WhatsApp con la richiesta già compilata…") + '</span>' +
+            '<div class="form-fallbacks">' +
+              '<a class="fb-wa" href="' + escHtml(p.waUrl) + '" target="_blank" rel="noopener" data-tp-id="form_book_wa_fallback">' +
+                (p.isEn ? "Open WhatsApp ↗" : "Apri WhatsApp ↗") +
+              '</a>' +
+            '</div>';
+          var win = window.open(p.waUrl, "_blank", "noopener");
+          if (!win) { window.location.href = p.waUrl; }
         });
 
-        /* ---------- Event form -> email ---------- */
+        var bookCrispBtn = document.getElementById("bookCrispBtn");
+        if (bookCrispBtn){
+          bookCrispBtn.addEventListener("click", function(){
+            if (bookForm.reportValidity && !bookForm.reportValidity()) return;
+            var p = buildBookingPayload();
+            var opened = window.lidoOpenCrisp("prenota", p.text, { nickname: p.name, phone: p.phone });
+            trackTouchpoint("form_book_crisp", opened ? "crisp" : "fallback");
+            var msgEl = document.getElementById("bookMsg");
+            msgEl.innerHTML =
+              '<span>' + (opened
+                ? (p.isEn ? "Request sent in AI Chat (Crisp). You can continue the conversation there or use WhatsApp:" : "Richiesta inviata nella Chat AI (Crisp). Puoi continuare lì oppure usare WhatsApp:")
+                : (p.isEn ? "Chat widget is currently unavailable (ad-blocker or offline). Send your request directly via WhatsApp:" : "La chat non è disponibile al momento (ad-blocker o offline). Invia la richiesta direttamente su WhatsApp:")) + '</span>' +
+              '<div class="form-fallbacks">' +
+                '<a class="fb-wa" href="' + escHtml(p.waUrl) + '" target="_blank" rel="noopener" data-tp-id="form_book_crisp_wa_fallback">' +
+                  (p.isEn ? "Send on WhatsApp ↗" : "Invia su WhatsApp ↗") +
+                '</a>' +
+              '</div>';
+          });
+        }
+
+        /* ---------- Event form -> Crisp first-pass + Email/WhatsApp fallbacks ---------- */
         document.getElementById("eventForm").addEventListener("submit", function(ev){
           ev.preventDefault();
+          var isEn = currentLang() === "en";
           var name = document.getElementById("ev-name").value.trim();
           var contact = document.getElementById("ev-contact").value.trim();
           var type = document.getElementById("ev-type").value;
           var date = document.getElementById("ev-date").value;
           var guests = document.getElementById("ev-guests").value;
           var msg = document.getElementById("ev-msg").value.trim();
-          var body = ["Nome: " + name, "Contatto: " + contact, "Tipo di evento: " + type];
-          if (date) body.push("Data desiderata: " + date);
-          if (guests) body.push("Ospiti previsti: " + guests);
-          if (msg) body.push("", msg);
-          document.getElementById("eventMsg").textContent = "Si apre la tua email con la richiesta pronta da inviare — ti ricontattiamo entro un giorno lavorativo.";
-          location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Evento privato — " + type) + "&body=" + encodeURIComponent(body.join("\n"));
+          var lines = isEn
+            ? ["Private Event Inquiry — Lido Azzurro", "• Name: " + name, "• Contact: " + contact, "• Event type: " + type]
+            : ["Richiesta Evento Privato — Lido Azzurro", "• Nome: " + name, "• Contatto: " + contact, "• Tipo di evento: " + type];
+          if (date) lines.push((isEn ? "• Preferred date: " : "• Data desiderata: ") + date);
+          if (guests) lines.push((isEn ? "• Expected guests: " : "• Ospiti previsti: ") + guests);
+          if (msg) lines.push("", msg);
+          var summary = lines.join("\n");
+          var userInfo = { nickname: name };
+          if (contact.indexOf("@") > -1) userInfo.email = contact;
+          else if (contact) userInfo.phone = contact;
+          var opened = window.lidoOpenCrisp("eventi-privati", summary, userInfo);
+          trackTouchpoint("form_event_submit", opened ? "crisp" : "fallback");
+          var subject = (isEn ? "Private event — " : "Evento privato — ") + type;
+          var mailUrl = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(summary);
+          var waUrl = "https://wa.me/" + WA + "?text=" + encodeURIComponent(summary);
+          document.getElementById("eventMsg").innerHTML =
+            '<span>' + (opened
+              ? (isEn ? "Inquiry sent to our team in live chat — we reply within one business day. Prefer Email or WhatsApp?" : "Richiesta inviata in chat al nostro team — rispondiamo entro un giorno lavorativo. Preferisci Email o WhatsApp?")
+              : (isEn ? "Your inquiry is ready! Send it directly via Email or WhatsApp below:" : "La richiesta è pronta! Inviala subito via Email o WhatsApp qui sotto:")) + '</span>' +
+            '<div class="form-fallbacks">' +
+              '<a href="' + escHtml(mailUrl) + '" data-tp-id="form_event_email_fallback">' + (isEn ? "Send via Email" : "Invia via Email") + '</a>' +
+              '<a class="fb-wa" href="' + escHtml(waUrl) + '" target="_blank" rel="noopener" data-tp-id="form_event_wa_fallback">' + (isEn ? "Send on WhatsApp ↗" : "Invia su WhatsApp ↗") + '</a>' +
+            '</div>';
         });
 
-        /* ---------- Contact form -> email ---------- */
+        /* ---------- Contact form -> Crisp first-pass + Email/WhatsApp fallbacks ---------- */
         document.getElementById("contactForm").addEventListener("submit", function(ev){
           ev.preventDefault();
+          var isEn = currentLang() === "en";
           var name = document.getElementById("ct-name").value.trim();
           var email = document.getElementById("ct-email").value.trim();
           var subject = document.getElementById("ct-subject").value;
           var msg = document.getElementById("ct-msg").value.trim();
-          var body = "Nome: " + name + "\nEmail: " + email + "\n\n" + msg;
-          document.getElementById("contactMsg").textContent = "Si apre la tua email con il messaggio pronto da inviare.";
-          location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+          var summary = (isEn
+            ? "Contact Message — " + subject + "\nName: " + name + "\nEmail: " + email
+            : "Messaggio Contatti — " + subject + "\nNome: " + name + "\nEmail: " + email) + "\n\n" + msg;
+          var opened = window.lidoOpenCrisp("contatti", summary, { nickname: name, email: email });
+          trackTouchpoint("form_contact_submit", opened ? "crisp" : "fallback");
+          var mailUrl = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(summary);
+          var waUrl = "https://wa.me/" + WA + "?text=" + encodeURIComponent(summary);
+          document.getElementById("contactMsg").innerHTML =
+            '<span>' + (opened
+              ? (isEn ? "Message sent in live chat! You can also send a copy via Email or WhatsApp:" : "Messaggio inviato in chat! Puoi anche inviare una copia via Email o WhatsApp:")
+              : (isEn ? "Your message is ready! Send it directly via Email or WhatsApp below:" : "Il messaggio è pronto! Invialo subito via Email o WhatsApp qui sotto:")) + '</span>' +
+            '<div class="form-fallbacks">' +
+              '<a href="' + escHtml(mailUrl) + '" data-tp-id="form_contact_email_fallback">' + (isEn ? "Send via Email" : "Invia via Email") + '</a>' +
+              '<a class="fb-wa" href="' + escHtml(waUrl) + '" target="_blank" rel="noopener" data-tp-id="form_contact_wa_fallback">' + (isEn ? "Send on WhatsApp ↗" : "Invia su WhatsApp ↗") + '</a>' +
+            '</div>';
         });
 
-        /* ---------- Newsletter -> email ---------- */
+        /* ---------- Newsletter -> Crisp segment capture ---------- */
         document.getElementById("newsForm").addEventListener("submit", function(ev){
           ev.preventDefault();
-          var email = document.getElementById("newsEmail").value.trim();
-          document.getElementById("newsMsg").textContent = "Grazie! Iscrizione registrata: ti avviseremo all'apertura della stagione e per le serate speciali.";
+          var isEn = currentLang() === "en";
+          var input = document.getElementById("newsEmail");
+          var email = input.value.trim();
+          if (!email) return;
+          if (!window.__lidoCrispBlocked && window.$crisp && typeof window.$crisp.push === "function") {
+            try {
+              window.$crisp.push(["set", "user:email", [email]]);
+              window.$crisp.push(["set", "session:segments", [["newsletter-2026"], true]]);
+              window.$crisp.push(["set", "session:data", [[["newsletter_optin", "2026"], ["site_lang", currentLang()]]]]);
+            } catch (err){}
+          }
+          trackTouchpoint("form_newsletter_submit", "crisp");
+          input.value = "";
+          document.getElementById("newsMsg").textContent = isEn
+            ? "Thank you! You're subscribed for 2026 season updates and special nights."
+            : "Grazie! Iscrizione registrata: ti avviseremo all'apertura della stagione e per le serate speciali.";
         });
 
-        /* ---------- IT / EN switcher ---------- */
+        /* ---------- AMTS Linea D Next Bus Drawer ---------- */
+        var MOOVLE_FALLBACK = {
+          to_lido: {
+            name: "Kennedy Ovest (3)",
+            walk_m: 80,
+            moovle_it: "https://www.moovle.me/regioni/catania/fermate/kennedy-ovest-3/",
+            moovle_en: "https://www.moovle.me/regions/catania/stops/kennedy-ovest-3/"
+          },
+          to_city: {
+            name: "Kennedy Est (18)",
+            walk_m: 35,
+            moovle_it: "https://www.moovle.me/regioni/catania/fermate/kennedy-est-18/",
+            moovle_en: "https://www.moovle.me/regions/catania/stops/kennedy-est-18/"
+          },
+          amts_route: "https://www.amts.ct.it/mappa-delle-linee?percorso=D"
+        };
+        var busState = { loaded: false, loading: false, data: null, error: false };
+
+        function getRomeParts(dateObj){
+          var parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Europe/Rome",
+            year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", weekday: "short",
+            hour12: false
+          }).formatToParts(dateObj);
+          var map = {};
+          parts.forEach(function(p){ map[p.type] = p.value; });
+          var hh = parseInt(map.hour, 10);
+          if (isNaN(hh) || hh === 24) hh = 0;
+          var mm = parseInt(map.minute, 10) || 0;
+          return {
+            isoDate: map.year + "-" + map.month + "-" + map.day,
+            mins: hh * 60 + mm,
+            clockStr: (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm,
+            isSunday: map.weekday === "Sun"
+          };
+        }
+        function parseBusMins(hhmm){
+          if (!hhmm || typeof hhmm !== "string") return -1;
+          var p = hhmm.split(":");
+          if (p.length < 2) return -1;
+          var h = parseInt(p[0], 10);
+          var m = parseInt(p[1], 10);
+          return (isNaN(h) || isNaN(m)) ? -1 : h * 60 + m;
+        }
+        function formatBusClock(hhmm){
+          var mins = parseBusMins(hhmm);
+          if (mins < 0) return hhmm || "";
+          var h = Math.floor(mins / 60) % 24;
+          var m = mins % 60;
+          return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+        }
+        function resolveServiceKey(data, romeDay){
+          if (!data || !data.schedules) return null;
+          if (data.dates && data.dates[romeDay.isoDate] && data.schedules[data.dates[romeDay.isoDate]]) {
+            return data.dates[romeDay.isoDate];
+          }
+          if (data.fallback) {
+            var fbKey = romeDay.isSunday ? data.fallback.holiday : data.fallback.weekday;
+            if (fbKey && data.schedules[fbKey]) return fbKey;
+            var altKey = data.fallback.weekday || data.fallback.holiday;
+            if (altKey && data.schedules[altKey]) return altKey;
+          }
+          var keys = Object.keys(data.schedules);
+          return keys.length ? keys[0] : null;
+        }
+        function pickNextTrips(todayTrips, tomorrowTrips, nowMins){
+          var out = [];
+          var list = Array.isArray(todayTrips) ? todayTrips : [];
+          for (var i = 0; i < list.length && out.length < 3; i++){
+            var pair = list[i];
+            if (!Array.isArray(pair) || pair.length < 2) continue;
+            var depM = parseBusMins(pair[0]);
+            if (depM >= nowMins) {
+              out.push({ dep: pair[0], arr: pair[1], diff: depM - nowMins, tomorrow: false });
+            }
+          }
+          if (out.length < 3) {
+            var nextList = Array.isArray(tomorrowTrips) && tomorrowTrips.length ? tomorrowTrips : list;
+            for (var j = 0; j < nextList.length && out.length < 3; j++){
+              var pair2 = nextList[j];
+              if (!Array.isArray(pair2) || pair2.length < 2) continue;
+              out.push({ dep: pair2[0], arr: pair2[1], diff: null, tomorrow: true });
+            }
+          }
+          return out;
+        }
+        function renderMoovleActions(stops, isEn){
+          var sLido = (stops && stops.to_lido) || MOOVLE_FALLBACK.to_lido;
+          var sCity = (stops && stops.to_city) || MOOVLE_FALLBACK.to_city;
+          var urlLido = isEn ? (sLido.moovle_en || MOOVLE_FALLBACK.to_lido.moovle_en) : (sLido.moovle_it || MOOVLE_FALLBACK.to_lido.moovle_it);
+          var urlCity = isEn ? (sCity.moovle_en || MOOVLE_FALLBACK.to_city.moovle_en) : (sCity.moovle_it || MOOVLE_FALLBACK.to_city.moovle_it);
+          return '<div class="bus-actions">' +
+            '<a class="bus-link-btn" href="' + escHtml(urlLido) + '" target="_blank" rel="noopener" data-tp-id="trovarci_moovle_to_lido" data-tp-channel="transit">' +
+              (isEn ? "Moovle Live: To Lido ↗" : "Moovle Live: Arrivo al Lido ↗") +
+            '</a>' +
+            '<a class="bus-link-btn" href="' + escHtml(urlCity) + '" target="_blank" rel="noopener" data-tp-id="trovarci_moovle_to_city" data-tp-channel="transit">' +
+              (isEn ? "Moovle Live: Back to City ↗" : "Moovle Live: Ritorno in Centro ↗") +
+            '</a>' +
+            '<a class="bus-link-plain" href="' + escHtml(MOOVLE_FALLBACK.amts_route) + '" target="_blank" rel="noopener" data-tp-id="trovarci_amts_route" data-tp-channel="transit">' +
+              (isEn ? "Official AMTS Line D ↗" : "Scheda ufficiale AMTS Linea D ↗") +
+            '</a>' +
+          '</div>';
+        }
+        function renderBusDrawer(){
+          var body = document.getElementById("busDrawerBody");
+          if (!body) return;
+          var lang = currentLang();
+          var isEn = lang === "en";
+          if (busState.error || !busState.data) {
+            body.innerHTML =
+              '<p style="margin:0;color:var(--ink-soft)">' +
+                (isEn
+                  ? "Scheduled offline times are currently unavailable. Check real-time arrivals directly on Moovle (official AMTS partner):"
+                  : "Gli orari programmati non sono al momento disponibili. Verifica gli arrivi in tempo reale su Moovle (partner ufficiale AMTS):") +
+              '</p>' +
+              renderMoovleActions(null, isEn);
+            return;
+          }
+          var d = busState.data;
+          var nowDate = new Date();
+          var romeToday = getRomeParts(nowDate);
+          var romeTomorrow = getRomeParts(new Date(nowDate.getTime() + 86400000));
+          var svcToday = resolveServiceKey(d, romeToday);
+          var svcTomorrow = resolveServiceKey(d, romeTomorrow);
+          var schedToday = (svcToday && d.schedules && d.schedules[svcToday]) || {};
+          var schedTomorrow = (svcTomorrow && d.schedules && d.schedules[svcTomorrow]) || schedToday;
+
+          var nextToLido = pickNextTrips(schedToday.to_lido, schedTomorrow.to_lido, romeToday.mins);
+          var nextToCity = pickNextTrips(schedToday.to_city, schedTomorrow.to_city, romeToday.mins);
+
+          var stopLido = (d.stops && d.stops.to_lido) || MOOVLE_FALLBACK.to_lido;
+          var stopCity = (d.stops && d.stops.to_city) || MOOVLE_FALLBACK.to_city;
+          var cadenceTxt = (d.cadence && (d.cadence[lang] || d.cadence.it)) || (isEn ? "AMTS Line D · Year-round service" : "AMTS Linea D · Servizio tutto l'anno");
+          var portNote = d.summer_port_note && (d.summer_port_note[lang] || d.summer_port_note.it);
+          var isStale = Boolean(d.valid_to && romeToday.isoDate > d.valid_to);
+
+          function renderRows(trips, fromLabel, toLabel){
+            if (!trips.length) {
+              return '<p style="margin:0;font-size:.82rem;color:var(--ink-soft)">' +
+                (isEn ? "No scheduled trips listed — check Moovle live below." : "Nessuna corsa in elenco — verifica su Moovle qui sotto.") +
+              '</p>';
+            }
+            var items = trips.map(function(tr){
+              var pill = "";
+              if (tr.tomorrow) {
+                pill = '<span class="bus-pill tomorrow">' + (isEn ? "Tomorrow" : "Domani") + '</span>';
+              } else if (tr.diff !== null && tr.diff <= 90) {
+                var txt = tr.diff === 0 ? (isEn ? "now" : "ora") : (isEn ? "in " + tr.diff + " min" : "tra " + tr.diff + " min");
+                pill = '<span class="bus-pill soon">' + escHtml(txt) + '</span>';
+              }
+              return '<li>' +
+                '<span class="bus-times">' + escHtml(formatBusClock(tr.dep)) + ' <span>→</span> ' + escHtml(formatBusClock(tr.arr)) + '</span>' +
+                pill +
+              '</li>';
+            }).join("");
+            return '<div class="bus-stop-sub">' + escHtml(fromLabel + " → " + toLabel) + '</div><ul class="bus-list">' + items + '</ul>';
+          }
+
+          var alertsHtml = "";
+          if (Array.isArray(d.alerts) && d.alerts.length) {
+            alertsHtml = '<div class="bus-alerts">' + d.alerts.map(function(al){
+              var label = (al.date ? al.date + " · " : "") + (al.title || (isEn ? "AMTS Service Notice" : "Avviso AMTS Linea D"));
+              return '<a class="bus-alert-pill" href="' + escHtml(al.url || MOOVLE_FALLBACK.amts_route) + '" target="_blank" rel="noopener">⚠ ' + escHtml(label) + ' ↗</a>';
+            }).join("") + '</div>';
+          }
+
+          body.innerHTML =
+            '<div class="bus-meta">' +
+              '<span>' + (isEn ? "Catania time" : "Ora Catania") + ' <strong>' + escHtml(romeToday.clockStr) + '</strong></span>' +
+              '<span class="bus-cadence">' + escHtml(cadenceTxt) + '</span>' +
+            '</div>' +
+            alertsHtml +
+            '<div class="bus-cols">' +
+              '<div class="bus-dir">' +
+                '<div class="bus-dir-head"><b>' + (isEn ? "To Lido Azzurro" : "Arrivo al Lido") + '</b></div>' +
+                '<div class="bus-stop-sub">' + escHtml(stopLido.name || "Kennedy Ovest (3)") + ' · ' + escHtml(stopLido.walk_m || 80) + ' m</div>' +
+                renderRows(nextToLido, isEn ? "Catania Centrale" : "Stazione C.le", "Lido Azzurro") +
+              '</div>' +
+              '<div class="bus-dir">' +
+                '<div class="bus-dir-head"><b>' + (isEn ? "Back to City Centre" : "Ritorno in Centro") + '</b></div>' +
+                '<div class="bus-stop-sub">' + escHtml(stopCity.name || "Kennedy Est (18)") + ' · ' + escHtml(stopCity.walk_m || 35) + ' m</div>' +
+                renderRows(nextToCity, "Lido Azzurro", isEn ? "Catania Centrale" : "Stazione C.le") +
+              '</div>' +
+            '</div>' +
+            (portNote ? '<p class="bus-note">' + escHtml(portNote) + '</p>' : '') +
+            (isStale ? '<p class="bus-stale">' + (isEn ? "Indicative timetable — verify live arrivals on Moovle." : "Orario indicativo — verifica gli arrivi in tempo reale su Moovle.") + '</p>' : '') +
+            renderMoovleActions(d.stops, isEn) +
+            '<p class="bus-attr">' + escHtml(d.source || "AMTS Catania GTFS (IODL v2.0)") + '</p>';
+        }
+
+        var busDrawer = document.getElementById("busDrawer");
+        if (busDrawer){
+          busDrawer.addEventListener("toggle", function(){
+            if (!busDrawer.open) return;
+            if (busState.loaded) {
+              renderBusDrawer();
+              return;
+            }
+            if (busState.loading) return;
+            busState.loading = true;
+            fetch("./data/amts-linea-d.json", { cache: "no-cache" })
+              .then(function(res){
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+              })
+              .then(function(json){
+                busState.data = json;
+                busState.loaded = true;
+                busState.loading = false;
+                busState.error = false;
+                renderBusDrawer();
+              })
+              .catch(function(){
+                busState.data = null;
+                busState.loaded = true;
+                busState.loading = false;
+                busState.error = true;
+                renderBusDrawer();
+              });
+          });
+        }
+
+        /* ---------- IT / EN switcher + WA & Crisp locale sync ---------- */
+        function syncWaLinks(lang){
+          document.querySelectorAll("a[data-wa-it]").forEach(function(a){
+            var txt = lang === "en" ? (a.getAttribute("data-wa-en") || "Hello Lido Azzurro!") : a.getAttribute("data-wa-it");
+            a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
+          });
+        }
         var EN = {
           nav_home:"Home", nav_prezzi:"Prices", nav_eventi:"Private Events", nav_contatti:"Contact", cta_book:"Book now", cta_find:"How to get here",
           hero_since:"Playa di Catania · since 1935",
@@ -1558,17 +2003,21 @@
           find_kicker:"Find us", find_title:"Ten minutes <em>from central Catania</em>",
           find_lede:"Between the city centre and the airport, along the Playa seafront: easy by car, bus or metro.",
           g1t:"By car", g1s:"10–15 minutes from central Catania along Viale Presidente Kennedy; large private car park on site.",
-          g2t:"By bus", g2s:"City buses for the Playa stop a few steps from the lido entrance.",
-          g3t:"By metro + taxi", g3s:"Galatea and Giovanni XXIII stations are 12–15 minutes away; taxi or local bus from there.",
+          g2t:"By bus (AMTS Line D)", g2s:"Direct from <strong>Catania Centrale</strong> and <strong>Piazza Borsellino</strong> in ~10 min to stop <strong>Kennedy Ovest (3)</strong> (80 m from the entrance; return from <strong>Kennedy Est (18)</strong>, 35 m). Every 15–20 min in summer (05:35–24:00); <strong>€1.40</strong> ticket, contactless tap-on-board accepted.",
+          g3t:"Metro &amp; Airport", g3s:"Exit at <strong>Giovanni XXIII</strong> metro station (Catania Centrale) and board <strong>Bus D</strong> right outside (<strong>€2.00</strong> integrated ticket). From <strong>Catania Airport (CTA)</strong>, it's a 5–7 minute taxi ride (~2.5 km).",
+          bus_drawer_btn:"Next Bus Times (Line D)", bus_loading:"Loading AMTS Line D schedule…",
           fact_title:"Lido Azzurro at a glance",
           fb_addr:"Address", fb_hours:"Hours", fb_hours_v:"Every day · 08:00 – 20:00", fb_phone:"Reception",
           cta_directions:"Get Directions",
+          wa_msg_only:"(message only)", wa_write_now:"Message us now", wa_ask:"Ask on WhatsApp",
+          bk_submit_wa:"Send booking via WhatsApp", bk_submit_crisp:"Send via AI Chat (Crisp)",
+          ev_submit:"Send inquiry", ct_submit:"Send message",
+          mb_book:"Book", mb_call:"Call", mb_dir:"Directions",
           daily_kicker:"Daily entry", daily_title:"Just for today? <em>The daily spot</em>", daily_text:"Umbrella and sunbeds for the day, no season commitment: Package for two <b>€27</b> · Premium <b>€35</b> · Single <b>€18</b>.", daily_cta:"Book your day",
           bk_title:"Your day <em>at the beach</em>, three ways", bk_lede:"Choose what suits you: online on WhatsApp in a minute, by phone with reception, or with the form below.",
           pr_title:"One price list, <em>clear and simple</em>", pr_lede:"All Lido Azzurro prices on one page: 2026 seasonal cabanas and the Azzurro Card. For today's daily rates, reception confirms in real time.",
           evp_title:"Your party, <em>on the sand</em>", evp_lede:"Birthdays, weddings, company parties and private evenings on Catania's widest beach, with Mount Etna as the backdrop.",
           ct_title:"Let's talk <em>in person</em>", ct_lede:"Reception is open every day from 08:00 to 20:00. Write to us, call us, or drop by the Playa.",
-          chat_title:"Hi, this is reception", chat_text:"We are at the lido every day from 08:00 to 20:00. How would you like to reach us?",
           foot_about:"Catania's historic beach club on the Playa, since 1935: golden sand, a shallow sea and Etna on the horizon.",
           foot_nav:"Explore", foot_contact:"Contact",
           news_text:"Season opening, special evenings and Ferragosto Night: an occasional email, only the good things.",
@@ -1576,22 +2025,31 @@
         };
         var originals = {};
         function setLang(lang){
+          var norm = lang === "en" ? "en" : "it";
           document.querySelectorAll("[data-i18n]").forEach(function(el){
             var key = el.getAttribute("data-i18n");
             if (!(key in originals)) originals[key] = el.innerHTML;
-            if (lang === "en" && EN[key]) el.innerHTML = EN[key];
+            if (norm === "en" && EN[key]) el.innerHTML = EN[key];
             else el.innerHTML = originals[key];
           });
-          document.documentElement.lang = lang === "en" ? "en" : "it";
-          document.getElementById("langIt").setAttribute("aria-pressed", lang === "it" ? "true" : "false");
-          document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+          document.documentElement.lang = norm;
+          document.getElementById("langIt").setAttribute("aria-pressed", norm === "it" ? "true" : "false");
+          document.getElementById("langEn").setAttribute("aria-pressed", norm === "en" ? "true" : "false");
+          syncWaLinks(norm);
+          window.CRISP_RUNTIME_CONFIG = window.CRISP_RUNTIME_CONFIG || {};
+          window.CRISP_RUNTIME_CONFIG.locale = norm === "en" ? "en-us" : "it-it";
+          if (!window.__lidoCrispBlocked && window.$crisp && typeof window.$crisp.push === "function") {
+            try { window.$crisp.push(["set", "session:data", [[["site_lang", norm]]]]); } catch (err){}
+          }
+          if (busState.loaded) renderBusDrawer();
           var hs = document.getElementById("heroSection");
           var ht = document.getElementById("heroTablist");
           var hp = document.getElementById("heroPauseBtn");
-          if (hs) hs.setAttribute("aria-label", lang === "en" ? "Lido Azzurro — Panoramic gallery" : "Lido Azzurro — Galleria panoramica");
-          if (ht) ht.setAttribute("aria-label", lang === "en" ? "Choose hero scene" : "Scegli lo sfondo dell'hero");
-          if (hp) hp.setAttribute("aria-label", lang === "en" ? "Pause hero rotation" : "Metti in pausa la rotazione");
+          if (hs) hs.setAttribute("aria-label", norm === "en" ? "Lido Azzurro — Panoramic gallery" : "Lido Azzurro — Galleria panoramica");
+          if (ht) ht.setAttribute("aria-label", norm === "en" ? "Choose hero scene" : "Scegli lo sfondo dell'hero");
+          if (hp) hp.setAttribute("aria-label", norm === "en" ? "Pause hero rotation" : "Metti in pausa la rotazione");
         }
+        syncWaLinks(currentLang());
         document.getElementById("langIt").addEventListener("click", function(){ setLang("it"); });
         document.getElementById("langEn").addEventListener("click", function(){ setLang("en"); });
 
@@ -2021,6 +2479,23 @@
         if (mqReduced.addEventListener) mqReduced.addEventListener("change", onAreaReducedChange);
         else if (mqReduced.addListener) mqReduced.addListener(onAreaReducedChange);
       })();
+    </script>
+    <script>
+      if (!window.CRISP_WEBSITE_ID) {
+        window.$crisp = window.$crisp || [];
+        window.CRISP_RUNTIME_CONFIG = window.CRISP_RUNTIME_CONFIG || {};
+        if (!window.CRISP_RUNTIME_CONFIG.locale) {
+          window.CRISP_RUNTIME_CONFIG.locale = (document.documentElement.lang === "en") ? "en-us" : "it-it";
+        }
+        window.CRISP_WEBSITE_ID = "3a498d84-c9e8-4988-bf2a-a3e02620b57f";
+        (function(){
+          var d = document, s = d.createElement("script");
+          s.src = "https://client.crisp.chat/l.js";
+          s.async = 1;
+          s.onerror = function(){ window.__lidoCrispBlocked = true; };
+          d.getElementsByTagName("head")[0].appendChild(s);
+        })();
+      }
     </script>
   </body>
 </html>

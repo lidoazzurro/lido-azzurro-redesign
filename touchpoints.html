@@ -1,0 +1,2244 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Lido Azzurro — Touchpoint Routing Console (First-Pass Crisp-First)</title>
+    <meta name="description" content="Interactive routing dashboard cataloging every customer touchpoint across Lido Azzurro Draft A.1 (Crisp AI Chat, WhatsApp, Email, Phone, Google Maps, AMTS Linea D, and Phase 2 WordPress integrations)." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #faf5ea;
+        --sand: #f1e7d2;
+        --sand-2: #e7d9bd;
+        --card: #fffdf7;
+        --ink: #182530;
+        --ink-soft: #43525c;
+        --ionian: #0d4a5f;
+        --ionian-deep: #072f3e;
+        --ionian-bright: #12708e;
+        --etna: #1d1a16;
+        --gold: #b3853f;
+        --gold-text: #855d1f;
+        --gold-soft: #d9b878;
+        --ink-on-gold: #0b181e;
+        --line: rgba(24, 37, 48, 0.14);
+        --line-strong: rgba(24, 37, 48, 0.24);
+        --shadow: 0 14px 36px rgba(7, 47, 62, 0.09);
+        --radius: 16px;
+        --wa: #168043;
+        --wa-bg: #e7f6ed;
+        --crisp: #0d5aa7;
+        --crisp-bg: #e7f1fb;
+        --warn: #9a5700;
+        --warn-bg: #fdf1dc;
+        --phase2: #663d99;
+        --phase2-bg: #f1ebfa;
+        color-scheme: light;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        font-size: 15.5px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: var(--ionian); }
+      button, input, select { font: inherit; }
+      :focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
+
+      .wrap {
+        width: min(1320px, 100% - 32px);
+        margin-inline: auto;
+      }
+
+      /* ---------- Top Header ---------- */
+      header.topbar {
+        background: var(--ionian-deep);
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid rgba(217, 184, 120, 0.24);
+        box-shadow: 0 8px 24px rgba(4, 22, 30, 0.18);
+      }
+      .topbar-in {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 0;
+        flex-wrap: wrap;
+      }
+      .brand-group {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-width: 0;
+      }
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        text-decoration: none;
+        color: #fff;
+      }
+      .brand-logo {
+        height: 34px;
+        width: auto;
+        display: block;
+      }
+      .brand-divider {
+        width: 1px;
+        height: 26px;
+        background: rgba(255, 255, 255, 0.24);
+      }
+      .brand-title {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 0.98rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #fff;
+        line-height: 1.2;
+      }
+      .brand-sub {
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        font-weight: 700;
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 2.4rem;
+        padding: 0.48rem 1.05rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.86rem;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-gold {
+        background: var(--gold);
+        color: var(--ink-on-gold);
+      }
+      .btn-gold:hover { background: #c7984c; }
+      .btn-outline-light {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.32);
+        color: #fff;
+      }
+      .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); }
+      .btn-ghost {
+        background: var(--card);
+        border-color: var(--line-strong);
+        color: var(--ink);
+      }
+      .btn-ghost:hover { background: var(--sand); }
+
+      /* ---------- Hero Banner ---------- */
+      .intro {
+        background: linear-gradient(135deg, var(--ionian-deep) 0%, #0b3d4f 60%, #114c61 100%);
+        color: #fff;
+        padding: 2.3rem 0 2.6rem;
+        border-bottom: 3px solid var(--gold);
+      }
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 1.8rem;
+        align-items: end;
+      }
+      .kicker {
+        margin: 0 0 0.45rem;
+        font-size: 0.74rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--gold-soft);
+      }
+      .intro h1 {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-weight: 300;
+        font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        margin: 0 0 0.65rem;
+      }
+      .intro h1 strong {
+        font-weight: 700;
+        color: #a6e1f6;
+      }
+      .intro p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.86);
+        max-width: 44rem;
+        font-size: 0.96rem;
+      }
+      .meta-strip {
+        background: rgba(6, 28, 38, 0.56);
+        border: 1px solid rgba(217, 184, 120, 0.34);
+        border-radius: 14px;
+        padding: 1rem 1.15rem;
+        display: grid;
+        gap: 0.5rem;
+        font-size: 0.83rem;
+      }
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        align-items: baseline;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 0.4rem;
+      }
+      .meta-row:last-child { border-bottom: 0; padding-bottom: 0; }
+      .meta-row span { color: rgba(255, 255, 255, 0.72); }
+      .meta-row code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.78rem;
+        color: var(--gold-soft);
+        word-break: break-all;
+        text-align: right;
+      }
+
+      /* ---------- KPI Cards ---------- */
+      main { padding: 1.8rem 0 4rem; }
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.9rem;
+        margin-bottom: 1.4rem;
+      }
+      .kpi {
+        appearance: none;
+        text-align: left;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.15rem;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        position: relative;
+      }
+      .kpi:hover {
+        transform: translateY(-2px);
+        border-color: var(--gold);
+      }
+      .kpi[aria-pressed="true"] {
+        border-color: var(--ionian);
+        box-shadow: 0 0 0 2px rgba(13, 74, 95, 0.18), var(--shadow);
+        background: #fff;
+      }
+      .kpi-label {
+        display: block;
+        font-size: 0.73rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--gold-text);
+        margin-bottom: 0.35rem;
+      }
+      .kpi-val {
+        display: block;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.05;
+        color: var(--ionian-deep);
+      }
+      .kpi-sub {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- Filter Controls ---------- */
+      .controls {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.2rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.2rem;
+        display: grid;
+        gap: 0.9rem;
+      }
+      .filter-row {
+        display: grid;
+        grid-template-columns: 1.6fr repeat(3, 1fr) auto;
+        gap: 0.75rem;
+        align-items: end;
+      }
+      .field label {
+        display: block;
+        font-size: 0.74rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--ink-soft);
+        margin-bottom: 0.3rem;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        min-height: 2.55rem;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: var(--paper);
+        color: var(--ink);
+        font-size: 0.9rem;
+      }
+      .status-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+      }
+      .status-bar strong { color: var(--ink); }
+      .source-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.24rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: var(--sand);
+        color: var(--ionian-deep);
+        border: 1px solid var(--line);
+      }
+      .source-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--wa);
+      }
+
+      /* ---------- Responsive Data Table (Modern Web Guidance) ---------- */
+      .table-shell {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .table-wrapper {
+        overflow: auto;
+        max-inline-size: 100%;
+        max-block-size: min(72vh, 780px);
+        container-type: inline-size;
+      }
+      table.tp-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: fixed;
+        min-width: 960px;
+      }
+      table.tp-table caption {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      table.tp-table thead {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 3;
+      }
+      table.tp-table thead th {
+        background: var(--ionian-deep);
+        color: #fff;
+        font-size: 0.73rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 800;
+        text-align: left;
+        padding: 0.85rem 0.9rem;
+        border-bottom: 2px solid var(--gold);
+      }
+      table.tp-table th,
+      table.tp-table td {
+        padding: 0.85rem 0.9rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      table.tp-table tbody tr:hover {
+        background: rgba(241, 231, 210, 0.36);
+      }
+      table.tp-table tbody th {
+        text-align: left;
+        font-weight: 600;
+        background: inherit;
+      }
+      col.col-tp { width: 25%; }
+      col.col-ch { width: 15%; }
+      col.col-dest { width: 28%; }
+      col.col-track { width: 15%; }
+      col.col-notes { width: 17%; }
+
+      .tp-id {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--ionian);
+        background: var(--sand);
+        padding: 0.14rem 0.48rem;
+        border-radius: 6px;
+        margin-bottom: 0.3rem;
+      }
+      .tp-view {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--gold-text);
+        margin-left: 0.35rem;
+      }
+      .tp-title {
+        display: block;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--ink);
+        line-height: 1.32;
+      }
+      .tp-title-en {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+        margin-top: 0.12rem;
+      }
+      .tp-sec {
+        display: block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.72rem;
+        color: var(--ink-soft);
+        margin-top: 0.25rem;
+        overflow-wrap: anywhere;
+      }
+
+      /* Pills */
+      .pill-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        align-items: center;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.2rem 0.58rem;
+        border-radius: 999px;
+        font-size: 0.73rem;
+        font-weight: 800;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      .ch-crisp_chat { background: var(--crisp-bg); color: var(--crisp); border: 1px solid rgba(13, 90, 167, 0.22); }
+      .ch-email_crisp { background: #e8f4f8; color: #0a5670; border: 1px solid rgba(10, 86, 112, 0.24); }
+      .ch-whatsapp { background: var(--wa-bg); color: var(--wa); border: 1px solid rgba(22, 128, 67, 0.24); }
+      .ch-phone { background: #eef2f5; color: #243b4a; border: 1px solid rgba(36, 59, 74, 0.2); }
+      .ch-maps { background: #fef3e2; color: #9a5b0c; border: 1px solid rgba(154, 91, 12, 0.22); }
+      .ch-transit { background: #e6f5f2; color: #0d6a5c; border: 1px solid rgba(13, 106, 92, 0.24); }
+      .ch-spa_nav { background: var(--sand); color: var(--ink); border: 1px solid var(--line); }
+      .ch-booking_external { background: var(--phase2-bg); color: var(--phase2); border: 1px solid rgba(102, 61, 153, 0.24); }
+      .ch-social_external { background: #f2f2f2; color: #47545c; border: 1px solid rgba(71, 84, 92, 0.2); }
+      .ch-analytics { background: #f4eef8; color: #5b3b8c; border: 1px solid rgba(91, 59, 140, 0.24); }
+
+      .st-wired_first_pass { background: #e6f6ec; color: #116937; }
+      .st-live_external { background: #e6f1fa; color: #0d4f8b; }
+      .st-phase2_wp { background: var(--phase2-bg); color: var(--phase2); }
+      .st-owner_confirm { background: var(--warn-bg); color: var(--warn); }
+
+      .seg-pill {
+        display: inline-block;
+        padding: 0.16rem 0.5rem;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        background: rgba(13, 90, 167, 0.1);
+        color: #0b4a8a;
+      }
+      .ga-pill {
+        display: inline-block;
+        margin-top: 0.35rem;
+        padding: 0.16rem 0.5rem;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        background: var(--sand);
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+
+      /* Destination Cell with Single-line Overflow & Test Action */
+      .dest-box { display: grid; gap: 0.38rem; min-width: 0; }
+      .url-line {
+        display: block;
+        max-width: 100%;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.76rem;
+        color: var(--ink);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0.34rem 0.52rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-decoration: none;
+      }
+      .url-line:hover, .url-line:focus-visible {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        border-color: var(--gold);
+      }
+      .fallback-line {
+        font-size: 0.75rem;
+        color: var(--ink-soft);
+        overflow-wrap: anywhere;
+      }
+      .dest-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        align-items: center;
+      }
+      .mini-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.28rem;
+        min-height: 1.85rem;
+        padding: 0.2rem 0.62rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid var(--line-strong);
+        background: #fff;
+        color: var(--ionian-deep);
+        cursor: pointer;
+      }
+      .mini-btn:hover { background: var(--sand); border-color: var(--gold); }
+      .mini-btn.test {
+        background: var(--ionian);
+        border-color: var(--ionian);
+        color: #fff;
+      }
+      .mini-btn.test:hover { background: var(--ionian-deep); }
+
+      .notes-text {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+        line-height: 1.48;
+      }
+
+      /* Responsive Container Stacked Layout (< 760px) */
+      @container (width < 760px) {
+        table.tp-table {
+          min-width: 0;
+          table-layout: auto;
+        }
+        table.tp-table,
+        table.tp-table thead,
+        table.tp-table tbody,
+        table.tp-table tr,
+        table.tp-table th,
+        table.tp-table td {
+          display: block;
+        }
+        table.tp-table thead { display: none; }
+        table.tp-table tbody {
+          padding: 0.75rem;
+          display: grid;
+          gap: 0.85rem;
+        }
+        table.tp-table tbody tr {
+          border: 1px solid var(--line-strong);
+          border-radius: 14px;
+          overflow: hidden;
+          background: var(--card);
+        }
+        table.tp-table tbody th {
+          background: var(--sand);
+          border-bottom: 1px solid var(--line);
+          padding: 0.8rem 0.9rem;
+        }
+        table.tp-table tbody td {
+          border-bottom: 1px solid var(--line);
+          padding: 0.65rem 0.9rem;
+        }
+        table.tp-table tbody td:last-child { border-bottom: 0; }
+        table.tp-table tbody td::before {
+          display: block;
+          font-size: 0.69rem;
+          letter-spacing: 0.13em;
+          text-transform: uppercase;
+          font-weight: 800;
+          color: var(--gold-text);
+          margin-bottom: 0.3rem;
+        }
+        table.tp-table tbody td:nth-child(2)::before { content: "Channel & Status"; }
+        table.tp-table tbody td:nth-child(3)::before { content: "Destination & Fallback"; }
+        table.tp-table tbody td:nth-child(4)::before { content: "Crisp Segment & GA4 Event"; }
+        table.tp-table tbody td:nth-child(5)::before { content: "Routing Notes"; }
+      }
+
+      /* ---------- Owner Checklist Section ---------- */
+      .checklist-sec {
+        margin-top: 2.2rem;
+      }
+      .sec-title {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--ionian-deep);
+        margin: 0 0 0.35rem;
+      }
+      .sec-sub {
+        margin: 0 0 1rem;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+      }
+      .check-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+      .check-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--gold);
+        border-radius: 14px;
+        padding: 1.05rem 1.1rem;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .check-card h3 {
+        margin: 0;
+        font-size: 0.94rem;
+        font-weight: 800;
+        color: var(--ionian-deep);
+      }
+      .check-card p {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+        line-height: 1.48;
+      }
+      .check-card .mini-btn { align-self: flex-start; margin-top: auto; }
+
+      .empty-state {
+        padding: 2.5rem 1.2rem;
+        text-align: center;
+        color: var(--ink-soft);
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        right: 1.1rem;
+        bottom: 1.1rem;
+        z-index: 60;
+        background: var(--etna);
+        color: #fff;
+        padding: 0.7rem 1.05rem;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        border: 1px solid rgba(217, 184, 120, 0.45);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        max-width: min(440px, calc(100vw - 2rem));
+      }
+      .toast.show { opacity: 1; transform: translateY(0); }
+
+      @media (max-width: 1080px) {
+        .intro-grid { grid-template-columns: 1fr; }
+        .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 640px) {
+        .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .filter-row { grid-template-columns: 1fr; }
+        .check-grid { grid-template-columns: 1fr; }
+        .brand-divider { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <div class="brand-group">
+          <a class="brand-link" href="./draft-a1.html" aria-label="Torna a Lido Azzurro Draft A.1">
+            <img class="brand-logo" src="./preview-media/logo_white.png" alt="Lido Azzurro" onerror="this.style.display='none'" />
+          </a>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <div>
+            <div class="brand-title">Touchpoint Routing Console</div>
+            <span class="brand-sub">First-Pass Crisp-First · Draft A.1</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <a class="btn btn-outline-light" href="./touchpoints.json" target="_blank" rel="noopener">touchpoints.json ↗</a>
+          <a class="btn btn-outline-light" href="./TOUCHPOINTS.md" target="_blank" rel="noopener">Spec (.md) ↗</a>
+          <a class="btn btn-gold" href="./draft-a1.html">← Torna a Draft A.1</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div class="wrap intro-grid">
+        <div>
+          <p class="kicker">Playa di Catania · Customer Routing Architecture</p>
+          <h1>Every Guest Touchpoint, <strong>Routed &amp; Tracked</strong></h1>
+          <p>
+            Single source of truth for all interactive touchpoints across Lido Azzurro's <em>Etna Dolce Vita</em> redesign.
+            Filter by view, channel, or launch status, inspect Crisp session segments and GA4 events, and test live destinations in one click.
+          </p>
+        </div>
+        <div class="meta-strip" id="metaStrip" aria-label="Canonical Routing Endpoints">
+          <div class="meta-row"><span>Crisp Website ID</span><code id="metaCrispId">3a498d84-c9e8-4988-bf2a-a3e02620b57f</code></div>
+          <div class="meta-row"><span>Public Email → Crisp</span><code id="metaEmail">website@lidoazzurrocatania.com</code></div>
+          <div class="meta-row"><span>WhatsApp (msg only)</span><code id="metaWa">+39 389 945 4837</code></div>
+          <div class="meta-row"><span>Reception Voice</span><code id="metaPhone">+39 095 340972</code></div>
+          <div class="meta-row"><span>GTM / GA4 Site Kit</span><code id="metaGa">GTM-K6CTK49X · GT-PJWWT44</code></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="wrap">
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid" aria-label="Touchpoint Summary KPIs">
+        <button type="button" class="kpi" data-kpi="all" aria-pressed="true">
+          <span class="kpi-label">Total Touchpoints</span>
+          <span class="kpi-val" id="kpiTotal">—</span>
+          <span class="kpi-sub" id="kpiTotalSub">Across 12 views</span>
+        </button>
+        <button type="button" class="kpi" data-kpi="crisp" aria-pressed="false">
+          <span class="kpi-label">Routed to Crisp</span>
+          <span class="kpi-val" id="kpiCrisp">—</span>
+          <span class="kpi-sub" id="kpiCrispSub">Chat, forms &amp; mailer</span>
+        </button>
+        <button type="button" class="kpi" data-kpi="whatsapp" aria-pressed="false">
+          <span class="kpi-label">WhatsApp Links</span>
+          <span class="kpi-val" id="kpiWa">—</span>
+          <span class="kpi-sub">Localized IT/EN · msg only</span>
+        </button>
+        <button type="button" class="kpi" data-kpi="utility" aria-pressed="false">
+          <span class="kpi-label">Phone / Maps / Transit</span>
+          <span class="kpi-val" id="kpiUtility">—</span>
+          <span class="kpi-sub" id="kpiUtilitySub">Voice, G-Maps &amp; Linea D</span>
+        </button>
+        <button type="button" class="kpi" data-kpi="phase2" aria-pressed="false">
+          <span class="kpi-label">Phase 2 WP</span>
+          <span class="kpi-val" id="kpiPhase2">—</span>
+          <span class="kpi-sub" id="kpiPhase2Sub">+ owner confirmations</span>
+        </button>
+      </section>
+
+      <!-- Filters -->
+      <section class="controls" aria-label="Filter Touchpoints">
+        <div class="filter-row">
+          <div class="field">
+            <label for="searchInput">Live Search (ID, label, URL, segment, GA4)</label>
+            <input id="searchInput" type="search" placeholder="e.g. crisp, cabane-2026, moovle, bookForm, prenotazioni…" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="viewFilter">View</label>
+            <select id="viewFilter"><option value="">All Views</option></select>
+          </div>
+          <div class="field">
+            <label for="channelFilter">Channel</label>
+            <select id="channelFilter">
+              <option value="">All Channels</option>
+              <option value="crisp_chat">Crisp AI Chat &amp; SDK Forms</option>
+              <option value="email_crisp">Email → Crisp Mailer</option>
+              <option value="whatsapp">WhatsApp (solo messaggi)</option>
+              <option value="phone">Phone (Reception Voice)</option>
+              <option value="maps">Google Maps Directions</option>
+              <option value="transit">Transit (AMTS Linea D / Moovle)</option>
+              <option value="spa_nav">SPA Navigation &amp; Funnel</option>
+              <option value="booking_external">Spiagge.it Online Booking</option>
+              <option value="social_external">Social &amp; External Legal</option>
+              <option value="analytics">Analytics (GA4 / GTM)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter">
+              <option value="">All Statuses</option>
+              <option value="wired_first_pass">Wired First-Pass</option>
+              <option value="live_external">Live External</option>
+              <option value="phase2_wp">Phase 2 WP</option>
+              <option value="owner_confirm">Owner Confirm</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-ghost" id="resetBtn">Reset</button>
+        </div>
+        <div class="status-bar">
+          <div>Showing <strong id="visibleCount">0</strong> of <strong id="totalCount">0</strong> touchpoints</div>
+          <div class="source-pill"><span class="source-dot" id="sourceDot"></span><span id="sourceLabel">Loading touchpoints.json…</span></div>
+        </div>
+      </section>
+
+      <!-- Responsive Touchpoints Table -->
+      <section class="table-shell">
+        <div tabindex="0" role="region" aria-labelledby="tp-table-caption" class="table-wrapper">
+          <table class="tp-table">
+            <caption id="tp-table-caption">Lido Azzurro Interactive Customer Touchpoints Routing Matrix</caption>
+            <colgroup>
+              <col class="col-tp" />
+              <col class="col-ch" />
+              <col class="col-dest" />
+              <col class="col-track" />
+              <col class="col-notes" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Touchpoint &amp; View</th>
+                <th scope="col">Channel &amp; Status</th>
+                <th scope="col">Destination &amp; Fallback</th>
+                <th scope="col">Crisp Segment &amp; GA4</th>
+                <th scope="col">Routing Notes</th>
+              </tr>
+            </thead>
+            <tbody id="tpBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="emptyState" hidden>
+          No touchpoints match your current filters. <button type="button" class="mini-btn" id="emptyReset">Clear filters</button>
+        </div>
+      </section>
+
+      <!-- Owner Action Checklist -->
+      <section class="checklist-sec" aria-label="Owner Phase 2 Checklist">
+        <h2 class="sec-title">Owner Action Checklist (Phase 2 &amp; Confirmations)</h2>
+        <p class="sec-sub">Four quick confirmations to unify every channel inside Crisp, activate online booking, and enable GA4 conversion reporting on WordPress.</p>
+        <div class="check-grid">
+          <article class="check-card">
+            <h3>1. Crisp WhatsApp Business</h3>
+            <p>Connect <strong>+39 389 945 4837</strong> in Crisp Plugins so WhatsApp guest threads land inside the same Crisp AI &amp; human inbox. Hide Click-to-Chat's mobile bubble on WP.</p>
+            <button type="button" class="mini-btn" data-jump-search="tp-global-crisp-wa-plugin">Inspect route →</button>
+          </article>
+          <article class="check-card">
+            <h3>2. Forward prenotazioni@</h3>
+            <p>Public links now use <code>website@</code> (already wired to Crisp). Add a Hostinger forwarder from <code>prenotazioni@</code> → <code>lidoazzurrocatania.on.crisp.email</code> &amp; confirm FB/IG URLs.</p>
+            <button type="button" class="mini-btn" data-jump-status="owner_confirm">View 3 owner items →</button>
+          </article>
+          <article class="check-card">
+            <h3>3. Spiagge.it &amp; WP Forms</h3>
+            <p>Embed or link the live <strong>Spiagge.it</strong> umbrella booking widget and wire Elementor Pro Forms + WP Mail SMTP + reCAPTCHA during <code>new.lidoazzurrocatania.com</code> cutover.</p>
+            <button type="button" class="mini-btn" data-jump-status="phase2_wp">View 4 Phase 2 items →</button>
+          </article>
+          <article class="check-card">
+            <h3>4. GA4 / Site Kit Mapping</h3>
+            <p>Map custom GTM event <code>lido_touchpoint</code> inside <strong>GTM-K6CTK49X</strong> → GA4 <strong>GT-PJWWT44</strong> under CookieYes Consent Mode v2 for full funnel attribution.</p>
+            <button type="button" class="mini-btn" data-jump-search="tp-global-ga4-sitekit">Inspect hook →</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Embedded Fallback Copy of touchpoints.json (auto-used if file:// blocks fetch) -->
+    <script id="tp-fallback-data" type="application/json">
+{
+  "meta": {
+    "version": "1.0.0",
+    "project": "Lido Azzurro — Draft A.1 (Etna Dolce Vita)",
+    "routing_model": "first-pass-crisp-first",
+    "crisp_website_id": "3a498d84-c9e8-4988-bf2a-a3e02620b57f",
+    "crisp_mailer": "lidoazzurrocatania.on.crisp.email",
+    "whatsapp_number": "+39 389 945 4837",
+    "whatsapp_uri": "https://wa.me/393899454837",
+    "whatsapp_note_it": "solo messaggi",
+    "whatsapp_note_en": "message only",
+    "reception_phone": "+39 095 340972",
+    "reception_phone_uri": "tel:+39095340972",
+    "public_email": "website@lidoazzurrocatania.com",
+    "owner_confirm_email": "prenotazioni@lidoazzurrocatania.com",
+    "spiagge_booking_url": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+    "gtm_container_id": "GTM-K6CTK49X",
+    "ga4_tag_id": "GT-PJWWT44",
+    "updated": "2026-12-31"
+  },
+  "touchpoints": [
+    {
+      "id": "tp-header-brand",
+      "view": "Header",
+      "section": "header.site .brand",
+      "element_label_it": "Logo Lido Azzurro (Torna alla Home)",
+      "element_label_en": "Lido Azzurro Logo (Back to Home)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/home",
+      "fallback_target": "./draft-a1.html#/home",
+      "crisp_segment": null,
+      "ga4_event": "lido_nav_click",
+      "status": "wired_first_pass",
+      "notes": "Sticky transparent-to-ivory header brand link switching cleanly between white and color official logo PNGs."
+    },
+    {
+      "id": "tp-header-nav-links",
+      "view": "Header",
+      "section": "header.site nav.main & #mobileMenu",
+      "element_label_it": "Menu Principale (Home, Prezzi, Eventi Privati, Contatti + Drawer Mobile)",
+      "element_label_en": "Main Navigation (Home, Prices, Private Events, Contact + Mobile Drawer)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/home | #/prezzi | #/eventi-privati | #/contatti",
+      "fallback_target": "./draft-a1.html#/home",
+      "crisp_segment": null,
+      "ga4_event": "lido_nav_click",
+      "status": "wired_first_pass",
+      "notes": "Desktop nav.main links plus #burgerBtn toggling #mobileMenu below 900px; closes menu automatically on route change."
+    },
+    {
+      "id": "tp-header-lang-switch",
+      "view": "Header",
+      "section": "header.site .lang-switch",
+      "element_label_it": "Selettore Lingua (IT / EN)",
+      "element_label_en": "Language Switcher (IT / EN)",
+      "primary_channel": "spa_nav",
+      "primary_target": "setLang('it' | 'en') + $crisp.push(['set','session:data',[[['site_lang',lang]]]])",
+      "fallback_target": null,
+      "crisp_segment": null,
+      "ga4_event": "lido_lang_switch",
+      "status": "wired_first_pass",
+      "notes": "Updates HTML lang attribute, localized data-wa-it/data-wa-en WhatsApp URLs, Moovle IT/EN URLs, and Crisp site_lang session data. Maps to WPML / vs /it/ in Phase 2 WP."
+    },
+    {
+      "id": "tp-header-book-cta",
+      "view": "Header",
+      "section": "header.site a.header-cta",
+      "element_label_it": "Prenota (CTA Header)",
+      "element_label_en": "Book now (Header CTA)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+      "crisp_segment": "prenota",
+      "ga4_event": "lido_cta_book_click",
+      "status": "wired_first_pass",
+      "notes": "Gold pill CTA in desktop header (hidden <=900px where mobile menu & sticky .mobile-bar take over). Routes to #view-prenota."
+    },
+    {
+      "id": "tp-hero-book-cta",
+      "view": "Hero",
+      "section": "#view-home #heroSection .hero-ctas",
+      "element_label_it": "Prenota (Hero Primario)",
+      "element_label_en": "Book now (Primary Hero CTA)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+      "crisp_segment": "prenota",
+      "ga4_event": "lido_hero_book_click",
+      "status": "wired_first_pass",
+      "notes": "Primary gold CTA in Hero above the fold; remains visible on all viewports including mobile <=640px."
+    },
+    {
+      "id": "tp-hero-whatsapp",
+      "view": "Hero",
+      "section": "#view-home #heroSection .hero-ctas",
+      "element_label_it": "WhatsApp (Hero · solo messaggi)",
+      "element_label_en": "WhatsApp (Hero · message only)",
+      "primary_channel": "whatsapp",
+      "primary_target": "https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!",
+      "fallback_target": "window.lidoOpenCrisp('hero-chat')",
+      "crisp_segment": "hero-chat",
+      "ga4_event": "lido_whatsapp_click",
+      "status": "wired_first_pass",
+      "notes": "Localized prefilled text: IT 'Ciao Lido Azzurro!' / EN 'Hello Lido Azzurro!'. Hidden <=640px where sticky .mobile-bar WhatsApp CTA takes over."
+    },
+    {
+      "id": "tp-hero-find-us",
+      "view": "Hero",
+      "section": "#view-home #heroSection .hero-ctas",
+      "element_label_it": "Come arrivare",
+      "element_label_en": "How to get here",
+      "primary_channel": "spa_nav",
+      "primary_target": "#trovarci",
+      "fallback_target": "https://www.google.com/maps/dir/?api=1&destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania",
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_hero_directions_click",
+      "status": "wired_first_pass",
+      "notes": "Smooth-scrolls to #trovarci section with OSM map, AMTS Linea D bus drawer, and Google Maps directions."
+    },
+    {
+      "id": "tp-hero-rotator",
+      "view": "Hero",
+      "section": "#view-home #heroRotatorUi",
+      "element_label_it": "Selettore Scena Hero (La Playa / La Spiaggia / Sotto l'Etna + Pausa)",
+      "element_label_en": "Hero Scene Rotator (The Coast / The Beach / Under Etna + Pause)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#heroTab0 | #heroTab1 | #heroTab2 | #heroPauseBtn",
+      "fallback_target": null,
+      "crisp_segment": null,
+      "ga4_event": "lido_hero_slide_select",
+      "status": "wired_first_pass",
+      "notes": "Accessible tablist + pause toggle controlling 3 animated MP4/GIF/still scenes. Tablet 769-960px offset to right: clamp(96px, 10vw, 104px) to clear Crisp bubble."
+    },
+    {
+      "id": "tp-hero-crisp-trigger",
+      "view": "Hero",
+      "section": "#view-home #heroSection (Contextual AI Chat Trigger)",
+      "element_label_it": "Assistente AI Lido Azzurro (Segmento Hero)",
+      "element_label_en": "Lido Azzurro AI Assistant (Hero Segment)",
+      "primary_channel": "crisp_chat",
+      "primary_target": "window.lidoOpenCrisp('hero-chat')",
+      "fallback_target": "https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!",
+      "crisp_segment": "hero-chat",
+      "ga4_event": "lido_crisp_open",
+      "status": "wired_first_pass",
+      "notes": "Tags Crisp session with segment 'hero-chat' via $crisp.push and opens Crisp AI/Live Chat; falls back cleanly to WhatsApp if ad-blocker blocks client.crisp.chat."
+    },
+    {
+      "id": "tp-cabane-all-prices",
+      "view": "Cabane & Daily",
+      "section": "#view-home #cabane .sec-head",
+      "element_label_it": "Tutti i prezzi",
+      "element_label_en": "All prices",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prezzi",
+      "fallback_target": "./draft-a1.html#/prezzi",
+      "crisp_segment": "prezzi",
+      "ga4_event": "lido_prices_click",
+      "status": "wired_first_pass",
+      "notes": "Navigates directly to #view-prezzi full 2026 price table and daily rate guidance."
+    },
+    {
+      "id": "tp-daily-book-cta",
+      "view": "Cabane & Daily",
+      "section": "#view-home #cabane .daily-card",
+      "element_label_it": "Prenota la giornata (Postazione giornaliera)",
+      "element_label_en": "Book your day (Daily beach pitch)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota (preselect: Postazione giornaliera)",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+      "crisp_segment": "giornaliero",
+      "ga4_event": "lido_book_item_select",
+      "status": "wired_first_pass",
+      "notes": "Carries data-book-item so #bk-what pre-selects 'Postazione giornaliera (ombrellone + lettini)' before WhatsApp or Crisp submission."
+    },
+    {
+      "id": "tp-cabana-mini-cta",
+      "view": "Cabane & Daily",
+      "section": "#view-home #cabane .cab-grid (Card 1)",
+      "element_label_it": "Prenota — Cabana Mini (€1.100 / stagione 2026)",
+      "element_label_en": "Book now — Cabana Mini (€1,100 / 2026 season)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota (preselect: Cabana Mini — stagione 2026 · €1.100)",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Mini%202026.",
+      "crisp_segment": "cabane-2026",
+      "ga4_event": "lido_book_item_select",
+      "status": "wired_first_pass",
+      "notes": "Jumps to #view-prenota and pre-selects Cabana Mini (2 guests) in #bk-what via data-book-item."
+    },
+    {
+      "id": "tp-cabana-basic-cta",
+      "view": "Cabane & Daily",
+      "section": "#view-home #cabane .cab-grid (Card 2)",
+      "element_label_it": "Prenota — Cabana Basic (€1.450 / stagione 2026)",
+      "element_label_en": "Book now — Cabana Basic (€1,450 / 2026 season)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota (preselect: Cabana Basic — stagione 2026 · €1.450)",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Basic%202026.",
+      "crisp_segment": "cabane-2026",
+      "ga4_event": "lido_book_item_select",
+      "status": "wired_first_pass",
+      "notes": "Jumps to #view-prenota and pre-selects Cabana Basic (4 guests) in #bk-what via data-book-item."
+    },
+    {
+      "id": "tp-cabana-standard-cta",
+      "view": "Cabane & Daily",
+      "section": "#view-home #cabane .cab-grid (Card 3 · Featured)",
+      "element_label_it": "Prenota — Cabana Standard (€1.750 · Per le famiglie)",
+      "element_label_en": "Book now — Cabana Standard (€1,750 · For families)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota (preselect: Cabana Standard — stagione 2026 · €1.750)",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Standard%202026.",
+      "crisp_segment": "cabane-2026",
+      "ga4_event": "lido_book_item_select",
+      "status": "wired_first_pass",
+      "notes": "Featured gold-border family card (4-6 guests); pre-selects Cabana Standard in #bk-what via data-book-item."
+    },
+    {
+      "id": "tp-cabana-classic-cta",
+      "view": "Cabane & Daily",
+      "section": "#view-home #cabane .cab-grid (Card 4)",
+      "element_label_it": "Prenota — Cabana Classic (€1.850 · Fronte mare)",
+      "element_label_en": "Book now — Cabana Classic (€1,850 · Seafront)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota (preselect: Cabana Classic — stagione 2026 · €1.850)",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Classic%202026.",
+      "crisp_segment": "cabane-2026",
+      "ga4_event": "lido_book_item_select",
+      "status": "wired_first_pass",
+      "notes": "Top-tier seafront seasonal cabana (6 guests); pre-selects Cabana Classic in #bk-what via data-book-item."
+    },
+    {
+      "id": "tp-azzurro-card-cta",
+      "view": "Cabane & Daily",
+      "section": "#view-home #cabane .azzurro",
+      "element_label_it": "Richiedi la tua Azzurro Card",
+      "element_label_en": "Request your Azzurro Card",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota (preselect: Azzurro Card — pass stagionale)",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%2C%20vorrei%20informazioni%20sull%27Azzurro%20Card.",
+      "crisp_segment": "cabane-2026",
+      "ga4_event": "lido_book_item_select",
+      "status": "wired_first_pass",
+      "notes": "Digital season pass dark-card banner; routes to #view-prenota with Azzurro Card pre-selected in #bk-what."
+    },
+    {
+      "id": "tp-eventi-ferragosto-book",
+      "view": "Eventi",
+      "section": "#view-home .event-feature",
+      "element_label_it": "Prenota — Ferragosto sotto le stelle (14 Agosto)",
+      "element_label_en": "Book now — Ferragosto under the stars (14 August)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20per%20la%20Notte%20di%20Ferragosto.",
+      "crisp_segment": "eventi-privati",
+      "ga4_event": "lido_event_book_click",
+      "status": "wired_first_pass",
+      "notes": "Primary gold CTA inside the Ferragosto Night feature card; sends guests into #view-prenota."
+    },
+    {
+      "id": "tp-eventi-private-cta",
+      "view": "Eventi",
+      "section": "#view-home .event-feature",
+      "element_label_it": "Il tuo evento privato",
+      "element_label_en": "Your private event",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/eventi-privati",
+      "fallback_target": "./draft-a1.html#/eventi-privati",
+      "crisp_segment": "eventi-privati",
+      "ga4_event": "lido_private_event_nav",
+      "status": "wired_first_pass",
+      "notes": "Ghost button inside Eventi feature card leading to #view-eventi-privati inquiry form."
+    },
+    {
+      "id": "tp-reviews-carousel",
+      "view": "Eventi",
+      "section": "#view-home .carousel (#revPrev / #revNext)",
+      "element_label_it": "Controlli Carosello Recensioni Google (4,2 / 5 · 5.206 recensioni)",
+      "element_label_en": "Google Reviews Carousel Controls (4.2 / 5 · 5,206 reviews)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#revTrack scrollBy(±cardWidth)",
+      "fallback_target": null,
+      "crisp_segment": null,
+      "ga4_event": "lido_reviews_scroll",
+      "status": "wired_first_pass",
+      "notes": "Smooth horizontal scroll buttons for verified 2026 Google reviews. Optional Phase 2 WP swap to live Trustindex shortcode if preferred."
+    },
+    {
+      "id": "tp-trovarci-map-img",
+      "view": "Trovarci",
+      "section": "#view-home #trovarci .map-box",
+      "element_label_it": "Mappa Interattiva OSM → Indicazioni Google Maps",
+      "element_label_en": "Interactive OSM Map → Google Maps Directions",
+      "primary_channel": "maps",
+      "primary_target": "https://www.google.com/maps/dir/?api=1&destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania",
+      "fallback_target": null,
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_maps_directions_click",
+      "status": "live_external",
+      "notes": "Zero-cookie embedded OSM preview image wrapped in a direct Google Maps turn-by-turn directions deep-link to Viale Presidente Kennedy 11."
+    },
+    {
+      "id": "tp-trovarci-map-credit",
+      "view": "Trovarci",
+      "section": "#view-home #trovarci .map-credit",
+      "element_label_it": "Attribuzione © OpenStreetMap contributors",
+      "element_label_en": "© OpenStreetMap contributors Attribution",
+      "primary_channel": "social_external",
+      "primary_target": "https://www.openstreetmap.org/copyright",
+      "fallback_target": null,
+      "crisp_segment": null,
+      "ga4_event": "lido_outbound_click",
+      "status": "live_external",
+      "notes": "Required ODbL attribution link for the static OpenStreetMap tile preview."
+    },
+    {
+      "id": "tp-trovarci-bus-drawer",
+      "view": "Trovarci",
+      "section": "#view-home #trovarci details.bus-drawer",
+      "element_label_it": "Vedi prossimi bus (AMTS Linea D)",
+      "element_label_en": "Next Bus Times (AMTS Line D)",
+      "primary_channel": "transit",
+      "primary_target": "./data/amts-linea-d.json",
+      "fallback_target": "https://www.moovle.me/regioni/catania/fermate/kennedy-ovest-3/",
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_bus_drawer_toggle",
+      "status": "wired_first_pass",
+      "notes": "Lazily fetches daily-synced AMTS GTFS JSON (~2.5 KB, Europe/Rome clock) showing next 3 departures to/from Lido Azzurro, seasonal cadence, Port bypass tip, and live AMTS alerts."
+    },
+    {
+      "id": "tp-trovarci-moovle-to-lido",
+      "view": "Trovarci",
+      "section": "#view-home #trovarci details.bus-drawer",
+      "element_label_it": "Moovle Arrivi Live — Fermata Kennedy Ovest (3) · 82 m",
+      "element_label_en": "Moovle Live Arrivals — Stop Kennedy Ovest (3) · 82 m",
+      "primary_channel": "transit",
+      "primary_target": "https://www.moovle.me/regioni/catania/fermate/kennedy-ovest-3/",
+      "fallback_target": "https://www.moovle.me/regions/catania/stops/kennedy-ovest-3/",
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_moovle_click",
+      "status": "live_external",
+      "notes": "Official ad-free AMTS real-time arrival page for stop_id=1053 (arriving from Stazione Centrale / Piazza Borsellino). Auto-switches to EN /regions/ URL when EN is active."
+    },
+    {
+      "id": "tp-trovarci-moovle-to-city",
+      "view": "Trovarci",
+      "section": "#view-home #trovarci details.bus-drawer",
+      "element_label_it": "Moovle Arrivi Live — Fermata Kennedy Est (18) · 35 m",
+      "element_label_en": "Moovle Live Arrivals — Stop Kennedy Est (18) · 35 m",
+      "primary_channel": "transit",
+      "primary_target": "https://www.moovle.me/regioni/catania/fermate/kennedy-est-18/",
+      "fallback_target": "https://www.moovle.me/regions/catania/stops/kennedy-est-18/",
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_moovle_click",
+      "status": "live_external",
+      "notes": "Official ad-free AMTS real-time arrival page for stop_id=1131 (returning to Stazione Centrale / Metro FCE Giovanni XXIII). Auto-switches to EN URL when EN is active."
+    },
+    {
+      "id": "tp-trovarci-phone",
+      "view": "Trovarci",
+      "section": "#view-home #trovarci .fact-block",
+      "element_label_it": "Reception Telefono (+39 095 340972)",
+      "element_label_en": "Reception Phone (+39 095 340972)",
+      "primary_channel": "phone",
+      "primary_target": "tel:+39095340972",
+      "fallback_target": null,
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_phone_click",
+      "status": "wired_first_pass",
+      "notes": "Direct voice call to Lido Azzurro reception desk (08:00–20:00 daily)."
+    },
+    {
+      "id": "tp-trovarci-whatsapp",
+      "view": "Trovarci",
+      "section": "#view-home #trovarci .fact-block",
+      "element_label_it": "WhatsApp (+39 389 945 4837 · solo messaggi)",
+      "element_label_en": "WhatsApp (+39 389 945 4837 · message only)",
+      "primary_channel": "whatsapp",
+      "primary_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20avrei%20bisogno%20di%20informazioni%20per%20raggiungervi.",
+      "fallback_target": "window.lidoOpenCrisp('come-arrivare')",
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_whatsapp_click",
+      "status": "wired_first_pass",
+      "notes": "Explicitly labeled '(solo messaggi)' / '(message only)' with IT/EN localized prefilled directions inquiry."
+    },
+    {
+      "id": "tp-trovarci-email",
+      "view": "Trovarci",
+      "section": "#view-home #trovarci .fact-block",
+      "element_label_it": "Email (website@lidoazzurrocatania.com)",
+      "element_label_en": "Email (website@lidoazzurrocatania.com)",
+      "primary_channel": "email_crisp",
+      "primary_target": "mailto:website@lidoazzurrocatania.com",
+      "fallback_target": "window.lidoOpenCrisp('come-arrivare')",
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_email_click",
+      "status": "wired_first_pass",
+      "notes": "Standardized from unverified customerservice@ to website@lidoazzurrocatania.com — already linked to Crisp inbound mailer lidoazzurrocatania.on.crisp.email."
+    },
+    {
+      "id": "tp-trovarci-directions-btn",
+      "view": "Trovarci",
+      "section": "#view-home #trovarci .fact-block",
+      "element_label_it": "Indicazioni stradali (Pulsante Oro)",
+      "element_label_en": "Get Directions (Gold Button)",
+      "primary_channel": "maps",
+      "primary_target": "https://www.google.com/maps/dir/?api=1&destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania",
+      "fallback_target": null,
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_maps_directions_click",
+      "status": "live_external",
+      "notes": "Full-width gold CTA inside the Trovarci fact card launching Google Maps navigation."
+    },
+    {
+      "id": "tp-prenota-card-whatsapp",
+      "view": "Prenota",
+      "section": "#view-prenota .choice-grid (Card 1)",
+      "element_label_it": "WhatsApp — Scrivici ora (solo messaggi)",
+      "element_label_en": "WhatsApp — Message us now (message only)",
+      "primary_channel": "whatsapp",
+      "primary_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare.",
+      "fallback_target": "window.lidoOpenCrisp('prenota')",
+      "crisp_segment": "prenota",
+      "ga4_event": "lido_whatsapp_click",
+      "status": "wired_first_pass",
+      "notes": "Fastest direct booking path; prefilled text switches dynamically between IT and EN."
+    },
+    {
+      "id": "tp-prenota-card-phone",
+      "view": "Prenota",
+      "section": "#view-prenota .choice-grid (Card 2)",
+      "element_label_it": "Telefono — +39 095 340972",
+      "element_label_en": "Phone — +39 095 340972",
+      "primary_channel": "phone",
+      "primary_target": "tel:+39095340972",
+      "fallback_target": null,
+      "crisp_segment": "prenota",
+      "ga4_event": "lido_phone_click",
+      "status": "wired_first_pass",
+      "notes": "Voice reception line for daily spots, seasonal cabanas, and season passes (08:00–20:00)."
+    },
+    {
+      "id": "tp-prenota-card-email",
+      "view": "Prenota",
+      "section": "#view-prenota .choice-grid (Card 3)",
+      "element_label_it": "Email — website@lidoazzurrocatania.com",
+      "element_label_en": "Email — website@lidoazzurrocatania.com",
+      "primary_channel": "email_crisp",
+      "primary_target": "mailto:website@lidoazzurrocatania.com",
+      "fallback_target": "window.lidoOpenCrisp('prenota')",
+      "crisp_segment": "prenota",
+      "ga4_event": "lido_email_click",
+      "status": "wired_first_pass",
+      "notes": "Routes directly into Crisp unified inbox via lidoazzurrocatania.on.crisp.email for group and seasonal quotes."
+    },
+    {
+      "id": "tp-prenota-form-wa",
+      "view": "Prenota",
+      "section": "#view-prenota #bookForm (Primary Submit)",
+      "element_label_it": "Invia la richiesta su WhatsApp (#bookForm)",
+      "element_label_en": "Send request on WhatsApp (#bookForm)",
+      "primary_channel": "whatsapp",
+      "primary_target": "https://wa.me/393899454837?text=<localized_booking_summary>",
+      "fallback_target": "window.lidoOpenCrisp('prenota', summary, userInfo)",
+      "crisp_segment": "web-form, prenota",
+      "ga4_event": "lido_book_form_whatsapp",
+      "status": "wired_first_pass",
+      "notes": "Popup-safe handler: checks window.open return value, falls back to location.href if blocked, AND always renders a direct clickable WhatsApp anchor in #bookMsg. Localized IT/EN payload."
+    },
+    {
+      "id": "tp-prenota-form-crisp",
+      "view": "Prenota",
+      "section": "#view-prenota #bookForm (Secondary AI Chat Submit)",
+      "element_label_it": "Invia in Chat AI (Crisp) (#bookForm)",
+      "element_label_en": "Send via AI Chat (Crisp) (#bookForm)",
+      "primary_channel": "crisp_chat",
+      "primary_target": "window.lidoOpenCrisp('prenota', summary, userInfo)",
+      "fallback_target": "mailto:website@lidoazzurrocatania.com",
+      "crisp_segment": "web-form, prenota",
+      "ga4_event": "lido_book_form_crisp",
+      "status": "wired_first_pass",
+      "notes": "Submits structured #bookForm fields directly into Crisp with segments ['web-form', 'prenota'] plus user nickname & phone — ideal for desktop users without WhatsApp."
+    },
+    {
+      "id": "tp-prenota-spiagge-widget",
+      "view": "Prenota",
+      "section": "#view-prenota (Phase 2 Online Booking Slot)",
+      "element_label_it": "Prenotazione Online Spiagge.it (Widget Live)",
+      "element_label_en": "Spiagge.it Online Beach Booking (Live Widget)",
+      "primary_channel": "booking_external",
+      "primary_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+      "fallback_target": "#/prenota",
+      "crisp_segment": "giornaliero",
+      "ga4_event": "lido_spiagge_booking_open",
+      "status": "phase2_wp",
+      "notes": "Existing live Spiagge.it real-time umbrella/sunbed booking widget confirmed active on lidoazzurrocatania.com; ready to embed or link directly during WordPress Phase 2 cutover."
+    },
+    {
+      "id": "tp-prenota-email-forwarding",
+      "view": "Prenota",
+      "section": "Inbound Email Routing Policy (Owner Action)",
+      "element_label_it": "Inoltro prenotazioni@lidoazzurrocatania.com → Crisp",
+      "element_label_en": "Forward prenotazioni@lidoazzurrocatania.com → Crisp",
+      "primary_channel": "email_crisp",
+      "primary_target": "mailto:prenotazioni@lidoazzurrocatania.com",
+      "fallback_target": "mailto:lidoazzurrocatania.on.crisp.email",
+      "crisp_segment": "cabane-2026",
+      "ga4_event": "lido_email_click",
+      "status": "owner_confirm",
+      "notes": "Live /prenotazione-cabine-2026/ lists prenotazioni@lidoazzurrocatania.com. Owner to confirm adding a Hostinger email forwarder into lidoazzurrocatania.on.crisp.email so zero booking emails bypass Crisp."
+    },
+    {
+      "id": "tp-prezzi-cabana-mini",
+      "view": "Prezzi",
+      "section": "#view-prezzi table.prices (Row 1)",
+      "element_label_it": "Prenota — Cabana Mini (€1.100)",
+      "element_label_en": "Book now — Cabana Mini (€1,100)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota (preselect: Cabana Mini — stagione 2026 · €1.100)",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Mini%202026.",
+      "crisp_segment": "prezzi",
+      "ga4_event": "lido_price_book_click",
+      "status": "wired_first_pass",
+      "notes": "Price table CTA with data-book-item handoff to #view-prenota."
+    },
+    {
+      "id": "tp-prezzi-cabana-basic",
+      "view": "Prezzi",
+      "section": "#view-prezzi table.prices (Row 2)",
+      "element_label_it": "Prenota — Cabana Basic (€1.450)",
+      "element_label_en": "Book now — Cabana Basic (€1,450)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota (preselect: Cabana Basic — stagione 2026 · €1.450)",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Basic%202026.",
+      "crisp_segment": "prezzi",
+      "ga4_event": "lido_price_book_click",
+      "status": "wired_first_pass",
+      "notes": "Price table CTA with data-book-item handoff to #view-prenota."
+    },
+    {
+      "id": "tp-prezzi-cabana-standard",
+      "view": "Prezzi",
+      "section": "#view-prezzi table.prices (Row 3)",
+      "element_label_it": "Prenota — Cabana Standard (€1.750)",
+      "element_label_en": "Book now — Cabana Standard (€1,750)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota (preselect: Cabana Standard — stagione 2026 · €1.750)",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Standard%202026.",
+      "crisp_segment": "prezzi",
+      "ga4_event": "lido_price_book_click",
+      "status": "wired_first_pass",
+      "notes": "Highlighted gold CTA in price table with data-book-item handoff to #view-prenota."
+    },
+    {
+      "id": "tp-prezzi-cabana-classic",
+      "view": "Prezzi",
+      "section": "#view-prezzi table.prices (Row 4)",
+      "element_label_it": "Prenota — Cabana Classic (€1.850 · fronte mare)",
+      "element_label_en": "Book now — Cabana Classic (€1,850 · seafront)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota (preselect: Cabana Classic — stagione 2026 · €1.850)",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Classic%202026.",
+      "crisp_segment": "prezzi",
+      "ga4_event": "lido_price_book_click",
+      "status": "wired_first_pass",
+      "notes": "Price table CTA for seafront Cabana Classic with data-book-item handoff to #view-prenota."
+    },
+    {
+      "id": "tp-prezzi-azzurro-card-wa",
+      "view": "Prezzi",
+      "section": "#view-prezzi .panel (Azzurro Card)",
+      "element_label_it": "Chiedi su WhatsApp (Azzurro Card)",
+      "element_label_en": "Ask on WhatsApp (Azzurro Card)",
+      "primary_channel": "whatsapp",
+      "primary_target": "https://wa.me/393899454837?text=Buongiorno%2C%20vorrei%20informazioni%20sull%27Azzurro%20Card.",
+      "fallback_target": "window.lidoOpenCrisp('prezzi')",
+      "crisp_segment": "prezzi",
+      "ga4_event": "lido_whatsapp_click",
+      "status": "wired_first_pass",
+      "notes": "Localized IT/EN prefilled inquiry for Azzurro Card seasonal pass pricing."
+    },
+    {
+      "id": "tp-prezzi-daily-wa",
+      "view": "Prezzi",
+      "section": "#view-prezzi .note-box (Tariffe giornaliere)",
+      "element_label_it": "WhatsApp Tariffe Giornaliere (+39 389 945 4837 · solo messaggi)",
+      "element_label_en": "Daily Rates WhatsApp (+39 389 945 4837 · message only)",
+      "primary_channel": "whatsapp",
+      "primary_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20conoscere%20le%20tariffe%20giornaliere.",
+      "fallback_target": "window.lidoOpenCrisp('giornaliero')",
+      "crisp_segment": "giornaliero",
+      "ga4_event": "lido_whatsapp_click",
+      "status": "wired_first_pass",
+      "notes": "Inline WhatsApp deep-link with prefilled daily rate inquiry (IT/EN) and text-only caveat."
+    },
+    {
+      "id": "tp-prezzi-daily-phone",
+      "view": "Prezzi",
+      "section": "#view-prezzi .note-box (Tariffe giornaliere)",
+      "element_label_it": "Chiama la reception (095 340972)",
+      "element_label_en": "Call reception (095 340972)",
+      "primary_channel": "phone",
+      "primary_target": "tel:+39095340972",
+      "fallback_target": null,
+      "crisp_segment": "giornaliero",
+      "ga4_event": "lido_phone_click",
+      "status": "wired_first_pass",
+      "notes": "Inline tel: link for guests checking same-day beach availability and pricing."
+    },
+    {
+      "id": "tp-eventi-form-crisp",
+      "view": "Eventi Privati",
+      "section": "#view-eventi-privati #eventForm",
+      "element_label_it": "Invia la richiesta — Modulo Eventi Privati (Crisp First-Pass)",
+      "element_label_en": "Send inquiry — Private Events Form (Crisp First-Pass)",
+      "primary_channel": "crisp_chat",
+      "primary_target": "window.lidoOpenCrisp('eventi-privati', summary, userInfo)",
+      "fallback_target": "mailto:website@lidoazzurrocatania.com?subject=Evento%20privato | https://wa.me/393899454837",
+      "crisp_segment": "web-form, eventi-privati",
+      "ga4_event": "lido_event_form_submit",
+      "status": "wired_first_pass",
+      "notes": "Replaces fragile mailto:-only handler with direct Crisp SDK ticket (segments: ['web-form', 'eventi-privati']) plus instant clickable Email & WhatsApp fallback links in #eventMsg."
+    },
+    {
+      "id": "tp-eventi-panel-phone",
+      "view": "Eventi Privati",
+      "section": "#view-eventi-privati .panel (Come funziona)",
+      "element_label_it": "Reception Eventi (+39 095 340972)",
+      "element_label_en": "Events Reception (+39 095 340972)",
+      "primary_channel": "phone",
+      "primary_target": "tel:+39095340972",
+      "fallback_target": null,
+      "crisp_segment": "eventi-privati",
+      "ga4_event": "lido_phone_click",
+      "status": "wired_first_pass",
+      "notes": "Direct reception landline link for private parties, weddings, and corporate event walkthroughs."
+    },
+    {
+      "id": "tp-eventi-panel-whatsapp",
+      "view": "Eventi Privati",
+      "section": "#view-eventi-privati .panel (Come funziona)",
+      "element_label_it": "WhatsApp Eventi (+39 389 945 4837 · solo messaggi)",
+      "element_label_en": "Events WhatsApp (+39 389 945 4837 · message only)",
+      "primary_channel": "whatsapp",
+      "primary_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20informazioni%20per%20un%20evento%20privato.",
+      "fallback_target": "window.lidoOpenCrisp('eventi-privati')",
+      "crisp_segment": "eventi-privati",
+      "ga4_event": "lido_whatsapp_click",
+      "status": "wired_first_pass",
+      "notes": "Inline WhatsApp deep-link with prefilled IT/EN private-event message and text-only label."
+    },
+    {
+      "id": "tp-eventi-wp-form",
+      "view": "Eventi Privati",
+      "section": "#view-eventi-privati #eventForm (Phase 2 WP Backend)",
+      "element_label_it": "Backend WordPress Elementor Pro Form + WP Mail SMTP + reCAPTCHA",
+      "element_label_en": "WordPress Elementor Pro Form + WP Mail SMTP + reCAPTCHA Backend",
+      "primary_channel": "crisp_chat",
+      "primary_target": "WP Elementor Pro Form -> website@lidoazzurrocatania.com (lidoazzurrocatania.on.crisp.email)",
+      "fallback_target": "window.lidoOpenCrisp('eventi-privati', summary, userInfo)",
+      "crisp_segment": "web-form, eventi-privati",
+      "ga4_event": "lido_event_form_wp",
+      "status": "phase2_wp",
+      "notes": "In WordPress Phase 2, pair #eventForm and #contactForm with server-side Elementor Pro Form / WP Mail SMTP + Google reCAPTCHA delivering directly into Crisp's website@ inbox."
+    },
+    {
+      "id": "tp-contatti-form-crisp",
+      "view": "Contatti",
+      "section": "#view-contatti #contactForm",
+      "element_label_it": "Invia il messaggio — Modulo Contatti (Crisp First-Pass)",
+      "element_label_en": "Send message — Contact Form (Crisp First-Pass)",
+      "primary_channel": "crisp_chat",
+      "primary_target": "window.lidoOpenCrisp('contatti', summary, userInfo)",
+      "fallback_target": "mailto:website@lidoazzurrocatania.com | https://wa.me/393899454837",
+      "crisp_segment": "web-form, contatti",
+      "ga4_event": "lido_contact_form_submit",
+      "status": "wired_first_pass",
+      "notes": "Sends name, email, topic, and message straight into Crisp (segments: ['web-form', 'contatti']) with clickable Email (website@) and WhatsApp fallbacks in #contactMsg."
+    },
+    {
+      "id": "tp-contatti-phone",
+      "view": "Contatti",
+      "section": "#view-contatti .fact-block",
+      "element_label_it": "Reception Telefono (+39 095 340972)",
+      "element_label_en": "Reception Phone (+39 095 340972)",
+      "primary_channel": "phone",
+      "primary_target": "tel:+39095340972",
+      "fallback_target": null,
+      "crisp_segment": "contatti",
+      "ga4_event": "lido_phone_click",
+      "status": "wired_first_pass",
+      "notes": "Direct reception voice call link in Contatti summary panel."
+    },
+    {
+      "id": "tp-contatti-whatsapp",
+      "view": "Contatti",
+      "section": "#view-contatti .fact-block",
+      "element_label_it": "WhatsApp (+39 389 945 4837 · solo messaggi)",
+      "element_label_en": "WhatsApp (+39 389 945 4837 · message only)",
+      "primary_channel": "whatsapp",
+      "primary_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20avrei%20una%20domanda.",
+      "fallback_target": "window.lidoOpenCrisp('contatti')",
+      "crisp_segment": "contatti",
+      "ga4_event": "lido_whatsapp_click",
+      "status": "wired_first_pass",
+      "notes": "Localized IT/EN WhatsApp inquiry with explicit text-only label."
+    },
+    {
+      "id": "tp-contatti-email",
+      "view": "Contatti",
+      "section": "#view-contatti .fact-block",
+      "element_label_it": "Email (website@lidoazzurrocatania.com)",
+      "element_label_en": "Email (website@lidoazzurrocatania.com)",
+      "primary_channel": "email_crisp",
+      "primary_target": "mailto:website@lidoazzurrocatania.com",
+      "fallback_target": "window.lidoOpenCrisp('contatti')",
+      "crisp_segment": "contatti",
+      "ga4_event": "lido_email_click",
+      "status": "wired_first_pass",
+      "notes": "Standardized to Crisp-connected website@lidoazzurrocatania.com gateway."
+    },
+    {
+      "id": "tp-contatti-directions",
+      "view": "Contatti",
+      "section": "#view-contatti .fact-block",
+      "element_label_it": "Indicazioni · Get Directions",
+      "element_label_en": "Get Directions · Indicazioni",
+      "primary_channel": "maps",
+      "primary_target": "https://www.google.com/maps/dir/?api=1&destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania",
+      "fallback_target": null,
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_maps_directions_click",
+      "status": "live_external",
+      "notes": "Gold CTA button opening Google Maps directions to Playa di Catania."
+    },
+    {
+      "id": "tp-footer-social-fb",
+      "view": "Footer",
+      "section": "footer.site .socials (Facebook)",
+      "element_label_it": "Facebook — Lido Azzurro",
+      "element_label_en": "Facebook — Lido Azzurro",
+      "primary_channel": "social_external",
+      "primary_target": "https://lidoazzurrocatania.com/",
+      "fallback_target": "https://www.facebook.com/",
+      "crisp_segment": null,
+      "ga4_event": "lido_social_click",
+      "status": "owner_confirm",
+      "notes": "Draft A.1 currently points Facebook icon to https://lidoazzurrocatania.com/. Owner to confirm exact official Facebook page URL before go-live."
+    },
+    {
+      "id": "tp-footer-social-ig",
+      "view": "Footer",
+      "section": "footer.site .socials (Instagram)",
+      "element_label_it": "Instagram — Lido Azzurro",
+      "element_label_en": "Instagram — Lido Azzurro",
+      "primary_channel": "social_external",
+      "primary_target": "https://lidoazzurrocatania.com/",
+      "fallback_target": "https://www.instagram.com/",
+      "crisp_segment": null,
+      "ga4_event": "lido_social_click",
+      "status": "owner_confirm",
+      "notes": "Draft A.1 currently points Instagram icon to https://lidoazzurrocatania.com/. Owner to confirm official Instagram handle (live WP also runs Smash Balloon Instagram Feed)."
+    },
+    {
+      "id": "tp-footer-nav-links",
+      "view": "Footer",
+      "section": "footer.site .foot-links (Esplora)",
+      "element_label_it": "Link Esplora Footer (Home, Prenota, Prezzi, Eventi Privati, Contatti)",
+      "element_label_en": "Footer Explore Links (Home, Book, Prices, Private Events, Contact)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/home | #/prenota | #/prezzi | #/eventi-privati | #/contatti",
+      "fallback_target": "./draft-a1.html#/home",
+      "crisp_segment": null,
+      "ga4_event": "lido_footer_nav_click",
+      "status": "wired_first_pass",
+      "notes": "Secondary sitemap navigation in dark Etna footer."
+    },
+    {
+      "id": "tp-footer-phone",
+      "view": "Footer",
+      "section": "footer.site .foot-links (Contatti)",
+      "element_label_it": "Telefono Footer (+39 095 340972)",
+      "element_label_en": "Footer Phone (+39 095 340972)",
+      "primary_channel": "phone",
+      "primary_target": "tel:+39095340972",
+      "fallback_target": null,
+      "crisp_segment": null,
+      "ga4_event": "lido_phone_click",
+      "status": "wired_first_pass",
+      "notes": "Direct reception landline link in footer contact column."
+    },
+    {
+      "id": "tp-footer-whatsapp",
+      "view": "Footer",
+      "section": "footer.site .foot-links (Contatti)",
+      "element_label_it": "WhatsApp · +39 389 945 4837 (solo messaggi)",
+      "element_label_en": "WhatsApp · +39 389 945 4837 (message only)",
+      "primary_channel": "whatsapp",
+      "primary_target": "https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!",
+      "fallback_target": "window.lidoOpenCrisp('contatti')",
+      "crisp_segment": "contatti",
+      "ga4_event": "lido_whatsapp_click",
+      "status": "wired_first_pass",
+      "notes": "Localized IT/EN prefilled greeting with '(solo messaggi)' / '(message only)' qualifier."
+    },
+    {
+      "id": "tp-footer-email",
+      "view": "Footer",
+      "section": "footer.site .foot-links (Contatti)",
+      "element_label_it": "Email Footer (website@lidoazzurrocatania.com)",
+      "element_label_en": "Footer Email (website@lidoazzurrocatania.com)",
+      "primary_channel": "email_crisp",
+      "primary_target": "mailto:website@lidoazzurrocatania.com",
+      "fallback_target": "window.lidoOpenCrisp('contatti')",
+      "crisp_segment": "contatti",
+      "ga4_event": "lido_email_click",
+      "status": "wired_first_pass",
+      "notes": "Standardized footer email delivering directly into Crisp's inbound mailer."
+    },
+    {
+      "id": "tp-footer-newsletter",
+      "view": "Footer",
+      "section": "footer.site #newsForm",
+      "element_label_it": "Iscrizione Newsletter Stagione 2026 (#newsForm → Crisp)",
+      "element_label_en": "2026 Season Newsletter Signup (#newsForm → Crisp)",
+      "primary_channel": "crisp_chat",
+      "primary_target": "$crisp.push(['set','user:email',[email]]); $crisp.push(['set','session:segments',[['newsletter-2026']]])",
+      "fallback_target": "mailto:website@lidoazzurrocatania.com?subject=Newsletter%202026",
+      "crisp_segment": "newsletter-2026",
+      "ga4_event": "lido_newsletter_signup",
+      "status": "wired_first_pass",
+      "notes": "Upgraded from pure client-side mock: pushes subscriber email into Crisp Contacts tagged 'newsletter-2026' so seasonal & Ferragosto campaigns work immediately."
+    },
+    {
+      "id": "tp-footer-privacy",
+      "view": "Footer",
+      "section": "footer.site .foot-bottom & Newsletter",
+      "element_label_it": "Privacy Policy (Sito Live)",
+      "element_label_en": "Privacy Policy (Live Site)",
+      "primary_channel": "social_external",
+      "primary_target": "https://lidoazzurrocatania.com/privacy-policy/",
+      "fallback_target": null,
+      "crisp_segment": null,
+      "ga4_event": "lido_privacy_click",
+      "status": "live_external",
+      "notes": "Links to official GDPR Privacy Policy hosted on lidoazzurrocatania.com (CookieYes consent banner loads automatically in WP Phase 2)."
+    },
+    {
+      "id": "tp-mobile-bar-book",
+      "view": "Mobile Bar",
+      "section": "nav.mobile-bar a.primary (<=760px)",
+      "element_label_it": "Barra Mobile — Prenota",
+      "element_label_en": "Mobile Bar — Book",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+      "crisp_segment": "prenota",
+      "ga4_event": "lido_mobile_bar_book",
+      "status": "wired_first_pass",
+      "notes": "Persistent gold action in 72px sticky mobile bottom bar (z-index: 70)."
+    },
+    {
+      "id": "tp-mobile-bar-whatsapp",
+      "view": "Mobile Bar",
+      "section": "nav.mobile-bar a.wa (<=760px)",
+      "element_label_it": "Barra Mobile — WhatsApp",
+      "element_label_en": "Mobile Bar — WhatsApp",
+      "primary_channel": "whatsapp",
+      "primary_target": "https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!",
+      "fallback_target": "window.lidoOpenCrisp('hero-chat')",
+      "crisp_segment": "hero-chat",
+      "ga4_event": "lido_whatsapp_click",
+      "status": "wired_first_pass",
+      "notes": "One-tap WhatsApp action on mobile with IT/EN prefilled greeting. Note for WP Phase 2: hide Click-to-Chat PRO floating mobile icon to avoid duplicate WA buttons."
+    },
+    {
+      "id": "tp-mobile-bar-phone",
+      "view": "Mobile Bar",
+      "section": "nav.mobile-bar (<=760px)",
+      "element_label_it": "Barra Mobile — Chiama",
+      "element_label_en": "Mobile Bar — Call",
+      "primary_channel": "phone",
+      "primary_target": "tel:+39095340972",
+      "fallback_target": null,
+      "crisp_segment": null,
+      "ga4_event": "lido_phone_click",
+      "status": "wired_first_pass",
+      "notes": "One-tap reception phone dialer from any scroll position on mobile."
+    },
+    {
+      "id": "tp-mobile-bar-directions",
+      "view": "Mobile Bar",
+      "section": "nav.mobile-bar (<=760px)",
+      "element_label_it": "Barra Mobile — Direzioni",
+      "element_label_en": "Mobile Bar — Directions",
+      "primary_channel": "maps",
+      "primary_target": "https://www.google.com/maps/dir/?api=1&destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania",
+      "fallback_target": null,
+      "crisp_segment": "come-arrivare",
+      "ga4_event": "lido_maps_directions_click",
+      "status": "live_external",
+      "notes": "Protected from Crisp overlap on <=760px viewports via --crisp-customization-mobile-button-vertical: calc(76px + env(safe-area-inset-bottom, 0px))."
+    },
+    {
+      "id": "tp-global-crisp-widget",
+      "view": "Global Crisp Chat",
+      "section": "Global Floating Widget (client.crisp.chat/l.js)",
+      "element_label_it": "Chat AI & Live Crisp (Widget Globale Flottante)",
+      "element_label_en": "Crisp AI & Live Chat (Global Floating Widget)",
+      "primary_channel": "crisp_chat",
+      "primary_target": "https://client.crisp.chat/l.js (CRISP_WEBSITE_ID=3a498d84-c9e8-4988-bf2a-a3e02620b57f)",
+      "fallback_target": "https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!",
+      "crisp_segment": "global-chat",
+      "ga4_event": "lido_crisp_open",
+      "status": "wired_first_pass",
+      "notes": "Replaces old mock .chat-btn/.chat-panel. Guarded with if (!window.CRISP_WEBSITE_ID) for WP safety; check_domain=false verified live on static HTML; operators Daniele & Damiano + AI Chatbot."
+    },
+    {
+      "id": "tp-global-crisp-wa-plugin",
+      "view": "Global Crisp Chat",
+      "section": "Crisp Plugins → WhatsApp Business",
+      "element_label_it": "Integrazione Crisp WhatsApp Business (+39 389 945 4837)",
+      "element_label_en": "Crisp Native WhatsApp Business Plugin (+39 389 945 4837)",
+      "primary_channel": "crisp_chat",
+      "primary_target": "Crisp Dashboard → Plugins → WhatsApp Business (+39 389 945 4837)",
+      "fallback_target": "https://wa.me/393899454837",
+      "crisp_segment": "whatsapp-inbox",
+      "ga4_event": "lido_whatsapp_crisp_sync",
+      "status": "phase2_wp",
+      "notes": "Phase 2 unification: connect WhatsApp Business API inside Crisp so all WA guest replies converge into the exact same Crisp AI + human inbox as web chat and website@ email."
+    },
+    {
+      "id": "tp-global-ga4-sitekit",
+      "view": "Global Crisp Chat",
+      "section": "Global window.dataLayer → Site Kit (GTM-K6CTK49X / GT-PJWWT44)",
+      "element_label_it": "Tracciamento Eventi GA4 / GTM (lido_touchpoint)",
+      "element_label_en": "GA4 / GTM Event Tracking Hook (lido_touchpoint)",
+      "primary_channel": "analytics",
+      "primary_target": "window.dataLayer.push({ event: 'lido_touchpoint', touchpoint_id, channel })",
+      "fallback_target": null,
+      "crisp_segment": null,
+      "ga4_event": "lido_touchpoint",
+      "status": "phase2_wp",
+      "notes": "Lightweight dataLayer push wired in First Pass (safe no-op on static preview); maps automatically to Google Site Kit (GT-PJWWT44 / GTM-K6CTK49X) under CookieYes Consent Mode v2 in WordPress Phase 2."
+    }
+  ]
+}
+    </script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var CHANNEL_LABELS = {
+          crisp_chat: "Crisp AI / Forms",
+          email_crisp: "Email → Crisp",
+          whatsapp: "WhatsApp",
+          phone: "Phone (Voice)",
+          maps: "Google Maps",
+          transit: "AMTS / Moovle",
+          spa_nav: "SPA Nav / Funnel",
+          booking_external: "Spiagge.it",
+          social_external: "Social / Legal",
+          analytics: "GA4 / GTM"
+        };
+
+        var STATUS_LABELS = {
+          wired_first_pass: "Wired First-Pass",
+          live_external: "Live External",
+          phase2_wp: "Phase 2 WP",
+          owner_confirm: "Owner Confirm"
+        };
+
+        var state = {
+          data: null,
+          kpiPreset: "all",
+          view: "",
+          channel: "",
+          status: "",
+          query: ""
+        };
+
+        var els = {
+          search: document.getElementById("searchInput"),
+          view: document.getElementById("viewFilter"),
+          channel: document.getElementById("channelFilter"),
+          status: document.getElementById("statusFilter"),
+          reset: document.getElementById("resetBtn"),
+          emptyReset: document.getElementById("emptyReset"),
+          body: document.getElementById("tpBody"),
+          empty: document.getElementById("emptyState"),
+          visibleCount: document.getElementById("visibleCount"),
+          totalCount: document.getElementById("totalCount"),
+          sourceLabel: document.getElementById("sourceLabel"),
+          sourceDot: document.getElementById("sourceDot"),
+          toast: document.getElementById("toast"),
+          kpiTotal: document.getElementById("kpiTotal"),
+          kpiTotalSub: document.getElementById("kpiTotalSub"),
+          kpiCrisp: document.getElementById("kpiCrisp"),
+          kpiCrispSub: document.getElementById("kpiCrispSub"),
+          kpiWa: document.getElementById("kpiWa"),
+          kpiUtility: document.getElementById("kpiUtility"),
+          kpiUtilitySub: document.getElementById("kpiUtilitySub"),
+          kpiPhase2: document.getElementById("kpiPhase2"),
+          kpiPhase2Sub: document.getElementById("kpiPhase2Sub"),
+          metaCrispId: document.getElementById("metaCrispId"),
+          metaEmail: document.getElementById("metaEmail"),
+          metaWa: document.getElementById("metaWa"),
+          metaPhone: document.getElementById("metaPhone"),
+          metaGa: document.getElementById("metaGa")
+        };
+
+        var toastTimer = null;
+        function showToast(msg) {
+          els.toast.textContent = msg;
+          els.toast.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            els.toast.classList.remove("show");
+          }, 2600);
+        }
+
+        function escHtml(str) {
+          return String(str == null ? "" : str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function resolveTestHref(tp) {
+          var target = (tp.primary_target || "").trim();
+          if (/^https?:\/\/\S+$/i.test(target)) {
+            if (target.indexOf("<") !== -1) {
+              return "https://wa.me/393899454837?text=" + encodeURIComponent("Test prenotazione Lido Azzurro (Draft A.1)");
+            }
+            return target;
+          }
+          if (/^(tel:|mailto:)/i.test(target)) {
+            return target.split(/\s+/)[0];
+          }
+          if (target.indexOf("#/") === 0 || target.indexOf("#trovarci") === 0) {
+            return "./draft-a1.html" + target.split(/\s+/)[0];
+          }
+          if (target.indexOf("./") === 0) {
+            return target.split(/\s+/)[0];
+          }
+          if (tp.primary_channel === "crisp_chat") {
+            return "./draft-a1.html#/home";
+          }
+          return null;
+        }
+
+        function isExternalHref(href) {
+          return /^https?:\/\//i.test(href || "");
+        }
+
+        function updateMeta(meta) {
+          if (!meta) return;
+          if (meta.crisp_website_id) els.metaCrispId.textContent = meta.crisp_website_id;
+          if (meta.public_email) els.metaEmail.textContent = meta.public_email;
+          if (meta.whatsapp_number) els.metaWa.textContent = meta.whatsapp_number;
+          if (meta.reception_phone) els.metaPhone.textContent = meta.reception_phone;
+          if (meta.gtm_container_id && meta.ga4_tag_id) {
+            els.metaGa.textContent = meta.gtm_container_id + " · " + meta.ga4_tag_id;
+          }
+        }
+
+        function populateViews(touchpoints) {
+          var seen = {};
+          var views = [];
+          touchpoints.forEach(function (tp) {
+            if (tp.view && !seen[tp.view]) {
+              seen[tp.view] = true;
+              views.push(tp.view);
+            }
+          });
+          els.view.innerHTML = '<option value="">All Views (' + views.length + ')</option>' +
+            views.map(function (v) {
+              return '<option value="' + escHtml(v) + '">' + escHtml(v) + '</option>';
+            }).join("");
+          els.kpiTotalSub.textContent = "Across " + views.length + " views";
+        }
+
+        function updateKpis(touchpoints) {
+          var total = touchpoints.length;
+          var crispChat = 0;
+          var crispMail = 0;
+          var crispSeg = 0;
+          var wa = 0;
+          var phone = 0;
+          var maps = 0;
+          var transit = 0;
+          var phase2 = 0;
+          var ownerConfirm = 0;
+
+          touchpoints.forEach(function (tp) {
+            if (tp.primary_channel === "crisp_chat") crispChat += 1;
+            if (tp.primary_channel === "email_crisp") crispMail += 1;
+            if (tp.crisp_segment) crispSeg += 1;
+            if (tp.primary_channel === "whatsapp") wa += 1;
+            if (tp.primary_channel === "phone") phone += 1;
+            if (tp.primary_channel === "maps") maps += 1;
+            if (tp.primary_channel === "transit") transit += 1;
+            if (tp.status === "phase2_wp") phase2 += 1;
+            if (tp.status === "owner_confirm") ownerConfirm += 1;
+          });
+
+          els.kpiTotal.textContent = String(total);
+          els.kpiCrisp.textContent = String(crispChat + crispMail);
+          els.kpiCrispSub.textContent = crispChat + " chat/forms · " + crispMail + " mailer · " + crispSeg + " tagged";
+          els.kpiWa.textContent = String(wa);
+          els.kpiUtility.textContent = String(phone + maps + transit);
+          els.kpiUtilitySub.textContent = phone + " phone · " + maps + " maps · " + transit + " transit";
+          els.kpiPhase2.textContent = String(phase2);
+          els.kpiPhase2Sub.textContent = "+ " + ownerConfirm + " owner confirm";
+          els.totalCount.textContent = String(total);
+        }
+
+        function matchesKpiPreset(tp) {
+          if (state.kpiPreset === "all") return true;
+          if (state.kpiPreset === "crisp") {
+            return tp.primary_channel === "crisp_chat" || tp.primary_channel === "email_crisp";
+          }
+          if (state.kpiPreset === "whatsapp") {
+            return tp.primary_channel === "whatsapp";
+          }
+          if (state.kpiPreset === "utility") {
+            return tp.primary_channel === "phone" || tp.primary_channel === "maps" || tp.primary_channel === "transit";
+          }
+          if (state.kpiPreset === "phase2") {
+            return tp.status === "phase2_wp" || tp.status === "owner_confirm";
+          }
+          return true;
+        }
+
+        function syncKpiButtons() {
+          document.querySelectorAll(".kpi[data-kpi]").forEach(function (btn) {
+            btn.setAttribute("aria-pressed", btn.getAttribute("data-kpi") === state.kpiPreset ? "true" : "false");
+          });
+        }
+
+        function renderRows() {
+          if (!state.data) return;
+          var q = state.query.trim().toLowerCase();
+          var list = state.data.touchpoints.filter(function (tp) {
+            if (!matchesKpiPreset(tp)) return false;
+            if (state.view && tp.view !== state.view) return false;
+            if (state.channel && tp.primary_channel !== state.channel) return false;
+            if (state.status && tp.status !== state.status) return false;
+            if (q) {
+              var hay = [
+                tp.id, tp.view, tp.section, tp.element_label_it, tp.element_label_en,
+                tp.primary_channel, tp.primary_target, tp.fallback_target || "",
+                tp.crisp_segment || "", tp.ga4_event || "", tp.status, tp.notes || ""
+              ].join(" ").toLowerCase();
+              if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+          });
+
+          els.visibleCount.textContent = String(list.length);
+          els.empty.hidden = list.length > 0;
+
+          if (!list.length) {
+            els.body.innerHTML = "";
+            return;
+          }
+
+          var html = list.map(function (tp) {
+            var chLabel = CHANNEL_LABELS[tp.primary_channel] || tp.primary_channel;
+            var stLabel = STATUS_LABELS[tp.status] || tp.status;
+            var testHref = resolveTestHref(tp);
+            var extAttrs = isExternalHref(testHref) ? ' target="_blank" rel="noopener"' : "";
+
+            var segHtml = tp.crisp_segment
+              ? tp.crisp_segment.split(",").map(function (s) {
+                  return '<span class="seg-pill">' + escHtml(s.trim()) + "</span>";
+                }).join(" ")
+              : '<span style="font-size:.76rem;color:var(--ink-soft)">—</span>';
+
+            var testBtnHtml = testHref
+              ? '<a class="mini-btn test" href="' + escHtml(testHref) + '"' + extAttrs + '>Test ↗</a>'
+              : "";
+
+            var fallbackHtml = tp.fallback_target
+              ? '<div class="fallback-line"><strong>Fallback:</strong> ' + escHtml(tp.fallback_target) + "</div>"
+              : "";
+
+            return (
+              "<tr>" +
+                '<th scope="row">' +
+                  '<div><span class="tp-id">' + escHtml(tp.id) + '</span><span class="tp-view">' + escHtml(tp.view) + "</span></div>" +
+                  '<span class="tp-title">' + escHtml(tp.element_label_it) + "</span>" +
+                  '<span class="tp-title-en">' + escHtml(tp.element_label_en) + "</span>" +
+                  '<span class="tp-sec">' + escHtml(tp.section) + "</span>" +
+                "</th>" +
+                "<td>" +
+                  '<div class="pill-stack">' +
+                    '<span class="pill ch-' + escHtml(tp.primary_channel) + '">' + escHtml(chLabel) + "</span>" +
+                    '<span class="pill st-' + escHtml(tp.status) + '">' + escHtml(stLabel) + "</span>" +
+                  "</div>" +
+                "</td>" +
+                "<td>" +
+                  '<div class="dest-box">' +
+                    '<span class="url-line" tabindex="0">' + escHtml(tp.primary_target) + "</span>" +
+                    fallbackHtml +
+                    '<div class="dest-actions">' +
+                      testBtnHtml +
+                      '<button type="button" class="mini-btn" data-copy="' + escHtml(tp.primary_target) + '">Copy target</button>' +
+                    "</div>" +
+                  "</div>" +
+                "</td>" +
+                "<td>" +
+                  '<div class="pill-stack">' + segHtml + "</div>" +
+                  (tp.ga4_event ? '<div><span class="ga-pill">' + escHtml(tp.ga4_event) + "</span></div>" : "") +
+                "</td>" +
+                "<td>" +
+                  '<p class="notes-text">' + escHtml(tp.notes || "") + "</p>" +
+                "</td>" +
+              "</tr>"
+            );
+          }).join("");
+
+          els.body.innerHTML = html;
+        }
+
+        function resetAllFilters() {
+          state.kpiPreset = "all";
+          state.view = "";
+          state.channel = "";
+          state.status = "";
+          state.query = "";
+          els.search.value = "";
+          els.view.value = "";
+          els.channel.value = "";
+          els.status.value = "";
+          syncKpiButtons();
+          renderRows();
+        }
+
+        function boot(data, sourceText, isLive) {
+          state.data = data;
+          updateMeta(data.meta);
+          populateViews(data.touchpoints || []);
+          updateKpis(data.touchpoints || []);
+          els.sourceLabel.textContent = sourceText;
+          els.sourceDot.style.background = isLive ? "#168043" : "#b3853f";
+          renderRows();
+        }
+
+        function loadFallback() {
+          var node = document.getElementById("tp-fallback-data");
+          var parsed = JSON.parse(node.textContent);
+          boot(parsed, "Embedded Fallback · v" + (parsed.meta.version || "1.0.0"), false);
+        }
+
+        /* Event Wiring */
+        els.search.addEventListener("input", function () {
+          state.query = els.search.value;
+          renderRows();
+        });
+        els.view.addEventListener("change", function () {
+          state.view = els.view.value;
+          renderRows();
+        });
+        els.channel.addEventListener("change", function () {
+          state.channel = els.channel.value;
+          state.kpiPreset = "all";
+          syncKpiButtons();
+          renderRows();
+        });
+        els.status.addEventListener("change", function () {
+          state.status = els.status.value;
+          state.kpiPreset = "all";
+          syncKpiButtons();
+          renderRows();
+        });
+        els.reset.addEventListener("click", resetAllFilters);
+        els.emptyReset.addEventListener("click", resetAllFilters);
+
+        document.querySelectorAll(".kpi[data-kpi]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var next = btn.getAttribute("data-kpi");
+            state.kpiPreset = state.kpiPreset === next ? "all" : next;
+            if (state.kpiPreset !== "all") {
+              state.channel = "";
+              state.status = "";
+              els.channel.value = "";
+              els.status.value = "";
+            }
+            syncKpiButtons();
+            renderRows();
+          });
+        });
+
+        document.querySelectorAll("[data-jump-search]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            resetAllFilters();
+            state.query = btn.getAttribute("data-jump-search");
+            els.search.value = state.query;
+            renderRows();
+            els.search.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+
+        document.querySelectorAll("[data-jump-status]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            resetAllFilters();
+            state.status = btn.getAttribute("data-jump-status");
+            els.status.value = state.status;
+            renderRows();
+            els.status.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+
+        els.body.addEventListener("click", function (ev) {
+          var copyBtn = ev.target.closest("[data-copy]");
+          if (!copyBtn) return;
+          var txt = copyBtn.getAttribute("data-copy");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              showToast("Copied target: " + txt);
+            }).catch(function () {
+              showToast("Target: " + txt);
+            });
+          } else {
+            showToast("Target: " + txt);
+          }
+        });
+
+        /* Dynamic fetch ./touchpoints.json with seamless embedded fallback */
+        if (typeof fetch === "function") {
+          fetch("./touchpoints.json", { cache: "no-store" })
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              return res.json();
+            })
+            .then(function (json) {
+              boot(json, "Live ./touchpoints.json · v" + ((json.meta && json.meta.version) || "1.0.0"), true);
+            })
+            .catch(function () {
+              loadFallback();
+            });
+        } else {
+          loadFallback();
+        }
+      })();
+    </script>
+  </body>
+</html>
