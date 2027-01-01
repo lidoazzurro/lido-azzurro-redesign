@@ -328,18 +328,219 @@
       .area-vid{z-index:1;opacity:0;pointer-events:none;transition:opacity .45s ease}
       .area-vid.is-playing{opacity:1}
 
-      /* The Day */
-      .day-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-      .day-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-      .day-card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
-      .day-card .ph .area-poster{transition:transform .8s ease}
-      .day-card .ph .area-vid{transition:opacity .45s ease,transform .8s ease}
-      .day-card:hover .ph .area-poster,.day-card:hover .ph .area-vid{transform:scale(1.03)}
-      .day-card .tx{padding:1.4rem 1.5rem 1.6rem}
-      .day-card .time{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;color:var(--gold-text)}
-      .day-card h3{font-family:"Playfair Display",Georgia,serif;font-size:1.65rem;font-weight:600;margin:.35rem 0 .45rem}
-      .day-card p{margin:0;color:var(--ink-soft);font-size:.97rem}
-      @media (max-width:900px){.day-grid{grid-template-columns:1fr}}
+      /* The Day — "Tre momenti" (Trittico Vivo: unobstructed 3x3 rotating photo-first triptych) */
+      .tm-head{
+        display:flex;align-items:flex-end;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;
+        margin-bottom:1.55rem;
+      }
+      .tm-head .lede{margin-bottom:0}
+      .tm-pause{
+        display:inline-flex;align-items:center;gap:.45rem;
+        padding:.52rem 1.05rem;min-height:2.6rem;border-radius:999px;
+        background:var(--card);border:1px solid rgba(24,37,48,.22);
+        color:var(--ink);font-size:.82rem;font-weight:800;letter-spacing:.03em;
+        cursor:pointer;flex-shrink:0;
+        transition:background .18s ease,border-color .18s ease,color .18s ease;
+      }
+      .tm-pause:hover{border-color:var(--gold);background:var(--sand)}
+      .tm-pause svg{width:14px;height:14px;color:var(--ionian);flex-shrink:0}
+      .tm-pause svg[hidden]{display:none}
+      .tm-triptych{
+        display:flex;align-items:stretch;gap:1rem;
+        min-height:clamp(505px, 58vh, 560px);
+        contain:layout style;
+      }
+      .tm-panel{
+        position:relative;flex:1 1 0%;min-width:0;
+        border-radius:22px;box-shadow:0 14px 36px rgba(7,47,62,.10);
+        scroll-margin:14px;
+        transition:flex-grow .38s cubic-bezier(.22, 1, .36, 1),box-shadow .32s ease;
+      }
+      .tm-panel.is-active{
+        flex:2.2 1 0%;
+        box-shadow:0 22px 48px rgba(7,47,62,.16);
+      }
+      .tm-panel:has(.tm-trigger:focus-visible){
+        outline:3px solid var(--gold-text);outline-offset:4px;
+      }
+      .tm-surface{
+        position:relative;width:100%;height:100%;
+        border-radius:22px;overflow:hidden;
+        background:var(--card);border:1px solid rgba(24,37,48,.12);
+        display:flex;flex-direction:column;
+        transition:border-color .24s ease,box-shadow .24s ease;
+      }
+      .tm-panel.is-active .tm-surface{border-color:rgba(179,133,63,.55)}
+      .tm-media{
+        position:relative;z-index:1;flex:1 1 auto;
+        min-height:clamp(275px, 33vh, 330px);
+        width:100%;overflow:hidden;background:var(--ionian-deep);
+      }
+      .tm-slide{
+        position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+        opacity:0;z-index:0;pointer-events:none;
+        --crop-scale:1;transform:scale(var(--crop-scale));
+        transition:transform 4.8s ease,filter .42s ease;
+      }
+      .tm-slide.is-prev{opacity:1;z-index:1}
+      .tm-slide.is-current{
+        opacity:1;z-index:2;
+        transition:opacity 1.45s cubic-bezier(.42, 0, .2, 1),transform 4.8s ease,filter .42s ease;
+      }
+      .tm-panel:not(.is-active) .tm-slide{filter:saturate(.92) brightness(.97)}
+      .tm-panel.is-active .tm-slide{filter:saturate(1.04) brightness(1)}
+      @media (hover: hover) and (pointer: fine){
+        .tm-panel:not(.is-active):hover .tm-slide{filter:saturate(1.03) brightness(1)}
+        .tm-panel:not(.is-active):hover .tm-surface{border-color:rgba(179,133,63,.75);box-shadow:0 0 0 1px rgba(179,133,63,.3)}
+        .tm-panel:not(.is-active):hover .tm-pill{border-color:var(--gold-soft);background:rgba(6,24,33,.9)}
+        .tm-panel:not(.is-active):hover .tm-veil{opacity:0}
+        .tm-panel:not(.is-active):hover .tm-title{color:var(--ionian)}
+        .tm-panel:not(.is-active):hover .tm-slide.is-current{transform:scale(calc(var(--crop-scale) * 1.035))}
+      }
+      /* Panel 1 (La Spiaggia — pure beach, sunbeds/umbrellas & sea) */
+      .tm-panel[data-panel="0"] .tm-slide[data-slide="0"]{object-position:42% 52%}
+      .tm-panel[data-panel="0"] .tm-slide[data-slide="1"]{object-position:50% 56%}
+      .tm-panel[data-panel="0"] .tm-slide[data-slide="2"]{object-position:48% 72%}
+      /* Panel 2 (Il Pranzo — salads, Sicilian granita & seated-table service) */
+      .tm-panel[data-panel="1"] .tm-slide[data-slide="0"]{object-position:50% 52%}
+      .tm-panel[data-panel="1"] .tm-slide[data-slide="1"]{object-position:50% 56%}
+      .tm-panel[data-panel="1"] .tm-slide[data-slide="2"]{object-position:48% 60%}
+      /* Panel 3 (L'Aperitivo — cocktail, sunset lounge & relax) */
+      .tm-panel[data-panel="2"] .tm-slide[data-slide="0"]{object-position:44% 52%}
+      .tm-panel[data-panel="2"] .tm-slide[data-slide="1"]{object-position:54% 58%}
+      .tm-panel[data-panel="2"] .tm-slide[data-slide="2"]{object-position:50% 48%}
+      .tm-triptych:not(.is-paused) .tm-panel.is-active .tm-slide.is-current{transform:scale(1.03)}
+      .tm-veil{
+        position:absolute;inset:0;z-index:3;pointer-events:none;
+        transition:opacity .42s ease;
+      }
+      .tm-panel[data-panel="0"] .tm-veil{background:rgba(13,74,95,.07)}
+      .tm-panel[data-panel="1"] .tm-veil{background:rgba(179,133,63,.05)}
+      .tm-panel[data-panel="2"] .tm-veil{background:rgba(130,52,38,.07)}
+      .tm-panel.is-active .tm-veil{opacity:0}
+      .tm-scrim{
+        position:absolute;inset:0 0 auto 0;height:74px;z-index:4;pointer-events:none;
+        background:linear-gradient(180deg, rgba(6,24,33,.40) 0%, rgba(6,24,33,0) 100%);
+      }
+      .tm-top{
+        position:absolute;inset:1rem 1.15rem auto 1.15rem;z-index:5;
+        display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+        pointer-events:none;
+      }
+      .tm-pill{
+        display:inline-flex;align-items:center;gap:.4rem;
+        padding:.3rem .72rem;border-radius:999px;
+        background:rgba(6,24,33,.76);
+        backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+        border:1px solid rgba(217,184,120,.48);
+        font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+        color:#f7dfaa;
+        transition:border-color .22s ease,background .22s ease;
+      }
+      .tm-dots{
+        display:inline-flex;align-items:center;gap:.3rem;
+        padding:.28rem .48rem;border-radius:999px;
+        background:rgba(6,24,33,.66);
+        backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,.18);
+      }
+      .tm-dot{
+        width:6px;height:6px;border-radius:999px;
+        background:rgba(255,255,255,.42);
+        transition:width .28s ease,background .28s ease;
+      }
+      .tm-dot.is-on{width:13px;background:#f7dfaa}
+      .tm-panel.is-active .tm-dot.is-on{width:16px;background:#43d17c}
+      .tm-content{
+        position:static;flex:0 0 auto;display:flex;flex-direction:column;
+        padding:.95rem 1.2rem 1.1rem;
+        background:var(--card);color:var(--ink);
+        border-top:2px solid rgba(24,37,48,.08);
+        transition:border-top-color .26s ease,padding .26s ease;
+      }
+      .tm-panel.is-active .tm-content{
+        padding:1.02rem 1.4rem 1.18rem;
+        border-top-color:var(--gold);
+      }
+      .tm-phase{
+        font-size:.7rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;
+        color:var(--gold-text);margin-bottom:.18rem;
+      }
+      .tm-title{
+        font-family:"Playfair Display",Georgia,serif;font-weight:600;
+        font-size:clamp(1.15rem,1.38vw,1.3rem);line-height:1.18;
+        margin:0;color:var(--ink);
+        transition:color .22s ease,font-size .22s ease;
+      }
+      .tm-panel.is-active .tm-title{
+        font-size:clamp(1.42rem,1.95vw,1.78rem);
+        color:var(--ionian-deep);
+      }
+      .tm-trigger{
+        appearance:none;background:none;border:0;padding:0;margin:0;min-height:0;
+        color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;
+      }
+      .tm-trigger::after{content:"";position:absolute;inset:0;z-index:10}
+      .tm-trigger:focus-visible{outline:none}
+      .tm-details{
+        display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(6px);
+        transition:grid-template-rows .36s ease,opacity .32s ease,transform .36s ease;
+      }
+      .tm-panel.is-active .tm-details{
+        grid-template-rows:1fr;opacity:1;transform:translateY(0);
+      }
+      .tm-details-in{overflow:hidden;min-height:0}
+      .tm-hook{
+        font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;
+        font-size:1.18rem;line-height:1.28;color:var(--ionian);margin:.28rem 0 .36rem;
+      }
+      .tm-body{margin:0;font-size:.93rem;line-height:1.52;color:var(--ink-soft);max-width:36rem}
+      .tm-specs{
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem 1rem;
+        margin-top:.68rem;padding-top:.6rem;border-top:1px solid var(--line);
+        font-size:.81rem;color:var(--ink);
+      }
+      .tm-specs b{
+        display:block;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;
+        font-weight:800;color:var(--gold-text);margin-bottom:.08rem;
+      }
+      .tm-mob-nav{
+        display:none;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.95rem;
+      }
+      .tm-mob-btn{
+        width:40px;height:40px;min-height:40px;border-radius:999px;
+        background:var(--card);border:1px solid rgba(24,37,48,.22);
+        color:var(--ink);font-weight:800;cursor:pointer;display:grid;place-items:center;
+      }
+      .tm-mob-dots{display:flex;align-items:center;gap:.45rem}
+      .tm-mob-dot{
+        min-width:36px;height:36px;min-height:36px;padding:0 .55rem;border-radius:999px;
+        background:var(--card);border:1px solid var(--line);
+        color:var(--ink-soft);font-size:.76rem;font-weight:800;cursor:pointer;
+      }
+      .tm-mob-dot[aria-current="true"]{
+        background:var(--ionian-deep);border-color:var(--ionian-deep);color:#f3d79e;
+      }
+      @media (max-width:900px){
+        .tm-triptych{
+          min-height:0;height:auto;
+          overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+          gap:.85rem;padding:8px 4px 14px;
+          -webkit-overflow-scrolling:touch;scrollbar-width:none;
+        }
+        .tm-triptych::-webkit-scrollbar{display:none}
+        .tm-panel,.tm-panel.is-active{
+          flex:0 0 86%;min-height:0;scroll-snap-align:center;
+        }
+        .tm-media{flex:0 0 auto;height:235px;min-height:235px}
+        .tm-top{inset:.85rem .9rem auto .9rem}
+        .tm-content,.tm-panel.is-active .tm-content{flex:1 1 auto;padding:1rem 1.05rem 1.15rem}
+        .tm-panel .tm-title,.tm-panel.is-active .tm-title{font-size:1.42rem}
+        .tm-panel .tm-slide{filter:none}
+        .tm-panel .tm-veil{opacity:0}
+        .tm-panel .tm-details{grid-template-rows:1fr;opacity:1;transform:none}
+        .tm-mob-nav{display:flex}
+      }
 
       /* Cabanas */
       .cabana-hero{border-radius:var(--radius);overflow:hidden;margin-bottom:2rem;position:relative;height:300px;background:var(--sand)}
@@ -776,8 +977,8 @@
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
         header.site,header.site::before,.brand-logo{transition:none}
-        .day-card .ph .area-poster,.day-card .ph .area-vid{transition:none}
-        .day-card:hover .ph .area-poster,.day-card:hover .ph .area-vid{transform:none}
+        .tm-panel,.tm-slide,.tm-veil,.tm-dot,.tm-details{transition:none}
+        .tm-panel.is-active .tm-slide,.tm-panel:not(.is-active):hover .tm-slide{transform:scale(var(--crop-scale))}
         .area-vid{display:none !important}
         .hero-slide{transition:none}
         .hero-slide .hero-video,.hero-slide .hero-gif{display:none !important}
@@ -903,45 +1104,142 @@
         </div>
       </div>
 
-      <section class="block">
+      <section class="block" id="tre-momenti" aria-labelledby="tm-heading">
         <div class="wrap">
-          <p class="kicker" data-i18n="day_kicker">La giornata al lido</p>
-          <h2 class="title" data-i18n="day_title">Tre momenti, <em>una sola giornata</em></h2>
-          <p class="lede" data-i18n="day_lede">Dal primo bagno del mattino allo spritz con l'Etna che si accende di rosa: il ritmo lento della Playa, ora per ora.</p>
-          <div class="day-grid">
-            <article class="day-card reveal">
-              <div class="ph">
-                <img class="area-poster" src="./preview-media/area_morning_08/area_morning_08_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Ombrelloni in paglia naturale e lettini sulla sabbia dorata del Lido Azzurro vista mare al mattino" />
-                <video class="area-vid" data-src="./preview-media/area_morning_08/area_morning_08_animated.mp4" width="1200" height="900" loading="lazy" muted loop playsinline preload="none" aria-hidden="true"></video>
-              </div>
-              <div class="tx">
-                <span class="time">08:00 – 12:00</span>
-                <h3>La Mattina</h3>
-                <p data-i18n="day1">La spiaggia si sveglia presto: acqua piatta e trasparente, sabbia ancora fresca e il primo caffè al bar vista mare. Il momento migliore per nuotare.</p>
+          <div class="tm-head">
+            <div>
+              <p class="kicker" data-i18n="day_kicker">La giornata al lido · Dal 1935</p>
+              <h2 class="title" id="tm-heading" data-i18n="day_title">Tre momenti, <em>una sola giornata</em></h2>
+              <p class="lede" data-i18n="day_lede">Dal primo bagno a mare piatto al pranzo servito al tavolo, fino al relax del tramonto: così scorre l'estate catanese sulla Playa, senza mai dover andare via.</p>
+            </div>
+            <button type="button" class="tm-pause" id="tmPauseBtn">
+              <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+              <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.2v13.6a.8.8 0 0 0 1.22.68l10.6-6.8a.8.8 0 0 0 0-1.36L9.22 4.52A.8.8 0 0 0 8 5.2Z"/></svg>
+              <span id="tmPauseLbl">Pausa animazione</span>
+            </button>
+          </div>
+
+          <div class="tm-triptych" id="tmTriptych" role="region" aria-label="Trittico interattivo dei tre momenti">
+            <!-- Panel 1: La Spiaggia (Beach, sunbeds/umbrellas & sea — zero food) -->
+            <article class="tm-panel is-active" data-panel="0">
+              <div class="tm-surface">
+                <div class="tm-media">
+                  <img class="tm-slide is-current" data-slide="0" src="./preview-media/tre-momenti/tm_morning_shoreline.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Ospiti che nuotano nell'acqua calma del mattino e passeggiano a piedi nudi lungo la riva dorata del Lido Azzurro tra gli ombrelloni in paglia" />
+                  <img class="tm-slide" data-slide="1" src="./preview-media/hero_thatch_corridor_08/hero_thatch_corridor_08_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Corridoio soleggiato tra gli ombrelloni in paglia e i lettini del Lido Azzurro aperto direttamente sullo Ionio azzurro" />
+                  <img class="tm-slide" data-slide="2" src="./preview-media/tre-momenti/tm_morning_swimmers_nadir.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Ripresa zenitale dell'acqua turchese limpida del Lido Azzurro con nuotatori nel fondale basso e file ordinate di ombrelloni sulla sabbia" />
+                  <div class="tm-veil" aria-hidden="true"></div>
+                  <div class="tm-scrim" aria-hidden="true"></div>
+                  <div class="tm-top">
+                    <span class="tm-pill"><span>01</span> · <span>08:00</span></span>
+                    <span class="tm-dots" aria-hidden="true">
+                      <span class="tm-dot is-on"></span>
+                      <span class="tm-dot"></span>
+                      <span class="tm-dot"></span>
+                    </span>
+                  </div>
+                </div>
+                <div class="tm-content">
+                  <span class="tm-phase" data-i18n="day1_phase">Mattina · 08:00 – 12:00</span>
+                  <h3 class="tm-title">
+                    <button type="button" class="tm-trigger" data-tm-btn="0" aria-expanded="true"><span data-i18n="day1_title">La Spiaggia</span></button>
+                  </h3>
+                  <div class="tm-details">
+                    <div class="tm-details-in">
+                      <p class="tm-hook" data-i18n="day1_hook">Mare trasparente, sabbia dorata e ombrelloni in paglia prima del caldo.</p>
+                      <p class="tm-body" data-i18n="day1">La Playa si sveglia prima della città: fondale basso e limpido per chi entra subito in acqua, lettini ben distanziati sotto gli ombrelloni in paglia e lunghe passeggiate a piedi nudi sulla riva.</p>
+                      <div class="tm-specs" data-i18n="day1_specs">
+                        <span><b>Atmosfera</b>Acqua limpida e riva distesa</span>
+                        <span><b>Dove</b>Battigia, ombrelloni e lettini</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </article>
-            <article class="day-card reveal">
-              <div class="ph">
-                <img class="area-poster" src="./preview-media/area_pranzo_30/area_pranzo_30_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Piscina turchese, pergolato ristorante e edificio principale del Lido Azzurro alla Playa di Catania" />
-                <video class="area-vid" data-src="./preview-media/area_pranzo_30/area_pranzo_30_animated.mp4" width="1200" height="900" loading="lazy" muted loop playsinline preload="none" aria-hidden="true"></video>
-              </div>
-              <div class="tx">
-                <span class="time">12:00 – 15:00</span>
-                <h3>Il Pranzo</h3>
-                <p data-i18n="day2">Si pranza senza lasciare la spiaggia: pesce del giorno, insalate e granite al ristorante, oppure un panino al bar e si torna sotto l'ombrellone.</p>
+
+            <!-- Panel 2: Il Pranzo (Salads, Sicilian granita & seated-table service) -->
+            <article class="tm-panel" data-panel="1">
+              <div class="tm-surface">
+                <div class="tm-media">
+                  <img class="tm-slide is-current" data-slide="0" src="./preview-media/tre-momenti/tm_lunch_bowls.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Insalate fresche di riso Venere, farro e pasta fredda estiva servite in ciotole di ceramica al Lido Azzurro" />
+                  <img class="tm-slide" data-slide="1" src="./preview-media/tre-momenti/tm_lunch_granita.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Granita siciliana alla mandorla e al limone con brioche col tuppo sul tavolo in legno del Lido Azzurro vista mare" />
+                  <img class="tm-slide" data-slide="2" src="./preview-media/tre-momenti/tm_lunch_table_service.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Pranzo servito al tavolo su tovaglia in lino blu davanti allo sfondo Lido Azzurro 1935, con ospiti in abbigliamento da mare, pasta ai frutti di mare, insalata fresca e vino bianco" />
+                  <div class="tm-veil" aria-hidden="true"></div>
+                  <div class="tm-scrim" aria-hidden="true"></div>
+                  <div class="tm-top">
+                    <span class="tm-pill"><span>02</span> · <span>12:00</span></span>
+                    <span class="tm-dots" aria-hidden="true">
+                      <span class="tm-dot is-on"></span>
+                      <span class="tm-dot"></span>
+                      <span class="tm-dot"></span>
+                    </span>
+                  </div>
+                </div>
+                <div class="tm-content">
+                  <span class="tm-phase" data-i18n="day2_phase">Mezzogiorno · 12:00 – 15:00</span>
+                  <h3 class="tm-title">
+                    <button type="button" class="tm-trigger" data-tm-btn="1" aria-expanded="false"><span data-i18n="day2_title">Il Pranzo</span></button>
+                  </h3>
+                  <div class="tm-details">
+                    <div class="tm-details-in">
+                      <p class="tm-hook" data-i18n="day2_hook">Insalate fresche, granita siciliana e pranzo servito al tavolo all'aperto.</p>
+                      <p class="tm-body" data-i18n="day2">Nessuna corsa verso la città: ti accomodi all'ombra del ristorante all'aperto con servizio al tavolo tra insalate di riso Venere, piatti siciliani di stagione e granita alla mandorla o al limone con brioche.</p>
+                      <div class="tm-specs" data-i18n="day2_specs">
+                        <span><b>Atmosfera</b>Pausa rilassata servita al tavolo</span>
+                        <span><b>Dove</b>Ristorante all'aperto e bar</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </article>
-            <article class="day-card reveal">
-              <div class="ph">
-                <img class="area-poster" src="./preview-media/area_aperitivo_20/area_aperitivo_20_edited.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Area lounge vista mare con poltrone in rattan, Aperol Spritz e lettini VIP bianchi al Lido Azzurro" />
-                <video class="area-vid" data-src="./preview-media/area_aperitivo_20/area_aperitivo_20_animated.mp4" width="1200" height="900" loading="lazy" muted loop playsinline preload="none" aria-hidden="true"></video>
-              </div>
-              <div class="tx">
-                <span class="time">17:00 – 20:00</span>
-                <h3>L'Aperitivo</h3>
-                <p data-i18n="day3">La luce si fa dorata, il caldo lascia il posto alla brezza e la giornata si chiude con un aperitivo in riva al mare, guardando l'Etna.</p>
+
+            <!-- Panel 3: L'Aperitivo (Cocktail, sunset lounge & relax) -->
+            <article class="tm-panel" data-panel="2">
+              <div class="tm-surface">
+                <div class="tm-media">
+                  <img class="tm-slide is-current" data-slide="0" src="./preview-media/tre-momenti/tm_aperitivo_spritz.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Aperol Spritz e cocktail agli agrumi con menta sul tavolo in legno del Lido Azzurro tra le poltrone in rattan e gli ombrelloni in paglia" />
+                  <img class="tm-slide" data-slide="1" src="./preview-media/area_eventi_21/area_eventi_21_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="La terrazza lounge del Lido Azzurro con divani chiari e secchiello del vino sotto il cielo rosa e ambrato del tramonto" />
+                  <img class="tm-slide" data-slide="2" src="./preview-media/tre-momenti/tm_aperitivo_guests.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Amici sorridenti con un cane che si rilassano con Aperol Spritz sulla terrazza in rattan del Lido Azzurro vista mare" />
+                  <div class="tm-veil" aria-hidden="true"></div>
+                  <div class="tm-scrim" aria-hidden="true"></div>
+                  <div class="tm-top">
+                    <span class="tm-pill"><span>03</span> · <span>17:00</span></span>
+                    <span class="tm-dots" aria-hidden="true">
+                      <span class="tm-dot is-on"></span>
+                      <span class="tm-dot"></span>
+                      <span class="tm-dot"></span>
+                    </span>
+                  </div>
+                </div>
+                <div class="tm-content">
+                  <span class="tm-phase" data-i18n="day3_phase">Tramonto · 17:00 – 20:00</span>
+                  <h3 class="tm-title">
+                    <button type="button" class="tm-trigger" data-tm-btn="2" aria-expanded="false"><span data-i18n="day3_title">L'Aperitivo</span></button>
+                  </h3>
+                  <div class="tm-details">
+                    <div class="tm-details-in">
+                      <p class="tm-hook" data-i18n="day3_hook">Cocktail ghiacciati, luce del tramonto e puro relax in terrazza.</p>
+                      <p class="tm-body" data-i18n="day3">Quando il sole si abbassa, il caldo lascia spazio alla brezza dello Ionio e la terrazza diventa il salotto del relax. Aperol Spritz, drink agli agrumi e divani comodi mentre il cielo vira al rosa del tramonto.</p>
+                      <div class="tm-specs" data-i18n="day3_specs">
+                        <span><b>Atmosfera</b>Tramonto rosato e puro relax</span>
+                        <span><b>Dove</b>Terrazza lounge vista mare</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </article>
+          </div>
+
+          <div class="tm-mob-nav" id="tmMobNav">
+            <button type="button" class="tm-mob-btn" id="tmMobPrev" aria-label="Momento precedente">←</button>
+            <div class="tm-mob-dots">
+              <button type="button" class="tm-mob-dot" data-tm-dot="0" aria-current="true">01</button>
+              <button type="button" class="tm-mob-dot" data-tm-dot="1" aria-current="false">02</button>
+              <button type="button" class="tm-mob-dot" data-tm-dot="2" aria-current="false">03</button>
+            </div>
+            <button type="button" class="tm-mob-btn" id="tmMobNext" aria-label="Momento successivo">→</button>
           </div>
         </div>
       </section>
@@ -1890,6 +2188,7 @@
           onScroll();
           if (typeof heroSyncView === "function") heroSyncView(v === "home");
           if (typeof areaSyncView === "function") areaSyncView(v === "home");
+          if (typeof tmSyncView === "function") tmSyncView(v === "home");
         }
         window.addEventListener("hashchange", render);
 
@@ -2359,11 +2658,20 @@
           f3t:"Large car park", f3s:"Private, attended parking on site",
           f4t:"Shallow, sandy sea", f4s:"A gentle seabed, ideal for children",
           f5s:"From 5,206 reviews by our guests",
-          day_kicker:"The day at the lido", day_title:"Three moments, <em>one long day</em>",
-          day_lede:"From the first swim of the morning to a spritz as Etna turns pink: the slow rhythm of the Playa, hour by hour.",
-          day1:"The beach wakes early: flat, clear water, cool sand and the first coffee at the seafront bar. The best moment for a swim.",
-          day2:"Lunch without leaving the beach: catch of the day, salads and granita at the restaurant, or a sandwich from the bar and straight back under your umbrella.",
-          day3:"The light turns golden, the heat gives way to the breeze, and the day ends with an aperitivo by the water, looking up at Etna.",
+          day_kicker:"The day at the lido · Since 1935", day_title:"Three moments, <em>one effortless day</em>",
+          day_lede:"From an early swim in calm water to shaded table-service lunch and sunset relax: how a Catania summer unfolds on the Playa, without ever needing to leave.",
+          day1_phase:"Morning · 08:00 – 12:00", day1_title:"The Beach",
+          day1_hook:"Clear shallows, golden sand and straw umbrellas before the heat.",
+          day1:"The Playa wakes before the city: a gentle, crystal-clear seabed for the first swim of the day, generous sunbeds beneath straw umbrellas, and unhurried barefoot walks along the water's edge.",
+          day1_specs:"<span><b>Atmosphere</b>Clear shallows &amp; quiet shoreline</span><span><b>Where</b>Shoreline, umbrellas &amp; sunbeds</span>",
+          day2_phase:"Midday · 12:00 – 15:00", day2_title:"Lunch",
+          day2_hook:"Fresh summer salads, Sicilian granita and shaded outdoor table service.",
+          day2:"No need to head back into town: settle into the shaded outdoor restaurant with full table service for Venere rice salads, freshly cooked Sicilian dishes and icy almond or lemon granita with brioche.",
+          day2_specs:"<span><b>Atmosphere</b>Unhurried pause with table service</span><span><b>Where</b>Outdoor restaurant &amp; bar</span>",
+          day3_phase:"Sunset · 17:00 – 20:00", day3_title:"Aperitivo",
+          day3_hook:"Iced cocktails, rose sunset light and pure terrace relax.",
+          day3:"As the sun drops, the heat softens into an Ionian breeze and the terrace becomes an open-air sanctuary of relax. Iced citrus drinks, Aperol Spritz and seafront loungers as dusk turns rose.",
+          day3_specs:"<span><b>Atmosphere</b>Warm sunset &amp; unhurried relax</span><span><b>Where</b>Seafront lounge terrace</span>",
           cab_kicker:"Cabanas & Season 2026", cab_title:"Your cabana, <em>all summer long</em>",
           cab_lede:"Four seasonal options, one clear price for the whole 2026 season (Jun 5 – Sep 6). The cabana is yours: arrive, unlock, and the day is already set up.",
           cab_all:"All prices", cab_caption:"Generous, orderly pitches with tiled walkways down to the water — no hot sand under your feet.",
@@ -2541,6 +2849,7 @@
           if (hs) hs.setAttribute("aria-label", norm === "en" ? "Lido Azzurro — Panoramic gallery" : "Lido Azzurro — Galleria panoramica");
           if (ht) ht.setAttribute("aria-label", norm === "en" ? "Choose hero scene" : "Scegli lo sfondo dell'hero");
           if (hp) hp.setAttribute("aria-label", norm === "en" ? "Pause hero rotation" : "Metti in pausa la rotazione");
+          if (typeof tmSyncLang === "function") tmSyncLang(norm);
         }
         syncWaLinks(currentLang());
         syncSpiaggeLang(currentLang());
@@ -2972,6 +3281,294 @@
         }
         if (mqReduced.addEventListener) mqReduced.addEventListener("change", onAreaReducedChange);
         else if (mqReduced.addListener) mqReduced.addListener(onAreaReducedChange);
+
+        /* ---------- Tre Momenti — Trittico Vivo (3x3 Staggered Rotation) ---------- */
+        var tmSec = document.getElementById("tre-momenti");
+        var tmTriptych = document.getElementById("tmTriptych");
+        var tmPanels = tmTriptych ? Array.prototype.slice.call(tmTriptych.querySelectorAll(".tm-panel")) : [];
+        var tmTriggers = tmTriptych ? Array.prototype.slice.call(tmTriptych.querySelectorAll(".tm-trigger")) : [];
+        var tmPauseBtn = document.getElementById("tmPauseBtn");
+        var tmPauseLbl = document.getElementById("tmPauseLbl");
+        var tmMobDots = Array.prototype.slice.call(document.querySelectorAll("[data-tm-dot]"));
+        var tmMobPrev = document.getElementById("tmMobPrev");
+        var tmMobNext = document.getElementById("tmMobNext");
+
+        var TM_SLIDES_PER_PANEL = 3;
+        var TM_TICK_MS = 2400;
+        var tmActive = 0;
+        var tmSlides = [0, 0, 0];
+        var tmTurn = 0;
+        var tmOnHome = currentView() === "home";
+        var tmInView = false;
+        var tmReduced = mqReduced.matches;
+        var tmPaused = tmReduced;
+        var tmTimer = null;
+        var tmDecoded = false;
+        var tmScrollTimer = null;
+        var tmUserTouching = false;
+
+        var TM_ALTS = {
+          it: [
+            [
+              "Ospiti che nuotano nell'acqua calma del mattino e passeggiano a piedi nudi lungo la riva dorata del Lido Azzurro tra gli ombrelloni in paglia",
+              "Corridoio soleggiato tra gli ombrelloni in paglia e i lettini del Lido Azzurro aperto direttamente sullo Ionio azzurro",
+              "Ripresa zenitale dell'acqua turchese limpida del Lido Azzurro con nuotatori nel fondale basso e file ordinate di ombrelloni sulla sabbia"
+            ],
+            [
+              "Insalate fresche di riso Venere, farro e pasta fredda estiva servite in ciotole di ceramica al Lido Azzurro",
+              "Granita siciliana alla mandorla e al limone con brioche col tuppo sul tavolo in legno del Lido Azzurro vista mare",
+              "Pranzo servito al tavolo su tovaglia in lino blu davanti allo sfondo Lido Azzurro 1935, con ospiti in abbigliamento da mare, pasta ai frutti di mare, insalata fresca e vino bianco"
+            ],
+            [
+              "Aperol Spritz e cocktail agli agrumi con menta sul tavolo in legno del Lido Azzurro tra le poltrone in rattan e gli ombrelloni in paglia",
+              "La terrazza lounge del Lido Azzurro con divani chiari e secchiello del vino sotto il cielo rosa e ambrato del tramonto",
+              "Amici sorridenti con un cane che si rilassano con Aperol Spritz sulla terrazza in rattan del Lido Azzurro vista mare"
+            ]
+          ],
+          en: [
+            [
+              "Guests swimming peacefully in calm morning Ionian water and walking barefoot along Lido Azzurro's golden sand beside straw thatch umbrellas",
+              "Sunlit aisle of Lido Azzurro straw umbrellas and wooden sunbeds opening straight onto the blue Ionian Sea",
+              "Top-down drone view of Lido Azzurro's crystal-clear shallow turquoise water with swimmers and orderly umbrella rows on golden sand"
+            ],
+            [
+              "Fresh ceramic bowls of Venere black-rice salad, farro and tomato pasta at Lido Azzurro",
+              "Catanese almond and lemon granita served with a Sicilian brioche col tuppo on Lido Azzurro's wooden beach table in umbrella shade",
+              "Seated-table lunch service on a deep Mediterranean blue linen tablecloth in front of a crisp white Lido Azzurro 1935 backdrop, with guests in beachwear, seafood pasta, fresh salad and chilled white wine"
+            ],
+            [
+              "Iced Aperol Spritz and citrus mint cocktail on Lido Azzurro's wooden beach table framed by rattan chairs and straw umbrellas",
+              "Lido Azzurro's stone lounge terrace with cushioned sofas and chilled wine bucket under rose-amber sunset skies",
+              "Smiling friends and a golden dog relaxing with Aperol Spritz on Lido Azzurro's seafront rattan terrace"
+            ]
+          ]
+        };
+
+        function tmIsNarrow(){
+          return window.innerWidth <= 900;
+        }
+        function tmCanRun(){
+          return Boolean(tmTriptych) && tmOnHome && tmInView && !tmPaused && !tmReduced && !document.hidden;
+        }
+        function tmPreloadSlides(){
+          if (tmDecoded || !tmTriptych) return;
+          tmDecoded = true;
+          tmTriptych.querySelectorAll(".tm-slide").forEach(function(img){
+            img.loading = "eager";
+            if (typeof img.decode === "function") img.decode().catch(function(){});
+          });
+        }
+        function tmClearTimer(){
+          if (tmTimer !== null){
+            clearTimeout(tmTimer);
+            tmTimer = null;
+          }
+        }
+        function tmUpdatePauseUI(){
+          if (!tmPauseBtn || !tmPauseLbl || !tmTriptych) return;
+          var isEn = currentLang() === "en";
+          var paused = tmPaused || tmReduced;
+          var icPause = tmPauseBtn.querySelector(".ic-pause");
+          var icPlay = tmPauseBtn.querySelector(".ic-play");
+          if (icPause) icPause.toggleAttribute("hidden", paused);
+          if (icPlay) icPlay.toggleAttribute("hidden", !paused);
+          tmPauseLbl.textContent = paused
+            ? (isEn ? "Resume motion" : "Riprendi animazione")
+            : (isEn ? "Pause motion" : "Pausa animazione");
+          tmTriptych.classList.toggle("is-paused", paused);
+        }
+        function tmSetPanelSlide(panelIdx, nextSlide, instant){
+          var panel = tmPanels[panelIdx];
+          if (!panel) return;
+          var slides = Array.prototype.slice.call(panel.querySelectorAll(".tm-slide"));
+          var dots = Array.prototype.slice.call(panel.querySelectorAll(".tm-dot"));
+          var prevSlide = tmSlides[panelIdx];
+          var target = ((nextSlide % TM_SLIDES_PER_PANEL) + TM_SLIDES_PER_PANEL) % TM_SLIDES_PER_PANEL;
+          tmSlides[panelIdx] = target;
+          slides.forEach(function(img, idx){
+            img.classList.remove("is-current", "is-prev");
+            if (!instant && idx === prevSlide && prevSlide !== target){
+              img.classList.add("is-prev");
+            }
+            if (idx === target){
+              img.classList.add("is-current");
+            }
+          });
+          dots.forEach(function(dot, idx){
+            dot.classList.toggle("is-on", idx === target);
+          });
+        }
+        function tmScheduleRotation(delayMs){
+          tmClearTimer();
+          if (!tmCanRun()) return;
+          tmTimer = setTimeout(function(){
+            tmTimer = null;
+            if (!tmCanRun()) return;
+            var order = [tmActive, (tmActive + 1) % 3, (tmActive + 2) % 3];
+            var pIdx = order[tmTurn % 3];
+            tmTurn = (tmTurn + 1) % 3;
+            tmSetPanelSlide(pIdx, tmSlides[pIdx] + 1, false);
+            tmScheduleRotation(TM_TICK_MS);
+          }, typeof delayMs === "number" ? delayMs : TM_TICK_MS);
+        }
+        function tmSyncMedia(resetQueue){
+          tmClearTimer();
+          tmUpdatePauseUI();
+          if (!tmTriptych) return;
+          if (tmOnHome && tmInView) tmPreloadSlides();
+          if (resetQueue) tmTurn = 0;
+          if (tmCanRun()){
+            tmScheduleRotation(resetQueue ? 2000 : TM_TICK_MS);
+          }
+        }
+        function tmApplyActive(target, scrollOnMobile){
+          var prev = tmActive;
+          tmActive = ((target % 3) + 3) % 3;
+          tmPanels.forEach(function(panel, i){
+            var active = i === tmActive;
+            panel.classList.toggle("is-active", active);
+            if (tmTriggers[i]) tmTriggers[i].setAttribute("aria-expanded", active ? "true" : "false");
+          });
+          tmMobDots.forEach(function(dot, i){
+            dot.setAttribute("aria-current", i === tmActive ? "true" : "false");
+          });
+          if (scrollOnMobile && tmIsNarrow() && tmPanels[tmActive]){
+            tmPanels[tmActive].scrollIntoView({ behavior: (tmReduced ? "instant" : "smooth"), inline: "center", block: "nearest" });
+          }
+          if (tmActive !== prev){
+            tmSyncMedia(true);
+          }
+        }
+        function tmSyncView(isHome){
+          tmOnHome = Boolean(isHome);
+          if (!tmTriptych) return;
+          tmSyncMedia(false);
+        }
+        function tmSyncLang(lang){
+          if (!tmTriptych) return;
+          var isEn = lang === "en";
+          tmTriptych.setAttribute("aria-label", isEn ? "Interactive three-moment triptych" : "Trittico interattivo dei tre momenti");
+          if (tmMobPrev) tmMobPrev.setAttribute("aria-label", isEn ? "Previous moment" : "Momento precedente");
+          if (tmMobNext) tmMobNext.setAttribute("aria-label", isEn ? "Next moment" : "Momento successivo");
+          var altSet = TM_ALTS[isEn ? "en" : "it"];
+          tmPanels.forEach(function(panel, pIdx){
+            panel.querySelectorAll(".tm-slide").forEach(function(img, sIdx){
+              if (altSet[pIdx] && altSet[pIdx][sIdx]) img.alt = altSet[pIdx][sIdx];
+            });
+          });
+          tmUpdatePauseUI();
+        }
+
+        if (tmTriptych){
+          tmTriggers.forEach(function(btn){
+            var idx = Number(btn.getAttribute("data-tm-btn"));
+            btn.addEventListener("click", function(){
+              tmApplyActive(idx, true);
+            });
+          });
+          tmTriptych.addEventListener("keydown", function(ev){
+            var idx = tmTriggers.indexOf(document.activeElement);
+            if (idx < 0) return;
+            var next = null;
+            if (ev.key === "ArrowRight") next = (idx + 1) % 3;
+            else if (ev.key === "ArrowLeft") next = (idx + 2) % 3;
+            else if (ev.key === "Home") next = 0;
+            else if (ev.key === "End") next = 2;
+            if (next !== null){
+              ev.preventDefault();
+              tmApplyActive(next, true);
+              if (tmTriggers[next]) tmTriggers[next].focus();
+            }
+          });
+          if (tmPauseBtn){
+            tmPauseBtn.addEventListener("click", function(){
+              if (tmPaused || tmReduced){
+                tmPaused = false;
+                tmReduced = false;
+              } else {
+                tmPaused = true;
+              }
+              tmSyncMedia(false);
+            });
+          }
+          if (tmMobPrev) tmMobPrev.addEventListener("click", function(){ tmApplyActive(tmActive - 1, true); });
+          if (tmMobNext) tmMobNext.addEventListener("click", function(){ tmApplyActive(tmActive + 1, true); });
+          tmMobDots.forEach(function(dot){
+            dot.addEventListener("click", function(){
+              tmApplyActive(Number(dot.getAttribute("data-tm-dot")), true);
+            });
+          });
+
+          function tmSyncFromScroll(preferredPanel){
+            if (tmScrollTimer){ clearTimeout(tmScrollTimer); tmScrollTimer = null; }
+            if (!tmIsNarrow() || tmTriptych.scrollWidth <= tmTriptych.clientWidth + 2) return;
+            var idx = -1;
+            if (preferredPanel && preferredPanel.dataset && preferredPanel.dataset.panel !== undefined){
+              idx = Number(preferredPanel.dataset.panel);
+            }
+            if (idx < 0 || idx >= tmPanels.length){
+              var trRect = tmTriptych.getBoundingClientRect();
+              var centerX = trRect.left + trRect.width / 2;
+              var bestDist = Infinity;
+              tmPanels.forEach(function(p, i){
+                var r = p.getBoundingClientRect();
+                var d = Math.abs((r.left + r.width / 2) - centerX);
+                if (d < bestDist){ bestDist = d; idx = i; }
+              });
+            }
+            if (idx >= 0 && idx !== tmActive){
+              tmApplyActive(idx, false);
+            }
+          }
+          if ("onscrollsnapchange" in HTMLElement.prototype){
+            tmTriptych.addEventListener("scrollsnapchange", function(ev){
+              tmSyncFromScroll(ev.snapTargetInline || null);
+            });
+          }
+          if ("onscrollend" in window){
+            tmTriptych.addEventListener("scrollend", function(){ tmSyncFromScroll(); });
+          }
+          tmTriptych.addEventListener("scroll", function(){
+            if (!tmIsNarrow() || tmUserTouching) return;
+            if (tmScrollTimer) clearTimeout(tmScrollTimer);
+            tmScrollTimer = setTimeout(function(){ tmSyncFromScroll(); }, 180);
+          }, { passive: true });
+          tmTriptych.addEventListener("touchstart", function(){
+            tmUserTouching = true;
+            if (tmScrollTimer){ clearTimeout(tmScrollTimer); tmScrollTimer = null; }
+          }, { passive: true });
+          var onTmTouchEnd = function(){
+            tmUserTouching = false;
+            if (tmScrollTimer) clearTimeout(tmScrollTimer);
+            tmScrollTimer = setTimeout(function(){ tmSyncFromScroll(); }, 160);
+          };
+          tmTriptych.addEventListener("touchend", onTmTouchEnd, { passive: true });
+          tmTriptych.addEventListener("touchcancel", onTmTouchEnd, { passive: true });
+
+          if ("IntersectionObserver" in window && tmSec){
+            var tmIo = new IntersectionObserver(function(entries){
+              entries.forEach(function(entry){
+                tmInView = entry.isIntersecting;
+                tmSyncMedia(false);
+              });
+            }, { rootMargin: "200px 0px", threshold: 0.08 });
+            tmIo.observe(tmSec);
+          } else {
+            tmInView = true;
+            tmSyncMedia(false);
+          }
+
+          document.addEventListener("visibilitychange", function(){ tmSyncMedia(false); });
+          var onTmReducedChange = function(ev){
+            tmReduced = ev.matches;
+            if (tmReduced) tmPaused = true;
+            tmSyncMedia(false);
+          };
+          if (mqReduced.addEventListener) mqReduced.addEventListener("change", onTmReducedChange);
+          else if (mqReduced.addListener) mqReduced.addListener(onTmReducedChange);
+          tmSyncLang(currentLang());
+          tmUpdatePauseUI();
+        }
       })();
     </script>
     <script>
