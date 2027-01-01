@@ -1078,7 +1078,7 @@
   .tm-opt3-media{
     position:relative;z-index:1;
     flex:1 1 auto;
-    min-height:clamp(285px, 34vh, 335px);
+    min-height:clamp(265px, 31vh, 315px);
     width:100%;
     overflow:hidden;
     background:var(--ionian-deep);
@@ -1115,10 +1115,10 @@
   .tm-opt3-panel[data-panel="0"] .tm-opt3-slide[data-slide="1"]{object-position:50% 56%}
   .tm-opt3-panel[data-panel="0"] .tm-opt3-slide[data-slide="2"]{object-position:48% 72%}
 
-  /* Panel 2 (Food): Fresh salads -> Sicilian granita -> Seated-table pergola service */
+  /* Panel 2 (Food): Fresh salads -> Sicilian granita -> Generic outdoor patio table service */
   .tm-opt3-panel[data-panel="1"] .tm-opt3-slide[data-slide="0"]{object-position:50% 52%}
   .tm-opt3-panel[data-panel="1"] .tm-opt3-slide[data-slide="1"]{object-position:50% 56%}
-  .tm-opt3-panel[data-panel="1"] .tm-opt3-slide[data-slide="2"]{object-position:50% 44%}
+  .tm-opt3-panel[data-panel="1"] .tm-opt3-slide[data-slide="2"]{object-position:44% 50%}
 
   /* Panel 3 (Cocktail, sunset, relax): Spritz cocktail -> Rose sunset terrace -> Relaxed lounge guests */
   .tm-opt3-panel[data-panel="2"] .tm-opt3-slide[data-slide="0"]{object-position:44% 52%}
@@ -2137,21 +2137,21 @@
         voiceTag: "Voce B · Magazine",
         kicker: "La giornata al lido · Dal 1935",
         titleHtml: "Tre momenti, <em>una sola giornata</em>",
-        lede: "Dal primo bagno a mare piatto fino allo spritz mentre l'Etna si tinge di rosa: così scorre l'estate catanese sulla Playa, senza mai dover andare via.",
+        lede: "Dal primo bagno a mare piatto al pranzo servito al tavolo, fino al relax del tramonto: così scorre l'estate catanese sulla Playa, senza mai dover andare via.",
         moments: [
           {
             num: "01",
             time: "08:00 – 12:00",
             phase: "Mattina",
             shortTime: "08:00",
-            title: "La Mattina",
-            hook: "Mare trasparente, passeggiate sulla battigia e colazione vista mare.",
-            body: "La Playa si sveglia prima della città: fondale basso e limpido per chi entra subito in acqua, lunghe camminate a piedi nudi sulla riva e poi cornetti, brioche col tuppo e caffè al bar del lido.",
+            title: "La Spiaggia",
+            hook: "Mare trasparente, sabbia dorata e ombrelloni in paglia prima del caldo.",
+            body: "La Playa si sveglia prima della città: fondale basso e limpido per chi entra subito in acqua, lettini ben distanziati sotto gli ombrelloni in paglia e lunghe passeggiate a piedi nudi sulla riva.",
             spec1Label: "Atmosfera",
             spec1Value: "Acqua limpida e riva distesa",
             spec2Label: "Dove",
-            spec2Value: "Battigia dorata e bar colazioni",
-            tags: ["Primo bagno", "Brioche & caffè"]
+            spec2Value: "Battigia, ombrelloni e lettini",
+            tags: ["Spiaggia & Mare", "Ombrelloni & Lettini"]
           },
           {
             num: "02",
@@ -2159,13 +2159,13 @@
             phase: "Mezzogiorno",
             shortTime: "12:00",
             title: "Il Pranzo",
-            hook: "Granita con brioche all'ombra, insalate fresche e cucina di spiaggia.",
-            body: "Nessuna corsa verso la città: tra il ristorante self-service e il beach bar in legno arrivano insalate di riso Venere, primi caldi siciliani e granite alla mandorla o al limone servite a due passi dal lettino.",
+            hook: "Insalate fresche, granita siciliana e pranzo servito al tavolo all'aperto.",
+            body: "Nessuna corsa verso la città: ti accomodi all'ombra del ristorante all'aperto con servizio al tavolo tra insalate di riso Venere, piatti siciliani di stagione e granita alla mandorla o al limone con brioche.",
             spec1Label: "Atmosfera",
-            spec1Value: "Pausa golosa senza lasciare il lido",
+            spec1Value: "Pausa rilassata servita al tavolo",
             spec2Label: "Dove",
-            spec2Value: "Beach bar, cucina e tavoli all'ombra",
-            tags: ["Granita & Brioche", "Cucina & Bar"]
+            spec2Value: "Ristorante all'aperto e bar",
+            tags: ["Servizio al tavolo", "Insalate & Granita"]
           },
           {
             num: "03",
@@ -2173,13 +2173,13 @@
             phase: "Tramonto",
             shortTime: "17:00",
             title: "L'Aperitivo",
-            hook: "Spritz sul tavolo in legno, brezza ionica e terrazza al crepuscolo.",
-            body: "Quando il sole si abbassa, il caldo lascia spazio al vento dello Ionio e la terrazza in rattan diventa il salotto della spiaggia. Cocktail agli agrumi, Spritz e risate tra amici mentre il cielo vira al rosa.",
+            hook: "Cocktail ghiacciati, luce del tramonto e puro relax in terrazza.",
+            body: "Quando il sole si abbassa, il caldo lascia spazio alla brezza dello Ionio e la terrazza diventa il salotto del relax. Aperol Spritz, drink agli agrumi e divani comodi mentre il cielo vira al rosa del tramonto.",
             spec1Label: "Atmosfera",
-            spec1Value: "Brezza ionica e luce ambrata",
+            spec1Value: "Tramonto rosato e puro relax",
             spec2Label: "Dove",
             spec2Value: "Terrazza lounge vista mare",
-            tags: ["Spritz & Cocktail", "Terrazza Lounge"]
+            tags: ["Cocktail & Tramonto", "Terrazza Relax"]
           }
         ]
       },
@@ -2188,21 +2188,21 @@
         voiceTag: "Voice B · Magazine",
         kicker: "The day at the lido · Since 1935",
         titleHtml: "Three moments, <em>one effortless day</em>",
-        lede: "From an early swim in calm water to a sunset spritz as Etna blushes pink: how a Catania summer unfolds on the Playa, without ever needing to leave the sand.",
+        lede: "From an early swim in calm water to shaded table-service lunch and sunset relax: how a Catania summer unfolds on the Playa, without ever needing to leave.",
         moments: [
           {
             num: "01",
             time: "08:00 – 12:00",
             phase: "Morning",
             shortTime: "08:00",
-            title: "The Morning",
-            hook: "Clear shallows, barefoot walks on wet sand and seafront breakfast.",
-            body: "The Playa wakes before the city: a gentle, crystal-clear seabed for the first swim of the day, unhurried barefoot walks along the water's edge, then warm Sicilian brioche and espresso at the bar.",
+            title: "The Beach",
+            hook: "Clear shallows, golden sand and straw umbrellas before the heat.",
+            body: "The Playa wakes before the city: a gentle, crystal-clear seabed for the first swim of the day, generous sunbeds beneath straw umbrellas, and unhurried barefoot walks along the water's edge.",
             spec1Label: "Atmosphere",
-            spec1Value: "Clear shallows & unhurried shoreline",
+            spec1Value: "Clear shallows & quiet shoreline",
             spec2Label: "Where",
-            spec2Value: "Golden shore & breakfast bar",
-            tags: ["First swim", "Brioche & coffee"]
+            spec2Value: "Shoreline, umbrellas & sunbeds",
+            tags: ["Beach & Sea", "Umbrellas & Sunbeds"]
           },
           {
             num: "02",
@@ -2210,13 +2210,13 @@
             phase: "Midday",
             shortTime: "12:00",
             title: "Lunch",
-            hook: "Shaded granita with brioche, fresh bowls and Sicilian beach kitchen.",
-            body: "No need to pack up for town: between the kitchen counter and wooden beach bar come Venere rice salads, freshly ladled Sicilian pasta and icy almond or lemon granita served steps from your umbrella.",
+            hook: "Fresh summer salads, Sicilian granita and shaded outdoor table service.",
+            body: "No need to head back into town: settle into the shaded outdoor restaurant with full table service for Venere rice salads, freshly cooked Sicilian dishes and icy almond or lemon granita with brioche.",
             spec1Label: "Atmosphere",
-            spec1Value: "Cool pause without leaving the sand",
+            spec1Value: "Unhurried pause with table service",
             spec2Label: "Where",
-            spec2Value: "Beach bar, kitchen & shaded tables",
-            tags: ["Granita & Brioche", "Kitchen & Bar"]
+            spec2Value: "Outdoor restaurant & bar",
+            tags: ["Table Service", "Salads & Granita"]
           },
           {
             num: "03",
@@ -2224,13 +2224,13 @@
             phase: "Sunset",
             shortTime: "17:00",
             title: "Aperitivo",
-            hook: "Spritz on weathered wood, Ionian breeze and twilight terrace.",
-            body: "As the sun drops, the heat gives way to an Ionian breeze and the rattan terrace becomes the beach's open-air living room. Iced citrus drinks, Aperol Spritz and friends lingering as dusk turns rose.",
+            hook: "Iced cocktails, rose sunset light and pure terrace relax.",
+            body: "As the sun drops, the heat softens into an Ionian breeze and the terrace becomes an open-air sanctuary of relax. Iced citrus drinks, Aperol Spritz and seafront loungers as dusk turns rose.",
             spec1Label: "Atmosphere",
-            spec1Value: "Ionian breeze & amber twilight",
+            spec1Value: "Warm sunset & unhurried relax",
             spec2Label: "Where",
-            spec2Value: "Rattan lounge by the water",
-            tags: ["Spritz & Cocktails", "Rattan Lounge"]
+            spec2Value: "Seafront lounge terrace",
+            tags: ["Cocktails & Sunset", "Terrace Relax"]
           }
         ]
       }
@@ -2249,7 +2249,7 @@
             time: "08:00 – 12:00",
             phase: "08:00 – 12:00",
             shortTime: "08:00",
-            title: "Mattina · Prima Acqua",
+            title: "Mattina · La Spiaggia",
             hook: "Sabbia dorata, ombrelloni in paglia e mare limpido prima del caldo.",
             body: "Fondale basso e trasparente per nuotare senza fretta, lettini ben distanziati sotto gli ombrelloni in paglia e lunghe passeggiate lungo la riva.",
             spec1Label: "Luce",
@@ -2265,9 +2265,9 @@
             shortTime: "12:00",
             title: "Mezzogiorno · La Tavola",
             hook: "Insalate fresche, granita siciliana e pranzo servito al tavolo.",
-            body: "Sotto la pergola ti siedi con calma: insalate di riso Venere, piatti siciliani serviti al tavolo e granita alla mandorla o al limone con brioche.",
+            body: "Al ristorante all'aperto ti siedi con calma: insalate di riso Venere, piatti siciliani serviti al tavolo e granita alla mandorla o al limone con brioche.",
             spec1Label: "Luce",
-            spec1Value: "Piena, ombra sotto la pergola",
+            spec1Value: "Piena, ombra al ristorante",
             spec2Label: "Rituale",
             spec2Value: "Servizio al tavolo, insalate e granita",
             tags: ["Servizio al tavolo", "Insalate & Granita"]
@@ -2300,7 +2300,7 @@
             time: "08:00 – 12:00",
             phase: "08:00 – 12:00",
             shortTime: "08:00",
-            title: "Morning · First Water",
+            title: "Morning · The Beach",
             hook: "Golden sand, straw umbrellas and crystal-clear sea before the heat.",
             body: "Shallow, transparent Ionian water for an unhurried first swim, generous sunbeds beneath straw umbrellas, and barefoot walks along the quiet shore.",
             spec1Label: "Light",
@@ -2316,9 +2316,9 @@
             shortTime: "12:00",
             title: "Midday · The Table",
             hook: "Fresh summer salads, Sicilian granita and shaded table service.",
-            body: "Settle into the cool pergola shade for Venere black-rice salads, Sicilian dishes served right to your table, and icy almond or lemon granita with brioche.",
+            body: "At the shaded outdoor restaurant, settle in for Venere black-rice salads, Sicilian dishes served right to your table, and icy almond or lemon granita with brioche.",
             spec1Label: "Light",
-            spec1Value: "Bright sun, pergola shade",
+            spec1Value: "Bright sun, shaded patio",
             spec2Label: "Ritual",
             spec2Value: "Table service, salads & granita",
             tags: ["Table service", "Salads & Granita"]
@@ -2413,7 +2413,7 @@
         bowls: "Insalate fresche di riso Venere, farro e pasta fredda estiva servite in ciotole di ceramica al Lido Azzurro",
         bar: "Il beach bar in legno del Lido Azzurro con il personale sorridente pronto al banco",
         granita: "Granita siciliana alla mandorla e al limone con brioche col tuppo sul tavolo in legno del Lido Azzurro vista mare",
-        tableService: "Pranzo servito al tavolo sotto la pergola ombreggiata vista mare con piatti siciliani, insalata fresca e vino bianco fresco",
+        tableService: "Pranzo servito al tavolo in un ristorante estivo all'aperto ombreggiato, con ospiti in abbigliamento da mare, pasta ai frutti di mare, insalata fresca e vino bianco",
         spritz: "Aperol Spritz e cocktail agli agrumi con menta sul tavolo in legno del Lido Azzurro tra le poltrone in rattan e gli ombrelloni in paglia",
         umbrellaDrinks: "Aperol Spritz e drink agli agrumi sul tavolino dell'ombrellone tra i lettini al sole del Lido Azzurro",
         guests: "Amici sorridenti con un cane che si rilassano con Aperol Spritz sulla terrazza in rattan del Lido Azzurro vista mare",
@@ -2488,7 +2488,7 @@
         bowls: "Fresh ceramic bowls of Venere black-rice salad, farro and tomato pasta at Lido Azzurro",
         bar: "Lido Azzurro's wooden beach bar kiosk with smiling staff welcoming guests at the counter",
         granita: "Catanese almond and lemon granita served with a Sicilian brioche col tuppo on Lido Azzurro's wooden beach table in umbrella shade",
-        tableService: "Shaded seaside pergola table-service lunch with Sicilian pasta, fresh Mediterranean salad, chilled white wine and attentive service",
+        tableService: "Seated-table lunch service at a shaded outdoor Mediterranean patio restaurant with guests in casual beach clothes, seafood pasta, fresh salad and chilled white wine",
         spritz: "Iced Aperol Spritz and citrus mint cocktail on Lido Azzurro's wooden beach table framed by rattan chairs and straw umbrellas",
         umbrellaDrinks: "Aperol Spritz and lemon mint cocktail resting on an umbrella table between sunlit sunbeds at Lido Azzurro",
         guests: "Smiling friends and a golden dog relaxing with Aperol Spritz on Lido Azzurro's seafront rattan terrace",
@@ -2618,7 +2618,8 @@
   let opt2Observer = null;
 
   function activeVoiceId() {
-    return state.copy === "matched" ? state.option : Number(state.copy);
+    if (state.copy !== "matched") return Number(state.copy);
+    return state.option === 3 ? 2 : state.option;
   }
 
   function motionAllowed() {
