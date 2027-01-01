@@ -1084,46 +1084,49 @@
     background:var(--ionian-deep);
   }
 
-  .tm-opt3-img,.tm-opt3-alt{
+  .tm-opt3-slide{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;z-index:0;pointer-events:none;
+    --crop-scale:1;transform:scale(var(--crop-scale));
   }
-  .tm-opt3-img{z-index:0;--crop-scale:1;transform:scale(var(--crop-scale))}
-  .tm-opt3-alt{z-index:1;opacity:0;pointer-events:none;--crop-scale:1;transform:scale(var(--crop-scale))}
-  body:not([data-motion="off"]) .tm-opt3-img{transition:transform 4.4s ease,filter .42s ease}
-  body:not([data-motion="off"]) .tm-opt3-alt{transition:opacity 1.5s cubic-bezier(.42, 0, .2, 1),transform 4.4s ease}
+  .tm-opt3-slide.is-prev{opacity:1;z-index:1}
+  .tm-opt3-slide.is-current{opacity:1;z-index:2}
+  body:not([data-motion="off"]) .tm-opt3-slide{transition:transform 4.8s ease,filter .42s ease}
+  body:not([data-motion="off"]) .tm-opt3-slide.is-current{transition:opacity 1.45s cubic-bezier(.42, 0, .2, 1),transform 4.8s ease,filter .42s ease}
 
   /* Whisper-light resting tone that opens to full Mediterranean brilliance when active or hovered */
-  .tm-opt3-panel:not(.is-active) .tm-opt3-img{filter:saturate(.92) brightness(.97)}
-  .tm-opt3-panel.is-active .tm-opt3-img{filter:saturate(1.04) brightness(1)}
+  .tm-opt3-panel:not(.is-active) .tm-opt3-slide{filter:saturate(.92) brightness(.97)}
+  .tm-opt3-panel.is-active .tm-opt3-slide{filter:saturate(1.04) brightness(1)}
 
   /* Refined compositor-only hover preview on fine pointers (0.000 CLS — click/keyboard expands) */
   @media (hover: hover) and (pointer: fine){
-    .tm-opt3-panel:not(.is-active):hover .tm-opt3-img{filter:saturate(1.03) brightness(1)}
+    .tm-opt3-panel:not(.is-active):hover .tm-opt3-slide{filter:saturate(1.03) brightness(1)}
     .tm-opt3-panel:not(.is-active):hover .tm-opt3-surface{border-color:rgba(179,133,63,.75);box-shadow:0 0 0 1px rgba(179,133,63,.3)}
     .tm-opt3-panel:not(.is-active):hover .tm-opt3-pill{border-color:var(--gold-soft);background:rgba(6,24,33,.9)}
     .tm-opt3-panel:not(.is-active):hover .tm-opt3-veil{opacity:0}
     .tm-opt3-panel:not(.is-active):hover .tm-opt3-title{color:var(--ionian)}
-    body:not([data-motion="off"]) .tm-opt3-panel:not(.is-active):hover .tm-opt3-img{
+    body:not([data-motion="off"]) .tm-opt3-panel:not(.is-active):hover .tm-opt3-slide.is-current{
       transform:scale(calc(var(--crop-scale) * 1.035));
     }
   }
 
-  /* Panel 1: Morning swimmers & walkers <-> Sicilian brioche & cornetti */
-  .tm-opt3-panel[data-panel="0"] .tm-opt3-img{object-position:42% 52%}
-  .tm-opt3-panel[data-panel="0"] .tm-opt3-alt{object-position:50% 50%}
+  /* Panel 1 (Beach, sunbeds/umbrellas & sea — zero food): Shoreline -> Umbrella corridor -> Aerial sea */
+  .tm-opt3-panel[data-panel="0"] .tm-opt3-slide[data-slide="0"]{object-position:42% 52%}
+  .tm-opt3-panel[data-panel="0"] .tm-opt3-slide[data-slide="1"]{object-position:50% 56%}
+  .tm-opt3-panel[data-panel="0"] .tm-opt3-slide[data-slide="2"]{object-position:48% 72%}
 
-  /* Panel 2: Venere rice & pasta bowls <-> Wooden Lido Azzurro beach bar */
-  .tm-opt3-panel[data-panel="1"] .tm-opt3-img{object-position:50% 52%}
-  .tm-opt3-panel[data-panel="1"] .tm-opt3-alt{object-position:42% 40%}
+  /* Panel 2 (Food): Fresh salads -> Sicilian granita -> Seated-table pergola service */
+  .tm-opt3-panel[data-panel="1"] .tm-opt3-slide[data-slide="0"]{object-position:50% 52%}
+  .tm-opt3-panel[data-panel="1"] .tm-opt3-slide[data-slide="1"]{object-position:50% 56%}
+  .tm-opt3-panel[data-panel="1"] .tm-opt3-slide[data-slide="2"]{object-position:50% 44%}
 
-  /* Panel 3: Beach-table Spritz & citrus <-> Smiling guests on terrace */
-  .tm-opt3-panel[data-panel="2"] .tm-opt3-img{object-position:50% 48%}
-  .tm-opt3-panel[data-panel="2"] .tm-opt3-alt{object-position:50% 48%}
+  /* Panel 3 (Cocktail, sunset, relax): Spritz cocktail -> Rose sunset terrace -> Relaxed lounge guests */
+  .tm-opt3-panel[data-panel="2"] .tm-opt3-slide[data-slide="0"]{object-position:44% 52%}
+  .tm-opt3-panel[data-panel="2"] .tm-opt3-slide[data-slide="1"]{object-position:54% 58%}
+  .tm-opt3-panel[data-panel="2"] .tm-opt3-slide[data-slide="2"]{object-position:50% 48%}
 
-  /* Active panel smooth living dual-scene breathing crossfade (0 MB video, all 3 panels alive!) */
-  .tm-opt3-panel.is-active.is-alt-showing .tm-opt3-alt{opacity:1}
-  body:not([data-motion="off"]) .tm-opt3-panel.is-active .tm-opt3-img{transform:scale(1.03)}
-  body:not([data-motion="off"]) .tm-opt3-panel.is-active.is-alt-showing .tm-opt3-alt{transform:scale(1.02)}
+  /* Active panel gentle Ken Burns breath on the visible slide (0 MB video, all 3 panels alive!) */
+  body:not([data-motion="off"]) .tm-opt3-panel.is-active .tm-opt3-slide.is-current{transform:scale(1.03)}
 
   /* Subtle atmospheric time-of-day veil on resting panels only (zero darkening on active) */
   .tm-opt3-veil{
@@ -1156,16 +1159,25 @@
     color:#f7dfaa;
     transition:border-color .22s ease,background .22s ease;
   }
-  .tm-opt3-live{
-    width:8px;height:8px;border-radius:50%;
-    background:rgba(255,255,255,.55);
-    border:1px solid rgba(6,24,33,.35);
-    transition:opacity .3s,background .3s,box-shadow .3s;
+  .tm-opt3-dots{
+    display:inline-flex;align-items:center;gap:.3rem;
+    padding:.28rem .48rem;border-radius:999px;
+    background:rgba(6,24,33,.66);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.18);
   }
-  .tm-opt3-panel.is-active .tm-opt3-live{
+  .tm-opt3-dot{
+    width:6px;height:6px;border-radius:999px;
+    background:rgba(255,255,255,.42);
+    transition:width .28s ease,background .28s ease;
+  }
+  .tm-opt3-dot.is-on{
+    width:13px;
+    background:#f7dfaa;
+  }
+  .tm-opt3-panel.is-active .tm-opt3-dot.is-on{
+    width:16px;
     background:var(--studio-green, #43d17c);
-    border-color:rgba(6,24,33,.25);
-    box-shadow:0 0 0 3px rgba(67,209,124,.28);
   }
 
   /* Warm cream editorial footer plate below the photograph (position:static preserves full-card trigger::after!) */
@@ -1299,7 +1311,7 @@
       padding:1rem 1.05rem 1.15rem;
     }
     .tm-opt3-panel .tm-opt3-title,.tm-opt3-panel.is-active .tm-opt3-title{font-size:1.38rem}
-    .tm-opt3-panel .tm-opt3-img{filter:none}
+    .tm-opt3-panel .tm-opt3-slide{filter:none}
     .tm-opt3-panel .tm-opt3-veil{opacity:0}
     .tm-opt3-panel .tm-opt3-details{grid-template-rows:1fr;opacity:1;transform:none}
     .tm-opt3-mob-nav{display:flex}
@@ -1329,7 +1341,7 @@
       padding:1rem 1.05rem 1.15rem;
     }
     .tm-opt3-panel .tm-opt3-title,.tm-opt3-panel.is-active .tm-opt3-title{font-size:1.38rem}
-    .tm-opt3-panel .tm-opt3-img{filter:none}
+    .tm-opt3-panel .tm-opt3-slide{filter:none}
     .tm-opt3-panel .tm-opt3-veil{opacity:0}
     .tm-opt3-panel .tm-opt3-details{grid-template-rows:1fr;opacity:1;transform:none}
     .tm-opt3-mob-nav{display:flex}
@@ -1361,7 +1373,7 @@
   }
   body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-title,
   body[data-viewport="mobile"] .tm-opt3-panel.is-active .tm-opt3-title{font-size:1.38rem}
-  body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-img{filter:none}
+  body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-slide{filter:none}
   body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-veil{opacity:0}
   body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-details{grid-template-rows:1fr;opacity:1;transform:none}
   body[data-viewport="mobile"] .tm-opt3-mob-nav{display:flex}
@@ -1381,20 +1393,18 @@
     }
   }
   body[data-motion="off"] .tm-opt3-panel,
-  body[data-motion="off"] .tm-opt3-img,
-  body[data-motion="off"] .tm-opt3-alt,
+  body[data-motion="off"] .tm-opt3-slide,
+  body[data-motion="off"] .tm-opt3-dot,
   body[data-motion="off"] .tm-opt3-details{transition:none;animation:none}
-  body[data-motion="off"] .tm-opt3-panel.is-active .tm-opt3-img,
-  body[data-motion="off"] .tm-opt3-panel.is-active .tm-opt3-alt{transform:scale(var(--crop-scale))}
+  body[data-motion="off"] .tm-opt3-panel.is-active .tm-opt3-slide{transform:scale(var(--crop-scale))}
   @media (prefers-reduced-motion: reduce){
     body:not([data-motion="on"]) .tm-opt3-panel,
-    body:not([data-motion="on"]) .tm-opt3-img,
-    body:not([data-motion="on"]) .tm-opt3-alt,
+    body:not([data-motion="on"]) .tm-opt3-slide,
     body:not([data-motion="on"]) .tm-opt3-veil,
+    body:not([data-motion="on"]) .tm-opt3-dot,
     body:not([data-motion="on"]) .tm-opt3-details{transition:none;animation:none}
-    body:not([data-motion="on"]) .tm-opt3-panel.is-active .tm-opt3-img,
-    body:not([data-motion="on"]) .tm-opt3-panel.is-active .tm-opt3-alt,
-    body:not([data-motion="on"]) .tm-opt3-panel:not(.is-active):hover .tm-opt3-img{transform:scale(var(--crop-scale))}
+    body:not([data-motion="on"]) .tm-opt3-panel.is-active .tm-opt3-slide,
+    body:not([data-motion="on"]) .tm-opt3-panel:not(.is-active):hover .tm-opt3-slide{transform:scale(var(--crop-scale))}
   }
 
   /* ==================== ROW 4: COMPACT EDITORIAL INFO STRIP ==================== */
@@ -1859,17 +1869,22 @@
           </div>
 
           <div class="tm-opt3-triptych" id="opt3-triptych" role="region" aria-label="Trittico interattivo dei tre momenti">
-            <!-- Panel 1: Morning swimmers & walkers <-> Sicilian brioche & cornetti -->
+            <!-- Panel 1 (Beach, sunbeds/umbrellas & sea — no food): Shoreline -> Umbrella corridor -> Aerial sea -->
             <article class="tm-opt3-panel is-active" data-panel="0">
               <div class="tm-opt3-surface">
                 <div class="tm-opt3-media">
-                  <img class="tm-opt3-img" src="./preview-media/tre-momenti/tm_morning_shoreline.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
-                  <img class="tm-opt3-alt" src="./preview-media/tre-momenti/tm_morning_brioche.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <img class="tm-opt3-slide is-current" data-slide="0" src="./preview-media/tre-momenti/tm_morning_shoreline.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+                  <img class="tm-opt3-slide" data-slide="1" src="./preview-media/hero_thatch_corridor_08/hero_thatch_corridor_08_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <img class="tm-opt3-slide" data-slide="2" src="./preview-media/tre-momenti/tm_morning_swimmers_nadir.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
                   <div class="tm-opt3-veil" aria-hidden="true"></div>
                   <div class="tm-opt3-scrim" aria-hidden="true"></div>
                   <div class="tm-opt3-top">
                     <span class="tm-opt3-pill"><span>01</span> · <span data-m="0" data-field="shortTime">08:00</span></span>
-                    <span class="tm-opt3-live" aria-hidden="true"></span>
+                    <span class="tm-opt3-dots" aria-hidden="true">
+                      <span class="tm-opt3-dot is-on"></span>
+                      <span class="tm-opt3-dot"></span>
+                      <span class="tm-opt3-dot"></span>
+                    </span>
                   </div>
                 </div>
                 <div class="tm-opt3-content">
@@ -1888,17 +1903,22 @@
               </div>
             </article>
 
-            <!-- Panel 2: Venere rice & pasta bowls <-> Wooden Lido Azzurro beach bar -->
+            <!-- Panel 2 (Food): Fresh salads -> Sicilian granita -> Seated-table pergola service -->
             <article class="tm-opt3-panel" data-panel="1">
               <div class="tm-opt3-surface">
                 <div class="tm-opt3-media">
-                  <img class="tm-opt3-img" src="./preview-media/tre-momenti/tm_lunch_bowls.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
-                  <img class="tm-opt3-alt" src="./preview-media/tre-momenti/tm_lunch_bar.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <img class="tm-opt3-slide is-current" data-slide="0" src="./preview-media/tre-momenti/tm_lunch_bowls.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+                  <img class="tm-opt3-slide" data-slide="1" src="./preview-media/tre-momenti/tm_lunch_granita.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <img class="tm-opt3-slide" data-slide="2" src="./preview-media/tre-momenti/tm_lunch_table_service.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
                   <div class="tm-opt3-veil" aria-hidden="true"></div>
                   <div class="tm-opt3-scrim" aria-hidden="true"></div>
                   <div class="tm-opt3-top">
                     <span class="tm-opt3-pill"><span>02</span> · <span data-m="1" data-field="shortTime">12:00</span></span>
-                    <span class="tm-opt3-live" aria-hidden="true"></span>
+                    <span class="tm-opt3-dots" aria-hidden="true">
+                      <span class="tm-opt3-dot is-on"></span>
+                      <span class="tm-opt3-dot"></span>
+                      <span class="tm-opt3-dot"></span>
+                    </span>
                   </div>
                 </div>
                 <div class="tm-opt3-content">
@@ -1917,17 +1937,22 @@
               </div>
             </article>
 
-            <!-- Panel 3: Beach-table Spritz & citrus <-> Guests toasting on terrace -->
+            <!-- Panel 3 (Cocktail, sunset, relax): Spritz cocktail -> Rose sunset terrace -> Relaxed lounge guests -->
             <article class="tm-opt3-panel" data-panel="2">
               <div class="tm-opt3-surface">
                 <div class="tm-opt3-media">
-                  <img class="tm-opt3-img" src="./preview-media/tre-momenti/tm_aperitivo_spritz.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
-                  <img class="tm-opt3-alt" src="./preview-media/tre-momenti/tm_aperitivo_guests.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <img class="tm-opt3-slide is-current" data-slide="0" src="./preview-media/tre-momenti/tm_aperitivo_spritz.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+                  <img class="tm-opt3-slide" data-slide="1" src="./preview-media/area_eventi_21/area_eventi_21_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <img class="tm-opt3-slide" data-slide="2" src="./preview-media/tre-momenti/tm_aperitivo_guests.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
                   <div class="tm-opt3-veil" aria-hidden="true"></div>
                   <div class="tm-opt3-scrim" aria-hidden="true"></div>
                   <div class="tm-opt3-top">
                     <span class="tm-opt3-pill"><span>03</span> · <span data-m="2" data-field="shortTime">17:00</span></span>
-                    <span class="tm-opt3-live" aria-hidden="true"></span>
+                    <span class="tm-opt3-dots" aria-hidden="true">
+                      <span class="tm-opt3-dot is-on"></span>
+                      <span class="tm-opt3-dot"></span>
+                      <span class="tm-opt3-dot"></span>
+                    </span>
                   </div>
                 </div>
                 <div class="tm-opt3-content">
@@ -2217,7 +2242,7 @@
         voiceTag: "Voce C · Architetturale",
         kicker: "08:00 – 20:00 · Il ritmo della giornata",
         titleHtml: "Tre momenti, <em>un'intera giornata</em>",
-        lede: "Dalla prima nuotata all'aperitivo con gli amici in terrazza: ogni fascia oraria ha la sua luce, i suoi sapori e il suo passo.",
+        lede: "Dal mare del mattino al pranzo servito al tavolo fino al relax del tramonto: ogni fascia oraria ha la sua luce e il suo passo.",
         moments: [
           {
             num: "01",
@@ -2225,13 +2250,13 @@
             phase: "08:00 – 12:00",
             shortTime: "08:00",
             title: "Mattina · Prima Acqua",
-            hook: "Riva viva, mare limpido e brioche col tuppo ancora tiepide.",
-            body: "Acqua bassa e trasparente per nuotare senza fretta, passeggiate scalze sul bagnasciuga e colazione con cornetti e brioche al bar vista mare.",
+            hook: "Sabbia dorata, ombrelloni in paglia e mare limpido prima del caldo.",
+            body: "Fondale basso e trasparente per nuotare senza fretta, lettini ben distanziati sotto gli ombrelloni in paglia e lunghe passeggiate lungo la riva.",
             spec1Label: "Luce",
             spec1Value: "Nitida, azzurro Ionio",
             spec2Label: "Rituale",
-            spec2Value: "Primo bagno, riva e brioche",
-            tags: ["Azzurro Ionio", "Nuoto & Colazione"]
+            spec2Value: "Primo bagno, lettino e riva",
+            tags: ["Azzurro Ionio", "Spiaggia & Mare"]
           },
           {
             num: "02",
@@ -2239,13 +2264,13 @@
             phase: "12:00 – 15:00",
             shortTime: "12:00",
             title: "Mezzogiorno · La Tavola",
-            hook: "Cucina fresca e beach bar in legno a due passi dal mare.",
-            body: "Insalate di riso Venere, pasta fredda, piatti caldi siciliani e granite fresche al beach bar: una pausa leggera prima del relax pomeridiano.",
+            hook: "Insalate fresche, granita siciliana e pranzo servito al tavolo.",
+            body: "Sotto la pergola ti siedi con calma: insalate di riso Venere, piatti siciliani serviti al tavolo e granita alla mandorla o al limone con brioche.",
             spec1Label: "Luce",
-            spec1Value: "Piena, ombra sotto la paglia",
+            spec1Value: "Piena, ombra sotto la pergola",
             spec2Label: "Rituale",
-            spec2Value: "Insalate, beach bar e granita",
-            tags: ["Cucina estiva", "Beach bar & Granita"]
+            spec2Value: "Servizio al tavolo, insalate e granita",
+            tags: ["Servizio al tavolo", "Insalate & Granita"]
           },
           {
             num: "03",
@@ -2253,13 +2278,13 @@
             phase: "17:00 – 20:00",
             shortTime: "17:00",
             title: "Tramonto · L'Aperitivo",
-            hook: "Calici ghiacciati sotto l'ombrellone e brindisi in terrazza.",
-            body: "Arriva la brezza, la luce si scalda e ci si ritrova in terrazza tra Aperol Spritz, drink agli agrumi e il tramonto dietro l'Etna.",
+            hook: "Cocktail ghiacciati, luce del tramonto e puro relax in terrazza.",
+            body: "Quando la brezza rinfresca la Playa, il ritmo rallenta: Aperol Spritz e drink agli agrumi tra i divani vista mare mentre il cielo si tinge di rosa.",
             spec1Label: "Luce",
-            spec1Value: "Oro caldo e crepuscolo rosa",
+            spec1Value: "Oro caldo e cielo al tramonto",
             spec2Label: "Rituale",
-            spec2Value: "Spritz e brindisi tra amici",
-            tags: ["Oro e crepuscolo", "Spritz in terrazza"]
+            spec2Value: "Cocktail, tramonto e relax",
+            tags: ["Tramonto rosa", "Cocktail & Relax"]
           }
         ]
       },
@@ -2268,7 +2293,7 @@
         voiceTag: "Voice C · Architectural",
         kicker: "08:00 – 20:00 · The rhythm of the day",
         titleHtml: "Three moments, <em>one seamless day</em>",
-        lede: "From the first swim to sunset drinks with friends on the terrace: every hour on the Playa has its own light, flavour and tempo.",
+        lede: "From morning water and sunbeds to shaded table-service lunch and sunset relax: every hour on the Playa has its own light and tempo.",
         moments: [
           {
             num: "01",
@@ -2276,13 +2301,13 @@
             phase: "08:00 – 12:00",
             shortTime: "08:00",
             title: "Morning · First Water",
-            hook: "Calm water, barefoot shoreline walks and warm Sicilian brioche.",
-            body: "Clear shallow water for an easy morning swim, unhurried walks along the wet sand, and flaky cornetti, brioche and espresso at the seafront bar.",
+            hook: "Golden sand, straw umbrellas and crystal-clear sea before the heat.",
+            body: "Shallow, transparent Ionian water for an unhurried first swim, generous sunbeds beneath straw umbrellas, and barefoot walks along the quiet shore.",
             spec1Label: "Light",
             spec1Value: "Crisp Ionian blue",
             spec2Label: "Ritual",
-            spec2Value: "First swim, walk & brioche",
-            tags: ["Crisp Ionian blue", "Swim & Breakfast"]
+            spec2Value: "First swim, sunbed & shore",
+            tags: ["Crisp Ionian blue", "Beach & Sea"]
           },
           {
             num: "02",
@@ -2290,13 +2315,13 @@
             phase: "12:00 – 15:00",
             shortTime: "12:00",
             title: "Midday · The Table",
-            hook: "Fresh summer bowls and the wooden beach bar steps from the sand.",
-            body: "Venere black-rice salads, chilled pasta, hot Sicilian dishes and icy granita at the beach bar — a cool midday pause before the afternoon rest.",
+            hook: "Fresh summer salads, Sicilian granita and shaded table service.",
+            body: "Settle into the cool pergola shade for Venere black-rice salads, Sicilian dishes served right to your table, and icy almond or lemon granita with brioche.",
             spec1Label: "Light",
-            spec1Value: "Bright sun, thatch shade",
+            spec1Value: "Bright sun, pergola shade",
             spec2Label: "Ritual",
-            spec2Value: "Fresh bowls, bar & granita",
-            tags: ["Summer kitchen", "Beach bar & Granita"]
+            spec2Value: "Table service, salads & granita",
+            tags: ["Table service", "Salads & Granita"]
           },
           {
             num: "03",
@@ -2304,13 +2329,13 @@
             phase: "17:00 – 20:00",
             shortTime: "17:00",
             title: "Sunset · Aperitivo",
-            hook: "Chilled glasses by the umbrella and friends gathering on the terrace.",
-            body: "The breeze arrives, light turns golden, and friends gather on the seafront lounge for Aperol Spritz, citrus cocktails and rose dusk behind Etna.",
+            hook: "Iced cocktails, rose sunset light and unhurried terrace relax.",
+            body: "As the Ionian breeze cools the beach, the tempo slows: Aperol Spritz and citrus cocktails across seafront loungers as the sky glows amber and rose.",
             spec1Label: "Light",
-            spec1Value: "Warm gold to rose dusk",
+            spec1Value: "Warm gold & rose sunset",
             spec2Label: "Ritual",
-            spec2Value: "Spritz & terrace toasts",
-            tags: ["Gold to rose dusk", "Terrace spritz"]
+            spec2Value: "Cocktails, sunset & relax",
+            tags: ["Rose sunset", "Cocktails & Relax"]
           }
         ]
       }
@@ -2340,7 +2365,7 @@
       grpContextAria: "Contesto pagina",
       tab1Num: "1 · Blend", tab1Badge: "9 Scatti · Storia",
       tab2Num: "2 · Scroll", tab2Badge: "Editoriale",
-      tab3Num: "3 · Trittico", tab3Badge: "Doppio Scatto",
+      tab3Num: "3 · Trittico", tab3Badge: "3×3 Scatti",
       lblViewport: "Vista", btnDesktop: "Desktop", btnMobile: "Smartphone",
       lblLang: "Lingua",
       lblMotion: "Moto", btnMotionOn: "Attivo", btnMotionOff: "In pausa",
@@ -2381,16 +2406,18 @@
       },
       alts: {
         shoreline: "Ospiti che nuotano nell'acqua calma del mattino e passeggiano a piedi nudi lungo la riva dorata del Lido Azzurro tra gli ombrelloni in paglia",
+        umbrellasCorridor: "Corridoio soleggiato tra gli ombrelloni in paglia e i lettini del Lido Azzurro aperto direttamente sullo Ionio azzurro",
         sunrise: "Alba dorata sullo Ionio vista tra gli ombrelloni e la torretta di salvataggio del Lido Azzurro",
         brioche: "Brioche siciliane col tuppo e cornetti caldi appena sfornati al bar del Lido Azzurro",
-        swimmersNadir: "Ripresa zenitale dell'acqua turchese limpida del Lido Azzurro con nuotatori nel fondale basso e passi lungo la battigia",
+        swimmersNadir: "Ripresa zenitale dell'acqua turchese limpida del Lido Azzurro con nuotatori nel fondale basso e file ordinate di ombrelloni sulla sabbia",
         bowls: "Insalate fresche di riso Venere, farro e pasta fredda estiva servite in ciotole di ceramica al Lido Azzurro",
         bar: "Il beach bar in legno del Lido Azzurro con il personale sorridente pronto al banco",
         granita: "Granita siciliana alla mandorla e al limone con brioche col tuppo sul tavolo in legno del Lido Azzurro vista mare",
+        tableService: "Pranzo servito al tavolo sotto la pergola ombreggiata vista mare con piatti siciliani, insalata fresca e vino bianco fresco",
         spritz: "Aperol Spritz e cocktail agli agrumi con menta sul tavolo in legno del Lido Azzurro tra le poltrone in rattan e gli ombrelloni in paglia",
         umbrellaDrinks: "Aperol Spritz e drink agli agrumi sul tavolino dell'ombrellone tra i lettini al sole del Lido Azzurro",
-        guests: "Amici sorridenti con un cane che brindano con Aperol Spritz sulla terrazza in rattan del Lido Azzurro vista mare",
-        twilight: "La stessa terrazza lounge del Lido Azzurro al crepuscolo siciliano tra toni ambrati e rosa",
+        guests: "Amici sorridenti con un cane che si rilassano con Aperol Spritz sulla terrazza in rattan del Lido Azzurro vista mare",
+        twilight: "La terrazza lounge del Lido Azzurro con divani chiari e secchiello del vino sotto il cielo rosa e ambrato del tramonto",
         cabane: "Cabine storiche in legno blu e bianco con tende a righe e oleandri rosa al Lido Azzurro"
       }
     },
@@ -2413,7 +2440,7 @@
       grpContextAria: "Page Context",
       tab1Num: "1 · Blend", tab1Badge: "9 Story Stills",
       tab2Num: "2 · Scroll", tab2Badge: "Editorial",
-      tab3Num: "3 · Triptych", tab3Badge: "Dual-Scene",
+      tab3Num: "3 · Triptych", tab3Badge: "3×3 Stills",
       lblViewport: "View", btnDesktop: "Desktop", btnMobile: "Mobile Phone",
       lblLang: "Language",
       lblMotion: "Motion", btnMotionOn: "ON", btnMotionOff: "Paused",
@@ -2454,16 +2481,18 @@
       },
       alts: {
         shoreline: "Guests swimming peacefully in calm morning Ionian water and walking barefoot along Lido Azzurro's golden sand beside straw thatch umbrellas",
+        umbrellasCorridor: "Sunlit aisle of Lido Azzurro straw umbrellas and wooden sunbeds opening straight onto the blue Ionian Sea",
         sunrise: "Golden sunrise over the Ionian Sea framed by Lido Azzurro's lifeguard tower and beach umbrellas",
         brioche: "Warm Sicilian brioche col tuppo and sugar-dusted cornetti freshly baked at Lido Azzurro's bar",
-        swimmersNadir: "Top-down drone view of Lido Azzurro's crystal-clear shallow turquoise water with swimmers and barefoot shoreline walkers",
+        swimmersNadir: "Top-down drone view of Lido Azzurro's crystal-clear shallow turquoise water with swimmers and orderly umbrella rows on golden sand",
         bowls: "Fresh ceramic bowls of Venere black-rice salad, farro and tomato pasta at Lido Azzurro",
         bar: "Lido Azzurro's wooden beach bar kiosk with smiling staff welcoming guests at the counter",
         granita: "Catanese almond and lemon granita served with a Sicilian brioche col tuppo on Lido Azzurro's wooden beach table in umbrella shade",
+        tableService: "Shaded seaside pergola table-service lunch with Sicilian pasta, fresh Mediterranean salad, chilled white wine and attentive service",
         spritz: "Iced Aperol Spritz and citrus mint cocktail on Lido Azzurro's wooden beach table framed by rattan chairs and straw umbrellas",
         umbrellaDrinks: "Aperol Spritz and lemon mint cocktail resting on an umbrella table between sunlit sunbeds at Lido Azzurro",
-        guests: "Smiling friends and a golden dog toasting with Aperol Spritz on Lido Azzurro's seafront rattan terrace",
-        twilight: "The same stone lounge terrace transitioning into rose-amber Sicilian twilight",
+        guests: "Smiling friends and a golden dog relaxing with Aperol Spritz on Lido Azzurro's seafront rattan terrace",
+        twilight: "Lido Azzurro's stone lounge terrace with cushioned sofas and chilled wine bucket under rose-amber sunset skies",
         cabane: "Historic royal-blue and white timber cabins with striped awnings and pink oleanders"
       }
     }
@@ -2495,12 +2524,12 @@
     3: {
       name: "Trittico Vivo",
       pills: {
-        it: ["Trittico 50/25/25 · Foto libere", "5 Lido (volti AI) + 1 Edit spiaggia", "WCAG AAA · Testo sotto"],
-        en: ["50/25/25 Triptych · Clear Photos", "5 Lido (AI-anon faces) + 1 Beach Edit", "WCAG AAA · Text Below"]
+        it: ["Trittico 50/25/25 · 3 foto/blocco", "Spiaggia · Tavola & Granita · Cocktail & Tramonto", "WCAG AAA · Foto libere"],
+        en: ["50/25/25 Triptych · 3 Photos/Block", "Beach & Sea · Salads, Granita & Table · Sunset Relax", "WCAG AAA · Clear Photos"]
       },
       rationale: {
-        it: "Tre pannelli fotografici completamente liberi (nuoto/brioche · cucina/bar · cocktail/amici) con scheda editoriale crema sotto l'immagine: zero testo sopra le foto e doppio scatto animato.",
-        en: "Three completely unobstructed photo panels (swim/brioche · kitchen/bar · cocktails/friends) paired with a cream editorial plate below the image — zero text over photos, gentle dual-scene crossfade."
+        it: "Tre pannelli fotografici liberi a rotazione dolce (3 scatti per blocco: spiaggia/lettini/mare · insalate/granita/servizio al tavolo · cocktail/tramonto/relax) con scheda crema sotto la foto.",
+        en: "Three unobstructed photo panels rotating gently through 3 stills each (beach/sunbeds/sea · salads/granita/table service · cocktails/sunset/relax) with a cream editorial plate below."
       }
     }
   };
@@ -2525,6 +2554,8 @@
     opt2Swapped: [false, false, false],
     /* Option 3 internal state */
     opt3Active: 0,      // 0..2
+    opt3Slides: [0, 0, 0], // active slide index (0..2) for each of the 3 panels
+    opt3Turn: 0,        // staggered round-robin pointer (0..2)
     opt3Paused: false   // local pause button state
   };
 
@@ -2671,12 +2702,18 @@
     opt2Steps[2].querySelector(".tm-opt2-mob-main").alt = alts.spritz;
     opt2Steps[2].querySelector(".tm-opt2-mob-inset img").alt = alts.twilight;
 
-    opt3Panels[0].querySelector(".tm-opt3-img").alt = alts.shoreline;
-    opt3Panels[0].querySelector(".tm-opt3-alt").alt = alts.brioche;
-    opt3Panels[1].querySelector(".tm-opt3-img").alt = alts.bowls;
-    opt3Panels[1].querySelector(".tm-opt3-alt").alt = alts.bar;
-    opt3Panels[2].querySelector(".tm-opt3-img").alt = alts.spritz;
-    opt3Panels[2].querySelector(".tm-opt3-alt").alt = alts.guests;
+    const opt3AltMap = [
+      [alts.shoreline, alts.umbrellasCorridor, alts.swimmersNadir],
+      [alts.bowls, alts.granita, alts.tableService],
+      [alts.spritz, alts.twilight, alts.guests]
+    ];
+    opt3Panels.forEach((panel, pIdx) => {
+      panel.querySelectorAll(".tm-opt3-slide").forEach((img, sIdx) => {
+        if (opt3AltMap[pIdx] && opt3AltMap[pIdx][sIdx]) {
+          img.alt = opt3AltMap[pIdx][sIdx];
+        }
+      });
+    });
     document.querySelector(".cabana-hero img").alt = alts.cabane;
 
     /* Populate section headers across all 3 panels from active copy voice */
@@ -3106,8 +3143,11 @@
   });
 
   /* =========================================================================
-     OPTION 3 — "TRITTICO VIVO" CONTROLLER (Dual-Scene Breathing Across All 3 Panels)
+     OPTION 3 — "TRITTICO VIVO" CONTROLLER (3-Slide Staggered Rotation × 3 Panels)
      ========================================================================= */
+  const OPT3_SLIDES_PER_PANEL = 3;
+  const OPT3_TICK_MS = 2400; // One panel softly crossfades every 2.4s (7.2s per-panel dwell, zero simultaneous chaos)
+
   function opt3MotionRunning() {
     return state.option === 3 && motionAllowed() && !state.opt3Paused;
   }
@@ -3128,36 +3168,74 @@
     if (opt3ScrollRaf) { cancelAnimationFrame(opt3ScrollRaf); opt3ScrollRaf = 0; }
   }
 
-  function scheduleOpt3Breath(panelIdx, showAltNext, delayMs) {
+  function setOpt3PanelSlide(panelIdx, nextSlide, instant = false) {
+    const panel = opt3Panels[panelIdx];
+    if (!panel) return;
+    const slides = Array.from(panel.querySelectorAll(".tm-opt3-slide"));
+    const dots = Array.from(panel.querySelectorAll(".tm-opt3-dot"));
+    const prevSlide = state.opt3Slides[panelIdx];
+    const target = ((nextSlide % OPT3_SLIDES_PER_PANEL) + OPT3_SLIDES_PER_PANEL) % OPT3_SLIDES_PER_PANEL;
+    state.opt3Slides[panelIdx] = target;
+
+    slides.forEach((img, idx) => {
+      img.classList.remove("is-current", "is-prev");
+      if (!instant && idx === prevSlide && prevSlide !== target) {
+        img.classList.add("is-prev");
+      }
+      if (idx === target) {
+        img.classList.add("is-current");
+      }
+    });
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle("is-on", idx === target);
+    });
+  }
+
+  function scheduleOpt3Rotation(delayMs = OPT3_TICK_MS) {
     if (opt3BreathTimer) { clearTimeout(opt3BreathTimer); opt3BreathTimer = null; }
-    if (!opt3MotionRunning() || state.opt3Active !== panelIdx) return;
+    if (!opt3MotionRunning()) return;
     opt3BreathTimer = setTimeout(() => {
       opt3BreathTimer = null;
-      if (!opt3MotionRunning() || state.opt3Active !== panelIdx) return;
-      const panel = opt3Panels[panelIdx];
-      if (!panel) return;
-      panel.classList.toggle("is-alt-showing", showAltNext);
-      scheduleOpt3Breath(panelIdx, !showAltNext, 4200);
+      if (!opt3MotionRunning()) return;
+      /* Round-robin across all 3 panels starting from the active panel: only one photo dissolves at a time */
+      const order = [
+        state.opt3Active,
+        (state.opt3Active + 1) % 3,
+        (state.opt3Active + 2) % 3
+      ];
+      const panelIdx = order[state.opt3Turn % 3];
+      state.opt3Turn = (state.opt3Turn + 1) % 3;
+      setOpt3PanelSlide(panelIdx, state.opt3Slides[panelIdx] + 1, false);
+      scheduleOpt3Rotation(OPT3_TICK_MS);
     }, delayMs);
   }
 
-  function syncOpt3Media() {
+  let opt3SlidesDecoded = false;
+  function preloadOpt3Slides() {
+    if (opt3SlidesDecoded) return;
+    opt3SlidesDecoded = true;
+    opt3Triptych.querySelectorAll(".tm-opt3-slide").forEach((img) => {
+      img.loading = "eager";
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {});
+      }
+    });
+  }
+
+  function syncOpt3Media(resetQueue = false) {
     pauseOpt3Media();
     updateOpt3PauseUI();
-    opt3Panels.forEach((p, idx) => {
-      if (idx !== state.opt3Active) p.classList.remove("is-alt-showing");
-    });
     if (state.option !== 3) return;
+    preloadOpt3Slides();
 
-    const activePanel = opt3Panels[state.opt3Active];
-    if (!activePanel) return;
-
+    if (resetQueue) {
+      state.opt3Turn = 0; // Active panel advances first after clicking it
+    }
     if (opt3MotionRunning()) {
-      const currentlyAlt = activePanel.classList.contains("is-alt-showing");
-      scheduleOpt3Breath(state.opt3Active, !currentlyAlt, currentlyAlt ? 3800 : 2800);
-    } else {
-      /* When paused or reduced-motion: settle crisply on the primary story frame */
-      activePanel.classList.remove("is-alt-showing");
+      scheduleOpt3Rotation(resetQueue ? 2000 : OPT3_TICK_MS);
+    } else if (!motionAllowed()) {
+      /* Global Motion=Paused or prefers-reduced-motion: settle cleanly on frame 0 */
+      for (let i = 0; i < 3; i++) setOpt3PanelSlide(i, 0, true);
     }
   }
 
@@ -3186,7 +3264,7 @@
       dot.setAttribute("aria-current", i === target ? "true" : "false");
     });
     if (forceMediaSync || target !== prev) {
-      syncOpt3Media();
+      syncOpt3Media(target !== prev);
     }
   }
 
