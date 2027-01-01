@@ -639,15 +639,117 @@
       .terms{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
       .terms li{display:flex;gap:.7rem;align-items:flex-start;font-size:.97rem}
       .terms svg{width:19px;height:19px;flex:none;color:var(--gold);margin-top:.3rem}
-      table.prices{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-      table.prices th,table.prices td{padding:1rem 1.2rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-      table.prices thead th{background:var(--ionian-deep);color:#fff;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
-      
-      table.prices tr:last-child td{border-bottom:0}
-      table.prices td.amt{font-family:"Playfair Display",Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--ionian);white-space:nowrap}
-      table.prices .sub{display:block;font-family:"Manrope",sans-serif;font-size:.84rem;color:var(--ink-soft);font-weight:500}
+      .table-scroll{
+        overflow-x:auto;max-width:100%;border-radius:var(--radius);border:1px solid var(--line);
+        background:var(--card);margin-bottom:2rem;-webkit-overflow-scrolling:touch;
+        box-shadow:0 8px 24px rgba(7,47,62,.06);
+      }
+      .table-scroll:focus-visible{outline:2px solid var(--gold-text);outline-offset:3px}
+      table.prices{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-variant-numeric:tabular-nums}
+      .table-scroll table.prices{border:0;border-radius:0;overflow:visible}
+      table.prices th,table.prices td{padding:.95rem 1.15rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+      table.prices thead th{background:var(--ionian-deep);color:#fff;font-size:.79rem;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+      table.prices tbody th{font-weight:700;color:var(--ink);background:var(--card)}
+      table.prices tbody tr:nth-child(even) td,table.prices tbody tr:nth-child(even) th{background:#fbf7ee}
+      table.prices tbody tr:last-child td,table.prices tbody tr:last-child th{border-bottom:0}
+      table.prices td.amt{font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;font-weight:700;color:var(--ionian);white-space:nowrap}
+      table.prices td.num,table.prices th.num{text-align:right;white-space:nowrap}
+      table.prices .sub{display:block;font-family:"Manrope",sans-serif;font-size:.82rem;color:var(--ink-soft);font-weight:500;margin-top:.12rem}
+      table.prices tr.group-row td{
+        background:var(--sand) !important;color:var(--ionian-deep);font-size:.76rem;font-weight:800;
+        letter-spacing:.16em;text-transform:uppercase;padding:.58rem 1.15rem;
+      }
+      @media (max-width:720px){
+        table.prices th,table.prices td{padding:.8rem .85rem;font-size:.9rem}
+        table.prices td.amt{font-size:1.15rem}
+        .table-scroll table.prices tbody th{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line)}
+      }
       .note-box{border:1px dashed var(--gold);border-radius:var(--radius);padding:1.3rem 1.5rem;background:var(--sand);font-size:.96rem}
       .note-box b{color:var(--ionian)}
+
+      /* ---------- Spiagge.it Live Booking Track & 2026 Pricing UI ---------- */
+      .spiagge-track{
+        background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) + 4px);
+        box-shadow:var(--shadow);overflow:hidden;margin-bottom:2.8rem;
+      }
+      .spiagge-head{
+        background:var(--etna);color:#f3ecdc;padding:1.55rem 1.8rem;display:grid;gap:.9rem;
+      }
+      .spiagge-head h2{
+        font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.55rem,3.1vw,2.15rem);
+        font-weight:600;margin:.15rem 0 .25rem;line-height:1.14;color:#fff;
+      }
+      .spiagge-head h2 em{font-style:italic;color:var(--gold-soft)}
+      .spiagge-sub{margin:0;color:rgba(243,236,220,.82);font-size:.95rem;max-width:46rem}
+      .spiagge-pills{display:flex;flex-wrap:wrap;gap:.5rem}
+      .spiagge-pill{
+        display:inline-flex;align-items:center;gap:.42rem;padding:.34rem .78rem;border-radius:999px;
+        background:rgba(255,255,255,.09);border:1px solid rgba(217,184,120,.36);
+        color:#f6efe0;font-size:.8rem;font-weight:600;line-height:1.3;
+      }
+      .spiagge-pill svg{width:14px;height:14px;color:var(--gold-soft);flex:none}
+      .spiagge-bar{
+        display:flex;align-items:center;justify-content:space-between;gap:.75rem 1.2rem;flex-wrap:wrap;
+        padding:.9rem 1.5rem;background:var(--sand);border-bottom:1px solid var(--line);
+        font-size:.9rem;color:var(--ink-soft);
+      }
+      .spiagge-bar strong{color:var(--ionian-deep)}
+      .spiagge-frame-wrap{padding:1rem;background:var(--paper)}
+      .spiagge-frame{
+        display:block;width:100%;max-width:100%;height:clamp(680px,82vh,780px);
+        border:0;border-radius:14px;background:#f7f4ee;
+      }
+      .spiagge-foot-note{
+        display:flex;align-items:center;justify-content:space-between;gap:.65rem 1.2rem;flex-wrap:wrap;
+        padding:.85rem 1.5rem;background:var(--card);border-top:1px solid var(--line);
+        font-size:.87rem;color:var(--ink-soft);
+      }
+      .spiagge-foot-note a{font-weight:700;color:var(--ionian)}
+      @media (max-width:768px){
+        .spiagge-head{padding:1.25rem 1.15rem}
+        .spiagge-bar{padding:.85rem 1.1rem}
+        .spiagge-bar .btn{width:100%;justify-content:center}
+        .spiagge-frame-wrap{padding:.5rem}
+        .spiagge-frame{height:min(720px,82svh)}
+        .spiagge-foot-note{padding:.8rem 1.1rem}
+      }
+      .track-divider{margin:0 0 1.6rem;padding-top:.4rem}
+      .track-divider .title{font-size:clamp(1.65rem,3.4vw,2.35rem);margin:.15rem 0 .45rem}
+      .track-divider .lede{margin:0;max-width:46rem}
+      .digitessera-note{
+        margin-top:1.35rem;padding:1rem 1.35rem;border-radius:14px;
+        background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+        font-size:.92rem;color:var(--ink-soft);
+      }
+      .digitessera-note b{color:var(--ionian)}
+      .price-subhead{
+        display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+        margin:2.4rem 0 1rem;
+      }
+      .price-subhead:first-child{margin-top:0}
+      .price-subhead .title{font-size:clamp(1.55rem,3vw,2rem);margin:.1rem 0 0}
+      .price-subhead .kicker{margin:0}
+      .price-highlights{
+        display:flex;align-items:center;justify-content:space-between;gap:1rem 1.4rem;flex-wrap:wrap;
+        padding:1.15rem 1.4rem;border-radius:var(--radius);background:var(--sand);
+        border:1px solid rgba(179,133,63,.45);margin:-1rem 0 2.4rem;
+      }
+      .price-pills{display:flex;flex-wrap:wrap;gap:.5rem}
+      .price-pill{
+        display:inline-flex;align-items:center;gap:.4rem;padding:.34rem .78rem;border-radius:999px;
+        background:var(--card);border:1px solid var(--line);color:var(--ionian-deep);
+        font-size:.84rem;font-weight:700;
+      }
+      .two-col-eq{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:stretch}
+      @media (max-width:900px){.two-col-eq{grid-template-columns:1fr}}
+      .badge-free{
+        display:inline-flex;align-items:center;gap:.35rem;padding:.24rem .7rem;border-radius:999px;
+        background:rgba(179,133,63,.16);color:var(--gold-text);font-size:.75rem;font-weight:800;
+        letter-spacing:.12em;text-transform:uppercase;margin-bottom:.65rem;
+      }
+      .perk-list{list-style:none;margin:0 0 1.25rem;padding:0;display:grid;gap:.55rem;font-size:.94rem;color:var(--ink)}
+      .perk-list li{display:flex;gap:.55rem;align-items:flex-start}
+      .perk-list svg{width:17px;height:17px;flex:none;color:var(--gold);margin-top:.24rem}
 
       /* ---------- Sticky mobile bar + Crisp clearance ---------- */
       .mobile-bar{
@@ -861,20 +963,20 @@
           </figure>
           <div class="daily-card reveal">
             <div>
-              <p class="kicker" data-i18n="daily_kicker">Ingresso giornaliero</p>
-              <h3 data-i18n="daily_title">Solo per oggi? <em>La postazione giornaliera</em></h3>
-              <p data-i18n="daily_text">Ombrellone e lettini per la giornata, senza impegno stagionale: Pacchetto per due <b>€27</b> · Premium <b>€35</b> · Singolo <b>€18</b>.</p>
+              <p class="kicker" data-i18n="daily_kicker">Ingresso giornaliero · Prenotazione online</p>
+              <h3 data-i18n="daily_title">Solo per oggi? <em>Prenota l'ombrellone online</em></h3>
+              <p data-i18n="daily_text"><b>Zona Standard:</b> €18 singolo · €27 per due · €35 Premium 1ª fila — <b>Azzurro Beach Club:</b> €25 · €35 · €40. <b>−50% nei feriali dopo le 15:00</b> · <b>Bambini fino a 9 anni gratis</b>.</p>
             </div>
-            <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="home_daily_book" data-i18n="daily_cta">Prenota la giornata</a>
+            <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="home_daily_book" data-i18n="daily_cta">Prenota online su Spiagge.it</a>
           </div>
           <div class="cab-grid">
             <article class="cab reveal">
               <h3>Cabana Mini</h3>
-              <p class="cap" data-i18n="cap2">Per 2 ospiti</p>
+              <p class="cap" data-i18n="cap_mini">4 tessere ingresso · 05/06 – 06/09/2026</p>
               <ul>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_cab">Cabina privata con chiave</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_umb1">1 ombrellone e 2 lettini</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_season">Accesso per tutta la stagione</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_mini_1">Cabina compatta, senza veranda</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_mini_2">4 tessere ingresso (Digitessera QR/Wallet)</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_mini_3">Acconto €500 · Stagione 05/06 – 06/09</span></li>
               </ul>
               <div class="price">
                 <span class="amt">€1.100</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
@@ -883,11 +985,11 @@
             </article>
             <article class="cab reveal">
               <h3>Cabana Basic</h3>
-              <p class="cap" data-i18n="cap4">Per 4 ospiti</p>
+              <p class="cap" data-i18n="cap_basic">6 tessere ingresso · 05/06 – 06/09/2026</p>
               <ul>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_cab">Cabina privata con chiave</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_umb2">1 ombrellone e 4 lettini</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_season">Accesso per tutta la stagione</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_basic_1">Cabina standard, senza veranda</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_basic_2">6 tessere ingresso (Digitessera QR/Wallet)</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_dep950">Acconto €950 · Rate Compass Heylight (3–4)</span></li>
               </ul>
               <div class="price">
                 <span class="amt">€1.450</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
@@ -897,11 +999,12 @@
             <article class="cab featured reveal">
               <span class="flag" data-i18n="flag_family">Per le famiglie</span>
               <h3>Cabana Standard</h3>
-              <p class="cap" data-i18n="cap6">Per 4–6 ospiti</p>
+              <p class="cap" data-i18n="cap_standard">7 tessere · Settori laterali (3 e 4)</p>
               <ul>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_cab_xl">Cabina privata ampia, con chiave</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_umb2x">2 ombrelloni e 4 lettini</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_season">Accesso per tutta la stagione</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_veranda">Cabina tradizionale con veranda e tenda privacy</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_side">Settori laterali (3 e 4)</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_pass7">7 tessere ingresso (Digitessera QR/Wallet)</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_dep950">Acconto €950 · Rate Compass Heylight (3–4)</span></li>
               </ul>
               <div class="price">
                 <span class="amt">€1.750</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
@@ -910,12 +1013,12 @@
             </article>
             <article class="cab reveal">
               <h3>Cabana Classic</h3>
-              <p class="cap" data-i18n="cap6f">Per 6 ospiti · fronte mare</p>
+              <p class="cap" data-i18n="cap_classic">7 tessere · Settori centrali &amp; 1ª fila</p>
               <ul>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_cab_xl">Cabina privata ampia, con chiave</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_front">Postazione fronte mare</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_umb2x">2 ombrelloni e 4 lettini</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_season">Accesso per tutta la stagione</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_veranda">Cabina tradizionale con veranda e tenda privacy</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_central">Settori centrali (1 e 2) e prima fila (1–51)</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_pass7">7 tessere ingresso (Digitessera QR/Wallet)</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_dep950">Acconto €950 · Rate Compass Heylight (3–4)</span></li>
               </ul>
               <div class="price">
                 <span class="amt">€1.850</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
@@ -924,23 +1027,27 @@
             </article>
           </div>
 
+          <p class="digitessera-note reveal" data-i18n="digitessera_home">
+            <b>Digitessera inclusa con le cabane stagionali (05/06/2026 – 06/09/2026):</b> le tessere ingresso (4 Mini, 6 Basic, 7 Standard e Classic) sono digitali su QR / Apple &amp; Android Wallet. Disponibili anche formule <b>bimestrali e mensili</b>, <b>parcheggio stagionale</b> (€200 Standard / €250 VIP) e pagamento in <b>3–4 rate Compass Heylight</b> — <a href="#/prezzi" data-nav="prezzi">scopri tutto nel listino 2026</a>.
+          </p>
+
           <div class="azzurro reveal">
             <div>
-              <p class="kicker" style="color:var(--gold-soft)">Azzurro Card</p>
-              <h3 data-i18n="card_title">La stagione in tasca, <em>sul telefono</em></h3>
-              <p data-i18n="card_text">L'Azzurro Card è il pass stagionale digitale del Lido: lo tieni nel wallet del telefono, entri senza code alla reception e hai sempre con te cabana, postazione e servizi inclusi.</p>
-              <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-book-item="azzurro-card" data-tp-id="home_card_book" data-i18n="card_cta">Richiedi la tua Azzurro Card</a>
+              <p class="kicker" style="color:var(--gold-soft)" data-i18n="card_kicker">Azzurro Card · 100% Gratuita</p>
+              <h3 data-i18n="card_title">Carta fedeltà digitale, <em>100% gratuita</em></h3>
+              <p data-i18n="card_text">Attivala gratis su Apple Wallet o Google Wallet e risparmia ogni volta che vieni al lido: <b>Parcheggio €3</b> (invece di €5), <b>Pacchetto Standard per due €25</b> (invece di €27) e <b>1 punto a visita → ogni 7 visite 1 postazione gratuita Lun–Ven</b>.</p>
+              <a class="btn btn-gold" href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit" data-i18n="card_cta">Attiva gratis su Wallet ↗</a>
             </div>
             <div class="pass" aria-hidden="true">
               <div class="p-top">
                 <div>
                   <div class="p-name">Lido Azzurro</div>
-                  <div class="p-sub">Azzurro Card · Season Pass</div>
+                  <div class="p-sub">Azzurro Card · Free Loyalty</div>
                 </div>
                 <div class="chip"></div>
               </div>
-              <div class="p-num">2026 · PLAYA DI CATANIA</div>
-              <div class="p-holder">Stagione balneare · 08:00 – 20:00</div>
+              <div class="p-num">100% GRATIS · WALLET</div>
+              <div class="p-holder">Parcheggio €3 · Standard €25 · 7ª gratis</div>
             </div>
           </div>
         </div>
@@ -1098,80 +1205,149 @@
     <main class="view" id="view-prenota">
       <section class="page-hero">
         <div class="wrap">
-          <p class="kicker" style="color:var(--gold-soft)">Prenota</p>
-          <h1 data-i18n="bk_title">La tua giornata <em>al mare</em>, in tre modi</h1>
-          <p data-i18n="bk_lede">Scegli come preferisci: online su WhatsApp in un minuto, al telefono con la reception, oppure con il modulo qui sotto.</p>
+          <p class="kicker" style="color:var(--gold-soft)" data-i18n="bk_kicker">Prenota</p>
+          <h1 data-i18n="bk_title">Prenota <em>online</em> o su misura</h1>
+          <p data-i18n="bk_lede">Scegli subito il tuo ombrellone sulla mappa interattiva Spiagge.it (344 postazioni, €0 commissioni), oppure contattaci per cabane stagionali 2026, parcheggio ed eventi.</p>
         </div>
       </section>
       <div class="page-body">
         <div class="wrap">
-          <div class="choice-grid">
-            <div class="choice">
-              <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></div>
-              <h3>WhatsApp <span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></h3>
-              <p>Il modo più veloce: scrivici giorno, ospiti e cosa vuoi prenotare. Rispondiamo in giornata, 08:00–20:00.</p>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare." data-wa-it="Buongiorno Lido Azzurro, vorrei prenotare." data-wa-en="Hello Lido Azzurro, I would like to make a booking." data-tp-id="prenota_choice_wa" data-i18n="wa_write_now" target="_blank" rel="noopener">Scrivici ora</a>
+          <!-- TRACK A: Live Spiagge.it Interactive Booking Engine -->
+          <section class="spiagge-track" id="spiagge-live-booking" aria-labelledby="spiagge-track-title">
+            <div class="spiagge-head">
+              <div>
+                <p class="kicker" style="color:var(--gold-soft);margin-bottom:.25rem" data-i18n="sp_kicker">Spiagge.it · Mappa Interattiva Live</p>
+                <h2 id="spiagge-track-title" data-i18n="sp_title">Prenota Ombrellone <em>Online</em></h2>
+                <p class="spiagge-sub" data-i18n="sp_sub">Seleziona le date e scegli in tempo reale la tua postazione sulla spiaggia del Lido Azzurro (Zona Standard, Azzurro Beach Club e Area Cani).</p>
+              </div>
+              <div class="spiagge-pills" aria-label="Condizioni prenotazione online">
+                <span class="spiagge-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v8"/></svg>
+                  <span data-i18n="sp_pill_spots">344 postazioni · Standard, Beach Club &amp; Area Cani</span>
+                </span>
+                <span class="spiagge-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                  <span data-i18n="sp_pill_fee">€0 commissioni · Pagamento Stripe</span>
+                </span>
+                <span class="spiagge-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  <span data-i18n="sp_pill_refund">Rimborso Voucher fino a 1 giorno prima</span>
+                </span>
+                <span class="spiagge-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                  <span data-i18n="sp_pill_season">1 Maggio – 4 Ottobre</span>
+                </span>
+              </div>
             </div>
-            <div class="choice">
-              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div>
-              <h3>Telefono</h3>
-              <p>La reception risponde tutti i giorni dalle 08:00 alle 20:00 per giornate, cabane e abbonamenti stagionali.</p>
-              <a class="btn btn-ionian btn-sm" href="tel:+39095340972" data-tp-id="prenota_choice_phone">+39 095 340972</a>
+            <div class="spiagge-bar">
+              <span data-i18n="sp_fullscreen_hint"><strong>Preferisci la mappa a tutto schermo?</strong> Consigliato su iPhone/Safari per zoomare le 344 postazioni o pagare con Apple Pay.</span>
+              <a
+                class="btn btn-gold btn-sm"
+                id="spiaggeFullscreenLink"
+                href="https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?lang=it"
+                target="_blank"
+                rel="noopener"
+                data-tp-id="tp-prenota-spiagge-fullscreen"
+                data-tp-channel="spiagge"
+                data-i18n="sp_fullscreen_cta"
+              >Apri mappa a schermo intero ↗</a>
             </div>
-            <div class="choice">
-              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
-              <h3>Email</h3>
-              <p>Per richieste con calma, gruppi e preventivi stagionali: ti ricontattiamo noi con tutti i dettagli.</p>
-              <a class="btn btn-ghost btn-sm" href="mailto:website@lidoazzurrocatania.com" data-tp-id="prenota_choice_email">website@lidoazzurrocatania.com</a>
+            <div class="spiagge-frame-wrap">
+              <iframe
+                id="spiaggeBookingFrame"
+                class="spiagge-frame"
+                data-tp-id="tp-prenota-spiagge-iframe"
+                src="https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?target=iframe&amp;lang=it"
+                title="Prenota ombrellone online — Lido Azzurro Catania (Spiagge.it)"
+                loading="lazy"
+                allow="payment; geolocation"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
             </div>
-          </div>
+            <div class="spiagge-foot-note">
+              <span data-i18n="sp_foot_promo"><b>−50% nei giorni feriali dopo le 15:00</b> (esclusi weekend e festivi) · <b>Bambini fino a 9 anni gratis</b>.</span>
+              <a href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit" data-i18n="sp_foot_card">Azzurro Card gratis: Parcheggio €3 &amp; Standard €25 ↗</a>
+            </div>
+          </section>
 
-          <div class="two-col">
-            <div class="panel">
-              <h3>Modulo di prenotazione</h3>
-              <form class="grid" id="bookForm">
-                <div class="field-row">
-                  <div class="field"><label for="bk-name">Nome e cognome</label><input id="bk-name" name="name" type="text" autocomplete="name" required /></div>
-                  <div class="field"><label for="bk-phone">Telefono</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" required /></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="bk-what">Cosa vuoi prenotare</label>
-                    <select id="bk-what" name="what">
-                      <option value="daily">Postazione giornaliera (ombrellone + lettini)</option>
-                      <option value="cabana-mini">Cabana Mini — stagione 2026 · €1.100</option>
-                      <option value="cabana-basic">Cabana Basic — stagione 2026 · €1.450</option>
-                      <option value="cabana-standard">Cabana Standard — stagione 2026 · €1.750</option>
-                      <option value="cabana-classic">Cabana Classic — stagione 2026 · €1.850</option>
-                      <option value="azzurro-card">Azzurro Card — pass stagionale</option>
-                      <option value="restaurant">Tavolo al ristorante</option>
-                      <option value="dog-area">Area cani</option>
-                    </select>
+          <!-- TRACK B: Seasonal Cabanas 2026, Events & Concierge -->
+          <section id="cabana-concierge" aria-labelledby="cabana-concierge-title">
+            <div class="track-divider">
+              <p class="kicker" data-i18n="bk_trackb_kicker">Cabane 2026, Parcheggio &amp; Concierge</p>
+              <h2 class="title" id="cabana-concierge-title" data-i18n="bk_trackb_title">Cabane Stagionali 2026, <em>Eventi &amp; Richieste Personalizzate</em></h2>
+              <p class="lede" data-i18n="bk_trackb_lede">Le cabane stagionali, bimestrali e mensili, il parcheggio stagionale, i tavoli ristorante e gli eventi privati si gestiscono direttamente con la nostra reception via WhatsApp, Chat AI, telefono o email.</p>
+            </div>
+
+            <div class="choice-grid">
+              <div class="choice">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></div>
+                <h3>WhatsApp <span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></h3>
+                <p data-i18n="ch_wa_desc">Per disponibilità cabane 2026, rateizzazione Compass Heylight, parcheggio stagionale e tavoli ristorante (08:00–20:00).</p>
+                <a class="btn btn-wa btn-sm" href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20informazioni%20per%20una%20cabana%202026." data-wa-it="Buongiorno Lido Azzurro, vorrei informazioni per una cabana 2026." data-wa-en="Hello Lido Azzurro, I would like information about a 2026 cabana." data-tp-id="prenota_choice_wa" data-i18n="wa_write_now" target="_blank" rel="noopener">Scrivici ora</a>
+              </div>
+              <div class="choice">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div>
+                <h3 data-i18n="ch_phone_t">Telefono</h3>
+                <p data-i18n="ch_phone_desc">La reception risponde tutti i giorni dalle 08:00 alle 20:00 per cabane stagionali, abbonamenti, eventi e assistenza.</p>
+                <a class="btn btn-ionian btn-sm" href="tel:+39095340972" data-tp-id="prenota_choice_phone">+39 095 340972</a>
+              </div>
+              <div class="choice">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+                <h3>Email</h3>
+                <p data-i18n="ch_email_desc">Per preventivi cabane stagionali/bimestrali, gruppi e serate private: ti ricontattiamo con tutti i dettagli.</p>
+                <a class="btn btn-ghost btn-sm" href="mailto:website@lidoazzurrocatania.com" data-tp-id="prenota_choice_email">website@lidoazzurrocatania.com</a>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="panel">
+                <h3 data-i18n="bk_form_h">Modulo Cabane, Eventi &amp; Concierge</h3>
+                <form class="grid" id="bookForm">
+                  <div class="field-row">
+                    <div class="field"><label for="bk-name" data-i18n="bk_lbl_name">Nome e cognome</label><input id="bk-name" name="name" type="text" autocomplete="name" required /></div>
+                    <div class="field"><label for="bk-phone" data-i18n="bk_lbl_phone">Telefono</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" required /></div>
                   </div>
-                  <div class="field"><label for="bk-date">Data (per le giornaliere)</label><input id="bk-date" name="date" type="date" /></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="bk-guests">Ospiti</label><input id="bk-guests" name="guests" type="number" min="1" max="30" value="2" /></div>
-                  <div class="field"><label for="bk-notes">Note</label><input id="bk-notes" name="notes" type="text" placeholder="Es. prima fila, vicino al bar…" /></div>
-                </div>
-                <div class="form-actions">
-                  <button class="btn btn-wa" type="submit" data-tp-id="form_book_wa" data-i18n="bk_submit_wa">Invia la richiesta su WhatsApp</button>
-                  <button class="btn btn-ionian" type="button" id="bookCrispBtn" data-tp-id="form_book_crisp" data-i18n="bk_submit_crisp">Invia in Chat AI (Crisp)</button>
-                </div>
-                <div class="form-msg" id="bookMsg" role="status"></div>
-              </form>
+                  <div class="field-row">
+                    <div class="field"><label for="bk-what" data-i18n="bk_lbl_what">Servizio richiesto</label>
+                      <select id="bk-what" name="what">
+                        <option value="cabana-mini" data-i18n="opt_cab_mini">Cabana Mini — Stagionale 2026 · €1.100 (4 tessere)</option>
+                        <option value="cabana-basic" data-i18n="opt_cab_basic">Cabana Basic — Stagionale 2026 · €1.450 (6 tessere)</option>
+                        <option value="cabana-standard" data-i18n="opt_cab_std">Cabana Standard — Stagionale 2026 · €1.750 (7 tessere · veranda)</option>
+                        <option value="cabana-classic" data-i18n="opt_cab_cls">Cabana Classic — Stagionale 2026 · €1.850 (7 tessere · centrale / 1ª fila)</option>
+                        <option value="cabana-bimonthly" data-i18n="opt_cab_bi">Cabana Bimestrale 2026 (Giu–Lug / Lug–Ago / Ago–Set)</option>
+                        <option value="cabana-monthly" data-i18n="opt_cab_mo">Cabana Mensile 2026 (Giugno / Luglio / Agosto)</option>
+                        <option value="seasonal-parking" data-i18n="opt_parking">Parcheggio Stagionale 2026 (Standard €200 / VIP €250)</option>
+                        <option value="installments" data-i18n="opt_heylight">Cabana 2026 con rateizzazione Compass Heylight (3–4 rate)</option>
+                        <option value="restaurant" data-i18n="opt_rest">Tavolo al ristorante</option>
+                        <option value="events-groups" data-i18n="opt_events">Eventi privati / Gruppi / Ferragosto 2026</option>
+                      </select>
+                    </div>
+                    <div class="field"><label for="bk-date" data-i18n="bk_lbl_date">Data o periodo desiderato</label><input id="bk-date" name="date" type="date" /></div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field"><label for="bk-guests" data-i18n="bk_lbl_guests">Ospiti</label><input id="bk-guests" name="guests" type="number" min="1" max="50" value="4" /></div>
+                    <div class="field"><label for="bk-notes" data-i18n="bk_lbl_notes">Note (settore, rate, parcheggio…)</label><input id="bk-notes" name="notes" type="text" placeholder="Es. rate Compass Heylight, parcheggio VIP, settore…" /></div>
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-wa" type="submit" data-tp-id="form_book_wa" data-i18n="bk_submit_wa">Invia la richiesta su WhatsApp</button>
+                    <button class="btn btn-ionian" type="button" id="bookCrispBtn" data-tp-id="form_book_crisp" data-i18n="bk_submit_crisp">Invia in Chat AI (Crisp)</button>
+                  </div>
+                  <div class="form-msg" id="bookMsg" role="status"></div>
+                </form>
+              </div>
+              <div class="panel">
+                <h3 data-i18n="bk_terms_h">Condizioni di prenotazione 2026</h3>
+                <ul class="terms">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_1"><b>Ombrelloni giornalieri su Spiagge.it:</b> conferma immediata sulla mappa 344 postazioni con pagamento online <b>Stripe (€0 commissioni)</b>. Modifica o rimborso tramite <b>Voucher stagionale fino a 1 giorno prima</b> dell'arrivo.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_2"><b>Cabane Stagionali 2026 (05/06 – 06/09):</b> gestione diretta con reception (bonifico o desk). <b>Acconto €500</b> per Mini, <b>€950</b> per Basic, Standard e Classic. Incluse tessere digitali <b>Digitessera</b> (4 / 6 / 7 ingressi QR/Wallet).</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_3"><b>Rateizzazione Compass Heylight:</b> pagamento in <b>3 o 4 rate</b> disponibile per le cabane 2026.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_4"><b>Parcheggio stagionale:</b> posti limitati — <b>Standard €200</b> / <b>VIP €250</b> (saldo alla prenotazione).</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_5"><b>Azzurro Card gratuita:</b> carta fedeltà digitale su Apple/Google Wallet (<b>parcheggio €3</b>, <b>Standard per due €25</b>, <b>1 postazione gratis ogni 7 visite Lun–Ven</b>) — <a href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit">Attiva gratis su Wallet ↗</a>.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_6"><b>Area Cani &amp; Famiglie:</b> postazioni <b>Dog Friendly</b> prenotabili direttamente sulla mappa Spiagge.it; <b>bambini fino a 9 anni gratis</b> e <b>−50% nei feriali dopo le 15:00</b>.</span></li>
+                </ul>
+              </div>
             </div>
-            <div class="panel">
-              <h3>Condizioni di prenotazione, in parole semplici</h3>
-              <ul class="terms">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Niente pagamento online.</b> La prenotazione si conferma con un messaggio della reception; paghi al lido il giorno dell'arrivo.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>La postazione ti aspetta fino alle 11:00.</b> Se arrivi più tardi, avvisaci su WhatsApp e la teniamo da parte.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cancellazione gratuita</b> fino alla sera prima per le postazioni giornaliere: basta un messaggio.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cabane stagionali:</b> il prezzo è unico per tutta la stagione 2026 e la disponibilità è limitata; la reception conferma tempi e modalità di pagamento alla richiesta.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Meteo avverso:</b> in caso di chiusura del lido per maltempo, la giornata prenotata si sposta senza costi.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cani benvenuti</b> nell'area dedicata, con guinzaglio fuori dalla propria postazione.</span></li>
-              </ul>
-            </div>
-          </div>
+          </section>
         </div>
       </div>
     </main>
@@ -1180,54 +1356,214 @@
     <div class="view" id="view-prezzi">
       <section class="page-hero">
         <div class="wrap">
-          <p class="kicker" style="color:var(--gold-soft)">Prezzi</p>
-          <h1 data-i18n="pr_title">Un solo listino, <em>chiaro</em></h1>
-          <p data-i18n="pr_lede">Tutti i prezzi del Lido Azzurro in un'unica pagina: cabane stagionali 2026 e Azzurro Card. Per le tariffe giornaliere del giorno, la reception conferma in tempo reale.</p>
+          <p class="kicker" style="color:var(--gold-soft)" data-i18n="pr_kicker">Prezzi 2026</p>
+          <h1 data-i18n="pr_title">Listino <em>2026</em>, chiaro e completo</h1>
+          <p data-i18n="pr_lede">Tariffe giornaliere ufficiali (Zona Standard e Azzurro Beach Club), cabane stagionali, bimestrali e mensili 2026, parcheggio stagionale, rate Compass Heylight e Azzurro Card gratuita.</p>
         </div>
       </section>
       <div class="page-body">
         <div class="wrap">
-          <h2 class="title" style="font-size:1.9rem">Cabane stagionali · 2026</h2>
-          <div style="overflow-x:auto;border-radius:18px;margin-bottom:2.2rem">
+          <!-- 1. Daily Beach Rates 2026 -->
+          <div class="price-subhead">
+            <div>
+              <p class="kicker" data-i18n="pr_daily_kicker">Spiagge.it · 1 Maggio – 4 Ottobre</p>
+              <h2 class="title" id="tbl-daily-title" data-i18n="pr_daily_title">Tariffe Giornaliere 2026</h2>
+            </div>
+            <a class="btn btn-gold btn-sm" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="prezzi_daily_spiagge" data-i18n="pr_daily_cta">Prenota subito online su Spiagge.it</a>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl-daily-title">
             <table class="prices">
-              <thead><tr><th>Cabana</th><th>Include</th><th>Stagione 2026</th><th></th></tr></thead>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="th_service">Servizio / Pacchetto</th>
+                  <th scope="col" class="num" data-i18n="th_std_zone">Zona Standard</th>
+                  <th scope="col" class="num" data-i18n="th_bc_zone">Azzurro Beach Club</th>
+                </tr>
+              </thead>
               <tbody>
                 <tr>
-                  <td><b>Cabana Mini</b><span class="sub">Per 2 ospiti</span></td>
-                  <td>Cabina privata con chiave · 1 ombrellone · 2 lettini</td>
-                  <td class="amt">€1.100</td>
+                  <th scope="row" data-i18n="dr_entry">Ingresso</th>
+                  <td class="amt num">€5</td>
+                  <td class="amt num">€5</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="dr_bed">Lettino</th>
+                  <td class="amt num">€7</td>
+                  <td class="num" style="color:var(--ink-soft)">—</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="dr_umb">Ombrellone</th>
+                  <td class="amt num">€8</td>
+                  <td class="num" style="color:var(--ink-soft)">—</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span data-i18n="dr_single">Postazione singola</span><span class="sub" data-i18n="dr_single_sub">1 ombrellone · 1 lettino · 1 ingresso</span></th>
+                  <td class="amt num">€18</td>
+                  <td class="amt num">€25</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span data-i18n="dr_two">Postazione per due</span><span class="sub" data-i18n="dr_two_sub">1 ombrellone · 2 lettini · 2 ingressi</span></th>
+                  <td class="amt num">€27</td>
+                  <td class="amt num">€35</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span data-i18n="dr_prem">Premium per due</span><span class="sub" data-i18n="dr_prem_sub">1ª fila (Standard) / file 1–4 (Beach Club) con cuscini</span></th>
+                  <td class="amt num">€35</td>
+                  <td class="amt num">€40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="price-highlights">
+            <div class="price-pills">
+              <span class="price-pill" data-i18n="pr_hl_50">−50% nei giorni feriali dopo le 15:00 (esclusi weekend/festivi)</span>
+              <span class="price-pill" data-i18n="pr_hl_kids">Bambini fino a 9 anni GRATIS</span>
+              <span class="price-pill" data-i18n="pr_hl_fee">€0 commissioni online su Spiagge.it</span>
+            </div>
+            <a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="prezzi_daily_spiagge_bar" data-i18n="pr_daily_cta">Prenota subito online su Spiagge.it</a>
+          </div>
+
+          <!-- 2. Seasonal Cabanas 2026 -->
+          <div class="price-subhead">
+            <div>
+              <p class="kicker" data-i18n="pr_cab_kicker">05/06/2026 – 06/09/2026 · Digitessera inclusa</p>
+              <h2 class="title" id="tbl-seasonal-title" data-i18n="pr_cab_title">Cabane Stagionali 2026</h2>
+            </div>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl-seasonal-title">
+            <table class="prices">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="th_cabana">Cabana</th>
+                  <th scope="col" data-i18n="th_specs">Caratteristiche &amp; Digitessera</th>
+                  <th scope="col" class="num" data-i18n="th_deposit">Acconto</th>
+                  <th scope="col" class="num" data-i18n="th_season26">Stagione 2026</th>
+                  <th scope="col"><span class="sr" style="position:absolute;left:-9999px">Azione</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><b>Cabana Mini</b><span class="sub" data-i18n="pr_mini_sub">4 tessere ingresso</span></th>
+                  <td data-i18n="pr_mini_desc">Cabina compatta, senza veranda · 4 tessere ingresso Digitessera (QR / Apple &amp; Android Wallet)</td>
+                  <td class="num">€500</td>
+                  <td class="amt num">€1.100</td>
                   <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-mini" data-tp-id="prezzi_cab_mini_book" data-i18n="cta_book">Prenota</a></td>
                 </tr>
                 <tr>
-                  <td><b>Cabana Basic</b><span class="sub">Per 4 ospiti</span></td>
-                  <td>Cabina privata con chiave · 1 ombrellone · 4 lettini</td>
-                  <td class="amt">€1.450</td>
+                  <th scope="row"><b>Cabana Basic</b><span class="sub" data-i18n="pr_basic_sub">6 tessere ingresso</span></th>
+                  <td data-i18n="pr_basic_desc">Cabina standard, senza veranda · 6 tessere ingresso Digitessera (QR / Apple &amp; Android Wallet)</td>
+                  <td class="num">€950</td>
+                  <td class="amt num">€1.450</td>
                   <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-basic" data-tp-id="prezzi_cab_basic_book" data-i18n="cta_book">Prenota</a></td>
                 </tr>
                 <tr>
-                  <td><b>Cabana Standard</b><span class="sub">Per 4–6 ospiti</span></td>
-                  <td>Cabina privata ampia · 2 ombrelloni · 4 lettini</td>
-                  <td class="amt">€1.750</td>
+                  <th scope="row"><b>Cabana Standard</b><span class="sub" data-i18n="pr_std_sub">7 tessere · Settori laterali (3 e 4)</span></th>
+                  <td data-i18n="pr_std_desc">Cabina tradizionale con veranda e tenda privacy · settori laterali (3 e 4) · 7 tessere ingresso Digitessera</td>
+                  <td class="num">€950</td>
+                  <td class="amt num">€1.750</td>
                   <td><a class="btn btn-gold btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-standard" data-tp-id="prezzi_cab_standard_book" data-i18n="cta_book">Prenota</a></td>
                 </tr>
                 <tr>
-                  <td><b>Cabana Classic</b><span class="sub">Per 6 ospiti · fronte mare</span></td>
-                  <td>Cabina privata ampia · postazione fronte mare · 2 ombrelloni · 4 lettini</td>
-                  <td class="amt">€1.850</td>
+                  <th scope="row"><b>Cabana Classic</b><span class="sub" data-i18n="pr_cls_sub">7 tessere · Settori centrali &amp; 1ª fila</span></th>
+                  <td data-i18n="pr_cls_desc">Cabina tradizionale con veranda e tenda privacy · settori centrali (1 e 2) e prima fila (1–51) · 7 tessere ingresso Digitessera</td>
+                  <td class="num">€950</td>
+                  <td class="amt num">€1.850</td>
                   <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-classic" data-tp-id="prezzi_cab_classic_book" data-i18n="cta_book">Prenota</a></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div class="two-col">
-            <div class="panel">
-              <h3>Azzurro Card</h3>
-              <p style="margin:0 0 1rem;color:var(--ink-soft)">Il pass stagionale digitale: accesso per tutta la stagione, ingresso rapido senza code e la tua postazione sempre pronta. Il prezzo dipende dalla postazione scelta — chiedi il preventivo alla reception o su WhatsApp.</p>
-              <a class="btn btn-gold" href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20informazioni%20sull%27Azzurro%20Card." data-wa-it="Buongiorno Lido Azzurro, vorrei informazioni sull'Azzurro Card." data-wa-en="Hello Lido Azzurro, I would like information about the Azzurro Card." data-tp-id="prezzi_card_wa" data-i18n="wa_ask" target="_blank" rel="noopener">Chiedi su WhatsApp</a>
+          <!-- 3. Bi-Monthly & Monthly Cabanas 2026 -->
+          <div class="price-subhead">
+            <div>
+              <p class="kicker" data-i18n="pr_short_kicker">Formule flessibili 2026</p>
+              <h2 class="title" id="tbl-short-title" data-i18n="pr_short_title">Cabane Bimestrali &amp; Mensili 2026</h2>
             </div>
-            <div class="note-box">
-              <b>Tariffe giornaliere.</b> Ingresso, ombrellone e lettini si pagano al giorno, con prezzi che variano tra bassa e alta stagione. Per il prezzo esatto del giorno che hai in mente, scrivici su WhatsApp al <a href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20conoscere%20le%20tariffe%20giornaliere%20disponibili." data-wa-it="Buongiorno Lido Azzurro, vorrei conoscere le tariffe giornaliere disponibili." data-wa-en="Hello Lido Azzurro, I would like to know today's daily beach rates." data-tp-id="prezzi_daily_wa" target="_blank" rel="noopener">+39 389 945 4837 <span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></a> o chiama la reception allo <a href="tel:+39095340972" data-tp-id="prezzi_daily_phone">095 340972</a>: rispondiamo dalle 08:00 alle 20:00. Il parcheggio privato è a pagamento in loco.
+            <a class="btn btn-ghost btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-bimonthly" data-tp-id="prezzi_short_book" data-i18n="pr_short_cta">Richiedi bimestrale o mensile</a>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl-short-title">
+            <table class="prices">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="th_period">Periodo 2026</th>
+                  <th scope="col" class="num">Mini</th>
+                  <th scope="col" class="num">Basic</th>
+                  <th scope="col" class="num">Standard</th>
+                  <th scope="col" class="num">Classic</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group-row"><td colspan="5" data-i18n="grp_bimonthly">Bimestrali</td></tr>
+                <tr>
+                  <th scope="row" data-i18n="per_junjul">Giugno – Luglio</th>
+                  <td class="amt num">€700</td>
+                  <td class="amt num">€950</td>
+                  <td class="amt num">€1.100</td>
+                  <td class="amt num">€1.200</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="per_julaug">Luglio – Agosto</th>
+                  <td class="amt num">€950</td>
+                  <td class="amt num">€1.250</td>
+                  <td class="amt num">€1.500</td>
+                  <td class="amt num">€1.600</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="per_augsep">Agosto – Settembre</th>
+                  <td class="amt num">€650</td>
+                  <td class="amt num">€850</td>
+                  <td class="amt num">€1.000</td>
+                  <td class="amt num">€1.100</td>
+                </tr>
+                <tr class="group-row"><td colspan="5" data-i18n="grp_monthly">Mensili</td></tr>
+                <tr>
+                  <th scope="row" data-i18n="per_jun">Giugno</th>
+                  <td class="amt num">€400</td>
+                  <td class="amt num">€500</td>
+                  <td class="amt num">€600</td>
+                  <td class="amt num">€660</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="per_jul">Luglio</th>
+                  <td class="amt num">€500</td>
+                  <td class="amt num">€650</td>
+                  <td class="amt num">€750</td>
+                  <td class="amt num">€800</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="per_aug">Agosto</th>
+                  <td class="amt num">€550</td>
+                  <td class="amt num">€700</td>
+                  <td class="amt num">€850</td>
+                  <td class="amt num">€900</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 4. Azzurro Card (Free) & Seasonal Parking / Compass Heylight / Digitessera -->
+          <div class="two-col-eq">
+            <div class="panel">
+              <span class="badge-free" data-i18n="pr_card_badge">100% Gratuita · Apple &amp; Google Wallet</span>
+              <h3>Azzurro Card</h3>
+              <p style="margin:0 0 1rem;color:var(--ink-soft)" data-i18n="pr_card_desc">La <b>carta fedeltà digitale gratuita</b> del Lido Azzurro (non è un abbonamento a pagamento): si aggiunge in pochi secondi su Apple Wallet o Google Wallet e dà vantaggi immediati a ogni visita.</p>
+              <ul class="perk-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_card_p1"><b>Parcheggio €3</b> invece di €5</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_card_p2"><b>Pacchetto Standard per due €25</b> invece di €27</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_card_p3"><b>1 punto a visita → ogni 7 visite 1 postazione gratuita</b> (Lun–Ven)</span></li>
+              </ul>
+              <a class="btn btn-gold" href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit" data-i18n="card_cta">Attiva gratis su Wallet ↗</a>
+            </div>
+            <div class="panel">
+              <span class="badge-free" data-i18n="pr_extra_badge">Stagione 2026 · Servizi Cabana</span>
+              <h3 data-i18n="pr_extra_title">Parcheggio Stagionale, Rate &amp; Digitessera</h3>
+              <ul class="perk-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_extra_p1"><b>Parcheggio Stagionale 2026:</b> <b>Standard €200</b> · <b>VIP €250</b> (posti limitati, saldo alla prenotazione).</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_extra_p2"><b>Rateizzazione Compass Heylight:</b> dividi la tua cabana in <b>3 o 4 rate</b> senza pensieri.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_extra_p3"><b>Digitessera inclusa nelle cabane:</b> tessere ingresso digitali su smartphone (QR / Apple &amp; Android Wallet) — <b>4 Mini</b>, <b>6 Basic</b>, <b>7 Standard &amp; Classic</b>.</span></li>
+              </ul>
+              <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-book-item="seasonal-parking" data-tp-id="prezzi_parking_book" data-i18n="pr_extra_cta">Richiedi cabana o parcheggio</a>
             </div>
           </div>
         </div>
@@ -1471,6 +1807,8 @@
           if (href.indexOf("mailto:") === 0) return "email";
           if (href.indexOf("google.com/maps") > -1) return "maps";
           if (href.indexOf("moovle.me") > -1 || href.indexOf("amts.ct.it") > -1) return "transit";
+          if (href.indexOf("spiagge.it") > -1) return "spiagge";
+          if (href.indexOf("pskt.io") > -1) return "passkit";
           return "web";
         }
         document.addEventListener("click", function(ev){
@@ -1506,9 +1844,11 @@
         /* ---------- View routing ---------- */
         var header = document.getElementById("siteHeader");
         var views = ["home","prenota","prezzi","eventi-privati","contatti"];
+        var pendingPrenotaTarget = null;
         function currentView(){
           var h = (location.hash || "#/home").replace("#/","");
           if (h === "trovarci") return "home";
+          if (h === "cabana-concierge") return "prenota";
           return views.indexOf(h) >= 0 ? h : "home";
         }
         function onScroll(){
@@ -1528,11 +1868,24 @@
           document.body.classList.toggle("is-subview", isSub);
           document.getElementById("mobileMenu").classList.remove("open");
           document.getElementById("burgerBtn").setAttribute("aria-expanded","false");
+          function scrollTopInstant(){
+            try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }
+            catch (err) { window.scrollTo(0, 0); }
+          }
           if ((location.hash || "").indexOf("trovarci") > -1 && v === "home"){
             var t = document.getElementById("trovarci");
             if (t) setTimeout(function(){ t.scrollIntoView(); }, 60);
+          } else if (v === "prenota" && (pendingPrenotaTarget || (location.hash || "").indexOf("cabana-concierge") > -1)){
+            var targetId = pendingPrenotaTarget || "cabana-concierge";
+            pendingPrenotaTarget = null;
+            scrollTopInstant();
+            setTimeout(function(){
+              var targetEl = document.getElementById(targetId);
+              if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 80);
           } else {
-            window.scrollTo(0,0);
+            pendingPrenotaTarget = null;
+            scrollTopInstant();
           }
           onScroll();
           if (typeof heroSyncView === "function") heroSyncView(v === "home");
@@ -1540,12 +1893,29 @@
         }
         window.addEventListener("hashchange", render);
 
-        /* Pre-select matching booking option when clicking Cabana / Daily / Card CTA */
+        /* Smart routing: Daily -> Spiagge.it live map; Cabanas/Parking -> #cabana-concierge + auto-select #bk-what */
         document.querySelectorAll("[data-book-item]").forEach(function(a){
           a.addEventListener("click", function(){
             var sel = document.getElementById("bk-what");
             var val = a.getAttribute("data-book-item");
-            if (sel && val) sel.value = val;
+            if (!val || val === "daily") {
+              pendingPrenotaTarget = null;
+              if (currentView() === "prenota") {
+                var sp = document.getElementById("spiagge-live-booking");
+                if (sp) sp.scrollIntoView({ behavior: "smooth", block: "start" });
+                else window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+              return;
+            }
+            if (sel && sel.querySelector('option[value="' + val + '"]')) {
+              sel.value = val;
+            }
+            pendingPrenotaTarget = "cabana-concierge";
+            if (currentView() === "prenota") {
+              var conciergeEl = document.getElementById("cabana-concierge");
+              pendingPrenotaTarget = null;
+              if (conciergeEl) conciergeEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
           });
         });
 
@@ -1950,12 +2320,33 @@
           });
         }
 
-        /* ---------- IT / EN switcher + WA & Crisp locale sync ---------- */
+        /* ---------- IT / EN switcher + WA, Spiagge.it & Crisp locale sync ---------- */
+        var SPIAGGE_BASE = "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/";
         function syncWaLinks(lang){
           document.querySelectorAll("a[data-wa-it]").forEach(function(a){
             var txt = lang === "en" ? (a.getAttribute("data-wa-en") || "Hello Lido Azzurro!") : a.getAttribute("data-wa-it");
             a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
           });
+        }
+        function syncSpiaggeLang(lang){
+          var langCode = lang === "en" ? "en" : "it";
+          var iframe = document.getElementById("spiaggeBookingFrame");
+          if (iframe) {
+            var nextSrc = SPIAGGE_BASE + "?target=iframe&lang=" + langCode;
+            if (iframe.getAttribute("src") !== nextSrc) {
+              iframe.setAttribute("src", nextSrc);
+            }
+            iframe.setAttribute(
+              "title",
+              langCode === "en"
+                ? "Book beach umbrella online — Lido Azzurro Catania (Spiagge.it)"
+                : "Prenota ombrellone online — Lido Azzurro Catania (Spiagge.it)"
+            );
+          }
+          var fullLink = document.getElementById("spiaggeFullscreenLink");
+          if (fullLink) {
+            fullLink.setAttribute("href", SPIAGGE_BASE + "?lang=" + langCode);
+          }
         }
         var EN = {
           nav_home:"Home", nav_prezzi:"Prices", nav_eventi:"Private Events", nav_contatti:"Contact", cta_book:"Book now", cta_find:"How to get here",
@@ -1974,16 +2365,28 @@
           day2:"Lunch without leaving the beach: catch of the day, salads and granita at the restaurant, or a sandwich from the bar and straight back under your umbrella.",
           day3:"The light turns golden, the heat gives way to the breeze, and the day ends with an aperitivo by the water, looking up at Etna.",
           cab_kicker:"Cabanas & Season 2026", cab_title:"Your cabana, <em>all summer long</em>",
-          cab_lede:"Four seasonal options, one clear price for the whole 2026 season. The cabana is yours: arrive, unlock, and the day is already set up.",
+          cab_lede:"Four seasonal options, one clear price for the whole 2026 season (Jun 5 – Sep 6). The cabana is yours: arrive, unlock, and the day is already set up.",
           cab_all:"All prices", cab_caption:"Generous, orderly pitches with tiled walkways down to the water — no hot sand under your feet.",
-          cap2:"For 2 guests", cap4:"For 4 guests", cap6:"For 4–6 guests", cap6f:"For 6 guests · seafront",
-          inc_cab:"Private lockable cabin", inc_cab_xl:"Large private lockable cabin",
-          inc_umb1:"1 umbrella & 2 sunbeds", inc_umb2:"1 umbrella & 4 sunbeds", inc_umb2x:"2 umbrellas & 4 sunbeds",
-          inc_front:"Seafront pitch", inc_season:"Access for the whole season",
+          cap_mini:"4 entry passes · Jun 5 – Sep 6, 2026",
+          cap_basic:"6 entry passes · Jun 5 – Sep 6, 2026",
+          cap_standard:"7 passes · Side sections (Sectors 3 & 4)",
+          cap_classic:"7 passes · Central sections & Front Row",
+          inc_mini_1:"Compact cabin, no veranda",
+          inc_mini_2:"4 entry passes (Digitessera QR/Wallet)",
+          inc_mini_3:"€500 deposit · Season Jun 5 – Sep 6",
+          inc_basic_1:"Standard cabin, no veranda",
+          inc_basic_2:"6 entry passes (Digitessera QR/Wallet)",
+          inc_veranda:"Traditional cabin with veranda & privacy curtain",
+          inc_side:"Side sections (Sectors 3 & 4)",
+          inc_central:"Central sections (1 & 2) & Front Row (1–51)",
+          inc_pass7:"7 entry passes (Digitessera QR/Wallet)",
+          inc_dep950:"€950 deposit · Compass Heylight (3–4 installments)",
           per_season:"/ 2026 season", flag_family:"For families",
-          card_title:"The season in your pocket, <em>on your phone</em>",
-          card_text:"The Azzurro Card is the lido's digital season pass: keep it in your phone wallet, skip the reception queue, and carry your cabana, pitch and included services with you.",
-          card_cta:"Request your Azzurro Card",
+          digitessera_home:"<b>Digitessera included with seasonal cabanas (Jun 5 – Sep 6, 2026):</b> entry passes (4 Mini, 6 Basic, 7 Standard &amp; Classic) are digital QR / Apple &amp; Android Wallet passes. <b>Bi-monthly &amp; monthly</b> formulas, <b>seasonal parking</b> (€200 Standard / €250 VIP), and <b>Compass Heylight 3–4 installments</b> are also available — <a href=\"#/prezzi\" data-nav=\"prezzi\">see full 2026 price list</a>.",
+          card_kicker:"Azzurro Card · 100% Free",
+          card_title:"Digital loyalty card, <em>100% free</em>",
+          card_text:"Add it free to Apple Wallet or Google Wallet and save on every visit: <b>€3 parking</b> (instead of €5), <b>€25 Standard package for two</b> (instead of €27), and <b>1 point per visit → 1 free Mon–Fri beach spot every 7 visits</b>.",
+          card_cta:"Get Free Digital Card ↗",
           svc_kicker:"Beach & Services", svc_title:"Everything included, <em>steps from the sea</em>",
           svc_lede:"One of Sicily's largest beach clubs, with complete facilities: all you have to think about is relaxing.",
           s1t:"Sunbeds & umbrellas", s1s:"Pitches you can book, front row included",
@@ -2010,12 +2413,92 @@
           fb_addr:"Address", fb_hours:"Hours", fb_hours_v:"Every day · 08:00 – 20:00", fb_phone:"Reception",
           cta_directions:"Get Directions",
           wa_msg_only:"(message only)", wa_write_now:"Message us now", wa_ask:"Ask on WhatsApp",
-          bk_submit_wa:"Send booking via WhatsApp", bk_submit_crisp:"Send via AI Chat (Crisp)",
+          bk_submit_wa:"Send request via WhatsApp", bk_submit_crisp:"Send via AI Chat (Crisp)",
           ev_submit:"Send inquiry", ct_submit:"Send message",
           mb_book:"Book", mb_call:"Call", mb_dir:"Directions",
-          daily_kicker:"Daily entry", daily_title:"Just for today? <em>The daily spot</em>", daily_text:"Umbrella and sunbeds for the day, no season commitment: Package for two <b>€27</b> · Premium <b>€35</b> · Single <b>€18</b>.", daily_cta:"Book your day",
-          bk_title:"Your day <em>at the beach</em>, three ways", bk_lede:"Choose what suits you: online on WhatsApp in a minute, by phone with reception, or with the form below.",
-          pr_title:"One price list, <em>clear and simple</em>", pr_lede:"All Lido Azzurro prices on one page: 2026 seasonal cabanas and the Azzurro Card. For today's daily rates, reception confirms in real time.",
+          daily_kicker:"Daily entry · Online booking",
+          daily_title:"Just for today? <em>Book your umbrella online</em>",
+          daily_text:"<b>Standard Zone:</b> €18 single · €27 for two · €35 Front-Row Premium — <b>Azzurro Beach Club:</b> €25 · €35 · €40. <b>50% off weekdays after 15:00</b> · <b>Kids ≤ 9 free</b>.",
+          daily_cta:"Book online on Spiagge.it",
+          bk_kicker:"Book",
+          bk_title:"Book <em>online</em> or bespoke",
+          bk_lede:"Book your beach umbrella instantly on the interactive Spiagge.it map (344 spots, €0 fee), or contact us for 2026 seasonal cabanas, parking, and events.",
+          sp_kicker:"Spiagge.it · Live Interactive Map",
+          sp_title:"Book Your <em>Beach Spot</em> Online",
+          sp_sub:"Pick your dates and select your exact spot in real time on Lido Azzurro's beach map (Standard Zone, Azzurro Beach Club &amp; Dog Area).",
+          sp_pill_spots:"344 spots · Standard, Beach Club &amp; Dog Area",
+          sp_pill_fee:"€0 booking fee · Stripe checkout",
+          sp_pill_refund:"Voucher refund up to 1 day prior",
+          sp_pill_season:"May 1 – Oct 4",
+          sp_fullscreen_hint:"<strong>Prefer the full-screen map?</strong> Recommended on iPhone/Safari to pinch-zoom all 344 spots or pay with Apple Pay.",
+          sp_fullscreen_cta:"Open full-screen map ↗",
+          sp_foot_promo:"<b>50% off weekdays after 15:00</b> (excl. weekends &amp; holidays) · <b>Kids up to 9 years old free</b>.",
+          sp_foot_card:"Free Azzurro Card: €3 Parking &amp; €25 Standard ↗",
+          bk_trackb_kicker:"2026 Cabanas, Parking &amp; Concierge",
+          bk_trackb_title:"2026 Seasonal Cabanas, <em>Events &amp; Concierge</em>",
+          bk_trackb_lede:"Seasonal, bi-monthly and monthly cabanas, seasonal parking, restaurant tables and private events are handled directly by our reception via WhatsApp, AI Chat, phone or email.",
+          ch_wa_desc:"For 2026 cabana availability, Compass Heylight installments, seasonal parking and restaurant tables (08:00–20:00).",
+          ch_phone_t:"Phone",
+          ch_phone_desc:"Reception answers every day from 08:00 to 20:00 for seasonal cabanas, passes, events and assistance.",
+          ch_email_desc:"For seasonal/bi-monthly cabana quotes, groups and private nights: we'll get back to you with all details.",
+          bk_form_h:"Cabanas, Events &amp; Concierge Form",
+          bk_lbl_name:"Full name", bk_lbl_phone:"Phone", bk_lbl_what:"Service requested",
+          bk_lbl_date:"Preferred date or period", bk_lbl_guests:"Guests", bk_lbl_notes:"Notes (sector, installments, parking…)",
+          opt_cab_mini:"Cabana Mini — 2026 Season · €1,100 (4 passes)",
+          opt_cab_basic:"Cabana Basic — 2026 Season · €1,450 (6 passes)",
+          opt_cab_std:"Cabana Standard — 2026 Season · €1,750 (7 passes · veranda)",
+          opt_cab_cls:"Cabana Classic — 2026 Season · €1,850 (7 passes · central / front row)",
+          opt_cab_bi:"Bi-Monthly Cabana 2026 (Jun–Jul / Jul–Aug / Aug–Sep)",
+          opt_cab_mo:"Monthly Cabana 2026 (June / July / August)",
+          opt_parking:"Seasonal Parking 2026 (Standard €200 / VIP €250)",
+          opt_heylight:"2026 Cabana with Compass Heylight installments (3–4 payments)",
+          opt_rest:"Restaurant table",
+          opt_events:"Private events / Groups / Ferragosto 2026",
+          bk_terms_h:"2026 Booking Terms",
+          term_1:"<b>Daily umbrellas on Spiagge.it:</b> instant confirmation on the 344-spot map with online <b>Stripe checkout (€0 fee)</b>. Changes or cancellations up to <b>1 day prior are refunded via seasonal Voucher</b>.",
+          term_2:"<b>2026 Seasonal Cabanas (Jun 5 – Sep 6):</b> managed directly by reception (bank transfer or front desk). <b>€500 deposit</b> for Mini, <b>€950</b> for Basic, Standard &amp; Classic. Includes <b>Digitessera</b> digital passes (4 / 6 / 7 QR/Wallet passes).",
+          term_3:"<b>Compass Heylight installments:</b> pay in <b>3 or 4 installments</b> for 2026 cabanas.",
+          term_4:"<b>Seasonal parking:</b> limited spots — <b>Standard €200</b> / <b>VIP €250</b> (paid at booking).",
+          term_5:"<b>Free Azzurro Card:</b> digital loyalty card on Apple/Google Wallet (<b>€3 parking</b>, <b>€25 Standard for two</b>, <b>1 free Mon–Fri spot every 7 visits</b>) — <a href=\"https://pub1.pskt.io/t/cdbdkw\" target=\"_blank\" rel=\"noopener\" data-tp-id=\"tp-azzurro-card-passkit\" data-tp-channel=\"passkit\">Get Free Digital Card ↗</a>.",
+          term_6:"<b>Dog Area &amp; Families:</b> <b>Dog Friendly</b> spots are directly bookable on the Spiagge.it map; <b>kids up to 9 are free</b> and <b>weekdays after 15:00 are 50% off</b>.",
+          pr_kicker:"2026 Prices",
+          pr_title:"2026 <em>Price List</em>, clear and complete",
+          pr_lede:"Official daily rates (Standard Zone &amp; Azzurro Beach Club), 2026 seasonal, bi-monthly &amp; monthly cabanas, seasonal parking, Compass Heylight installments and the free Azzurro Card.",
+          pr_daily_kicker:"Spiagge.it · May 1 – Oct 4",
+          pr_daily_title:"2026 Daily Beach Rates",
+          pr_daily_cta:"Book online now on Spiagge.it",
+          th_service:"Service / Package", th_std_zone:"Standard Zone", th_bc_zone:"Azzurro Beach Club",
+          dr_entry:"Admission", dr_bed:"Sunbed", dr_umb:"Beach Umbrella",
+          dr_single:"Single Package", dr_single_sub:"1 umbrella · 1 sunbed · 1 admission",
+          dr_two:"Package for two", dr_two_sub:"1 umbrella · 2 sunbeds · 2 admissions",
+          dr_prem:"Premium for two", dr_prem_sub:"Front row (Standard) / Rows 1–4 (Beach Club) with cushions",
+          pr_hl_50:"50% off weekdays after 15:00 (excl. weekends/holidays)",
+          pr_hl_kids:"Kids up to 9 years old FREE",
+          pr_hl_fee:"€0 online booking fee on Spiagge.it",
+          pr_cab_kicker:"Jun 5 – Sep 6, 2026 · Digitessera included",
+          pr_cab_title:"2026 Seasonal Cabanas",
+          th_cabana:"Cabana", th_specs:"Specs &amp; Digitessera", th_deposit:"Deposit", th_season26:"2026 Season",
+          pr_mini_sub:"4 entry passes", pr_mini_desc:"Compact cabin, no veranda · 4 Digitessera entry passes (QR / Apple &amp; Android Wallet)",
+          pr_basic_sub:"6 entry passes", pr_basic_desc:"Standard cabin, no veranda · 6 Digitessera entry passes (QR / Apple &amp; Android Wallet)",
+          pr_std_sub:"7 passes · Side sections (3 &amp; 4)", pr_std_desc:"Traditional cabin with veranda &amp; privacy curtain · side sections (Sectors 3 &amp; 4) · 7 Digitessera passes",
+          pr_cls_sub:"7 passes · Central &amp; Front Row", pr_cls_desc:"Traditional cabin with veranda &amp; privacy curtain · central sections (1 &amp; 2) &amp; Front Row (1–51) · 7 Digitessera passes",
+          pr_short_kicker:"Flexible 2026 formulas",
+          pr_short_title:"2026 Bi-Monthly &amp; Monthly Cabanas",
+          pr_short_cta:"Request bi-monthly or monthly",
+          th_period:"2026 Period", grp_bimonthly:"Bi-Monthly", grp_monthly:"Monthly",
+          per_junjul:"June – July", per_julaug:"July – August", per_augsep:"August – September",
+          per_jun:"June", per_jul:"July", per_aug:"August",
+          pr_card_badge:"100% Free · Apple &amp; Google Wallet",
+          pr_card_desc:"Lido Azzurro's <b>100% free digital loyalty card</b> (not a paid season pass): add it in seconds to Apple Wallet or Google Wallet for instant savings on every visit.",
+          pr_card_p1:"<b>€3 parking</b> instead of €5",
+          pr_card_p2:"<b>€25 Standard package for two</b> instead of €27",
+          pr_card_p3:"<b>1 point per visit → 1 free beach spot every 7 visits</b> (Mon–Fri)",
+          pr_extra_badge:"2026 Season · Cabana Services",
+          pr_extra_title:"Seasonal Parking, Installments &amp; Digitessera",
+          pr_extra_p1:"<b>2026 Seasonal Parking:</b> <b>Standard €200</b> · <b>VIP €250</b> (limited availability, paid at booking).",
+          pr_extra_p2:"<b>Compass Heylight installments:</b> split your 2026 cabana into <b>3 or 4 installments</b>.",
+          pr_extra_p3:"<b>Digitessera included with cabanas:</b> digital smartphone passes (QR / Apple &amp; Android Wallet) — <b>4 Mini</b>, <b>6 Basic</b>, <b>7 Standard &amp; Classic</b>.",
+          pr_extra_cta:"Request cabana or parking",
           evp_title:"Your party, <em>on the sand</em>", evp_lede:"Birthdays, weddings, company parties and private evenings on Catania's widest beach, with Mount Etna as the backdrop.",
           ct_title:"Let's talk <em>in person</em>", ct_lede:"Reception is open every day from 08:00 to 20:00. Write to us, call us, or drop by the Playa.",
           foot_about:"Catania's historic beach club on the Playa, since 1935: golden sand, a shallow sea and Etna on the horizon.",
@@ -2036,6 +2519,16 @@
           document.getElementById("langIt").setAttribute("aria-pressed", norm === "it" ? "true" : "false");
           document.getElementById("langEn").setAttribute("aria-pressed", norm === "en" ? "true" : "false");
           syncWaLinks(norm);
+          syncSpiaggeLang(norm);
+          var bkNotes = document.getElementById("bk-notes");
+          if (bkNotes) {
+            bkNotes.setAttribute(
+              "placeholder",
+              norm === "en"
+                ? "E.g. Compass Heylight installments, VIP parking, sector…"
+                : "Es. rate Compass Heylight, parcheggio VIP, settore…"
+            );
+          }
           window.CRISP_RUNTIME_CONFIG = window.CRISP_RUNTIME_CONFIG || {};
           window.CRISP_RUNTIME_CONFIG.locale = norm === "en" ? "en-us" : "it-it";
           if (!window.__lidoCrispBlocked && window.$crisp && typeof window.$crisp.push === "function") {
@@ -2050,6 +2543,7 @@
           if (hp) hp.setAttribute("aria-label", norm === "en" ? "Pause hero rotation" : "Metti in pausa la rotazione");
         }
         syncWaLinks(currentLang());
+        syncSpiaggeLang(currentLang());
         document.getElementById("langIt").addEventListener("click", function(){ setLang("it"); });
         document.getElementById("langEn").addEventListener("click", function(){ setLang("en"); });
 

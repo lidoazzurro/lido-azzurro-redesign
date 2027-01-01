@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>Lido Azzurro — Touchpoint Routing Console (First-Pass Crisp-First)</title>
-    <meta name="description" content="Interactive routing dashboard cataloging every customer touchpoint across Lido Azzurro Draft A.1 (Crisp AI Chat, WhatsApp, Email, Phone, Google Maps, AMTS Linea D, and Phase 2 WordPress integrations)." />
+    <title>Lido Azzurro — Touchpoint Routing Console v1.1.0 (Live Spiagge.it, PassKit &amp; Crisp-First)</title>
+    <meta name="description" content="Interactive routing dashboard cataloging every customer touchpoint across Lido Azzurro Draft A.1 v1.1.0 (Live Spiagge.it 344-spot booking engine, PassKit free Azzurro Card, Crisp AI Chat, WhatsApp, Email, Phone, Google Maps, and AMTS Linea D)." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -478,7 +478,8 @@
       .ch-maps { background: #fef3e2; color: #9a5b0c; border: 1px solid rgba(154, 91, 12, 0.22); }
       .ch-transit { background: #e6f5f2; color: #0d6a5c; border: 1px solid rgba(13, 106, 92, 0.24); }
       .ch-spa_nav { background: var(--sand); color: var(--ink); border: 1px solid var(--line); }
-      .ch-booking_external { background: var(--phase2-bg); color: var(--phase2); border: 1px solid rgba(102, 61, 153, 0.24); }
+      .ch-booking_external { background: #e3f4fa; color: #006c9c; border: 1px solid rgba(0, 108, 156, 0.28); }
+      .ch-loyalty_external { background: #fbf3e2; color: #855d1f; border: 1px solid rgba(179, 133, 63, 0.35); }
       .ch-social_external { background: #f2f2f2; color: #47545c; border: 1px solid rgba(71, 84, 92, 0.2); }
       .ch-analytics { background: #f4eef8; color: #5b3b8c; border: 1px solid rgba(91, 59, 140, 0.24); }
 
@@ -722,7 +723,7 @@
           <span class="brand-divider" aria-hidden="true"></span>
           <div>
             <div class="brand-title">Touchpoint Routing Console</div>
-            <span class="brand-sub">First-Pass Crisp-First · Draft A.1</span>
+            <span class="brand-sub">v1.1.0 · Live Spiagge.it, PassKit &amp; Crisp-First</span>
           </div>
         </div>
         <div class="top-actions">
@@ -744,6 +745,8 @@
           </p>
         </div>
         <div class="meta-strip" id="metaStrip" aria-label="Canonical Routing Endpoints">
+          <div class="meta-row"><span>Spiagge.it Live Engine</span><code id="metaSpiagge">ID 2852 · it-ct-95100-lido-azzurro</code></div>
+          <div class="meta-row"><span>PassKit Azzurro Card</span><code id="metaPasskit">https://pub1.pskt.io/t/cdbdkw</code></div>
           <div class="meta-row"><span>Crisp Website ID</span><code id="metaCrispId">3a498d84-c9e8-4988-bf2a-a3e02620b57f</code></div>
           <div class="meta-row"><span>Public Email → Crisp</span><code id="metaEmail">website@lidoazzurrocatania.com</code></div>
           <div class="meta-row"><span>WhatsApp (msg only)</span><code id="metaWa">+39 389 945 4837</code></div>
@@ -788,7 +791,7 @@
         <div class="filter-row">
           <div class="field">
             <label for="searchInput">Live Search (ID, label, URL, segment, GA4)</label>
-            <input id="searchInput" type="search" placeholder="e.g. crisp, cabane-2026, moovle, bookForm, prenotazioni…" autocomplete="off" />
+            <input id="searchInput" type="search" placeholder="e.g. spiagge, passkit, crisp, cabane-2026, moovle, bookForm…" autocomplete="off" />
           </div>
           <div class="field">
             <label for="viewFilter">View</label>
@@ -805,7 +808,8 @@
               <option value="maps">Google Maps Directions</option>
               <option value="transit">Transit (AMTS Linea D / Moovle)</option>
               <option value="spa_nav">SPA Navigation &amp; Funnel</option>
-              <option value="booking_external">Spiagge.it Online Booking</option>
+              <option value="booking_external">Spiagge.it Live Booking</option>
+              <option value="loyalty_external">PassKit Digital Wallet (Azzurro Card)</option>
               <option value="social_external">Social &amp; External Legal</option>
               <option value="analytics">Analytics (GA4 / GTM)</option>
             </select>
@@ -859,27 +863,27 @@
 
       <!-- Owner Action Checklist -->
       <section class="checklist-sec" aria-label="Owner Phase 2 Checklist">
-        <h2 class="sec-title">Owner Action Checklist (Phase 2 &amp; Confirmations)</h2>
-        <p class="sec-sub">Four quick confirmations to unify every channel inside Crisp, activate online booking, and enable GA4 conversion reporting on WordPress.</p>
+        <h2 class="sec-title">Owner Action Checklist (v1.1.0 · Remaining Phase 2 &amp; Confirmations)</h2>
+        <p class="sec-sub"><strong>Spiagge.it (ID 2852, 344 spots)</strong> and <strong>PassKit Azzurro Card (free loyalty wallet)</strong> are now LIVE. Complete these remaining items for full Crisp &amp; GA4 unification on WordPress.</p>
         <div class="check-grid">
           <article class="check-card">
             <h3>1. Crisp WhatsApp Business</h3>
-            <p>Connect <strong>+39 389 945 4837</strong> in Crisp Plugins so WhatsApp guest threads land inside the same Crisp AI &amp; human inbox. Hide Click-to-Chat's mobile bubble on WP.</p>
+            <p>Connect <strong>+39 389 945 4837</strong> in Crisp Plugins so WhatsApp guest threads land inside the same Crisp AI &amp; human inbox. Click-to-Chat's mobile bubble is already hidden on staging.</p>
             <button type="button" class="mini-btn" data-jump-search="tp-global-crisp-wa-plugin">Inspect route →</button>
           </article>
           <article class="check-card">
             <h3>2. Forward prenotazioni@</h3>
-            <p>Public links now use <code>website@</code> (already wired to Crisp). Add a Hostinger forwarder from <code>prenotazioni@</code> → <code>lidoazzurrocatania.on.crisp.email</code> &amp; confirm FB/IG URLs.</p>
+            <p>Public links use <code>website@</code> (already wired to Crisp). Add a Hostinger forwarder from <code>prenotazioni@</code> → <code>lidoazzurrocatania.on.crisp.email</code> &amp; confirm FB/IG URLs.</p>
             <button type="button" class="mini-btn" data-jump-status="owner_confirm">View 3 owner items →</button>
           </article>
           <article class="check-card">
-            <h3>3. Spiagge.it &amp; WP Forms</h3>
-            <p>Embed or link the live <strong>Spiagge.it</strong> umbrella booking widget and wire Elementor Pro Forms + WP Mail SMTP + reCAPTCHA during <code>new.lidoazzurrocatania.com</code> cutover.</p>
-            <button type="button" class="mini-btn" data-jump-status="phase2_wp">View 4 Phase 2 items →</button>
+            <h3>3. Optional WP Forms (Spiagge.it LIVE!)</h3>
+            <p><strong>Spiagge.it</strong> (<code>?target=iframe&amp;lang={it|en}</code>) &amp; <strong>PassKit</strong> are LIVE. Optionally pair <code>#eventForm</code> / <code>#contactForm</code> with Elementor Pro Forms + WP Mail SMTP + reCAPTCHA.</p>
+            <button type="button" class="mini-btn" data-jump-status="phase2_wp">View 3 Phase 2 items →</button>
           </article>
           <article class="check-card">
             <h3>4. GA4 / Site Kit Mapping</h3>
-            <p>Map custom GTM event <code>lido_touchpoint</code> inside <strong>GTM-K6CTK49X</strong> → GA4 <strong>GT-PJWWT44</strong> under CookieYes Consent Mode v2 for full funnel attribution.</p>
+            <p>Map <code>lido_touchpoint</code> inside <strong>GTM-K6CTK49X</strong> → GA4 <strong>GT-PJWWT44</strong> under CookieYes Consent Mode v2 and mark Spiagge.it, PassKit &amp; form events as Key Events.</p>
             <button type="button" class="mini-btn" data-jump-search="tp-global-ga4-sitekit">Inspect hook →</button>
           </article>
         </div>
@@ -892,7 +896,7 @@
     <script id="tp-fallback-data" type="application/json">
 {
   "meta": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "project": "Lido Azzurro — Draft A.1 (Etna Dolce Vita)",
     "routing_model": "first-pass-crisp-first",
     "crisp_website_id": "3a498d84-c9e8-4988-bf2a-a3e02620b57f",
@@ -905,10 +909,14 @@
     "reception_phone_uri": "tel:+39095340972",
     "public_email": "website@lidoazzurrocatania.com",
     "owner_confirm_email": "prenotazioni@lidoazzurrocatania.com",
+    "spiagge_license_id": 2852,
+    "spiagge_slug": "it-ct-95100-lido-azzurro",
     "spiagge_booking_url": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+    "spiagge_iframe_url": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?target=iframe&lang=it",
+    "passkit_azzurro_card": "https://pub1.pskt.io/t/cdbdkw",
     "gtm_container_id": "GTM-K6CTK49X",
     "ga4_tag_id": "GT-PJWWT44",
-    "updated": "2026-12-31"
+    "updated": "2027-01-01"
   },
   "touchpoints": [
     {
@@ -951,7 +959,7 @@
       "crisp_segment": null,
       "ga4_event": "lido_lang_switch",
       "status": "wired_first_pass",
-      "notes": "Updates HTML lang attribute, localized data-wa-it/data-wa-en WhatsApp URLs, Moovle IT/EN URLs, and Crisp site_lang session data. Maps to WPML / vs /it/ in Phase 2 WP."
+      "notes": "Updates HTML lang attribute, localized data-wa-it/data-wa-en WhatsApp URLs, Moovle IT/EN URLs, live Spiagge.it iframe (?target=iframe&lang={it|en}) & full-screen button (?lang={it|en}), and Crisp site_lang session data. Maps to WPML / vs /it/ in Phase 2 WP."
     },
     {
       "id": "tp-header-book-cta",
@@ -961,11 +969,11 @@
       "element_label_en": "Book now (Header CTA)",
       "primary_channel": "spa_nav",
       "primary_target": "#/prenota",
-      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?lang=it",
       "crisp_segment": "prenota",
       "ga4_event": "lido_cta_book_click",
       "status": "wired_first_pass",
-      "notes": "Gold pill CTA in desktop header (hidden <=900px where mobile menu & sticky .mobile-bar take over). Routes to #view-prenota."
+      "notes": "Gold pill CTA in desktop header (hidden <=900px where mobile menu & sticky .mobile-bar take over). Routes directly to #view-prenota Track A (LIVE inline Spiagge.it 344-spot interactive map)."
     },
     {
       "id": "tp-hero-book-cta",
@@ -975,11 +983,11 @@
       "element_label_en": "Book now (Primary Hero CTA)",
       "primary_channel": "spa_nav",
       "primary_target": "#/prenota",
-      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?lang=it",
       "crisp_segment": "prenota",
       "ga4_event": "lido_hero_book_click",
       "status": "wired_first_pass",
-      "notes": "Primary gold CTA in Hero above the fold; remains visible on all viewports including mobile <=640px."
+      "notes": "Primary gold CTA in Hero above the fold; remains visible on all viewports including mobile <=640px. Routes to #view-prenota Track A (LIVE inline Spiagge.it 344-spot booking map)."
     },
     {
       "id": "tp-hero-whatsapp",
@@ -1049,21 +1057,21 @@
       "crisp_segment": "prezzi",
       "ga4_event": "lido_prices_click",
       "status": "wired_first_pass",
-      "notes": "Navigates directly to #view-prezzi full 2026 price table and daily rate guidance."
+      "notes": "Navigates directly to #view-prezzi with complete verified 2026 Daily Rates (Standard & Azzurro Beach Club), Seasonal/Bi-Monthly/Monthly Cabanas, Seasonal Parking (€200/€250), and Compass Heylight 3–4 installment details."
     },
     {
       "id": "tp-daily-book-cta",
       "view": "Cabane & Daily",
       "section": "#view-home #cabane .daily-card",
-      "element_label_it": "Prenota la giornata (Postazione giornaliera)",
-      "element_label_en": "Book your day (Daily beach pitch)",
+      "element_label_it": "Prenota online su Spiagge.it (Postazione giornaliera)",
+      "element_label_en": "Book online on Spiagge.it (Daily beach pitch)",
       "primary_channel": "spa_nav",
-      "primary_target": "#/prenota (preselect: Postazione giornaliera)",
-      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+      "primary_target": "#/prenota",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?lang=it",
       "crisp_segment": "giornaliero",
       "ga4_event": "lido_book_item_select",
       "status": "wired_first_pass",
-      "notes": "Carries data-book-item so #bk-what pre-selects 'Postazione giornaliera (ombrellone + lettini)' before WhatsApp or Crisp submission."
+      "notes": "Opens #view-prenota Track A (LIVE Spiagge.it 344-spot interactive map) for daily Standard (€18/€27/€35) & Azzurro Beach Club (€25/€35/€40) spots + Dog Friendly Area; -50% weekdays after 15:00, kids <= 9 free."
     },
     {
       "id": "tp-cabana-mini-cta",
@@ -1072,12 +1080,12 @@
       "element_label_it": "Prenota — Cabana Mini (€1.100 / stagione 2026)",
       "element_label_en": "Book now — Cabana Mini (€1,100 / 2026 season)",
       "primary_channel": "spa_nav",
-      "primary_target": "#/prenota (preselect: Cabana Mini — stagione 2026 · €1.100)",
+      "primary_target": "#/prenota (Track B #cabana-concierge · preselect: Cabana Mini — stagione 2026 · €1.100)",
       "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Mini%202026.",
       "crisp_segment": "cabane-2026",
       "ga4_event": "lido_book_item_select",
       "status": "wired_first_pass",
-      "notes": "Jumps to #view-prenota and pre-selects Cabana Mini (2 guests) in #bk-what via data-book-item."
+      "notes": "Opens #view-prenota Track B (#cabana-concierge) and pre-selects Cabana Mini in #bk-what via data-book-item. Verified 2026 specs: compact cabin, no veranda, 4 Digitessera QR/Wallet entry passes, €500 deposit (05/06–06/09/2026)."
     },
     {
       "id": "tp-cabana-basic-cta",
@@ -1086,12 +1094,12 @@
       "element_label_it": "Prenota — Cabana Basic (€1.450 / stagione 2026)",
       "element_label_en": "Book now — Cabana Basic (€1,450 / 2026 season)",
       "primary_channel": "spa_nav",
-      "primary_target": "#/prenota (preselect: Cabana Basic — stagione 2026 · €1.450)",
+      "primary_target": "#/prenota (Track B #cabana-concierge · preselect: Cabana Basic — stagione 2026 · €1.450)",
       "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Basic%202026.",
       "crisp_segment": "cabane-2026",
       "ga4_event": "lido_book_item_select",
       "status": "wired_first_pass",
-      "notes": "Jumps to #view-prenota and pre-selects Cabana Basic (4 guests) in #bk-what via data-book-item."
+      "notes": "Opens #view-prenota Track B (#cabana-concierge) and pre-selects Cabana Basic in #bk-what via data-book-item. Verified 2026 specs: standard cabin, no veranda, 6 Digitessera QR/Wallet entry passes, €950 deposit."
     },
     {
       "id": "tp-cabana-standard-cta",
@@ -1100,12 +1108,12 @@
       "element_label_it": "Prenota — Cabana Standard (€1.750 · Per le famiglie)",
       "element_label_en": "Book now — Cabana Standard (€1,750 · For families)",
       "primary_channel": "spa_nav",
-      "primary_target": "#/prenota (preselect: Cabana Standard — stagione 2026 · €1.750)",
+      "primary_target": "#/prenota (Track B #cabana-concierge · preselect: Cabana Standard — stagione 2026 · €1.750)",
       "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Standard%202026.",
       "crisp_segment": "cabane-2026",
       "ga4_event": "lido_book_item_select",
       "status": "wired_first_pass",
-      "notes": "Featured gold-border family card (4-6 guests); pre-selects Cabana Standard in #bk-what via data-book-item."
+      "notes": "Featured gold-border family card; opens #view-prenota Track B (#cabana-concierge) with Cabana Standard pre-selected. Verified 2026 specs: traditional cabin with veranda & privacy curtain, side sectors (3 & 4), 7 Digitessera passes, €950 deposit."
     },
     {
       "id": "tp-cabana-classic-cta",
@@ -1114,26 +1122,26 @@
       "element_label_it": "Prenota — Cabana Classic (€1.850 · Fronte mare)",
       "element_label_en": "Book now — Cabana Classic (€1,850 · Seafront)",
       "primary_channel": "spa_nav",
-      "primary_target": "#/prenota (preselect: Cabana Classic — stagione 2026 · €1.850)",
+      "primary_target": "#/prenota (Track B #cabana-concierge · preselect: Cabana Classic — stagione 2026 · €1.850)",
       "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Classic%202026.",
       "crisp_segment": "cabane-2026",
       "ga4_event": "lido_book_item_select",
       "status": "wired_first_pass",
-      "notes": "Top-tier seafront seasonal cabana (6 guests); pre-selects Cabana Classic in #bk-what via data-book-item."
+      "notes": "Top-tier seafront seasonal cabana; opens #view-prenota Track B (#cabana-concierge) with Cabana Classic pre-selected. Verified 2026 specs: traditional cabin with veranda & privacy curtain, central sectors (1 & 2) & Front Row (1–51), 7 Digitessera passes, €950 deposit."
     },
     {
-      "id": "tp-azzurro-card-cta",
+      "id": "tp-azzurro-card-passkit",
       "view": "Cabane & Daily",
       "section": "#view-home #cabane .azzurro",
-      "element_label_it": "Richiedi la tua Azzurro Card",
-      "element_label_en": "Request your Azzurro Card",
-      "primary_channel": "spa_nav",
-      "primary_target": "#/prenota (preselect: Azzurro Card — pass stagionale)",
+      "element_label_it": "Attiva gratis su Wallet ↗ — Azzurro Card (Carta Fedeltà Digitale)",
+      "element_label_en": "Get Free Digital Card ↗ — Azzurro Card (Digital Loyalty Card)",
+      "primary_channel": "loyalty_external",
+      "primary_target": "https://pub1.pskt.io/t/cdbdkw",
       "fallback_target": "https://wa.me/393899454837?text=Buongiorno%2C%20vorrei%20informazioni%20sull%27Azzurro%20Card.",
-      "crisp_segment": "cabane-2026",
-      "ga4_event": "lido_book_item_select",
-      "status": "wired_first_pass",
-      "notes": "Digital season pass dark-card banner; routes to #view-prenota with Azzurro Card pre-selected in #bk-what."
+      "crisp_segment": "giornaliero",
+      "ga4_event": "lido_azzurro_card_passkit_click",
+      "status": "live_external",
+      "notes": "Direct PassKit signup (Apple Wallet & Google Wallet) for the 100% FREE Azzurro Card digital loyalty card: €3 parking (vs €5), €25 Standard package for two (vs €27), and 1 point per visit (7 visits = 1 free Mon–Fri beach spot). NOT a paid season pass (seasonal cabana passes are Digitessera)."
     },
     {
       "id": "tp-eventi-ferragosto-book",
@@ -1304,9 +1312,37 @@
       "notes": "Full-width gold CTA inside the Trovarci fact card launching Google Maps navigation."
     },
     {
+      "id": "tp-prenota-spiagge-iframe",
+      "view": "Prenota",
+      "section": "#view-prenota #spiaggeBookingFrame (Track A · Inline Live Map)",
+      "element_label_it": "Prenota Ombrellone Online — Mappa Interattiva Spiagge.it (344 postazioni)",
+      "element_label_en": "Book Your Beach Spot Online — Spiagge.it Interactive 344-Spot Map",
+      "primary_channel": "booking_external",
+      "primary_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?target=iframe&lang=it",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?lang=it",
+      "crisp_segment": "giornaliero",
+      "ga4_event": "lido_spiagge_booking_open",
+      "status": "wired_first_pass",
+      "notes": "LIVE inline Spiagge.it interactive 344-spot beach map (License ID 2852, slug it-ct-95100-lido-azzurro) using ?target=iframe&lang={it|en} (dynamically synced by setLang() to prevent parent-tab hijacking) and allow=\"payment; geolocation\". Covers Standard, 1st-Row Premium, Azzurro Beach Club & Dog Friendly Area (spots 1045–1067); May 1–Oct 4 window, Stripe checkout only, €0 fee, Voucher refund up to 1 day prior."
+    },
+    {
+      "id": "tp-prenota-spiagge-fullscreen",
+      "view": "Prenota",
+      "section": "#view-prenota (Track A · Full-Screen Fallback Bar)",
+      "element_label_it": "Apri mappa a schermo intero ↗ (Spiagge.it)",
+      "element_label_en": "Open full-screen map ↗ (Spiagge.it)",
+      "primary_channel": "booking_external",
+      "primary_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?lang=it",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?lang=en",
+      "crisp_segment": "giornaliero",
+      "ga4_event": "lido_spiagge_fullscreen_open",
+      "status": "wired_first_pass",
+      "notes": "LIVE full-screen Spiagge.it fallback button opening in a new tab with dynamic ?lang={it|en} synced by setLang(). Optimized for iOS Safari pinch-to-zoom on the 344-spot map and native Apple Pay / 3D Secure checkout."
+    },
+    {
       "id": "tp-prenota-card-whatsapp",
       "view": "Prenota",
-      "section": "#view-prenota .choice-grid (Card 1)",
+      "section": "#view-prenota #cabana-concierge .choice-grid (Track B · Card 1)",
       "element_label_it": "WhatsApp — Scrivici ora (solo messaggi)",
       "element_label_en": "WhatsApp — Message us now (message only)",
       "primary_channel": "whatsapp",
@@ -1315,12 +1351,12 @@
       "crisp_segment": "prenota",
       "ga4_event": "lido_whatsapp_click",
       "status": "wired_first_pass",
-      "notes": "Fastest direct booking path; prefilled text switches dynamically between IT and EN."
+      "notes": "Fastest direct concierge path for 2026 Seasonal/Bi-Monthly/Monthly Cabanas, Seasonal Parking (€200/€250), Compass Heylight installments, Private Events & guest support (daily umbrellas book online via Spiagge.it Track A). Prefilled text switches dynamically between IT and EN."
     },
     {
       "id": "tp-prenota-card-phone",
       "view": "Prenota",
-      "section": "#view-prenota .choice-grid (Card 2)",
+      "section": "#view-prenota #cabana-concierge .choice-grid (Track B · Card 2)",
       "element_label_it": "Telefono — +39 095 340972",
       "element_label_en": "Phone — +39 095 340972",
       "primary_channel": "phone",
@@ -1329,12 +1365,12 @@
       "crisp_segment": "prenota",
       "ga4_event": "lido_phone_click",
       "status": "wired_first_pass",
-      "notes": "Voice reception line for daily spots, seasonal cabanas, and season passes (08:00–20:00)."
+      "notes": "Voice reception line for 2026 Seasonal/Bi-Monthly/Monthly Cabanas, Seasonal Parking, Compass Heylight installments, group requests, and daily assistance (08:00–20:00)."
     },
     {
       "id": "tp-prenota-card-email",
       "view": "Prenota",
-      "section": "#view-prenota .choice-grid (Card 3)",
+      "section": "#view-prenota #cabana-concierge .choice-grid (Track B · Card 3)",
       "element_label_it": "Email — website@lidoazzurrocatania.com",
       "element_label_en": "Email — website@lidoazzurrocatania.com",
       "primary_channel": "email_crisp",
@@ -1343,49 +1379,35 @@
       "crisp_segment": "prenota",
       "ga4_event": "lido_email_click",
       "status": "wired_first_pass",
-      "notes": "Routes directly into Crisp unified inbox via lidoazzurrocatania.on.crisp.email for group and seasonal quotes."
+      "notes": "Routes directly into Crisp unified inbox via lidoazzurrocatania.on.crisp.email for seasonal cabana renewals, bi-monthly/monthly quotes, seasonal parking, and group requests."
     },
     {
       "id": "tp-prenota-form-wa",
       "view": "Prenota",
-      "section": "#view-prenota #bookForm (Primary Submit)",
-      "element_label_it": "Invia la richiesta su WhatsApp (#bookForm)",
-      "element_label_en": "Send request on WhatsApp (#bookForm)",
+      "section": "#view-prenota #cabana-concierge #bookForm (Track B · Primary Submit)",
+      "element_label_it": "Invia richiesta Cabana / Concierge su WhatsApp (#bookForm)",
+      "element_label_en": "Send Cabana / Concierge Request on WhatsApp (#bookForm)",
       "primary_channel": "whatsapp",
       "primary_target": "https://wa.me/393899454837?text=<localized_booking_summary>",
       "fallback_target": "window.lidoOpenCrisp('prenota', summary, userInfo)",
       "crisp_segment": "web-form, prenota",
       "ga4_event": "lido_book_form_whatsapp",
       "status": "wired_first_pass",
-      "notes": "Popup-safe handler: checks window.open return value, falls back to location.href if blocked, AND always renders a direct clickable WhatsApp anchor in #bookMsg. Localized IT/EN payload."
+      "notes": "Track B Concierge channel for Cabane Stagionali 2026 (Mini/Basic/Standard/Classic), Bimestrali & Mensili, Parcheggio Stagionale (€200/€250), Compass Heylight (3–4 rate), Eventi & Richieste Personalizzate (since bookingOnlineCabin: false & bookingSeasonal: false on Spiagge.it; daily umbrellas book via Stripe in Track A). Popup-safe handler with location.href fallback & clickable anchor in #bookMsg."
     },
     {
       "id": "tp-prenota-form-crisp",
       "view": "Prenota",
-      "section": "#view-prenota #bookForm (Secondary AI Chat Submit)",
-      "element_label_it": "Invia in Chat AI (Crisp) (#bookForm)",
-      "element_label_en": "Send via AI Chat (Crisp) (#bookForm)",
+      "section": "#view-prenota #cabana-concierge #bookForm (Track B · Secondary AI Chat Submit)",
+      "element_label_it": "Invia richiesta Cabana / Concierge in Chat AI Crisp (#bookForm)",
+      "element_label_en": "Send Cabana / Concierge Request via Crisp AI Chat (#bookForm)",
       "primary_channel": "crisp_chat",
       "primary_target": "window.lidoOpenCrisp('prenota', summary, userInfo)",
       "fallback_target": "mailto:website@lidoazzurrocatania.com",
       "crisp_segment": "web-form, prenota",
       "ga4_event": "lido_book_form_crisp",
       "status": "wired_first_pass",
-      "notes": "Submits structured #bookForm fields directly into Crisp with segments ['web-form', 'prenota'] plus user nickname & phone — ideal for desktop users without WhatsApp."
-    },
-    {
-      "id": "tp-prenota-spiagge-widget",
-      "view": "Prenota",
-      "section": "#view-prenota (Phase 2 Online Booking Slot)",
-      "element_label_it": "Prenotazione Online Spiagge.it (Widget Live)",
-      "element_label_en": "Spiagge.it Online Beach Booking (Live Widget)",
-      "primary_channel": "booking_external",
-      "primary_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
-      "fallback_target": "#/prenota",
-      "crisp_segment": "giornaliero",
-      "ga4_event": "lido_spiagge_booking_open",
-      "status": "phase2_wp",
-      "notes": "Existing live Spiagge.it real-time umbrella/sunbed booking widget confirmed active on lidoazzurrocatania.com; ready to embed or link directly during WordPress Phase 2 cutover."
+      "notes": "Track B Concierge AI Chat path for Cabane Stagionali 2026, Parcheggio Stagionale, Compass Heylight installments & custom requests (bookingOnlineCabin: false on Spiagge.it). Submits structured #bookForm payload directly into Crisp with segments ['web-form', 'prenota'] plus user nickname & phone — ideal for desktop users without WhatsApp."
     },
     {
       "id": "tp-prenota-email-forwarding",
@@ -1402,18 +1424,32 @@
       "notes": "Live /prenotazione-cabine-2026/ lists prenotazioni@lidoazzurrocatania.com. Owner to confirm adding a Hostinger email forwarder into lidoazzurrocatania.on.crisp.email so zero booking emails bypass Crisp."
     },
     {
+      "id": "tp-prezzi-daily-spiagge",
+      "view": "Prezzi",
+      "section": "#view-prezzi (Tariffe Giornaliere 2026 CTA)",
+      "element_label_it": "Prenota subito online su Spiagge.it (Tariffe Giornaliere 2026)",
+      "element_label_en": "Book online now on Spiagge.it (2026 Daily Rates)",
+      "primary_channel": "spa_nav",
+      "primary_target": "#/prenota",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?lang=it",
+      "crisp_segment": "giornaliero",
+      "ga4_event": "lido_price_spiagge_click",
+      "status": "wired_first_pass",
+      "notes": "Direct CTA below the verified 2026 Daily Rates table (Standard €18/€27/€35 · Azzurro Beach Club €25/€35/€40 · -50% weekdays after 15:00 · kids <= 9 free) routing into #view-prenota Track A live Spiagge.it 344-spot map."
+    },
+    {
       "id": "tp-prezzi-cabana-mini",
       "view": "Prezzi",
       "section": "#view-prezzi table.prices (Row 1)",
       "element_label_it": "Prenota — Cabana Mini (€1.100)",
       "element_label_en": "Book now — Cabana Mini (€1,100)",
       "primary_channel": "spa_nav",
-      "primary_target": "#/prenota (preselect: Cabana Mini — stagione 2026 · €1.100)",
+      "primary_target": "#/prenota (Track B #cabana-concierge · preselect: Cabana Mini — stagione 2026 · €1.100)",
       "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Mini%202026.",
       "crisp_segment": "prezzi",
       "ga4_event": "lido_price_book_click",
       "status": "wired_first_pass",
-      "notes": "Price table CTA with data-book-item handoff to #view-prenota."
+      "notes": "Price table CTA with data-book-item handoff to #view-prenota Track B (#cabana-concierge): Cabana Mini (no veranda, 4 Digitessera passes, €500 deposit; Bi-Monthly/Monthly & Compass Heylight 3–4 installments available)."
     },
     {
       "id": "tp-prezzi-cabana-basic",
@@ -1422,12 +1458,12 @@
       "element_label_it": "Prenota — Cabana Basic (€1.450)",
       "element_label_en": "Book now — Cabana Basic (€1,450)",
       "primary_channel": "spa_nav",
-      "primary_target": "#/prenota (preselect: Cabana Basic — stagione 2026 · €1.450)",
+      "primary_target": "#/prenota (Track B #cabana-concierge · preselect: Cabana Basic — stagione 2026 · €1.450)",
       "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Basic%202026.",
       "crisp_segment": "prezzi",
       "ga4_event": "lido_price_book_click",
       "status": "wired_first_pass",
-      "notes": "Price table CTA with data-book-item handoff to #view-prenota."
+      "notes": "Price table CTA with data-book-item handoff to #view-prenota Track B (#cabana-concierge): Cabana Basic (standard cabin, no veranda, 6 Digitessera passes, €950 deposit; Bi-Monthly/Monthly & Compass Heylight available)."
     },
     {
       "id": "tp-prezzi-cabana-standard",
@@ -1436,12 +1472,12 @@
       "element_label_it": "Prenota — Cabana Standard (€1.750)",
       "element_label_en": "Book now — Cabana Standard (€1,750)",
       "primary_channel": "spa_nav",
-      "primary_target": "#/prenota (preselect: Cabana Standard — stagione 2026 · €1.750)",
+      "primary_target": "#/prenota (Track B #cabana-concierge · preselect: Cabana Standard — stagione 2026 · €1.750)",
       "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Standard%202026.",
       "crisp_segment": "prezzi",
       "ga4_event": "lido_price_book_click",
       "status": "wired_first_pass",
-      "notes": "Highlighted gold CTA in price table with data-book-item handoff to #view-prenota."
+      "notes": "Highlighted gold CTA in price table with data-book-item handoff to #view-prenota Track B (#cabana-concierge): Cabana Standard (veranda & privacy curtain, side sectors 3 & 4, 7 Digitessera passes, €950 deposit)."
     },
     {
       "id": "tp-prezzi-cabana-classic",
@@ -1450,26 +1486,26 @@
       "element_label_it": "Prenota — Cabana Classic (€1.850 · fronte mare)",
       "element_label_en": "Book now — Cabana Classic (€1,850 · seafront)",
       "primary_channel": "spa_nav",
-      "primary_target": "#/prenota (preselect: Cabana Classic — stagione 2026 · €1.850)",
+      "primary_target": "#/prenota (Track B #cabana-concierge · preselect: Cabana Classic — stagione 2026 · €1.850)",
       "fallback_target": "https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20prenotare%20Cabana%20Classic%202026.",
       "crisp_segment": "prezzi",
       "ga4_event": "lido_price_book_click",
       "status": "wired_first_pass",
-      "notes": "Price table CTA for seafront Cabana Classic with data-book-item handoff to #view-prenota."
+      "notes": "Price table CTA for seafront Cabana Classic with data-book-item handoff to #view-prenota Track B (#cabana-concierge): veranda & privacy curtain, central sectors 1 & 2 & Front Row (1–51), 7 Digitessera passes, €950 deposit."
     },
     {
-      "id": "tp-prezzi-azzurro-card-wa",
+      "id": "tp-prezzi-azzurro-card-passkit",
       "view": "Prezzi",
       "section": "#view-prezzi .panel (Azzurro Card)",
-      "element_label_it": "Chiedi su WhatsApp (Azzurro Card)",
-      "element_label_en": "Ask on WhatsApp (Azzurro Card)",
-      "primary_channel": "whatsapp",
-      "primary_target": "https://wa.me/393899454837?text=Buongiorno%2C%20vorrei%20informazioni%20sull%27Azzurro%20Card.",
-      "fallback_target": "window.lidoOpenCrisp('prezzi')",
+      "element_label_it": "Attiva gratis su Wallet ↗ — Azzurro Card (Prezzi)",
+      "element_label_en": "Get Free Digital Card ↗ — Azzurro Card (Prices)",
+      "primary_channel": "loyalty_external",
+      "primary_target": "https://pub1.pskt.io/t/cdbdkw",
+      "fallback_target": "https://wa.me/393899454837?text=Buongiorno%2C%20vorrei%20informazioni%20sull%27Azzurro%20Card.",
       "crisp_segment": "prezzi",
-      "ga4_event": "lido_whatsapp_click",
-      "status": "wired_first_pass",
-      "notes": "Localized IT/EN prefilled inquiry for Azzurro Card seasonal pass pricing."
+      "ga4_event": "lido_azzurro_card_passkit_click",
+      "status": "live_external",
+      "notes": "Direct PassKit signup (Apple Wallet & Google Wallet) for the 100% FREE Azzurro Card digital loyalty card: €3 parking (vs €5), €25 Standard package for two (vs €27), 1 point/visit -> 7 visits = 1 free Mon–Fri spot. Replaces old paid-pass WhatsApp inquiry; seasonal cabana passes are Digitessera."
     },
     {
       "id": "tp-prezzi-daily-wa",
@@ -1483,7 +1519,7 @@
       "crisp_segment": "giornaliero",
       "ga4_event": "lido_whatsapp_click",
       "status": "wired_first_pass",
-      "notes": "Inline WhatsApp deep-link with prefilled daily rate inquiry (IT/EN) and text-only caveat."
+      "notes": "Inline WhatsApp deep-link (IT/EN, text-only caveat) for questions on verified 2026 Daily Rates, Bi-Monthly/Monthly cabanas, Seasonal Parking (€200/€250), Compass Heylight installments, or group spots."
     },
     {
       "id": "tp-prezzi-daily-phone",
@@ -1497,7 +1533,7 @@
       "crisp_segment": "giornaliero",
       "ga4_event": "lido_phone_click",
       "status": "wired_first_pass",
-      "notes": "Inline tel: link for guests checking same-day beach availability and pricing."
+      "notes": "Inline tel: link for guests calling reception (08:00–20:00) about daily availability, seasonal/bi-monthly/monthly cabanas, parking passes, or Compass Heylight installments."
     },
     {
       "id": "tp-eventi-form-crisp",
@@ -1745,11 +1781,11 @@
       "element_label_en": "Mobile Bar — Book",
       "primary_channel": "spa_nav",
       "primary_target": "#/prenota",
-      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/",
+      "fallback_target": "https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-ct-95100-lido-azzurro/?lang=it",
       "crisp_segment": "prenota",
       "ga4_event": "lido_mobile_bar_book",
       "status": "wired_first_pass",
-      "notes": "Persistent gold action in 72px sticky mobile bottom bar (z-index: 70)."
+      "notes": "Persistent gold action in 72px sticky mobile bottom bar (z-index: 70). Routes directly to #view-prenota Track A (LIVE Spiagge.it inline 344-spot booking map + full-screen iOS fallback)."
     },
     {
       "id": "tp-mobile-bar-whatsapp",
@@ -1851,7 +1887,8 @@
           maps: "Google Maps",
           transit: "AMTS / Moovle",
           spa_nav: "SPA Nav / Funnel",
-          booking_external: "Spiagge.it",
+          booking_external: "Spiagge.it (Live)",
+          loyalty_external: "PassKit Wallet",
           social_external: "Social / Legal",
           analytics: "GA4 / GTM"
         };
@@ -1895,6 +1932,8 @@
           kpiUtilitySub: document.getElementById("kpiUtilitySub"),
           kpiPhase2: document.getElementById("kpiPhase2"),
           kpiPhase2Sub: document.getElementById("kpiPhase2Sub"),
+          metaSpiagge: document.getElementById("metaSpiagge"),
+          metaPasskit: document.getElementById("metaPasskit"),
           metaCrispId: document.getElementById("metaCrispId"),
           metaEmail: document.getElementById("metaEmail"),
           metaWa: document.getElementById("metaWa"),
@@ -1950,6 +1989,12 @@
 
         function updateMeta(meta) {
           if (!meta) return;
+          if (meta.spiagge_license_id && meta.spiagge_slug && els.metaSpiagge) {
+            els.metaSpiagge.textContent = "ID " + meta.spiagge_license_id + " · " + meta.spiagge_slug;
+          }
+          if (meta.passkit_azzurro_card && els.metaPasskit) {
+            els.metaPasskit.textContent = meta.passkit_azzurro_card;
+          }
           if (meta.crisp_website_id) els.metaCrispId.textContent = meta.crisp_website_id;
           if (meta.public_email) els.metaEmail.textContent = meta.public_email;
           if (meta.whatsapp_number) els.metaWa.textContent = meta.whatsapp_number;
@@ -2145,7 +2190,7 @@
         function loadFallback() {
           var node = document.getElementById("tp-fallback-data");
           var parsed = JSON.parse(node.textContent);
-          boot(parsed, "Embedded Fallback · v" + (parsed.meta.version || "1.0.0"), false);
+          boot(parsed, "Embedded Fallback · v" + (parsed.meta.version || "1.1.0"), false);
         }
 
         /* Event Wiring */
@@ -2230,7 +2275,7 @@
               return res.json();
             })
             .then(function (json) {
-              boot(json, "Live ./touchpoints.json · v" + ((json.meta && json.meta.version) || "1.0.0"), true);
+              boot(json, "Live ./touchpoints.json · v" + ((json.meta && json.meta.version) || "1.1.0"), true);
             })
             .catch(function () {
               loadFallback();
