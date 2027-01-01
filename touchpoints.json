@@ -175,7 +175,7 @@
       "crisp_segment": "giornaliero",
       "ga4_event": "lido_book_item_select",
       "status": "wired_first_pass",
-      "notes": "Opens #view-prenota Track A (LIVE Spiagge.it 344-spot interactive map) for daily Standard (€18/€27/€35) & Azzurro Beach Club (€25/€35/€40) spots + Dog Friendly Area; -50% weekdays after 15:00, kids <= 9 free."
+      "notes": "Opens #view-prenota Track A (LIVE Spiagge.it 344-spot interactive map) for daily Azzurro Playa (€18/€28/€35, €10 umbrella) & Azzurro Beach Club (€25/€35/€40) spots + Dog Friendly Area; -50% weekdays after 15:00, kids <= 9 free."
     },
     {
       "id": "tp-cabana-mini-cta",
@@ -245,7 +245,7 @@
       "crisp_segment": "giornaliero",
       "ga4_event": "lido_azzurro_card_passkit_click",
       "status": "live_external",
-      "notes": "Direct PassKit signup (Apple Wallet & Google Wallet) for the 100% FREE Azzurro Card digital loyalty card: €3 parking (vs €5), €25 Standard package for two (vs €27), and 1 point per visit (7 visits = 1 free Mon–Fri beach spot). NOT a paid season pass (seasonal cabana passes are Digitessera)."
+      "notes": "Direct PassKit signup (Apple Wallet & Google Wallet) for the 100% FREE Azzurro Card digital loyalty card: €3 parking (vs €5), €25 Azzurro Playa package for two (vs €28), and 1 point per visit (7 visits = 1 free Mon–Fri beach spot). NOT a paid season pass (seasonal cabana passes are Digitessera)."
     },
     {
       "id": "tp-eventi-ferragosto-book",
@@ -539,7 +539,7 @@
       "crisp_segment": "giornaliero",
       "ga4_event": "lido_price_spiagge_click",
       "status": "wired_first_pass",
-      "notes": "Direct CTA below the verified 2026 Daily Rates table (Standard €18/€27/€35 · Azzurro Beach Club €25/€35/€40 · -50% weekdays after 15:00 · kids <= 9 free) routing into #view-prenota Track A live Spiagge.it 344-spot map."
+      "notes": "Direct CTA below the verified 2026 Daily Rates table (Azzurro Playa €18/€28/€35, €10 umbrella · Azzurro Beach Club €25/€35/€40 · -50% weekdays after 15:00 · kids <= 9 free) routing into #view-prenota Track A live Spiagge.it 344-spot map."
     },
     {
       "id": "tp-prezzi-cabana-mini",
@@ -609,7 +609,7 @@
       "crisp_segment": "prezzi",
       "ga4_event": "lido_azzurro_card_passkit_click",
       "status": "live_external",
-      "notes": "Direct PassKit signup (Apple Wallet & Google Wallet) for the 100% FREE Azzurro Card digital loyalty card: €3 parking (vs €5), €25 Standard package for two (vs €27), 1 point/visit -> 7 visits = 1 free Mon–Fri spot. Replaces old paid-pass WhatsApp inquiry; seasonal cabana passes are Digitessera."
+      "notes": "Direct PassKit signup (Apple Wallet & Google Wallet) for the 100% FREE Azzurro Card digital loyalty card: €3 parking (vs €5), €25 Azzurro Playa package for two (vs €28), 1 point/visit -> 7 visits = 1 free Mon–Fri spot. Replaces old paid-pass WhatsApp inquiry; seasonal cabana passes are Digitessera."
     },
     {
       "id": "tp-prezzi-daily-wa",

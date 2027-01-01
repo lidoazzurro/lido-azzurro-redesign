@@ -952,6 +952,337 @@
       .perk-list li{display:flex;gap:.55rem;align-items:flex-start}
       .perk-list svg{width:17px;height:17px;flex:none;color:var(--gold);margin-top:.24rem}
 
+      /* ---------- Daily Beach Differentiation: Home #spiagge, Prezzi visual compare, Responsive Daily Table & Prenota legend ---------- */
+      .zones-grid{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        grid-template-rows:auto auto 1fr auto;
+        gap:0 1.4rem;
+      }
+      .zone-card{
+        display:grid;
+        grid-row:span 4;
+        grid-template-rows:auto auto 1fr auto;
+        grid-template-rows:subgrid;
+        border-radius:var(--radius);
+        overflow:hidden;
+        border:1px solid var(--line);
+        background:var(--card);
+        box-shadow:var(--shadow);
+        min-inline-size:0;
+      }
+      .zone-card.playa{border-top:3px solid var(--ionian)}
+      .zone-card.club{
+        background:#1d1a16;
+        color:#f3ecdc;
+        border-color:rgba(217,184,120,.34);
+        border-top:3px solid var(--gold);
+        box-shadow:0 20px 50px rgba(20,16,12,.26);
+      }
+      .zone-media{
+        position:relative;aspect-ratio:16 / 10;overflow:hidden;background:var(--sand);
+      }
+      .zone-card.club .zone-media{background:#12100d}
+      .zone-media img{
+        position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+        transition:transform .8s ease;
+      }
+      .zone-card:hover .zone-media img{transform:scale(1.03)}
+      .zone-head{padding:1.65rem 1.75rem 1.15rem}
+      .zone-eyebrow{
+        margin:0 0 .45rem;
+        font-size:.73rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;
+        color:var(--ionian);
+      }
+      .zone-card.club .zone-eyebrow{color:var(--gold-soft)}
+      .zone-head h3{
+        font-family:"Playfair Display",Georgia,serif;
+        font-size:clamp(1.65rem,2.6vw,2.15rem);font-weight:600;line-height:1.12;
+        margin:0 0 .55rem;
+      }
+      .zone-card.playa .zone-head h3 em{font-style:italic;color:var(--ionian-bright)}
+      .zone-card.club .zone-head h3{color:#fffdf7}
+      .zone-card.club .zone-head h3 em{font-style:italic;color:var(--gold-soft)}
+      .zone-desc{margin:0 0 1rem;font-size:.97rem;color:var(--ink-soft)}
+      .zone-card.club .zone-desc{color:rgba(243,236,220,.84)}
+      .zone-tags{
+        display:flex;flex-wrap:wrap;gap:.45rem;
+        margin:0;padding:0;list-style:none;
+      }
+      .zone-tags li{
+        font-size:.78rem;font-weight:700;letter-spacing:.02em;
+        padding:.28rem .72rem;border-radius:999px;
+        background:var(--sand);color:var(--ionian-deep);
+        border:1px solid rgba(13,74,95,.14);
+      }
+      .zone-card.club .zone-tags li{
+        background:rgba(217,184,120,.12);color:#f3dfc0;
+        border-color:rgba(217,184,120,.32);
+      }
+      .zone-list{
+        list-style:none;margin:0;padding:0 1.75rem 1.35rem;
+        display:grid;gap:.68rem;align-content:start;font-size:.94rem;
+      }
+      .zone-list li{display:flex;gap:.65rem;align-items:flex-start;line-height:1.45}
+      .zone-list svg{width:18px;height:18px;flex:none;margin-top:.22rem;color:var(--ionian-bright)}
+      .zone-card.club .zone-list svg{color:var(--gold-soft)}
+      .zone-list strong{color:var(--ink)}
+      .zone-card.club .zone-list strong{color:#fffdf7}
+      .zone-foot{
+        padding:1.25rem 1.75rem 1.65rem;
+        border-top:1px solid var(--line);
+        display:flex;flex-direction:column;gap:1rem;
+      }
+      .zone-card.club .zone-foot{border-top-color:rgba(217,184,120,.22)}
+      .zone-rates-line{
+        display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap;
+      }
+      .zone-rates-main{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+      .zone-from{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft)}
+      .zone-card.club .zone-from{color:rgba(243,236,220,.72)}
+      .zone-amt{
+        font-family:"Playfair Display",Georgia,serif;font-size:2rem;font-weight:700;line-height:1;
+        color:var(--ionian);font-variant-numeric:tabular-nums;
+      }
+      .zone-card.club .zone-amt{color:#f5e2ba}
+      .zone-unit{font-size:.88rem;color:var(--ink-soft)}
+      .zone-card.club .zone-unit{color:rgba(243,236,220,.76)}
+      .zone-rates-meta{font-size:.84rem;color:var(--ink-soft);margin:0}
+      .zone-card.club .zone-rates-meta{color:rgba(243,236,220,.78)}
+      .zone-actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+      .zone-actions .btn{flex:1 1 170px}
+      .zone-card.club .btn-ghost-club{
+        border-color:rgba(217,184,120,.45);color:#f5e2ba;background:transparent;
+      }
+      .zone-card.club .btn-ghost-club:hover{background:rgba(217,184,120,.14);color:#fff}
+      .daily-perks{
+        margin-top:1.5rem;
+        background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:1.1rem 1.45rem;
+        display:flex;align-items:center;justify-content:space-between;gap:1.1rem;flex-wrap:wrap;
+        box-shadow:0 10px 26px rgba(7,47,62,.07);
+      }
+      .daily-perks-items{
+        display:flex;align-items:center;gap:.85rem 1.5rem;flex-wrap:wrap;
+        font-size:.92rem;color:var(--ink);
+      }
+      .daily-perk{display:inline-flex;align-items:center;gap:.48rem}
+      .daily-perk svg{width:18px;height:18px;flex:none;color:var(--gold-text)}
+      .daily-perk b{color:var(--ionian)}
+      @media (max-width:860px){
+        .zones-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:1.25rem}
+        .zone-card{grid-row:auto;grid-template-rows:auto auto 1fr auto}
+        .zone-head{padding:1.35rem 1.35rem 1rem}
+        .zone-list{padding:0 1.35rem 1.15rem}
+        .zone-foot{padding:1.1rem 1.35rem 1.35rem}
+      }
+
+      .page-jumps{
+        display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.35rem;
+      }
+      .page-jump-btn{
+        appearance:none;background:rgba(255,255,255,.1);color:#fff;
+        border:1px solid rgba(255,255,255,.32);border-radius:999px;
+        padding:.46rem 1.02rem;font-size:.85rem;font-weight:700;cursor:pointer;
+        min-height:2.45rem;display:inline-flex;align-items:center;gap:.38rem;
+        transition:background .18s ease,border-color .18s ease,color .18s ease;
+      }
+      .page-jump-btn:hover{background:rgba(217,184,120,.22);border-color:var(--gold-soft);color:#fffdf7}
+      .page-jump-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+      .price-section{scroll-margin-top:calc(var(--header-h) + 20px)}
+
+      .zones-compare-strip{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        grid-template-rows:auto auto 1fr;
+        gap:0 1.15rem;
+        margin-bottom:1.35rem;
+      }
+      .zc-card{
+        display:grid;
+        grid-row:span 3;
+        grid-template-rows:auto auto 1fr;
+        grid-template-rows:subgrid;
+        border-radius:var(--radius);
+        overflow:hidden;
+        border:1px solid var(--line);
+        background:var(--card);
+        box-shadow:0 10px 26px rgba(7,47,62,.08);
+        min-inline-size:0;
+      }
+      .zc-card.playa{border-top:3px solid var(--ionian)}
+      .zc-card.club{
+        background:#1d1a16;color:#f3ecdc;
+        border-color:rgba(217,184,120,.34);border-top:3px solid var(--gold);
+        box-shadow:0 14px 32px rgba(20,16,12,.22);
+      }
+      .zc-media{position:relative;aspect-ratio:16 / 10;overflow:hidden;background:var(--sand)}
+      .zc-card.club .zc-media{background:#12100d}
+      .zc-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+      .zc-card:hover .zc-media img{transform:scale(1.025)}
+      .zc-head{padding:1.15rem 1.35rem .7rem}
+      .zc-eyebrow{
+        margin:0 0 .25rem;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;
+        color:var(--ionian);
+      }
+      .zc-card.club .zc-eyebrow{color:var(--gold-soft)}
+      .zc-head h3{
+        font-family:"Playfair Display",Georgia,serif;
+        font-size:clamp(1.32rem,2.1vw,1.62rem);font-weight:600;line-height:1.15;
+        margin:0 0 .3rem;color:var(--ink);
+      }
+      .zc-card.playa .zc-head h3 em{font-style:italic;color:var(--ionian-bright)}
+      .zc-card.club .zc-head h3{color:#fffdf7}
+      .zc-card.club .zc-head h3 em{font-style:italic;color:var(--gold-soft)}
+      .zc-setup{margin:0;font-size:.88rem;font-weight:600;color:var(--ink-soft);line-height:1.4}
+      .zc-card.club .zc-setup{color:rgba(243,236,220,.82)}
+      .zc-points{
+        list-style:none;margin:0;padding:.65rem 1.35rem 1.25rem;
+        display:grid;gap:.48rem;align-content:start;font-size:.88rem;line-height:1.42;
+        border-top:1px solid var(--line);
+      }
+      .zc-card.club .zc-points{border-top-color:rgba(217,184,120,.2)}
+      .zc-points li{display:flex;gap:.5rem;align-items:flex-start}
+      .zc-points svg{width:16px;height:16px;flex:none;margin-top:.2rem;color:var(--ionian-bright)}
+      .zc-card.club .zc-points svg{color:var(--gold-soft)}
+      .zc-points strong{color:var(--ink)}
+      .zc-card.club .zc-points strong{color:#fffdf7}
+      @media (max-width:760px){
+        .zones-compare-strip{grid-template-columns:1fr;grid-template-rows:auto;gap:1rem}
+        .zc-card{grid-row:auto;grid-template-rows:auto auto 1fr}
+        .zc-head{padding:1rem 1.15rem .6rem}
+        .zc-points{padding:.6rem 1.15rem 1.1rem}
+      }
+
+      .daily-table-wrap{
+        container:daily-table / inline-size;
+        overflow-x:auto;max-inline-size:100%;border-radius:var(--radius);
+        box-shadow:var(--shadow);margin-bottom:1.4rem;
+      }
+      table.daily-prices{
+        --label-playa:"Azzurro Playa";
+        --label-club:"Azzurro Beach Club";
+      }
+      table.daily-prices caption{
+        text-align:left;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+        color:var(--ink-soft);padding:.72rem 1.15rem;background:var(--sand);border-bottom:1px solid var(--line);
+      }
+      table.daily-prices thead th.col-playa{
+        background:var(--ionian);color:#fff;box-shadow:inset 0 -3px 0 rgba(255,255,255,.22);white-space:normal;
+      }
+      table.daily-prices thead th.col-club{
+        background:var(--etna);color:#fffdf7;box-shadow:inset 0 -3px 0 var(--gold);white-space:normal;
+      }
+      table.daily-prices thead .th-zone{display:block;font-size:.88rem;letter-spacing:.1em;font-weight:800}
+      table.daily-prices thead th.col-club .th-zone{color:var(--gold-soft)}
+      table.daily-prices thead .th-sub{
+        display:block;font-size:.73rem;letter-spacing:.03em;text-transform:none;font-weight:500;
+        color:rgba(255,255,255,.8);margin-top:.16rem;
+      }
+      table.daily-prices td.col-playa,
+      table.daily-prices td.col-club{min-inline-size:150px}
+      table.daily-prices td.col-club{background:rgba(179,133,63,.055)}
+      table.daily-prices tbody tr:nth-child(even) td.col-club{background:rgba(179,133,63,.085)}
+      table.daily-prices td.col-club.amt{color:var(--etna)}
+      table.daily-prices tr.row-featured th,
+      table.daily-prices tr.row-featured td{background:rgba(13,74,95,.055)}
+      table.daily-prices tr.row-featured td.col-club{background:rgba(179,133,63,.12)}
+      table.daily-prices .row-tag{
+        display:inline-block;margin-inline-start:.45rem;vertical-align:middle;
+        font-family:"Manrope",sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+        padding:.16rem .5rem;border-radius:999px;background:var(--gold);color:var(--ink-on-gold);
+      }
+      table.daily-prices .na{
+        font-family:"Manrope",sans-serif;font-size:1.1rem;font-weight:700;color:var(--ink-soft);opacity:.72;
+      }
+      table.daily-prices tfoot th,
+      table.daily-prices tfoot td{
+        background:var(--sand);font-size:.86rem;color:var(--ink-soft);
+        border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      }
+      table.daily-prices tfoot th{font-weight:800;color:var(--ionian-deep)}
+      table.daily-prices tfoot td.col-club{background:#ece0c7;color:var(--ink)}
+      table.daily-prices tfoot tr:last-child th,
+      table.daily-prices tfoot tr:last-child td{border-bottom:0}
+      @container daily-table (inline-size < 580px){
+        .daily-table-wrap{box-shadow:none;overflow-x:visible}
+        table.daily-prices{border:0;background:transparent;border-radius:0;overflow:visible}
+        table.daily-prices,table.daily-prices tbody,table.daily-prices tfoot{display:block;width:100%}
+        table.daily-prices caption{display:block;border:1px solid var(--line);border-radius:14px;margin-bottom:.85rem}
+        table.daily-prices thead{display:none}
+        table.daily-prices tbody tr,table.daily-prices tfoot tr{
+          display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+          margin-block-end:.82rem;border:1px solid var(--line);border-radius:14px;
+          overflow:hidden;background:var(--card);box-shadow:0 8px 20px rgba(7,47,62,.07);
+        }
+        table.daily-prices tbody tr.row-featured{border-color:var(--gold)}
+        table.daily-prices tbody th,table.daily-prices tfoot th{
+          position:static;box-shadow:none;grid-column:1 / -1;padding:.76rem .9rem;
+          background:var(--sand);border-bottom:1px solid var(--line);
+        }
+        table.daily-prices tbody tr.row-featured th{background:#efe2c6}
+        table.daily-prices tbody td,table.daily-prices tfoot td{
+          min-inline-size:0;padding:.76rem .82rem;border-bottom:0;white-space:normal;overflow-wrap:break-word;
+        }
+        table.daily-prices tbody td:nth-child(2),table.daily-prices tfoot td:nth-child(2){
+          border-inline-end:1px solid var(--line);
+        }
+        table.daily-prices tbody td:nth-child(2)::before,table.daily-prices tfoot td:nth-child(2)::before{
+          content:var(--label-playa);display:block;font-family:"Manrope",sans-serif;font-size:.64rem;
+          font-weight:800;line-height:1.25;letter-spacing:.06em;text-transform:uppercase;color:var(--ionian);
+          margin-bottom:.26rem;white-space:normal;
+        }
+        table.daily-prices tbody td:nth-child(3)::before,table.daily-prices tfoot td:nth-child(3)::before{
+          content:var(--label-club);display:block;font-family:"Manrope",sans-serif;font-size:.64rem;
+          font-weight:800;line-height:1.25;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);
+          margin-bottom:.26rem;white-space:normal;
+        }
+      }
+
+      .rules-grid{
+        display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;
+        margin:0 0 2.4rem;
+      }
+      .rule-item{
+        background:var(--card);border:1px solid var(--line);border-radius:16px;
+        padding:1.15rem 1.2rem;display:flex;gap:.82rem;align-items:flex-start;min-inline-size:0;
+      }
+      .rule-item .ic{
+        width:38px;height:38px;flex:none;border-radius:11px;background:var(--sand);
+        display:grid;place-items:center;color:var(--ionian);
+      }
+      .rule-item .ic svg{width:20px;height:20px}
+      .rule-item b{display:block;font-size:.94rem;color:var(--ink);margin-bottom:.18rem}
+      .rule-item span{display:block;font-size:.85rem;color:var(--ink-soft);line-height:1.42}
+      @media (max-width:860px){.rules-grid{grid-template-columns:1fr}}
+
+      .sp-zone-legend{
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;
+        padding:.9rem 1.25rem;background:var(--paper);border-bottom:1px solid var(--line);
+      }
+      .sp-zone-item{
+        display:flex;align-items:center;gap:.85rem;padding:.65rem .8rem;border-radius:12px;
+        border:1px solid var(--line);border-left:3px solid var(--ionian);background:var(--card);
+        min-inline-size:0;
+      }
+      .sp-zone-item.is-club{
+        background:#1d1a16;border-color:rgba(217,184,120,.32);border-left-color:var(--gold);color:#f3ecdc;
+      }
+      .sp-zone-item img{
+        width:84px;height:58px;flex:none;border-radius:8px;object-fit:cover;display:block;
+      }
+      .sp-zone-item b{
+        display:block;font-family:"Playfair Display",Georgia,serif;font-size:1rem;line-height:1.2;
+        color:var(--ink);margin-bottom:.15rem;
+      }
+      .sp-zone-item.is-club b{color:#fffdf7}
+      .sp-zone-item span{display:block;font-size:.8rem;line-height:1.35;color:var(--ink-soft)}
+      .sp-zone-item.is-club span{color:rgba(243,236,220,.82)}
+      @media (max-width:760px){
+        .sp-zone-legend{grid-template-columns:1fr;padding:.75rem .9rem}
+        .sp-zone-item img{width:74px;height:52px}
+      }
+
       /* ---------- Sticky mobile bar + Crisp clearance ---------- */
       .mobile-bar{
         display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;
@@ -979,6 +1310,8 @@
         header.site,header.site::before,.brand-logo{transition:none}
         .tm-panel,.tm-slide,.tm-veil,.tm-dot,.tm-details{transition:none}
         .tm-panel.is-active .tm-slide,.tm-panel:not(.is-active):hover .tm-slide{transform:scale(var(--crop-scale))}
+        .zone-media img,.zc-media img{transition:none}
+        .zone-card:hover .zone-media img,.zc-card:hover .zc-media img{transform:none}
         .area-vid{display:none !important}
         .hero-slide{transition:none}
         .hero-slide .hero-video,.hero-slide .hero-gif{display:none !important}
@@ -1244,7 +1577,105 @@
         </div>
       </section>
 
-      <section class="block tint" id="cabane">
+      <section class="block tint" id="spiagge">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <p class="kicker" data-i18n="zones_kicker">Tariffe Giornaliere · Due Esperienze</p>
+              <h2 class="title" data-i18n="zones_title">Due spiagge, <em>un solo Lido</em></h2>
+              <p class="lede" data-i18n="zones_lede">Scegli l'atmosfera della tua giornata: la vivace e accessibile Azzurro Playa con il grande beach bar e l'animazione, oppure la quiete esclusiva dell'Azzurro Beach Club con servizio all'ombrellone e area Pet Lovers.</p>
+            </div>
+            <a class="btn btn-ghost" href="#/prezzi" data-nav="prezzi" data-tp-id="home_zones_all_prices" data-i18n="zones_all_prices">Listino giornaliero</a>
+          </div>
+
+          <div class="zones-grid">
+            <article class="zone-card playa reveal">
+              <div class="zone-media">
+                <img src="./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Postazione Azzurro Playa con ombrellone classico in tela, tavolino al palo e lettini standard sulla sabbia dorata del Lido Azzurro" />
+              </div>
+              <div class="zone-head">
+                <p class="zone-eyebrow" data-i18n="playa_eyebrow">La spiaggia principale · Più accessibile</p>
+                <h3>Azzurro <em>Playa</em></h3>
+                <p class="zone-desc" data-i18n="playa_desc">La nostra offerta base, ampia e vivace: grande beach bar, musica, animazione e sport tutto il giorno, con tariffe flessibili anche per singoli ingressi, ombrelloni o lettini.</p>
+                <ul class="zone-tags" role="list">
+                  <li data-i18n="tag_bar">Grande beach bar</li>
+                  <li data-i18n="tag_anim">Animazione &amp; musica</li>
+                  <li data-i18n="tag_family">Attività &amp; famiglie</li>
+                  <li data-i18n="tag_alacarte">À la carte &amp; pacchetti</li>
+                </ul>
+              </div>
+              <ul class="zone-list" role="list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f1"><strong>Grande beach bar &amp; chioschi</strong> — colazioni, granite, panini e drink a due passi dal tuo ombrellone.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f2"><strong>Animazione, musica &amp; attività</strong> — giochi, balli di gruppo, tornei e intrattenimento ogni giorno.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f3"><strong>Tariffe più accessibili</strong> — ingresso €5, lettino €7, ombrellone €10, oppure postazioni complete da €18.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f4"><strong>Postazione Premium in 1ª fila</strong> — lettini imbottiti fronte mare a €35 per due persone.</span></li>
+              </ul>
+              <div class="zone-foot">
+                <div class="zone-rates-line">
+                  <div class="zone-rates-main">
+                    <span class="zone-from" data-i18n="rate_two_label">Postazione per due</span>
+                    <span class="zone-amt">€28</span>
+                    <span class="zone-unit" data-i18n="per_day">/ giorno</span>
+                  </div>
+                  <p class="zone-rates-meta" data-i18n="playa_rates_meta">Singola €18 · Premium 1ª fila €35 · Ingresso €5</p>
+                </div>
+                <div class="zone-actions">
+                  <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="home_playa_book" data-i18n="cta_book_playa">Prenota Azzurro Playa</a>
+                  <a class="btn btn-ghost btn-sm" href="#/prezzi" data-nav="prezzi" data-tp-id="home_playa_prices" data-i18n="cta_see_rates">Vedi prezzi</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="zone-card club reveal">
+              <div class="zone-media">
+                <img src="./preview-media/abc_cushioned/abc_cushioned_edited.jpg" width="1537" height="1023" loading="lazy" decoding="async" alt="Postazione Azzurro Beach Club con ombrellone in stile africano in fibra naturale, lettini bianchi imbottiti e cocktail serviti al tavolino" />
+              </div>
+              <div class="zone-head">
+                <p class="zone-eyebrow" data-i18n="club_eyebrow">Area esclusiva · Relax &amp; servizio all'ombrellone</p>
+                <h3>Azzurro <em>Beach Club</em></h3>
+                <p class="zone-desc" data-i18n="club_desc">La nostra area più riservata con ombrelloni in fibra naturale: ordini food &amp; drink dal telefono con consegna al lettino, musica lounge soffusa e comfort superiore fronte mare.</p>
+                <ul class="zone-tags" role="list">
+                  <li data-i18n="tag_service">Servizio all'ombrellone</li>
+                  <li data-i18n="tag_lounge">Musica lounge soffusa</li>
+                  <li data-i18n="tag_cushioned">File 1–4 imbottite</li>
+                  <li data-i18n="tag_pets">Area Pet Lovers</li>
+                </ul>
+              </div>
+              <ul class="zone-list" role="list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f1"><strong>Food &amp; drink serviti all'ombrellone</strong> — ordina comodamente dal telefono o dal bar lounge dedicato.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f2"><strong>Atmosfera quieta &amp; musica soffusa</strong> — area appartata e spaziosa, lontana dal volume dell'animazione.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f3"><strong>Lettini imbottiti super confortevoli</strong> — su tutta la prima fascia vicina all'acqua (file 1–4, €40 per due).</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f4"><strong>Sezione Pet Lovers (Dog-Friendly)</strong> — area dedicata per gli amici a quattro zampe con ombrelloni ampi e doccetta.</span></li>
+              </ul>
+              <div class="zone-foot">
+                <div class="zone-rates-line">
+                  <div class="zone-rates-main">
+                    <span class="zone-from" data-i18n="rate_two_label">Postazione per due</span>
+                    <span class="zone-amt">€35</span>
+                    <span class="zone-unit" data-i18n="per_day">/ giorno</span>
+                  </div>
+                  <p class="zone-rates-meta" data-i18n="club_rates_meta">Singola €25 · Premium file 1–4 €40 · Solo postazioni</p>
+                </div>
+                <div class="zone-actions">
+                  <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="home_club_book" data-i18n="cta_book_club">Prenota Beach Club</a>
+                  <a class="btn btn-ghost-club btn-sm" href="#/prezzi" data-nav="prezzi" data-tp-id="home_club_prices" data-i18n="cta_see_rates">Vedi prezzi</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="daily-perks reveal">
+            <div class="daily-perks-items">
+              <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="perk_afternoon"><b>−50% nei feriali dopo le 15:00</b> (esclusi weekend e festivi)</span></span>
+              <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8Z"/></svg><span data-i18n="perk_kids"><b>Bambini fino a 9 anni</b> entrano gratis</span></span>
+              <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-i18n="perk_spiagge"><b>€0 commissioni</b> su mappa Spiagge.it</span></span>
+            </div>
+            <a class="btn btn-gold btn-sm" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="home_daily_book" data-i18n="daily_cta">Prenota online su Spiagge.it</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="cabane">
         <div class="wrap">
           <div class="sec-head">
             <div>
@@ -1259,14 +1690,6 @@
             <video class="area-vid" data-src="./preview-media/area_cabane_25/area_cabane_25_animated.mp4" width="1600" height="900" loading="lazy" muted loop playsinline preload="none" aria-hidden="true"></video>
             <figcaption data-i18n="cab_caption">Postazioni ampie e ordinate, passerelle in piastrelle fino al bagnasciuga: niente sabbia rovente sotto i piedi.</figcaption>
           </figure>
-          <div class="daily-card reveal">
-            <div>
-              <p class="kicker" data-i18n="daily_kicker">Ingresso giornaliero · Prenotazione online</p>
-              <h3 data-i18n="daily_title">Solo per oggi? <em>Prenota l'ombrellone online</em></h3>
-              <p data-i18n="daily_text"><b>Zona Standard:</b> €18 singolo · €27 per due · €35 Premium 1ª fila — <b>Azzurro Beach Club:</b> €25 · €35 · €40. <b>−50% nei feriali dopo le 15:00</b> · <b>Bambini fino a 9 anni gratis</b>.</p>
-            </div>
-            <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="home_daily_book" data-i18n="daily_cta">Prenota online su Spiagge.it</a>
-          </div>
           <div class="cab-grid">
             <article class="cab reveal">
               <h3>Cabana Mini</h3>
@@ -1333,7 +1756,7 @@
             <div>
               <p class="kicker" style="color:var(--gold-soft)" data-i18n="card_kicker">Azzurro Card · 100% Gratuita</p>
               <h3 data-i18n="card_title">Carta fedeltà digitale, <em>100% gratuita</em></h3>
-              <p data-i18n="card_text">Attivala gratis su Apple Wallet o Google Wallet e risparmia ogni volta che vieni al lido: <b>Parcheggio €3</b> (invece di €5), <b>Pacchetto Standard per due €25</b> (invece di €27) e <b>1 punto a visita → ogni 7 visite 1 postazione gratuita Lun–Ven</b>.</p>
+              <p data-i18n="card_text">Attivala gratis su Apple Wallet o Google Wallet e risparmia ogni volta che vieni al lido: <b>Parcheggio €3</b> (invece di €5), <b>Postazione Azzurro Playa per due €25</b> (invece di €28) e <b>1 punto a visita → ogni 7 visite 1 postazione gratuita Lun–Ven</b>.</p>
               <a class="btn btn-gold" href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit" data-i18n="card_cta">Attiva gratis su Wallet ↗</a>
             </div>
             <div class="pass" aria-hidden="true">
@@ -1345,31 +1768,31 @@
                 <div class="chip"></div>
               </div>
               <div class="p-num">100% GRATIS · WALLET</div>
-              <div class="p-holder">Parcheggio €3 · Standard €25 · 7ª gratis</div>
+              <div class="p-holder">Parcheggio €3 · Azzurro Playa €25 · 7ª gratis</div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="block">
+      <section class="block tint">
         <div class="wrap">
           <p class="kicker" data-i18n="svc_kicker">Spiaggia &amp; Servizi</p>
           <h2 class="title" data-i18n="svc_title">Tutto incluso, <em>a due passi dal mare</em></h2>
           <p class="lede" data-i18n="svc_lede">Uno dei complessi balneari più grandi della Sicilia, con infrastruttura completa: pensi solo a rilassarti, al resto pensiamo noi.</p>
           <div class="svc-grid">
-            <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v3a3 3 0 0 0 3 3h4"/></svg></div><div><b data-i18n="s1t">Lettini &amp; ombrelloni</b><span data-i18n="s1s">Postazioni prenotabili anche in prima fila</span></div></div>
+            <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v3a3 3 0 0 0 3 3h4"/></svg></div><div><b data-i18n="s1t">Lettini &amp; ombrelloni</b><span data-i18n="s1s">Azzurro Playa e Azzurro Beach Club, anche con lettini imbottiti</span></div></div>
             <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div><b data-i18n="s2t">Cabine &amp; spogliatoi</b><span data-i18n="s2s">Cabine private e spogliatoi sempre puliti</span></div></div>
             <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3"/><path d="M5 10a7 7 0 0 1 14 0"/><path d="M8 14v.5M12 15v.5M16 14v.5M10 18v.5M14 18v.5"/></svg></div><div><b data-i18n="s3t">Docce &amp; servizi</b><span data-i18n="s3s">Docce calde e fredde, servizi igienici curati</span></div></div>
             <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M7 3v18"/><path d="M19 3c-1.7 1-2.5 3-2.5 5.5 0 2 .8 3 2.5 3.5V21"/></svg></div><div><b data-i18n="s4t">Ristorante</b><span data-i18n="s4s">Cucina siciliana e pesce fresco, pranzo vista mare</span></div></div>
-            <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-6.2 7.5V19"/><path d="M8.5 21h7M12 19v2"/><path d="M5.8 7.5h12.4"/></svg></div><div><b data-i18n="s5t">Bar &amp; chiosco</b><span data-i18n="s5s">Colazioni, granite, caffè e aperitivi in spiaggia</span></div></div>
-            <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><circle cx="16" cy="8" r="2.2"/><path d="M12 12c-2.8 0-5 2-5 4.2 0 1.7 1.3 2.8 3 2.8 0.8 0 1.3-.3 2-.3s1.2.3 2 .3c1.7 0 3-1.1 3-2.8C17 14 14.8 12 12 12Z"/></svg></div><div><b data-i18n="s6t">Area cani</b><span data-i18n="s6s">Postazioni dedicate con ombrellone e doccetta per il tuo cane</span></div></div>
+            <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-6.2 7.5V19"/><path d="M8.5 21h7M12 19v2"/><path d="M5.8 7.5h12.4"/></svg></div><div><b data-i18n="s5t">Bar &amp; chiosco</b><span data-i18n="s5s">Grande beach bar su Azzurro Playa e servizio all'ombrellone al Beach Club</span></div></div>
+            <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><circle cx="16" cy="8" r="2.2"/><path d="M12 12c-2.8 0-5 2-5 4.2 0 1.7 1.3 2.8 3 2.8 0.8 0 1.3-.3 2-.3s1.2.3 2 .3c1.7 0 3-1.1 3-2.8C17 14 14.8 12 12 12Z"/></svg></div><div><b data-i18n="s6t">Area Pet Lovers</b><span data-i18n="s6s">Sezione dog-friendly dedicata nell'Azzurro Beach Club con ombrelloni ampi e doccetta</span></div></div>
             <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 8v5h5l2.5 5"/><path d="M12 11h4"/><path d="M14.5 17.5a5 5 0 1 1-6-6.5"/></svg></div><div><b data-i18n="s7t">Accessibilità</b><span data-i18n="s7s">Passerelle e servizi accessibili alle persone con disabilità</span></div></div>
             <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M5.8 5.8l3.7 3.7M14.5 14.5l3.7 3.7M18.2 5.8l-3.7 3.7M9.5 14.5l-3.7 3.7"/></svg></div><div><b data-i18n="s8t">Bagnini</b><span data-i18n="s8s">Sorveglianza in acqua per tutta la giornata</span></div></div>
           </div>
         </div>
       </section>
 
-      <section class="block tint">
+      <section class="block">
         <div class="wrap">
           <p class="kicker" data-i18n="ev_kicker">Eventi</p>
           <h2 class="title" data-i18n="ev_title">Le notti <em>della Playa</em></h2>
@@ -1392,7 +1815,7 @@
         </div>
       </section>
 
-      <section class="block">
+      <section class="block tint">
         <div class="wrap">
           <div class="sec-head">
             <div>
@@ -1442,7 +1865,7 @@
         </div>
       </section>
 
-      <section class="block tint" id="trovarci">
+      <section class="block" id="trovarci">
         <div class="wrap">
           <p class="kicker" data-i18n="find_kicker">Trovarci</p>
           <h2 class="title" data-i18n="find_title">A dieci minuti <em>dal centro di Catania</em></h2>
@@ -1516,12 +1939,12 @@
               <div>
                 <p class="kicker" style="color:var(--gold-soft);margin-bottom:.25rem" data-i18n="sp_kicker">Spiagge.it · Mappa Interattiva Live</p>
                 <h2 id="spiagge-track-title" data-i18n="sp_title">Prenota Ombrellone <em>Online</em></h2>
-                <p class="spiagge-sub" data-i18n="sp_sub">Seleziona le date e scegli in tempo reale la tua postazione sulla spiaggia del Lido Azzurro (Zona Standard, Azzurro Beach Club e Area Cani).</p>
+                <p class="spiagge-sub" data-i18n="sp_sub">Seleziona le date e scegli in tempo reale la tua postazione sulla spiaggia del Lido Azzurro (Azzurro Playa, Azzurro Beach Club e Area Pet Lovers).</p>
               </div>
               <div class="spiagge-pills" aria-label="Condizioni prenotazione online">
                 <span class="spiagge-pill">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v8"/></svg>
-                  <span data-i18n="sp_pill_spots">344 postazioni · Standard, Beach Club &amp; Area Cani</span>
+                  <span data-i18n="sp_pill_spots">344 postazioni · Azzurro Playa, Beach Club &amp; Pet Lovers</span>
                 </span>
                 <span class="spiagge-pill">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
@@ -1550,6 +1973,22 @@
                 data-i18n="sp_fullscreen_cta"
               >Apri mappa a schermo intero ↗</a>
             </div>
+            <div class="sp-zone-legend" aria-label="Legenda visiva delle due aree sulla mappa">
+              <div class="sp-zone-item">
+                <img src="./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg" width="84" height="58" loading="lazy" decoding="async" alt="Postazione Azzurro Playa con ombrellone classico e lettini standard" />
+                <div>
+                  <b>Azzurro Playa</b>
+                  <span data-i18n="sp_leg_playa">Ombrellone classico &amp; lettini standard · grande beach bar, musica &amp; animazione · per due €28 (1ª fila €35)</span>
+                </div>
+              </div>
+              <div class="sp-zone-item is-club">
+                <img src="./preview-media/abc_cushioned/abc_cushioned_edited.jpg" width="84" height="58" loading="lazy" decoding="async" alt="Postazione Azzurro Beach Club con ombrellone stile africano e lettini bianchi imbottiti" />
+                <div>
+                  <b>Azzurro Beach Club</b>
+                  <span data-i18n="sp_leg_club">Ombrellone stile africano &amp; lettini imbottiti (file 1–4) · food &amp; drink al lettino, musica soffusa &amp; Pet Lovers · per due €35–€40</span>
+                </div>
+              </div>
+            </div>
             <div class="spiagge-frame-wrap">
               <iframe
                 id="spiaggeBookingFrame"
@@ -1564,7 +2003,7 @@
             </div>
             <div class="spiagge-foot-note">
               <span data-i18n="sp_foot_promo"><b>−50% nei giorni feriali dopo le 15:00</b> (esclusi weekend e festivi) · <b>Bambini fino a 9 anni gratis</b>.</span>
-              <a href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit" data-i18n="sp_foot_card">Azzurro Card gratis: Parcheggio €3 &amp; Standard €25 ↗</a>
+              <a href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit" data-i18n="sp_foot_card">Azzurro Card gratis: Parcheggio €3 &amp; Azzurro Playa €25 ↗</a>
             </div>
           </section>
 
@@ -1640,8 +2079,8 @@
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_2"><b>Cabane Stagionali 2026 (05/06 – 06/09):</b> gestione diretta con reception (bonifico o desk). <b>Acconto €500</b> per Mini, <b>€950</b> per Basic, Standard e Classic. Incluse tessere digitali <b>Digitessera</b> (4 / 6 / 7 ingressi QR/Wallet).</span></li>
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_3"><b>Rateizzazione Compass Heylight:</b> pagamento in <b>3 o 4 rate</b> disponibile per le cabane 2026.</span></li>
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_4"><b>Parcheggio stagionale:</b> posti limitati — <b>Standard €200</b> / <b>VIP €250</b> (saldo alla prenotazione).</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_5"><b>Azzurro Card gratuita:</b> carta fedeltà digitale su Apple/Google Wallet (<b>parcheggio €3</b>, <b>Standard per due €25</b>, <b>1 postazione gratis ogni 7 visite Lun–Ven</b>) — <a href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit">Attiva gratis su Wallet ↗</a>.</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_6"><b>Area Cani &amp; Famiglie:</b> postazioni <b>Dog Friendly</b> prenotabili direttamente sulla mappa Spiagge.it; <b>bambini fino a 9 anni gratis</b> e <b>−50% nei feriali dopo le 15:00</b>.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_5"><b>Azzurro Card gratuita:</b> carta fedeltà digitale su Apple/Google Wallet (<b>parcheggio €3</b>, <b>Azzurro Playa per due €25</b>, <b>1 postazione gratis ogni 7 visite Lun–Ven</b>) — <a href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit">Attiva gratis su Wallet ↗</a>.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_6"><b>Area Pet Lovers &amp; Famiglie:</b> postazioni <b>Dog Friendly</b> nell'Azzurro Beach Club prenotabili direttamente sulla mappa Spiagge.it; <b>bambini fino a 9 anni gratis</b> e <b>−50% nei feriali dopo le 15:00</b>.</span></li>
                 </ul>
               </div>
             </div>
@@ -1656,73 +2095,173 @@
         <div class="wrap">
           <p class="kicker" style="color:var(--gold-soft)" data-i18n="pr_kicker">Prezzi 2026</p>
           <h1 data-i18n="pr_title">Listino <em>2026</em>, chiaro e completo</h1>
-          <p data-i18n="pr_lede">Tariffe giornaliere ufficiali (Zona Standard e Azzurro Beach Club), cabane stagionali, bimestrali e mensili 2026, parcheggio stagionale, rate Compass Heylight e Azzurro Card gratuita.</p>
+          <p data-i18n="pr_lede">Tariffe giornaliere ufficiali (Azzurro Playa e Azzurro Beach Club), cabane stagionali, bimestrali e mensili 2026, parcheggio stagionale, rate Compass Heylight e Azzurro Card gratuita.</p>
+          <div class="page-jumps" role="group" aria-label="Sezioni del listino">
+            <button type="button" class="page-jump-btn" data-scroll-target="prezzi-giornalieri" data-i18n="jump_daily">Tariffe giornaliere &amp; Confronto</button>
+            <button type="button" class="page-jump-btn" data-scroll-target="prezzi-cabane" data-i18n="jump_cabanas">Cabane stagionali</button>
+            <button type="button" class="page-jump-btn" data-scroll-target="prezzi-brevi" data-i18n="jump_short">Bimestrali &amp; Mensili</button>
+            <button type="button" class="page-jump-btn" data-scroll-target="prezzi-card" data-i18n="jump_card">Azzurro Card &amp; Parcheggio</button>
+          </div>
         </div>
       </section>
       <div class="page-body">
         <div class="wrap">
-          <!-- 1. Daily Beach Rates 2026 -->
-          <div class="price-subhead">
-            <div>
-              <p class="kicker" data-i18n="pr_daily_kicker">Spiagge.it · 1 Maggio – 4 Ottobre</p>
-              <h2 class="title" id="tbl-daily-title" data-i18n="pr_daily_title">Tariffe Giornaliere 2026</h2>
+          <!-- 1. Daily Beach Rates 2026 & Visual Comparison -->
+          <section class="price-section" id="prezzi-giornalieri">
+            <div class="price-subhead">
+              <div>
+                <p class="kicker" data-i18n="pr_daily_kicker">Spiagge.it · 1 Maggio – 4 Ottobre</p>
+                <h2 class="title" id="tbl-daily-title" data-i18n="pr_daily_title">Tariffe Giornaliere 2026</h2>
+              </div>
+              <a class="btn btn-gold btn-sm" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="prezzi_daily_spiagge" data-i18n="pr_daily_cta">Prenota subito online su Spiagge.it</a>
             </div>
-            <a class="btn btn-gold btn-sm" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="prezzi_daily_spiagge" data-i18n="pr_daily_cta">Prenota subito online su Spiagge.it</a>
-          </div>
-          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl-daily-title">
-            <table class="prices">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="th_service">Servizio / Pacchetto</th>
-                  <th scope="col" class="num" data-i18n="th_std_zone">Zona Standard</th>
-                  <th scope="col" class="num" data-i18n="th_bc_zone">Azzurro Beach Club</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row" data-i18n="dr_entry">Ingresso</th>
-                  <td class="amt num">€5</td>
-                  <td class="amt num">€5</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="dr_bed">Lettino</th>
-                  <td class="amt num">€7</td>
-                  <td class="num" style="color:var(--ink-soft)">—</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="dr_umb">Ombrellone</th>
-                  <td class="amt num">€8</td>
-                  <td class="num" style="color:var(--ink-soft)">—</td>
-                </tr>
-                <tr>
-                  <th scope="row"><span data-i18n="dr_single">Postazione singola</span><span class="sub" data-i18n="dr_single_sub">1 ombrellone · 1 lettino · 1 ingresso</span></th>
-                  <td class="amt num">€18</td>
-                  <td class="amt num">€25</td>
-                </tr>
-                <tr>
-                  <th scope="row"><span data-i18n="dr_two">Postazione per due</span><span class="sub" data-i18n="dr_two_sub">1 ombrellone · 2 lettini · 2 ingressi</span></th>
-                  <td class="amt num">€27</td>
-                  <td class="amt num">€35</td>
-                </tr>
-                <tr>
-                  <th scope="row"><span data-i18n="dr_prem">Premium per due</span><span class="sub" data-i18n="dr_prem_sub">1ª fila (Standard) / file 1–4 (Beach Club) con cuscini</span></th>
-                  <td class="amt num">€35</td>
-                  <td class="amt num">€40</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="price-highlights">
-            <div class="price-pills">
-              <span class="price-pill" data-i18n="pr_hl_50">−50% nei giorni feriali dopo le 15:00 (esclusi weekend/festivi)</span>
-              <span class="price-pill" data-i18n="pr_hl_kids">Bambini fino a 9 anni GRATIS</span>
-              <span class="price-pill" data-i18n="pr_hl_fee">€0 commissioni online su Spiagge.it</span>
+
+            <div class="zones-compare-strip" aria-label="Confronto visivo tra le postazioni Azzurro Playa e Azzurro Beach Club">
+              <article class="zc-card playa">
+                <div class="zc-media">
+                  <img src="./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Postazione Azzurro Playa con ombrellone classico in tela, tavolino al palo e lettini standard sulla sabbia dorata" />
+                </div>
+                <div class="zc-head">
+                  <p class="zc-eyebrow" data-i18n="zc_playa_eyebrow">Offerta base · Più accessibile</p>
+                  <h3>Azzurro <em>Playa</em></h3>
+                  <p class="zc-setup" data-i18n="zc_playa_setup">Ombrellone classico &amp; lettini standard (1ª fila imbottita disponibile)</p>
+                </div>
+                <ul class="zc-points" role="list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="zc_playa_b1"><strong>Grande beach bar</strong> e chioschi a due passi dal tuo ombrellone.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="zc_playa_b2"><strong>Animazione, musica &amp; attività</strong> tutto il giorno per amici e famiglie.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="zc_playa_b3"><strong>Tariffe flessibili</strong>: anche singoli ingressi (€5), lettini (€7) e ombrelloni (€10).</span></li>
+                </ul>
+              </article>
+
+              <article class="zc-card club">
+                <div class="zc-media">
+                  <img src="./preview-media/abc_cushioned/abc_cushioned_edited.jpg" width="1537" height="1023" loading="lazy" decoding="async" alt="Postazione Azzurro Beach Club con ombrellone in stile africano in fibra naturale, lettini bianchi imbottiti e cocktail serviti al tavolino" />
+                </div>
+                <div class="zc-head">
+                  <p class="zc-eyebrow" data-i18n="zc_club_eyebrow">Area esclusiva · Relax &amp; servizio</p>
+                  <h3>Azzurro <em>Beach Club</em></h3>
+                  <p class="zc-setup" data-i18n="zc_club_setup">Ombrellone in stile africano &amp; lettini imbottiti super confortevoli (file 1–4)</p>
+                </div>
+                <ul class="zc-points" role="list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="zc_club_b1"><strong>Food &amp; drink all'ombrellone</strong> — ordini dal telefono con consegna al lettino.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="zc_club_b2"><strong>Musica lounge soffusa</strong> e atmosfera riservata, lontana dall'animazione.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="zc_club_b3"><strong>Area Pet Lovers dedicata</strong> con ombrelloni ampi e doccetta per cani.</span></li>
+                </ul>
+              </article>
             </div>
-            <a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="prezzi_daily_spiagge_bar" data-i18n="pr_daily_cta">Prenota subito online su Spiagge.it</a>
-          </div>
+
+            <div class="daily-table-wrap" tabindex="0" role="region" aria-labelledby="daily-rates-caption">
+              <table class="prices daily-prices" id="dailyPricesTable">
+                <caption id="daily-rates-caption" data-i18n="pr_daily_caption">Servizi in spiaggia — Tariffe giornaliere 2026 (Azzurro Playa vs Azzurro Beach Club)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="th_service">Servizio / Pacchetto</th>
+                    <th scope="col" class="col-playa">
+                      <span class="th-zone">Azzurro Playa</span>
+                      <span class="th-sub" data-i18n="dt_sub_playa">Spiaggia principale · Più accessibile</span>
+                    </th>
+                    <th scope="col" class="col-club">
+                      <span class="th-zone">Azzurro Beach Club</span>
+                      <span class="th-sub" data-i18n="dt_sub_club">Area esclusiva · Servizio &amp; lounge</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">
+                      <span data-i18n="dr_entry">Ingresso</span>
+                      <span class="sub" data-i18n="dt_r_entry_s">Accesso giornaliero per persona</span>
+                    </th>
+                    <td class="amt col-playa">€ 5</td>
+                    <td class="amt col-club">€ 5</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span data-i18n="dr_bed">Lettino</span>
+                      <span class="sub" data-i18n="dt_r_sunbed_s">Noleggio singolo à la carte</span>
+                    </th>
+                    <td class="amt col-playa">€ 7</td>
+                    <td class="col-club"><span class="na" aria-label="Non venduto singolarmente">—</span><span class="sub" data-i18n="dt_pkg_only">Solo in postazione</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span data-i18n="dr_umb">Ombrellone</span>
+                      <span class="sub" data-i18n="dt_r_umbrella_s">Noleggio singolo à la carte</span>
+                    </th>
+                    <td class="amt col-playa">€ 10</td>
+                    <td class="col-club"><span class="na" aria-label="Non venduto singolarmente">—</span><span class="sub" data-i18n="dt_pkg_only">Solo in postazione</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span data-i18n="dr_single">Postazione singola</span><span class="sub" data-i18n="dr_single_sub">1 ombrellone · 1 lettino · 1 ingresso</span></th>
+                    <td class="amt col-playa">€ 18</td>
+                    <td class="amt col-club">€ 25</td>
+                  </tr>
+                  <tr class="row-featured">
+                    <th scope="row">
+                      <span data-i18n="dr_two">Postazione per due</span>
+                      <span class="row-tag" data-i18n="dt_popular">Più scelta</span>
+                      <span class="sub" data-i18n="dr_two_sub">1 ombrellone · 2 lettini · 2 ingressi</span>
+                    </th>
+                    <td class="amt col-playa">€ 28</td>
+                    <td class="amt col-club">€ 35</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span data-i18n="dr_prem">Postazione Premium per due</span><span class="sub" data-i18n="dr_prem_sub">Le file più vicine al mare con lettini imbottiti</span></th>
+                    <td class="amt col-playa">€ 35<span class="sub" data-i18n="dt_prem_playa">Prima fila · lettini imbottiti</span></td>
+                    <td class="amt col-club">€ 40<span class="sub" data-i18n="dt_prem_club">File 1, 2, 3 o 4 · lettini imbottiti</span></td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row" data-i18n="dt_f_inc">La postazione include</th>
+                    <td class="col-playa" data-i18n="dt_f_inc_playa">Ingresso/i, ombrellone classico e lettino/i</td>
+                    <td class="col-club" data-i18n="dt_f_inc_club">Ingresso/i, ombrellone in stile africano, lettino/i &amp; servizio all'ombrellone</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="dt_f_prem">Postazioni Premium</th>
+                    <td class="col-playa" data-i18n="dt_f_prem_playa">Prima fila con lettini imbottiti.</td>
+                    <td class="col-club" data-i18n="dt_f_prem_club">File 1, 2, 3 o 4 con lettini imbottiti super confortevoli.</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="price-highlights" style="margin:0 0 1.25rem">
+              <div class="price-pills">
+                <span class="price-pill" data-i18n="pr_hl_fee">€0 commissioni online su Spiagge.it</span>
+                <span class="price-pill" data-i18n="pr_hl_voucher">Rimborso Voucher fino a 1 giorno prima</span>
+                <span class="price-pill" data-i18n="pr_hl_card">Azzurro Card gratis: Playa per due €25</span>
+              </div>
+              <a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="prezzi_daily_spiagge_bar" data-i18n="pr_daily_cta">Prenota subito online su Spiagge.it</a>
+            </div>
+
+            <div class="rules-grid">
+              <div class="rule-item">
+                <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                <div>
+                  <b data-i18n="rule1_t">−50% nei feriali dopo le 15:00</b>
+                  <span data-i18n="rule1_d">Nei giorni feriali dopo le 15:00 i prezzi sono scontati del 50%, esclusi i fine settimana e i giorni festivi.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8Z"/></svg></div>
+                <div>
+                  <b data-i18n="rule2_t">Bambini fino a 9 anni gratis</b>
+                  <span data-i18n="rule2_d">I bambini fino a 9 anni entrano gratis in spiaggia.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6.4 6.4 17.6 17.6"/></svg></div>
+                <div>
+                  <b data-i18n="rule3_t">Attrezzatura personale</b>
+                  <span data-i18n="rule3_d">Non è consentito introdurre ombrelloni, lettini, sedie e altre attrezzature personali nello stabilimento.</span>
+                </div>
+              </div>
+            </div>
+          </section>
 
           <!-- 2. Seasonal Cabanas 2026 -->
-          <div class="price-subhead">
+          <div class="price-subhead price-section" id="prezzi-cabane">
             <div>
               <p class="kicker" data-i18n="pr_cab_kicker">05/06/2026 – 06/09/2026 · Digitessera inclusa</p>
               <h2 class="title" id="tbl-seasonal-title" data-i18n="pr_cab_title">Cabane Stagionali 2026</h2>
@@ -1773,7 +2312,7 @@
           </div>
 
           <!-- 3. Bi-Monthly & Monthly Cabanas 2026 -->
-          <div class="price-subhead">
+          <div class="price-subhead price-section" id="prezzi-brevi">
             <div>
               <p class="kicker" data-i18n="pr_short_kicker">Formule flessibili 2026</p>
               <h2 class="title" id="tbl-short-title" data-i18n="pr_short_title">Cabane Bimestrali &amp; Mensili 2026</h2>
@@ -1841,14 +2380,14 @@
           </div>
 
           <!-- 4. Azzurro Card (Free) & Seasonal Parking / Compass Heylight / Digitessera -->
-          <div class="two-col-eq">
+          <div class="two-col-eq price-section" id="prezzi-card">
             <div class="panel">
               <span class="badge-free" data-i18n="pr_card_badge">100% Gratuita · Apple &amp; Google Wallet</span>
               <h3>Azzurro Card</h3>
               <p style="margin:0 0 1rem;color:var(--ink-soft)" data-i18n="pr_card_desc">La <b>carta fedeltà digitale gratuita</b> del Lido Azzurro (non è un abbonamento a pagamento): si aggiunge in pochi secondi su Apple Wallet o Google Wallet e dà vantaggi immediati a ogni visita.</p>
               <ul class="perk-list">
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_card_p1"><b>Parcheggio €3</b> invece di €5</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_card_p2"><b>Pacchetto Standard per due €25</b> invece di €27</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_card_p2"><b>Postazione Azzurro Playa per due €25</b> invece di €28</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_card_p3"><b>1 punto a visita → ogni 7 visite 1 postazione gratuita</b> (Lun–Ven)</span></li>
               </ul>
               <a class="btn btn-gold" href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit" data-i18n="card_cta">Attiva gratis su Wallet ↗</a>
@@ -2215,6 +2754,15 @@
               pendingPrenotaTarget = null;
               if (conciergeEl) conciergeEl.scrollIntoView({ behavior: "smooth", block: "start" });
             }
+          });
+        });
+
+        /* Smooth in-view scroll buttons (does not mutate SPA route hash) */
+        document.querySelectorAll("[data-scroll-target]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var id = btn.getAttribute("data-scroll-target");
+            var target = id ? document.getElementById(id) : null;
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
           });
         });
 
@@ -2693,18 +3241,44 @@
           digitessera_home:"<b>Digitessera included with seasonal cabanas (Jun 5 – Sep 6, 2026):</b> entry passes (4 Mini, 6 Basic, 7 Standard &amp; Classic) are digital QR / Apple &amp; Android Wallet passes. <b>Bi-monthly &amp; monthly</b> formulas, <b>seasonal parking</b> (€200 Standard / €250 VIP), and <b>Compass Heylight 3–4 installments</b> are also available — <a href=\"#/prezzi\" data-nav=\"prezzi\">see full 2026 price list</a>.",
           card_kicker:"Azzurro Card · 100% Free",
           card_title:"Digital loyalty card, <em>100% free</em>",
-          card_text:"Add it free to Apple Wallet or Google Wallet and save on every visit: <b>€3 parking</b> (instead of €5), <b>€25 Standard package for two</b> (instead of €27), and <b>1 point per visit → 1 free Mon–Fri beach spot every 7 visits</b>.",
+          card_text:"Add it free to Apple Wallet or Google Wallet and save on every visit: <b>€3 parking</b> (instead of €5), <b>€25 Azzurro Playa package for two</b> (instead of €28), and <b>1 point per visit → 1 free Mon–Fri beach spot every 7 visits</b>.",
           card_cta:"Get Free Digital Card ↗",
           svc_kicker:"Beach & Services", svc_title:"Everything included, <em>steps from the sea</em>",
           svc_lede:"One of Sicily's largest beach clubs, with complete facilities: all you have to think about is relaxing.",
-          s1t:"Sunbeds & umbrellas", s1s:"Pitches you can book, front row included",
+          s1t:"Sunbeds & umbrellas", s1s:"Azzurro Playa and Azzurro Beach Club, including cushioned sunbeds",
           s2t:"Cabins & changing rooms", s2s:"Private cabins and changing rooms, always clean",
           s3t:"Showers & facilities", s3s:"Hot and cold showers, well-kept toilets",
           s4t:"Restaurant", s4s:"Sicilian cooking and fresh fish, lunch with a sea view",
-          s5t:"Bar & kiosk", s5s:"Breakfast, granita, coffee and aperitivi on the beach",
-          s6t:"Dog area", s6s:"Dedicated pitches with umbrella and a rinse shower for your dog",
+          s5t:"Bar & kiosk", s5s:"Large beach bar on Azzurro Playa and umbrella service at the Beach Club",
+          s6t:"Pet Lovers area", s6s:"Dedicated dog-friendly section inside Azzurro Beach Club with large umbrellas & rinse shower",
           s7t:"Accessibility", s7s:"Walkways and facilities accessible to guests with disabilities",
           s8t:"Lifeguards", s8s:"Supervised bathing all day long",
+          zones_kicker:"Daily Beach · Two Experiences",
+          zones_title:"Two beaches, <em>one Lido</em>",
+          zones_lede:"Choose the mood of your day: lively, more affordable Azzurro Playa with its large beach bar and daily animation, or the secluded calm of Azzurro Beach Club with umbrella service and a dedicated Pet Lovers section.",
+          zones_all_prices:"Daily price list",
+          playa_eyebrow:"The main beach · More affordable",
+          playa_desc:"Our spacious, lively base offering: a large beach bar, music, daily animation and activities for friends and families — with flexible à la carte rentals or daily packages.",
+          tag_bar:"Large beach bar", tag_anim:"Animation & music", tag_family:"Activities & families", tag_alacarte:"À la carte & packages",
+          playa_f1:"<strong>Large beach bar &amp; kiosks</strong> — breakfast, granita, sandwiches and cold drinks steps from your umbrella.",
+          playa_f2:"<strong>Animation, music &amp; activities</strong> — games, group dances, tournaments and daily entertainment.",
+          playa_f3:"<strong>More affordable rates</strong> — admission €5, sunbed €7, umbrella €10, or all-in daily packages from €18.",
+          playa_f4:"<strong>Front-row Premium package</strong> — cushioned sunbeds right by the water at €35 for two.",
+          rate_two_label:"Package for two", per_day:"/ day",
+          playa_rates_meta:"Single €18 · Front-row Premium €35 · Admission €5",
+          cta_book_playa:"Book Azzurro Playa", cta_see_rates:"View rates",
+          club_eyebrow:"Exclusive area · Lounge & umbrella service",
+          club_desc:"Our secluded natural-fiber umbrella oasis: food and drinks delivered straight to your umbrella, soft background lounge music, and upgraded comfort right by the Ionian Sea.",
+          tag_service:"Umbrella service", tag_lounge:"Soft lounge music", tag_cushioned:"Rows 1–4 cushioned", tag_pets:"Pet Lovers area",
+          club_f1:"<strong>Food &amp; drink delivered to your umbrella</strong> — order right from your phone or at the dedicated lounge bar.",
+          club_f2:"<strong>Calm atmosphere &amp; soft music</strong> — a private, spacious enclave away from the animation volume.",
+          club_f3:"<strong>Super comfortable cushioned sunbeds</strong> — across the entire first section closest to the water (rows 1–4, €40 for two).",
+          club_f4:"<strong>Pet Lovers (Dog-Friendly) section</strong> — dedicated space for four-legged friends with large umbrellas and a dog rinse shower.",
+          club_rates_meta:"Single €25 · Rows 1–4 Premium €40 · Packages only",
+          cta_book_club:"Book Beach Club",
+          perk_afternoon:"<b>50% off weekdays after 3 PM</b> (excluding weekends &amp; holidays)",
+          perk_kids:"<b>Children up to age 9</b> enter for free",
+          perk_spiagge:"<b>€0 booking fees</b> on Spiagge.it map",
           ev_kicker:"Events", ev_title:"Nights <em>on the Playa</em>",
           ev_lede:"When the sun goes down the beach changes tempo: music, dinner on the sand and Etna's sky overhead.",
           ev_date:"14 August · Ferragosto Night", ev_h:"Ferragosto <em>under the stars</em>",
@@ -2724,24 +3298,23 @@
           bk_submit_wa:"Send request via WhatsApp", bk_submit_crisp:"Send via AI Chat (Crisp)",
           ev_submit:"Send inquiry", ct_submit:"Send message",
           mb_book:"Book", mb_call:"Call", mb_dir:"Directions",
-          daily_kicker:"Daily entry · Online booking",
-          daily_title:"Just for today? <em>Book your umbrella online</em>",
-          daily_text:"<b>Standard Zone:</b> €18 single · €27 for two · €35 Front-Row Premium — <b>Azzurro Beach Club:</b> €25 · €35 · €40. <b>50% off weekdays after 15:00</b> · <b>Kids ≤ 9 free</b>.",
           daily_cta:"Book online on Spiagge.it",
           bk_kicker:"Book",
           bk_title:"Book <em>online</em> or bespoke",
           bk_lede:"Book your beach umbrella instantly on the interactive Spiagge.it map (344 spots, €0 fee), or contact us for 2026 seasonal cabanas, parking, and events.",
           sp_kicker:"Spiagge.it · Live Interactive Map",
           sp_title:"Book Your <em>Beach Spot</em> Online",
-          sp_sub:"Pick your dates and select your exact spot in real time on Lido Azzurro's beach map (Standard Zone, Azzurro Beach Club &amp; Dog Area).",
-          sp_pill_spots:"344 spots · Standard, Beach Club &amp; Dog Area",
+          sp_sub:"Pick your dates and select your exact spot in real time on Lido Azzurro's beach map (Azzurro Playa, Azzurro Beach Club &amp; Pet Lovers Area).",
+          sp_pill_spots:"344 spots · Azzurro Playa, Beach Club &amp; Pet Lovers",
           sp_pill_fee:"€0 booking fee · Stripe checkout",
           sp_pill_refund:"Voucher refund up to 1 day prior",
           sp_pill_season:"May 1 – Oct 4",
           sp_fullscreen_hint:"<strong>Prefer the full-screen map?</strong> Recommended on iPhone/Safari to pinch-zoom all 344 spots or pay with Apple Pay.",
           sp_fullscreen_cta:"Open full-screen map ↗",
+          sp_leg_playa:"Standard canvas umbrella &amp; sunbeds · large beach bar, music &amp; animation · package for two €28 (front row €35)",
+          sp_leg_club:"African-style umbrella &amp; cushioned sunbeds (rows 1–4) · umbrella food &amp; drink service, soft lounge music &amp; Pet Lovers · package for two €35–€40",
           sp_foot_promo:"<b>50% off weekdays after 15:00</b> (excl. weekends &amp; holidays) · <b>Kids up to 9 years old free</b>.",
-          sp_foot_card:"Free Azzurro Card: €3 Parking &amp; €25 Standard ↗",
+          sp_foot_card:"Free Azzurro Card: €3 Parking &amp; €25 Azzurro Playa ↗",
           bk_trackb_kicker:"2026 Cabanas, Parking &amp; Concierge",
           bk_trackb_title:"2026 Seasonal Cabanas, <em>Events &amp; Concierge</em>",
           bk_trackb_lede:"Seasonal, bi-monthly and monthly cabanas, seasonal parking, restaurant tables and private events are handled directly by our reception via WhatsApp, AI Chat, phone or email.",
@@ -2767,22 +3340,53 @@
           term_2:"<b>2026 Seasonal Cabanas (Jun 5 – Sep 6):</b> managed directly by reception (bank transfer or front desk). <b>€500 deposit</b> for Mini, <b>€950</b> for Basic, Standard &amp; Classic. Includes <b>Digitessera</b> digital passes (4 / 6 / 7 QR/Wallet passes).",
           term_3:"<b>Compass Heylight installments:</b> pay in <b>3 or 4 installments</b> for 2026 cabanas.",
           term_4:"<b>Seasonal parking:</b> limited spots — <b>Standard €200</b> / <b>VIP €250</b> (paid at booking).",
-          term_5:"<b>Free Azzurro Card:</b> digital loyalty card on Apple/Google Wallet (<b>€3 parking</b>, <b>€25 Standard for two</b>, <b>1 free Mon–Fri spot every 7 visits</b>) — <a href=\"https://pub1.pskt.io/t/cdbdkw\" target=\"_blank\" rel=\"noopener\" data-tp-id=\"tp-azzurro-card-passkit\" data-tp-channel=\"passkit\">Get Free Digital Card ↗</a>.",
-          term_6:"<b>Dog Area &amp; Families:</b> <b>Dog Friendly</b> spots are directly bookable on the Spiagge.it map; <b>kids up to 9 are free</b> and <b>weekdays after 15:00 are 50% off</b>.",
+          term_5:"<b>Free Azzurro Card:</b> digital loyalty card on Apple/Google Wallet (<b>€3 parking</b>, <b>€25 Azzurro Playa for two</b>, <b>1 free Mon–Fri spot every 7 visits</b>) — <a href=\"https://pub1.pskt.io/t/cdbdkw\" target=\"_blank\" rel=\"noopener\" data-tp-id=\"tp-azzurro-card-passkit\" data-tp-channel=\"passkit\">Get Free Digital Card ↗</a>.",
+          term_6:"<b>Pet Lovers &amp; Families:</b> <b>Dog Friendly</b> spots inside Azzurro Beach Club are directly bookable on the Spiagge.it map; <b>kids up to 9 are free</b> and <b>weekdays after 15:00 are 50% off</b>.",
           pr_kicker:"2026 Prices",
           pr_title:"2026 <em>Price List</em>, clear and complete",
-          pr_lede:"Official daily rates (Standard Zone &amp; Azzurro Beach Club), 2026 seasonal, bi-monthly &amp; monthly cabanas, seasonal parking, Compass Heylight installments and the free Azzurro Card.",
+          pr_lede:"Official daily rates (Azzurro Playa &amp; Azzurro Beach Club), 2026 seasonal, bi-monthly &amp; monthly cabanas, seasonal parking, Compass Heylight installments and the free Azzurro Card.",
+          jump_daily:"Daily Rates & Comparison", jump_cabanas:"Seasonal Cabanas", jump_short:"Bi-Monthly & Monthly", jump_card:"Azzurro Card & Parking",
           pr_daily_kicker:"Spiagge.it · May 1 – Oct 4",
           pr_daily_title:"2026 Daily Beach Rates",
           pr_daily_cta:"Book online now on Spiagge.it",
-          th_service:"Service / Package", th_std_zone:"Standard Zone", th_bc_zone:"Azzurro Beach Club",
-          dr_entry:"Admission", dr_bed:"Sunbed", dr_umb:"Beach Umbrella",
+          zc_playa_eyebrow:"Base offering · More affordable",
+          zc_playa_setup:"Standard canvas umbrella & sunbeds (front-row cushioned available)",
+          zc_playa_b1:"<strong>Large beach bar</strong> and kiosks steps from your umbrella.",
+          zc_playa_b2:"<strong>Animation, music &amp; activities</strong> all day for friends and families.",
+          zc_playa_b3:"<strong>Flexible rates</strong>: single admission (€5), sunbed (€7), umbrella (€10), or packages.",
+          zc_club_eyebrow:"Exclusive area · Relax & service",
+          zc_club_setup:"African-style umbrella & super comfortable cushioned sunbeds (rows 1–4)",
+          zc_club_b1:"<strong>Umbrella food &amp; drink delivery</strong> — order from your phone straight to your sunbed.",
+          zc_club_b2:"<strong>Soft background lounge music</strong> and a calm atmosphere away from the animation.",
+          zc_club_b3:"<strong>Dedicated Pet Lovers area</strong> with large umbrellas and a dog rinse shower.",
+          pr_daily_caption:"Beach Services — 2026 Daily Rates (Azzurro Playa vs Azzurro Beach Club)",
+          th_service:"Service / Package",
+          dt_sub_playa:"Main beach · More affordable",
+          dt_sub_club:"Exclusive area · Service & lounge",
+          dr_entry:"Admission", dt_r_entry_s:"Daily beach entry per person",
+          dr_bed:"Sunbed", dt_r_sunbed_s:"Individual à la carte rental",
+          dr_umb:"Beach Umbrella", dt_r_umbrella_s:"Individual à la carte rental",
+          dt_pkg_only:"Packages only",
           dr_single:"Single Package", dr_single_sub:"1 umbrella · 1 sunbed · 1 admission",
-          dr_two:"Package for two", dr_two_sub:"1 umbrella · 2 sunbeds · 2 admissions",
-          dr_prem:"Premium for two", dr_prem_sub:"Front row (Standard) / Rows 1–4 (Beach Club) with cushions",
-          pr_hl_50:"50% off weekdays after 15:00 (excl. weekends/holidays)",
-          pr_hl_kids:"Kids up to 9 years old FREE",
+          dr_two:"Package for two", dt_popular:"Most popular", dr_two_sub:"1 umbrella · 2 sunbeds · 2 admissions",
+          dr_prem:"Premium Package for two", dr_prem_sub:"Closest rows to the water with cushioned sunbeds",
+          dt_prem_playa:"Front row · cushioned sunbeds",
+          dt_prem_club:"Rows 1 to 4 · cushioned sunbeds",
+          dt_f_inc:"Packages include",
+          dt_f_inc_playa:"Admission, standard umbrella and sunbed(s).",
+          dt_f_inc_club:"Admission, African-style umbrella, sunbed(s) & umbrella service.",
+          dt_f_prem:"Premium Packages",
+          dt_f_prem_playa:"Front row with cushioned sunbeds.",
+          dt_f_prem_club:"Rows 1 to 4, with super comfortable cushioned sunbeds.",
           pr_hl_fee:"€0 online booking fee on Spiagge.it",
+          pr_hl_voucher:"Voucher refund up to 1 day prior",
+          pr_hl_card:"Free Azzurro Card: Playa for two €25",
+          rule1_t:"50% off weekdays after 3 PM",
+          rule1_d:"Weekdays after 3:00 PM prices are 50% off, excluding weekends and holidays.",
+          rule2_t:"Children up to age 9 enter free",
+          rule2_d:"Children up to age 9 enter the beach free of charge.",
+          rule3_t:"Personal beach equipment",
+          rule3_d:"It is not permitted to bring personal umbrellas, sunbeds, chairs, or other equipment into the establishment.",
           pr_cab_kicker:"Jun 5 – Sep 6, 2026 · Digitessera included",
           pr_cab_title:"2026 Seasonal Cabanas",
           th_cabana:"Cabana", th_specs:"Specs &amp; Digitessera", th_deposit:"Deposit", th_season26:"2026 Season",
@@ -2799,7 +3403,7 @@
           pr_card_badge:"100% Free · Apple &amp; Google Wallet",
           pr_card_desc:"Lido Azzurro's <b>100% free digital loyalty card</b> (not a paid season pass): add it in seconds to Apple Wallet or Google Wallet for instant savings on every visit.",
           pr_card_p1:"<b>€3 parking</b> instead of €5",
-          pr_card_p2:"<b>€25 Standard package for two</b> instead of €27",
+          pr_card_p2:"<b>€25 Azzurro Playa package for two</b> instead of €28",
           pr_card_p3:"<b>1 point per visit → 1 free beach spot every 7 visits</b> (Mon–Fri)",
           pr_extra_badge:"2026 Season · Cabana Services",
           pr_extra_title:"Seasonal Parking, Installments &amp; Digitessera",
@@ -2823,6 +3427,15 @@
             if (norm === "en" && EN[key]) el.innerHTML = EN[key];
             else el.innerHTML = originals[key];
           });
+          document.querySelectorAll("#dailyPricesTable .na").forEach(function(el){
+            el.setAttribute("aria-label", norm === "en" ? "Not available individually" : "Non venduto singolarmente");
+          });
+          var pj = document.querySelector("#view-prezzi .page-jumps");
+          if (pj) pj.setAttribute("aria-label", norm === "en" ? "Price list sections" : "Sezioni del listino");
+          var zc = document.querySelector("#view-prezzi .zones-compare-strip");
+          if (zc) zc.setAttribute("aria-label", norm === "en" ? "Visual comparison of Azzurro Playa and Azzurro Beach Club setups" : "Confronto visivo tra le postazioni Azzurro Playa e Azzurro Beach Club");
+          var sl = document.querySelector("#view-prenota .sp-zone-legend");
+          if (sl) sl.setAttribute("aria-label", norm === "en" ? "Visual legend of the two beach areas on the map" : "Legenda visiva delle due aree sulla mappa");
           document.documentElement.lang = norm;
           document.getElementById("langIt").setAttribute("aria-pressed", norm === "it" ? "true" : "false");
           document.getElementById("langEn").setAttribute("aria-pressed", norm === "en" ? "true" : "false");
