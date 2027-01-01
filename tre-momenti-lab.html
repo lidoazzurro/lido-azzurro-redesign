@@ -1017,7 +1017,7 @@
      ========================================================================= */
   .tm-opt3-head{
     display:flex;align-items:flex-end;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;
-    margin-bottom:1.9rem;
+    margin-bottom:1.3rem;
   }
   .tm-opt3-head .lede{margin-bottom:0}
 
@@ -1035,8 +1035,9 @@
 
   .tm-opt3-triptych{
     display:flex;
+    align-items:stretch;
     gap:1rem;
-    height:clamp(480px, 58vh, 575px);
+    min-height:clamp(490px, 56vh, 545px);
     contain:layout style;
   }
   /* Unclipped outer wrapper holds :focus-visible ring cleanly */
@@ -1045,23 +1046,42 @@
     flex:1 1 0%;
     min-width:0;
     border-radius:22px;
-    box-shadow:0 18px 42px rgba(7,47,62,.16);
+    box-shadow:0 14px 36px rgba(7,47,62,.10);
     scroll-margin:14px;
   }
   body:not([data-motion="off"]) .tm-opt3-panel{
-    transition:flex-grow .38s cubic-bezier(.22, 1, .36, 1);
+    transition:flex-grow .38s cubic-bezier(.22, 1, .36, 1),box-shadow .32s ease;
   }
-  .tm-opt3-panel.is-active{flex:2.15 1 0%}
+  .tm-opt3-panel.is-active{
+    flex:2.2 1 0%;
+    box-shadow:0 22px 48px rgba(7,47,62,.16);
+  }
   .tm-opt3-panel:has(.tm-opt3-trigger:focus-visible){
     outline:3px solid var(--gold-text);
     outline-offset:4px;
   }
 
+  /* Two-zone photo-first gallery card: unobstructed photograph above, warm cream editorial footer below */
   .tm-opt3-surface{
     position:relative;width:100%;height:100%;
     border-radius:22px;overflow:hidden;
+    background:var(--card);
+    border:1px solid rgba(24,37,48,.12);
+    display:flex;flex-direction:column;
+    transition:border-color .24s ease,box-shadow .24s ease;
+  }
+  .tm-opt3-panel.is-active .tm-opt3-surface{
+    border-color:rgba(179,133,63,.55);
+  }
+
+  /* Dedicated unobstructed photograph window (z-index:1 keeps internal layers beneath full-card ::after click overlay) */
+  .tm-opt3-media{
+    position:relative;z-index:1;
+    flex:1 1 auto;
+    min-height:clamp(285px, 34vh, 335px);
+    width:100%;
+    overflow:hidden;
     background:var(--ionian-deep);
-    transition:box-shadow .24s ease;
   }
 
   .tm-opt3-img,.tm-opt3-alt{
@@ -1069,19 +1089,20 @@
   }
   .tm-opt3-img{z-index:0;--crop-scale:1;transform:scale(var(--crop-scale))}
   .tm-opt3-alt{z-index:1;opacity:0;pointer-events:none;--crop-scale:1;transform:scale(var(--crop-scale))}
-  body:not([data-motion="off"]) .tm-opt3-img{transition:transform 4.4s ease,filter .45s ease}
+  body:not([data-motion="off"]) .tm-opt3-img{transition:transform 4.4s ease,filter .42s ease}
   body:not([data-motion="off"]) .tm-opt3-alt{transition:opacity 1.5s cubic-bezier(.42, 0, .2, 1),transform 4.4s ease}
 
-  /* Resting slight editorial desaturation that blooms to full color when expanded */
-  .tm-opt3-panel:not(.is-active) .tm-opt3-img{filter:saturate(.82) brightness(.92)}
+  /* Whisper-light resting tone that opens to full Mediterranean brilliance when active or hovered */
+  .tm-opt3-panel:not(.is-active) .tm-opt3-img{filter:saturate(.92) brightness(.97)}
   .tm-opt3-panel.is-active .tm-opt3-img{filter:saturate(1.04) brightness(1)}
 
   /* Refined compositor-only hover preview on fine pointers (0.000 CLS — click/keyboard expands) */
   @media (hover: hover) and (pointer: fine){
-    .tm-opt3-panel:not(.is-active):hover .tm-opt3-img{filter:saturate(.98) brightness(.99)}
-    .tm-opt3-panel:not(.is-active):hover .tm-opt3-surface{box-shadow:inset 0 0 0 1.5px rgba(217,184,120,.72)}
-    .tm-opt3-panel:not(.is-active):hover .tm-opt3-pill{border-color:var(--gold-soft);background:rgba(6,24,33,.92)}
-    .tm-opt3-panel:not(.is-active):hover .tm-opt3-veil{opacity:.45}
+    .tm-opt3-panel:not(.is-active):hover .tm-opt3-img{filter:saturate(1.03) brightness(1)}
+    .tm-opt3-panel:not(.is-active):hover .tm-opt3-surface{border-color:rgba(179,133,63,.75);box-shadow:0 0 0 1px rgba(179,133,63,.3)}
+    .tm-opt3-panel:not(.is-active):hover .tm-opt3-pill{border-color:var(--gold-soft);background:rgba(6,24,33,.9)}
+    .tm-opt3-panel:not(.is-active):hover .tm-opt3-veil{opacity:0}
+    .tm-opt3-panel:not(.is-active):hover .tm-opt3-title{color:var(--ionian)}
     body:not([data-motion="off"]) .tm-opt3-panel:not(.is-active):hover .tm-opt3-img{
       transform:scale(calc(var(--crop-scale) * 1.035));
     }
@@ -1092,84 +1113,99 @@
   .tm-opt3-panel[data-panel="0"] .tm-opt3-alt{object-position:50% 50%}
 
   /* Panel 2: Venere rice & pasta bowls <-> Wooden Lido Azzurro beach bar */
-  .tm-opt3-panel[data-panel="1"] .tm-opt3-img{object-position:50% 50%}
-  .tm-opt3-panel[data-panel="1"] .tm-opt3-alt{object-position:46% 44%}
+  .tm-opt3-panel[data-panel="1"] .tm-opt3-img{object-position:50% 52%}
+  .tm-opt3-panel[data-panel="1"] .tm-opt3-alt{object-position:42% 40%}
 
-  /* Panel 3: Beach-table Spritz & citrus <-> Smiling guests toasting on terrace */
-  .tm-opt3-panel[data-panel="2"] .tm-opt3-img{object-position:50% 42%}
-  .tm-opt3-panel[data-panel="2"] .tm-opt3-alt{object-position:48% 22%}
+  /* Panel 3: Beach-table Spritz & citrus <-> Smiling guests on terrace */
+  .tm-opt3-panel[data-panel="2"] .tm-opt3-img{object-position:50% 48%}
+  .tm-opt3-panel[data-panel="2"] .tm-opt3-alt{object-position:50% 48%}
 
   /* Active panel smooth living dual-scene breathing crossfade (0 MB video, all 3 panels alive!) */
   .tm-opt3-panel.is-active.is-alt-showing .tm-opt3-alt{opacity:1}
-  body:not([data-motion="off"]) .tm-opt3-panel.is-active .tm-opt3-img{transform:scale(1.035)}
+  body:not([data-motion="off"]) .tm-opt3-panel.is-active .tm-opt3-img{transform:scale(1.03)}
   body:not([data-motion="off"]) .tm-opt3-panel.is-active.is-alt-showing .tm-opt3-alt{transform:scale(1.02)}
 
-  /* Resting atmospheric time-of-day veil */
+  /* Subtle atmospheric time-of-day veil on resting panels only (zero darkening on active) */
   .tm-opt3-veil{
     position:absolute;inset:0;z-index:3;pointer-events:none;
   }
-  body:not([data-motion="off"]) .tm-opt3-veil{transition:opacity .45s ease}
-  .tm-opt3-panel[data-panel="0"] .tm-opt3-veil{background:rgba(13,74,95,.16)}
-  .tm-opt3-panel[data-panel="1"] .tm-opt3-veil{background:rgba(179,133,63,.12)}
-  .tm-opt3-panel[data-panel="2"] .tm-opt3-veil{background:rgba(130,52,38,.18)}
+  body:not([data-motion="off"]) .tm-opt3-veil{transition:opacity .42s ease}
+  .tm-opt3-panel[data-panel="0"] .tm-opt3-veil{background:rgba(13,74,95,.07)}
+  .tm-opt3-panel[data-panel="1"] .tm-opt3-veil{background:rgba(179,133,63,.05)}
+  .tm-opt3-panel[data-panel="2"] .tm-opt3-veil{background:rgba(130,52,38,.07)}
   .tm-opt3-panel.is-active .tm-opt3-veil{opacity:0}
 
-  /* Base protective photo scrim + content-anchored gradient guarantees WCAG AA across all 3 copy voices */
+  /* Compact top-only vignette solely behind the time pill (leaves >88% of photo completely raw & clear) */
   .tm-opt3-scrim{
-    position:absolute;inset:0;z-index:4;pointer-events:none;
-    background:linear-gradient(180deg, rgba(4,22,30,.46) 0%, rgba(4,22,30,.18) 22%, rgba(4,22,30,.52) 42%, rgba(4,22,30,.86) 62%, rgba(4,22,30,.96) 100%);
+    position:absolute;inset:0 0 auto 0;height:74px;z-index:4;pointer-events:none;
+    background:linear-gradient(180deg, rgba(6,24,33,.40) 0%, rgba(6,24,33,0) 100%);
   }
 
-  /* Full-panel layout wrapper with stretched heading button ::after (0 block elements inside <button>) */
-  .tm-opt3-card-inner{
-    position:relative;z-index:5;
-    width:100%;height:100%;
-    padding:1.3rem 1.45rem 0;
-    color:#fff;
-    display:flex;flex-direction:column;justify-content:space-between;
-  }
   .tm-opt3-top{
-    display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;
+    position:absolute;inset:1rem 1.15rem auto 1.15rem;z-index:5;
+    display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+    pointer-events:none;
   }
   .tm-opt3-pill{
     display:inline-flex;align-items:center;gap:.4rem;
     padding:.3rem .72rem;border-radius:999px;
-    background:rgba(6,24,33,.78);
-    border:1px solid rgba(217,184,120,.45);
+    background:rgba(6,24,33,.76);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(217,184,120,.48);
     font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
-    color:#f3d79e;
+    color:#f7dfaa;
     transition:border-color .22s ease,background .22s ease;
   }
   .tm-opt3-live{
-    width:6px;height:6px;border-radius:50%;background:var(--gold-soft);opacity:.45;
-    transition:opacity .3s,background .3s;
+    width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,.55);
+    border:1px solid rgba(6,24,33,.35);
+    transition:opacity .3s,background .3s,box-shadow .3s;
   }
-  .tm-opt3-panel.is-active .tm-opt3-live{opacity:1;background:var(--studio-green, #43d17c)}
+  .tm-opt3-panel.is-active .tm-opt3-live{
+    background:var(--studio-green, #43d17c);
+    border-color:rgba(6,24,33,.25);
+    box-shadow:0 0 0 3px rgba(67,209,124,.28);
+  }
 
+  /* Warm cream editorial footer plate below the photograph (position:static preserves full-card trigger::after!) */
   .tm-opt3-content{
-    display:flex;flex-direction:column;gap:.35rem;
-    margin:0 -1.45rem;
-    padding:3.3rem 1.45rem 1.55rem;
-    background:linear-gradient(180deg, rgba(4,22,30,0) 0%, rgba(4,22,30,.78) 2.4rem, rgba(4,22,30,.90) 58%, rgba(4,22,30,.96) 100%);
+    position:static;
+    flex:0 0 auto;
+    display:flex;flex-direction:column;
+    padding:.92rem 1.15rem 1.05rem;
+    background:var(--card);
+    color:var(--ink);
+    border-top:2px solid rgba(24,37,48,.08);
+    transition:border-top-color .26s ease,padding .26s ease;
+  }
+  .tm-opt3-panel.is-active .tm-opt3-content{
+    padding:.98rem 1.35rem 1.1rem;
+    border-top-color:var(--gold);
   }
   .tm-opt3-phase{
-    font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
-    color:#f3d79e;text-shadow:0 1px 4px rgba(4,18,26,.65);
+    font-size:.69rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;
+    color:var(--gold-text);
+    margin-bottom:.18rem;
   }
   .tm-opt3-title{
     font-family:"Playfair Display","Playfair Fallback",Georgia,serif;font-weight:600;
-    font-size:clamp(1.42rem,2.1vw,1.95rem);line-height:1.14;
-    margin:0;color:#ffffff;
-    text-shadow:0 2px 10px rgba(4,18,26,.65);
+    font-size:clamp(1.1rem,1.32vw,1.25rem);line-height:1.18;
+    margin:0;color:var(--ink);
+    transition:color .22s ease,font-size .22s ease;
+  }
+  .tm-opt3-panel.is-active .tm-opt3-title{
+    font-size:clamp(1.38rem,1.88vw,1.72rem);
+    color:var(--ionian-deep);
   }
   .tm-opt3-trigger{
     appearance:none;background:none;border:0;padding:0;margin:0;
     color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;
   }
-  /* Stretched interactive overlay gives full-card click coverage while keeping <button> phrasing-only */
+  /* Stretched interactive overlay gives full-card click coverage (photo + footer) while keeping <button> phrasing-only */
   .tm-opt3-trigger::after{
     content:"";
-    position:absolute;inset:0;z-index:6;
+    position:absolute;inset:0;z-index:10;
   }
   .tm-opt3-trigger:focus-visible{outline:none}
 
@@ -1178,7 +1214,7 @@
     display:grid;
     grid-template-rows:0fr;
     opacity:0;
-    transform:translateY(8px);
+    transform:translateY(6px);
   }
   body:not([data-motion="off"]) .tm-opt3-details{
     transition:grid-template-rows .36s ease,opacity .32s ease,transform .36s ease;
@@ -1191,21 +1227,21 @@
   .tm-opt3-details-in{overflow:hidden;min-height:0}
   .tm-opt3-hook{
     font-family:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;font-style:italic;font-weight:500;
-    font-size:1.18rem;line-height:1.3;color:#f5e6c5;margin:.35rem 0 .45rem;
+    font-size:1.12rem;line-height:1.28;color:var(--ionian);margin:.26rem 0 .34rem;
   }
   .tm-opt3-body{
-    margin:0;font-size:.93rem;line-height:1.56;color:rgba(255,255,255,.94);
-    max-width:34rem;
+    margin:0;font-size:.9rem;line-height:1.5;color:var(--ink-soft);
+    max-width:36rem;
   }
   .tm-opt3-specs{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .9rem;
-    margin-top:.85rem;padding-top:.72rem;
-    border-top:1px solid rgba(255,255,255,.22);
-    font-size:.8rem;color:rgba(255,255,255,.92);
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem 1rem;
+    margin-top:.64rem;padding-top:.58rem;
+    border-top:1px solid var(--line);
+    font-size:.79rem;color:var(--ink);
   }
   .tm-opt3-specs b{
     display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
-    font-weight:800;color:#f3d79e;margin-bottom:.1rem;
+    font-weight:800;color:var(--gold-text);margin-bottom:.08rem;
   }
 
   /* Mobile horizontal scroll-snap controls (hidden on desktop) */
@@ -1232,96 +1268,101 @@
 
   /* Progressive horizontal scroll-snap slide emphasis (Modern Web Guidance carousel-slide-effects) */
   @keyframes tmOpt3SnapScale{
-    0%{scale:.95;opacity:.86}
+    0%{scale:.96;opacity:.88}
     50%{scale:1;opacity:1}
-    100%{scale:.95;opacity:.86}
+    100%{scale:.96;opacity:.88}
   }
 
   /* Option 3 Mobile Scroll-Snap Gallery (real viewport + @container + mobile bezel) */
   @media (max-width:900px){
     .tm-opt3-triptych{
-      height:auto;
+      min-height:0;height:auto;
       overflow-x:auto;overflow-y:hidden;
       scroll-snap-type:x mandatory;
-      gap:.85rem;padding:10px 10px 12px;
+      gap:.85rem;padding:10px 10px 14px;
       -webkit-overflow-scrolling:touch;
       scrollbar-width:none;
     }
     .tm-opt3-triptych::-webkit-scrollbar{display:none}
     .tm-opt3-panel,.tm-opt3-panel.is-active{
-      flex:0 0 84%;
-      min-height:530px;
+      flex:0 0 86%;
+      min-height:0;
       scroll-snap-align:center;
     }
-    .tm-opt3-card-inner{padding:1.15rem 1.1rem 0}
-    .tm-opt3-content{
-      margin:0 -1.1rem;
-      padding:3.1rem 1.1rem 1.35rem;
-      background:linear-gradient(180deg, rgba(4,22,30,0) 0%, rgba(4,22,30,.82) 2.2rem, rgba(4,22,30,.92) 55%, rgba(4,22,30,.97) 100%);
+    .tm-opt3-media{
+      flex:0 0 auto;
+      height:235px;min-height:235px;
     }
+    .tm-opt3-top{inset:.85rem .9rem auto .9rem}
+    .tm-opt3-content,.tm-opt3-panel.is-active .tm-opt3-content{
+      flex:1 1 auto;
+      padding:1rem 1.05rem 1.15rem;
+    }
+    .tm-opt3-panel .tm-opt3-title,.tm-opt3-panel.is-active .tm-opt3-title{font-size:1.38rem}
     .tm-opt3-panel .tm-opt3-img{filter:none}
     .tm-opt3-panel .tm-opt3-veil{opacity:0}
-    .tm-opt3-panel .tm-opt3-scrim{
-      background:linear-gradient(180deg, rgba(4,22,30,.48) 0%, rgba(4,22,30,.22) 18%, rgba(4,22,30,.66) 36%, rgba(4,22,30,.88) 58%, rgba(4,22,30,.96) 100%);
-    }
     .tm-opt3-panel .tm-opt3-details{grid-template-rows:1fr;opacity:1;transform:none}
     .tm-opt3-mob-nav{display:flex}
   }
   @container preview-frame (max-width: 900px){
     .tm-opt3-triptych{
-      height:auto;
+      min-height:0;height:auto;
       overflow-x:auto;overflow-y:hidden;
       scroll-snap-type:x mandatory;
-      gap:.85rem;padding:10px 10px 12px;
+      gap:.85rem;padding:10px 10px 14px;
       -webkit-overflow-scrolling:touch;
       scrollbar-width:none;
     }
     .tm-opt3-triptych::-webkit-scrollbar{display:none}
     .tm-opt3-panel,.tm-opt3-panel.is-active{
-      flex:0 0 84%;
-      min-height:530px;
+      flex:0 0 86%;
+      min-height:0;
       scroll-snap-align:center;
     }
-    .tm-opt3-card-inner{padding:1.15rem 1.1rem 0}
-    .tm-opt3-content{
-      margin:0 -1.1rem;
-      padding:3.1rem 1.1rem 1.35rem;
-      background:linear-gradient(180deg, rgba(4,22,30,0) 0%, rgba(4,22,30,.82) 2.2rem, rgba(4,22,30,.92) 55%, rgba(4,22,30,.97) 100%);
+    .tm-opt3-media{
+      flex:0 0 auto;
+      height:235px;min-height:235px;
     }
+    .tm-opt3-top{inset:.85rem .9rem auto .9rem}
+    .tm-opt3-content,.tm-opt3-panel.is-active .tm-opt3-content{
+      flex:1 1 auto;
+      padding:1rem 1.05rem 1.15rem;
+    }
+    .tm-opt3-panel .tm-opt3-title,.tm-opt3-panel.is-active .tm-opt3-title{font-size:1.38rem}
     .tm-opt3-panel .tm-opt3-img{filter:none}
     .tm-opt3-panel .tm-opt3-veil{opacity:0}
-    .tm-opt3-panel .tm-opt3-scrim{
-      background:linear-gradient(180deg, rgba(4,22,30,.48) 0%, rgba(4,22,30,.22) 18%, rgba(4,22,30,.66) 36%, rgba(4,22,30,.88) 58%, rgba(4,22,30,.96) 100%);
-    }
     .tm-opt3-panel .tm-opt3-details{grid-template-rows:1fr;opacity:1;transform:none}
     .tm-opt3-mob-nav{display:flex}
   }
   body[data-viewport="mobile"] .tm-opt3-triptych{
-    height:auto;
+    min-height:0;height:auto;
     overflow-x:auto;overflow-y:hidden;
     scroll-snap-type:x mandatory;
-    gap:.85rem;padding:10px 10px 12px;
+    gap:.85rem;padding:10px 10px 14px;
     -webkit-overflow-scrolling:touch;
     scrollbar-width:none;
   }
   body[data-viewport="mobile"] .tm-opt3-triptych::-webkit-scrollbar{display:none}
   body[data-viewport="mobile"] .tm-opt3-panel,
   body[data-viewport="mobile"] .tm-opt3-panel.is-active{
-    flex:0 0 84%;
-    min-height:530px;
+    flex:0 0 86%;
+    min-height:0;
     scroll-snap-align:center;
   }
-  body[data-viewport="mobile"] .tm-opt3-card-inner{padding:1.15rem 1.1rem 0}
-  body[data-viewport="mobile"] .tm-opt3-content{
-    margin:0 -1.1rem;
-    padding:3.1rem 1.1rem 1.35rem;
-    background:linear-gradient(180deg, rgba(4,22,30,0) 0%, rgba(4,22,30,.82) 2.2rem, rgba(4,22,30,.92) 55%, rgba(4,22,30,.97) 100%);
+  body[data-viewport="mobile"] .tm-opt3-media{
+    flex:0 0 auto;
+    height:235px;min-height:235px;
   }
+  body[data-viewport="mobile"] .tm-opt3-top{inset:.85rem .9rem auto .9rem}
+  body[data-viewport="mobile"] .tm-opt3-content,
+  body[data-viewport="mobile"] .tm-opt3-panel.is-active .tm-opt3-content{
+    flex:1 1 auto;
+    padding:1rem 1.05rem 1.15rem;
+  }
+  body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-title,
+  body[data-viewport="mobile"] .tm-opt3-panel.is-active .tm-opt3-title{font-size:1.38rem}
   body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-img{filter:none}
   body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-veil{opacity:0}
-  body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-scrim{
-    background:linear-gradient(180deg, rgba(4,22,30,.48) 0%, rgba(4,22,30,.22) 18%, rgba(4,22,30,.66) 36%, rgba(4,22,30,.88) 58%, rgba(4,22,30,.96) 100%);
-  }
   body[data-viewport="mobile"] .tm-opt3-panel .tm-opt3-details{grid-template-rows:1fr;opacity:1;transform:none}
   body[data-viewport="mobile"] .tm-opt3-mob-nav{display:flex}
 
@@ -1821,26 +1862,26 @@
             <!-- Panel 1: Morning swimmers & walkers <-> Sicilian brioche & cornetti -->
             <article class="tm-opt3-panel is-active" data-panel="0">
               <div class="tm-opt3-surface">
-                <img class="tm-opt3-img" src="./preview-media/tre-momenti/tm_morning_shoreline.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
-                <img class="tm-opt3-alt" src="./preview-media/tre-momenti/tm_morning_brioche.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
-                <div class="tm-opt3-veil" aria-hidden="true"></div>
-                <div class="tm-opt3-scrim" aria-hidden="true"></div>
-                <div class="tm-opt3-card-inner">
+                <div class="tm-opt3-media">
+                  <img class="tm-opt3-img" src="./preview-media/tre-momenti/tm_morning_shoreline.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+                  <img class="tm-opt3-alt" src="./preview-media/tre-momenti/tm_morning_brioche.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <div class="tm-opt3-veil" aria-hidden="true"></div>
+                  <div class="tm-opt3-scrim" aria-hidden="true"></div>
                   <div class="tm-opt3-top">
                     <span class="tm-opt3-pill"><span>01</span> · <span data-m="0" data-field="shortTime">08:00</span></span>
                     <span class="tm-opt3-live" aria-hidden="true"></span>
                   </div>
-                  <div class="tm-opt3-content">
-                    <span class="tm-opt3-phase" data-m="0" data-field="phaseTime"></span>
-                    <h3 class="tm-opt3-title">
-                      <button type="button" class="tm-opt3-trigger" data-opt3-btn="0" aria-expanded="true"><span data-m="0" data-field="title"></span></button>
-                    </h3>
-                    <div class="tm-opt3-details">
-                      <div class="tm-opt3-details-in">
-                        <p class="tm-opt3-hook" data-m="0" data-field="hook"></p>
-                        <p class="tm-opt3-body" data-m="0" data-field="body"></p>
-                        <div class="tm-opt3-specs" data-m="0" data-field="specs"></div>
-                      </div>
+                </div>
+                <div class="tm-opt3-content">
+                  <span class="tm-opt3-phase" data-m="0" data-field="phaseTime"></span>
+                  <h3 class="tm-opt3-title">
+                    <button type="button" class="tm-opt3-trigger" data-opt3-btn="0" aria-expanded="true"><span data-m="0" data-field="title"></span></button>
+                  </h3>
+                  <div class="tm-opt3-details">
+                    <div class="tm-opt3-details-in">
+                      <p class="tm-opt3-hook" data-m="0" data-field="hook"></p>
+                      <p class="tm-opt3-body" data-m="0" data-field="body"></p>
+                      <div class="tm-opt3-specs" data-m="0" data-field="specs"></div>
                     </div>
                   </div>
                 </div>
@@ -1850,55 +1891,55 @@
             <!-- Panel 2: Venere rice & pasta bowls <-> Wooden Lido Azzurro beach bar -->
             <article class="tm-opt3-panel" data-panel="1">
               <div class="tm-opt3-surface">
-                <img class="tm-opt3-img" src="./preview-media/tre-momenti/tm_lunch_bowls.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
-                <img class="tm-opt3-alt" src="./preview-media/tre-momenti/tm_lunch_bar.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
-                <div class="tm-opt3-veil" aria-hidden="true"></div>
-                <div class="tm-opt3-scrim" aria-hidden="true"></div>
-                <div class="tm-opt3-card-inner">
+                <div class="tm-opt3-media">
+                  <img class="tm-opt3-img" src="./preview-media/tre-momenti/tm_lunch_bowls.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+                  <img class="tm-opt3-alt" src="./preview-media/tre-momenti/tm_lunch_bar.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <div class="tm-opt3-veil" aria-hidden="true"></div>
+                  <div class="tm-opt3-scrim" aria-hidden="true"></div>
                   <div class="tm-opt3-top">
                     <span class="tm-opt3-pill"><span>02</span> · <span data-m="1" data-field="shortTime">12:00</span></span>
                     <span class="tm-opt3-live" aria-hidden="true"></span>
                   </div>
-                  <div class="tm-opt3-content">
-                    <span class="tm-opt3-phase" data-m="1" data-field="phaseTime"></span>
-                    <h3 class="tm-opt3-title">
-                      <button type="button" class="tm-opt3-trigger" data-opt3-btn="1" aria-expanded="false"><span data-m="1" data-field="title"></span></button>
-                    </h3>
-                    <div class="tm-opt3-details">
-                      <div class="tm-opt3-details-in">
-                        <p class="tm-opt3-hook" data-m="1" data-field="hook"></p>
-                        <p class="tm-opt3-body" data-m="1" data-field="body"></p>
-                        <div class="tm-opt3-specs" data-m="1" data-field="specs"></div>
-                      </div>
+                </div>
+                <div class="tm-opt3-content">
+                  <span class="tm-opt3-phase" data-m="1" data-field="phaseTime"></span>
+                  <h3 class="tm-opt3-title">
+                    <button type="button" class="tm-opt3-trigger" data-opt3-btn="1" aria-expanded="false"><span data-m="1" data-field="title"></span></button>
+                  </h3>
+                  <div class="tm-opt3-details">
+                    <div class="tm-opt3-details-in">
+                      <p class="tm-opt3-hook" data-m="1" data-field="hook"></p>
+                      <p class="tm-opt3-body" data-m="1" data-field="body"></p>
+                      <div class="tm-opt3-specs" data-m="1" data-field="specs"></div>
                     </div>
                   </div>
                 </div>
               </div>
             </article>
 
-            <!-- Panel 3: Beach-table Spritz & citrus <-> Real smiling guests toasting on terrace -->
+            <!-- Panel 3: Beach-table Spritz & citrus <-> Guests toasting on terrace -->
             <article class="tm-opt3-panel" data-panel="2">
               <div class="tm-opt3-surface">
-                <img class="tm-opt3-img" src="./preview-media/tre-momenti/tm_aperitivo_spritz.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
-                <img class="tm-opt3-alt" src="./preview-media/tre-momenti/tm_aperitivo_guests.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
-                <div class="tm-opt3-veil" aria-hidden="true"></div>
-                <div class="tm-opt3-scrim" aria-hidden="true"></div>
-                <div class="tm-opt3-card-inner">
+                <div class="tm-opt3-media">
+                  <img class="tm-opt3-img" src="./preview-media/tre-momenti/tm_aperitivo_spritz.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+                  <img class="tm-opt3-alt" src="./preview-media/tre-momenti/tm_aperitivo_guests.jpg" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+                  <div class="tm-opt3-veil" aria-hidden="true"></div>
+                  <div class="tm-opt3-scrim" aria-hidden="true"></div>
                   <div class="tm-opt3-top">
                     <span class="tm-opt3-pill"><span>03</span> · <span data-m="2" data-field="shortTime">17:00</span></span>
                     <span class="tm-opt3-live" aria-hidden="true"></span>
                   </div>
-                  <div class="tm-opt3-content">
-                    <span class="tm-opt3-phase" data-m="2" data-field="phaseTime"></span>
-                    <h3 class="tm-opt3-title">
-                      <button type="button" class="tm-opt3-trigger" data-opt3-btn="2" aria-expanded="false"><span data-m="2" data-field="title"></span></button>
-                    </h3>
-                    <div class="tm-opt3-details">
-                      <div class="tm-opt3-details-in">
-                        <p class="tm-opt3-hook" data-m="2" data-field="hook"></p>
-                        <p class="tm-opt3-body" data-m="2" data-field="body"></p>
-                        <div class="tm-opt3-specs" data-m="2" data-field="specs"></div>
-                      </div>
+                </div>
+                <div class="tm-opt3-content">
+                  <span class="tm-opt3-phase" data-m="2" data-field="phaseTime"></span>
+                  <h3 class="tm-opt3-title">
+                    <button type="button" class="tm-opt3-trigger" data-opt3-btn="2" aria-expanded="false"><span data-m="2" data-field="title"></span></button>
+                  </h3>
+                  <div class="tm-opt3-details">
+                    <div class="tm-opt3-details-in">
+                      <p class="tm-opt3-hook" data-m="2" data-field="hook"></p>
+                      <p class="tm-opt3-body" data-m="2" data-field="body"></p>
+                      <div class="tm-opt3-specs" data-m="2" data-field="specs"></div>
                     </div>
                   </div>
                 </div>
@@ -2432,8 +2473,8 @@
     1: {
       name: "Luce Continua",
       pills: {
-        it: ["9 scatti · 3 battiti/momento", "7 Originali Lido + 2 Edit su spiaggia reale", "WCAG AA/AAA"],
-        en: ["9 Stills · 3 Beats/Moment", "7 Lido Originals + 2 Real-Beach Edits", "WCAG AA/AAA"]
+        it: ["9 scatti · 3 battiti/momento", "7 Lido (volti AI) + 2 Edit spiaggia", "WCAG AA/AAA"],
+        en: ["9 Stills · 3 Beats/Moment", "7 Lido (AI-anon faces) + 2 Beach Edits", "WCAG AA/AAA"]
       },
       rationale: {
         it: "Un'unica finestra cinematografica che fonde 9 scatti narrativi (nuotata → alba → brioche · riso Venere → beach bar → granita · Spritz → amici → crepuscolo) con deriva GPU e controllo Pausa.",
@@ -2454,12 +2495,12 @@
     3: {
       name: "Trittico Vivo",
       pills: {
-        it: ["Trittico 50/25/25 · Doppio scatto", "5 Originali Lido + 1 Edit su spiaggia reale", "WCAG ≥6:1 Scrim"],
-        en: ["50/25/25 Triptych · Dual-Scene", "5 Lido Originals + 1 Real-Beach Edit", "WCAG ≥6:1 Scrim"]
+        it: ["Trittico 50/25/25 · Foto libere", "5 Lido (volti AI) + 1 Edit spiaggia", "WCAG AAA · Testo sotto"],
+        en: ["50/25/25 Triptych · Clear Photos", "5 Lido (AI-anon faces) + 1 Beach Edit", "WCAG AAA · Text Below"]
       },
       rationale: {
-        it: "Tre pannelli narrativi leggibili a colpo d'occhio (nuoto/brioche · cucina/bar · cocktail/amici): il pannello espanso alterna dolcemente due scatti reali senza video pesanti.",
-        en: "Three story-first portals at a glance (swim/brioche · kitchen/bar · cocktails/friends): the expanded panel breathes gently between two real scenes with zero heavy video."
+        it: "Tre pannelli fotografici completamente liberi (nuoto/brioche · cucina/bar · cocktail/amici) con scheda editoriale crema sotto l'immagine: zero testo sopra le foto e doppio scatto animato.",
+        en: "Three completely unobstructed photo panels (swim/brioche · kitchen/bar · cocktails/friends) paired with a cream editorial plate below the image — zero text over photos, gentle dual-scene crossfade."
       }
     }
   };
