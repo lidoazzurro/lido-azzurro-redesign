@@ -1088,17 +1088,29 @@
       .daily-perks{
         margin-top:1rem;
         background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-        padding:.78rem 1.2rem;
-        display:flex;align-items:center;justify-content:space-between;gap:.85rem;flex-wrap:wrap;
+        padding:.82rem 1.25rem;
+        display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.85rem 1.35rem;
         box-shadow:0 8px 22px rgba(7,47,62,.06);
       }
       .daily-perks-items{
-        display:flex;align-items:center;gap:.45rem .95rem;flex-wrap:wrap;
-        font-size:.83rem;color:var(--ink);
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem 1.25rem;
+        font-size:.83rem;line-height:1.38;color:var(--ink);min-inline-size:0;
       }
-      .daily-perk{display:inline-flex;align-items:center;gap:.42rem}
+      .daily-perk{display:inline-flex;align-items:center;gap:.45rem;min-inline-size:0}
       .daily-perk svg{width:16px;height:16px;flex:none;color:var(--gold-text)}
-      .daily-perk b{color:var(--ionian)}
+      .daily-perk b,.daily-perk strong{color:var(--ionian);font-weight:700}
+      .daily-perks > .btn{justify-self:end;white-space:nowrap}
+      @media (max-width:960px){
+        .daily-perks{grid-template-columns:1fr;gap:.85rem}
+        .daily-perks > .btn{justify-self:start}
+      }
+      @media (max-width:640px){
+        .daily-perks{padding:.9rem 1.05rem}
+        .daily-perks-items{grid-template-columns:1fr;gap:.48rem}
+        .daily-perk{align-items:flex-start}
+        .daily-perk svg{margin-top:.15rem}
+        .daily-perks > .btn{width:100%;justify-content:center}
+      }
       @media (max-width:860px){
         #spiagge.block{padding:2.6rem 0 2.8rem}
         .zones-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:1.1rem}
@@ -1440,12 +1452,12 @@
       }
 
       .rules-grid{
-        display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;
+        display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;
         margin:0 0 2.4rem;
       }
       .rule-item{
         background:var(--card);border:1px solid var(--line);border-radius:16px;
-        padding:1.15rem 1.2rem;display:flex;gap:.82rem;align-items:flex-start;min-inline-size:0;
+        padding:1.1rem 1.15rem;display:flex;gap:.78rem;align-items:flex-start;min-inline-size:0;
       }
       .rule-item .ic{
         width:38px;height:38px;flex:none;border-radius:11px;background:var(--sand);
@@ -1454,7 +1466,8 @@
       .rule-item .ic svg{width:20px;height:20px}
       .rule-item b{display:block;font-size:.94rem;color:var(--ink);margin-bottom:.18rem}
       .rule-item span{display:block;font-size:.85rem;color:var(--ink-soft);line-height:1.42}
-      @media (max-width:860px){.rules-grid{grid-template-columns:1fr}}
+      @media (max-width:1080px){.rules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media (max-width:640px){.rules-grid{grid-template-columns:1fr}}
 
       .sp-zone-legend{
         display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;
@@ -1879,6 +1892,7 @@
               <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="perk_afternoon"><b>−50% nei feriali dopo le 15:00</b> (esclusi weekend e festivi)</span></span>
               <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8Z"/></svg><span data-i18n="perk_kids"><b>Bambini fino a 9 anni</b> entrano gratis</span></span>
               <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-i18n="perk_spiagge"><b>Tariffe ufficiali</b> · costi Spiagge.it chiari al checkout</span></span>
+              <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M6 6v12h12V6"/><path d="M6 14.5h12"/><path d="M8 18v2.5M12 18v2.5M16 18v2.5"/></svg><span data-i18n="perk_towels"><strong>Noleggio teli mare</strong> disponibile in spiaggia</span></span>
             </div>
             <a class="btn btn-gold btn-sm" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="home_daily_book" data-i18n="daily_cta">Prenota online su Spiagge.it</a>
           </div>
@@ -2467,6 +2481,13 @@
                 <div>
                   <b data-i18n="rule3_t">Attrezzatura personale</b>
                   <span data-i18n="rule3_d">Non è consentito introdurre ombrelloni, lettini, sedie e altre attrezzature personali nello stabilimento.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M6 6v12h12V6"/><path d="M6 14.5h12"/><path d="M8 18v2.5M12 18v2.5M16 18v2.5"/></svg></div>
+                <div>
+                  <b data-i18n="rule4_t">Noleggio teli mare</b>
+                  <span data-i18n="rule4_d">Noleggio teli mare disponibile direttamente in spiaggia.</span>
                 </div>
               </div>
             </div>
@@ -3844,6 +3865,7 @@
           perk_afternoon:"<b>50% off weekdays after 3 PM</b> (excluding weekends &amp; holidays)",
           perk_kids:"<b>Children up to age 9</b> enter for free",
           perk_spiagge:"<b>Official beach rates</b> · Spiagge.it fee shown at checkout",
+          perk_towels:"<strong>Beach towels rental</strong> available on-site",
           ev_kicker:"Events", ev_title:"Nights <em>on the Playa</em>",
           ev_lede:"When the sun goes down the beach changes tempo: music, dinner on the sand and Etna's sky overhead.",
           ev_date:"14 August · Ferragosto Night", ev_h:"Ferragosto <em>under the stars</em>",
@@ -3992,6 +4014,8 @@
           rule2_d:"Children up to age 9 enter the beach free of charge.",
           rule3_t:"Personal beach equipment",
           rule3_d:"It is not permitted to bring personal umbrellas, sunbeds, chairs, or other equipment into the establishment.",
+          rule4_t:"Beach towels rental",
+          rule4_d:"Beach towels rental is available on-site at the lido.",
           pr_cab_kicker:"Jun 5 – Sep 6, 2027 · Digitessera included",
           pr_cab_title:"2027 Seasonal Cabanas",
           th_cabana:"Cabana", th_specs:"Specs &amp; Digitessera", th_deposit:"Deposit", th_season26:"2027 Season",
