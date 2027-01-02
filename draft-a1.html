@@ -1014,7 +1014,7 @@
       }
       .zone-card.club .zone-media img{object-position:50% 62%}
       .zone-card:hover .zone-media img{transform:scale(1.03)}
-      .zone-head{padding:1.05rem 1.35rem .72rem}
+      .zone-head{padding:1.02rem 1.35rem .28rem}
       .zone-eyebrow{
         margin:0 0 .22rem;
         font-size:.69rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;
@@ -1031,6 +1031,22 @@
       .zone-card.club .zone-head h3 em{font-style:italic;color:var(--gold-soft)}
       .zone-desc{margin:0;font-size:.89rem;line-height:1.42;color:var(--ink-soft)}
       .zone-card.club .zone-desc{color:rgba(243,236,220,.82)}
+      .zone-tags{
+        display:flex;flex-wrap:wrap;gap:5px;
+        margin:8px 0 10px;padding:0;list-style:none;
+      }
+      .zone-tags li{
+        display:inline-flex;align-items:center;
+        font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1.2;
+        padding:4px 9px;border-radius:999px;
+        background:var(--sand);color:var(--ionian-deep);
+        border:1px solid rgba(13,74,95,.15);
+        white-space:nowrap;
+      }
+      .zone-card.club .zone-tags li{
+        background:rgba(217,184,120,.12);color:#f3dfc0;
+        border-color:rgba(217,184,120,.3);
+      }
       .zone-list{
         list-style:none;margin:0;padding:.72rem 1.35rem .9rem;
         display:grid;gap:.38rem;align-content:start;font-size:.87rem;
@@ -1088,7 +1104,7 @@
         .zones-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:1.1rem}
         .zone-card{grid-row:auto;grid-template-rows:auto auto 1fr auto}
         .zone-media{height:175px}
-        .zone-head{padding:1rem 1.2rem .68rem}
+        .zone-head{padding:.96rem 1.2rem .22rem}
         .zone-list{padding:.68rem 1.2rem .85rem}
         .zone-foot{padding:.85rem 1.2rem 1.05rem}
       }
@@ -1788,11 +1804,17 @@
               <div class="zone-head">
                 <p class="zone-eyebrow" data-i18n="playa_eyebrow">La spiaggia principale · Più accessibile</p>
                 <h3>Azzurro <em>Playa</em></h3>
-                <p class="zone-desc" data-i18n="playa_desc">La spiaggia principale, vivace e flessibile: grande beach bar, animazione e tariffe anche à la carte.</p>
+                <p class="zone-desc" data-i18n="playa_desc">La spiaggia principale, vivace e flessibile: grande beach bar, musica &amp; attività e tariffe anche à la carte.</p>
+                <ul class="zone-tags" role="list">
+                  <li data-i18n="tag_bar">Grande beach bar</li>
+                  <li data-i18n="tag_music">Musica &amp; attività</li>
+                  <li data-i18n="tag_shower">Docce in spiaggia</li>
+                  <li data-i18n="tag_alacarte">À la carte &amp; pacchetti</li>
+                </ul>
               </div>
               <ul class="zone-list" role="list">
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f1"><strong>Grande beach bar &amp; chioschi</strong> — colazioni, granite e drink a due passi.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f2"><strong>Animazione &amp; musica</strong> — giochi, balli di gruppo e tornei ogni giorno.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f2"><strong>Musica &amp; attività</strong> — giochi, balli di gruppo e tornei ogni giorno.</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f3"><strong>Tariffe flessibili</strong> — ingresso €5, lettino €7, ombrellone €10 o pacchetti da €18.</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f4"><strong>1ª fila Premium</strong> — lettini imbottiti fronte mare a €35 per due.</span></li>
               </ul>
@@ -1820,6 +1842,14 @@
                 <p class="zone-eyebrow" data-i18n="club_eyebrow">Area esclusiva · Relax &amp; servizio all'ombrellone</p>
                 <h3>Azzurro <em>Beach Club</em></h3>
                 <p class="zone-desc" data-i18n="club_desc">L'area più riservata in fibra naturale: ordini food &amp; drink dal telefono al lettino e musica lounge.</p>
+                <ul class="zone-tags" role="list">
+                  <li data-i18n="tag_service">Servizio all'ombrellone</li>
+                  <li data-i18n="tag_club_bar">Beach Bar</li>
+                  <li data-i18n="tag_club_lounge">Area Lounge</li>
+                  <li data-i18n="tag_lounge">Musica lounge soffusa</li>
+                  <li data-i18n="tag_cushioned">File 1–4 imbottite</li>
+                  <li data-i18n="tag_pets">Area Pet Lovers</li>
+                </ul>
               </div>
               <ul class="zone-list" role="list">
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f1"><strong>Servizio all'ombrellone</strong> — ordini food &amp; drink dal telefono al lettino.</span></li>
@@ -2158,7 +2188,7 @@
                 <img src="./preview-media/hero_classic_detail_11/hero_classic_detail_11_edited.jpg" width="84" height="58" loading="lazy" decoding="async" alt="Postazione Azzurro Playa con ombrellone classico e lettini standard" />
                 <div>
                   <b>Azzurro Playa</b>
-                  <span data-i18n="sp_leg_playa">Ombrellone classico &amp; lettini standard · grande beach bar, musica &amp; animazione · per due €28 (1ª fila €35)</span>
+                  <span data-i18n="sp_leg_playa">Ombrellone classico &amp; lettini standard · grande beach bar, musica &amp; attività · per due €28 (1ª fila €35)</span>
                 </div>
               </div>
               <div class="sp-zone-item is-club">
@@ -2309,7 +2339,7 @@
                 </div>
                 <ul class="zc-points" role="list">
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="zc_playa_b1"><strong>Grande beach bar</strong> e chioschi a due passi dal tuo ombrellone.</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="zc_playa_b2"><strong>Animazione, musica &amp; attività</strong> tutto il giorno per amici e famiglie.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="zc_playa_b2"><strong>Musica &amp; attività</strong> tutto il giorno con giochi, balli e tornei.</span></li>
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="zc_playa_b3"><strong>Tariffe flessibili</strong>: anche singoli ingressi (€5), lettini (€7) e ombrelloni (€10).</span></li>
                 </ul>
               </article>
@@ -3793,9 +3823,10 @@
           zones_lede:"Two atmospheres on the same golden sand: lively, affordable Azzurro Playa or the calm umbrella-service enclave of Azzurro Beach Club.",
           zones_all_prices:"Daily price list",
           playa_eyebrow:"The main beach · More affordable",
-          playa_desc:"Our lively, flexible main beach: large beach bar, daily animation and à la carte or package rates.",
+          playa_desc:"Our lively, flexible main beach: large beach bar, music &amp; activities and à la carte or package rates.",
+          tag_bar:"Large Beach Bar", tag_music:"Music &amp; Activities", tag_shower:"Beach Shower", tag_alacarte:"À la carte &amp; packages",
           playa_f1:"<strong>Large beach bar &amp; kiosks</strong> — breakfast, granita &amp; cold drinks steps away.",
-          playa_f2:"<strong>Animation &amp; music</strong> — games, group dances and daily tournaments.",
+          playa_f2:"<strong>Music &amp; Activities</strong> — games, group dances and daily tournaments.",
           playa_f3:"<strong>Flexible rates</strong> — entry €5, sunbed €7, umbrella €10, packages from €18.",
           playa_f4:"<strong>Front-row Premium</strong> — cushioned seafront sunbeds at €35 for two.",
           rate_two_label:"Package for two", per_day:"/ day",
@@ -3803,6 +3834,7 @@
           cta_book_playa:"Book Azzurro Playa", cta_see_rates:"View rates",
           club_eyebrow:"Exclusive area · Lounge & umbrella service",
           club_desc:"Our secluded natural-fiber oasis: phone-to-sunbed food &amp; drink delivery and soft lounge music.",
+          tag_service:"Umbrella service", tag_club_bar:"Beach Bar", tag_club_lounge:"Lounge Area", tag_lounge:"Soft lounge music", tag_cushioned:"Cushioned rows 1–4", tag_pets:"Pet Lovers Area",
           club_f1:"<strong>Umbrella service</strong> — order food &amp; drinks from your phone to your sunbed.",
           club_f2:"<strong>Quiet lounge</strong> — secluded area with soft music, away from animation.",
           club_f3:"<strong>Cushioned sunbeds (rows 1–4)</strong> — prime comfort closest to the water (€40 for two).",
@@ -3843,7 +3875,7 @@
           sp_pill_season:"May 1 – Oct 4",
           sp_fullscreen_hint:"<strong>Prefer the full-screen map?</strong> Recommended on iPhone/Safari to pinch-zoom all 344 spots or pay with Apple Pay.",
           sp_fullscreen_cta:"Open full-screen map ↗",
-          sp_leg_playa:"Standard canvas umbrella &amp; sunbeds · large beach bar, music &amp; animation · package for two €28 (front row €35)",
+          sp_leg_playa:"Standard canvas umbrella &amp; sunbeds · large beach bar, music &amp; activities · package for two €28 (front row €35)",
           sp_leg_club:"African-style umbrella &amp; cushioned sunbeds (rows 1–4) · umbrella food &amp; drink service, soft lounge music &amp; Pet Lovers · package for two €35–€40",
           sp_fee_note:"<b>Transparent pricing:</b> Lido Azzurro applies the official beach tariff. Online bookings via Spiagge.it include a small platform service fee (typically ~€2–3 depending on the order), always clearly itemized before you confirm payment. Walk-in bookings at the beach desk incur no online platform fee.",
           sp_foot_promo:"<b>50% off weekdays after 15:00</b> (excl. weekends &amp; holidays) · <b>Kids up to 9 years old free</b>.",
@@ -3924,7 +3956,7 @@
           zc_playa_eyebrow:"Base offering · More affordable",
           zc_playa_setup:"Standard canvas umbrella & sunbeds (front-row cushioned available)",
           zc_playa_b1:"<strong>Large beach bar</strong> and kiosks steps from your umbrella.",
-          zc_playa_b2:"<strong>Animation, music &amp; activities</strong> all day for friends and families.",
+          zc_playa_b2:"<strong>Music &amp; Activities</strong> all day with games, dances and tournaments.",
           zc_playa_b3:"<strong>Flexible rates</strong>: single admission (€5), sunbed (€7), umbrella (€10), or packages.",
           zc_club_eyebrow:"Exclusive area · Relax & service",
           zc_club_setup:"African-style umbrella & super comfortable cushioned sunbeds (rows 1–4)",
