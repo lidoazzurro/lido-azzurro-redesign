@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>Lido Azzurro — Catania's beach, under the volcano</title>
-    <meta name="description" content="Lido Azzurro, Playa di Catania. Spiaggia ampia di sabbia dorata con vista sull'Etna, cabine stagionali, ristorante e bar. Aperto tutti i giorni 08:00–20:00." />
+    <meta name="description" content="Lido Azzurro, Playa di Catania. Spiaggia ampia di sabbia dorata con vista sull'Etna, cabine stagionali, ristorante e bar. Aperto tutti i giorni 09:00–20:00." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -94,14 +94,21 @@
       header.site.solid-top .brand-logo-white{filter:none}
       header.site.scrolled .brand-logo-white{opacity:0;pointer-events:none}
       header.site.scrolled .brand-logo-color{opacity:1}
-      nav.main{display:flex;gap:.4rem;align-items:center}
+      nav.main{display:flex;gap:.3rem;align-items:center}
       nav.main a{
-        color:inherit;text-decoration:none;font-weight:600;font-size:.92rem;
-        padding:.55rem .8rem;border-radius:999px;min-height:2.25rem;display:inline-flex;align-items:center;
+        color:inherit;text-decoration:none;font-weight:600;font-size:.91rem;
+        padding:.5rem .72rem;border-radius:999px;min-height:2.25rem;display:inline-flex;align-items:center;
+        white-space:nowrap;
       }
       nav.main a:hover{background:rgba(127,160,175,.18)}
       nav.main a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--gold-soft);border-radius:4px}
       header.site.scrolled nav.main a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--gold-text)}
+      .header-cta{white-space:nowrap;flex-shrink:0}
+      @media (max-width:1120px) and (min-width:901px){
+        .header-in{gap:.75rem}
+        nav.main{gap:.15rem}
+        nav.main a{font-size:.86rem;padding:.46rem .56rem}
+      }
       .lang-switch{display:flex;align-items:center;gap:.1rem;margin-left:.4rem}
       .lang-switch button{
         background:transparent;border:0;color:inherit;font-weight:800;font-size:.8rem;
@@ -964,12 +971,17 @@
       .perk-list li{display:flex;gap:.55rem;align-items:flex-start}
       .perk-list svg{width:17px;height:17px;flex:none;color:var(--gold);margin-top:.24rem}
 
-      /* ---------- Daily Beach Differentiation: Home #spiagge, Prezzi visual compare, Responsive Daily Table & Prenota legend ---------- */
+      /* ---------- Daily Beach Differentiation: Compact Home #spiagge, Prezzi visual compare, Responsive Daily Table & Prenota legend ---------- */
+      #spiagge.block{padding:3.1rem 0 3.35rem}
+      #spiagge .sec-head{margin-bottom:1.25rem;gap:1.2rem}
+      #spiagge .sec-head .kicker{margin-bottom:.38rem}
+      #spiagge .sec-head h2.title{margin-bottom:.42rem}
+      #spiagge .sec-head .lede{margin:0;font-size:.97rem;max-width:46rem}
       .zones-grid{
         display:grid;
         grid-template-columns:repeat(2,minmax(0,1fr));
         grid-template-rows:auto auto 1fr auto;
-        gap:0 1.4rem;
+        gap:0 1.2rem;
       }
       .zone-card{
         display:grid;
@@ -989,104 +1001,96 @@
         color:#f3ecdc;
         border-color:rgba(217,184,120,.34);
         border-top:3px solid var(--gold);
-        box-shadow:0 20px 50px rgba(20,16,12,.26);
+        box-shadow:0 18px 44px rgba(20,16,12,.24);
       }
       .zone-media{
-        position:relative;aspect-ratio:16 / 10;overflow:hidden;background:var(--sand);
+        position:relative;height:192px;overflow:hidden;background:var(--sand);
       }
       .zone-card.club .zone-media{background:#12100d}
       .zone-media img{
         position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+        object-position:50% 58%;
         transition:transform .8s ease;
       }
+      .zone-card.club .zone-media img{object-position:50% 62%}
       .zone-card:hover .zone-media img{transform:scale(1.03)}
-      .zone-head{padding:1.65rem 1.75rem 1.15rem}
+      .zone-head{padding:1.05rem 1.35rem .72rem}
       .zone-eyebrow{
-        margin:0 0 .45rem;
-        font-size:.73rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;
+        margin:0 0 .22rem;
+        font-size:.69rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;
         color:var(--ionian);
       }
       .zone-card.club .zone-eyebrow{color:var(--gold-soft)}
       .zone-head h3{
         font-family:"Playfair Display",Georgia,serif;
-        font-size:clamp(1.65rem,2.6vw,2.15rem);font-weight:600;line-height:1.12;
-        margin:0 0 .55rem;
+        font-size:clamp(1.42rem,2.1vw,1.8rem);font-weight:600;line-height:1.12;
+        margin:0 0 .32rem;
       }
       .zone-card.playa .zone-head h3 em{font-style:italic;color:var(--ionian-bright)}
       .zone-card.club .zone-head h3{color:#fffdf7}
       .zone-card.club .zone-head h3 em{font-style:italic;color:var(--gold-soft)}
-      .zone-desc{margin:0 0 1rem;font-size:.97rem;color:var(--ink-soft)}
-      .zone-card.club .zone-desc{color:rgba(243,236,220,.84)}
-      .zone-tags{
-        display:flex;flex-wrap:wrap;gap:.45rem;
-        margin:0;padding:0;list-style:none;
-      }
-      .zone-tags li{
-        font-size:.78rem;font-weight:700;letter-spacing:.02em;
-        padding:.28rem .72rem;border-radius:999px;
-        background:var(--sand);color:var(--ionian-deep);
-        border:1px solid rgba(13,74,95,.14);
-      }
-      .zone-card.club .zone-tags li{
-        background:rgba(217,184,120,.12);color:#f3dfc0;
-        border-color:rgba(217,184,120,.32);
-      }
+      .zone-desc{margin:0;font-size:.89rem;line-height:1.42;color:var(--ink-soft)}
+      .zone-card.club .zone-desc{color:rgba(243,236,220,.82)}
       .zone-list{
-        list-style:none;margin:0;padding:0 1.75rem 1.35rem;
-        display:grid;gap:.68rem;align-content:start;font-size:.94rem;
+        list-style:none;margin:0;padding:.72rem 1.35rem .9rem;
+        display:grid;gap:.38rem;align-content:start;font-size:.87rem;
+        border-top:1px solid var(--line);
       }
-      .zone-list li{display:flex;gap:.65rem;align-items:flex-start;line-height:1.45}
-      .zone-list svg{width:18px;height:18px;flex:none;margin-top:.22rem;color:var(--ionian-bright)}
+      .zone-card.club .zone-list{border-top-color:rgba(217,184,120,.2)}
+      .zone-list li{display:flex;gap:.5rem;align-items:flex-start;line-height:1.38}
+      .zone-list svg{width:16px;height:16px;flex:none;margin-top:.18rem;color:var(--ionian-bright)}
       .zone-card.club .zone-list svg{color:var(--gold-soft)}
       .zone-list strong{color:var(--ink)}
       .zone-card.club .zone-list strong{color:#fffdf7}
       .zone-foot{
-        padding:1.25rem 1.75rem 1.65rem;
+        padding:.88rem 1.35rem 1.1rem;
         border-top:1px solid var(--line);
-        display:flex;flex-direction:column;gap:1rem;
+        display:flex;flex-direction:column;gap:.65rem;
       }
       .zone-card.club .zone-foot{border-top-color:rgba(217,184,120,.22)}
       .zone-rates-line{
-        display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap;
+        display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
       }
-      .zone-rates-main{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
-      .zone-from{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft)}
+      .zone-rates-main{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}
+      .zone-from{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:var(--ink-soft)}
       .zone-card.club .zone-from{color:rgba(243,236,220,.72)}
       .zone-amt{
-        font-family:"Playfair Display",Georgia,serif;font-size:2rem;font-weight:700;line-height:1;
+        font-family:"Playfair Display",Georgia,serif;font-size:1.72rem;font-weight:700;line-height:1;
         color:var(--ionian);font-variant-numeric:tabular-nums;
       }
       .zone-card.club .zone-amt{color:#f5e2ba}
-      .zone-unit{font-size:.88rem;color:var(--ink-soft)}
+      .zone-unit{font-size:.82rem;color:var(--ink-soft)}
       .zone-card.club .zone-unit{color:rgba(243,236,220,.76)}
-      .zone-rates-meta{font-size:.84rem;color:var(--ink-soft);margin:0}
+      .zone-rates-meta{font-size:.8rem;color:var(--ink-soft);margin:0}
       .zone-card.club .zone-rates-meta{color:rgba(243,236,220,.78)}
-      .zone-actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
-      .zone-actions .btn{flex:1 1 170px}
+      .zone-actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+      .zone-actions .btn{flex:1 1 150px;min-height:2.6rem;padding:.52rem 1.1rem;font-size:.88rem}
       .zone-card.club .btn-ghost-club{
         border-color:rgba(217,184,120,.45);color:#f5e2ba;background:transparent;
       }
       .zone-card.club .btn-ghost-club:hover{background:rgba(217,184,120,.14);color:#fff}
       .daily-perks{
-        margin-top:1.5rem;
+        margin-top:1rem;
         background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-        padding:1.1rem 1.45rem;
-        display:flex;align-items:center;justify-content:space-between;gap:1.1rem;flex-wrap:wrap;
-        box-shadow:0 10px 26px rgba(7,47,62,.07);
+        padding:.78rem 1.2rem;
+        display:flex;align-items:center;justify-content:space-between;gap:.85rem;flex-wrap:wrap;
+        box-shadow:0 8px 22px rgba(7,47,62,.06);
       }
       .daily-perks-items{
-        display:flex;align-items:center;gap:.85rem 1.5rem;flex-wrap:wrap;
-        font-size:.92rem;color:var(--ink);
+        display:flex;align-items:center;gap:.45rem .95rem;flex-wrap:wrap;
+        font-size:.83rem;color:var(--ink);
       }
-      .daily-perk{display:inline-flex;align-items:center;gap:.48rem}
-      .daily-perk svg{width:18px;height:18px;flex:none;color:var(--gold-text)}
+      .daily-perk{display:inline-flex;align-items:center;gap:.42rem}
+      .daily-perk svg{width:16px;height:16px;flex:none;color:var(--gold-text)}
       .daily-perk b{color:var(--ionian)}
       @media (max-width:860px){
-        .zones-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:1.25rem}
+        #spiagge.block{padding:2.6rem 0 2.8rem}
+        .zones-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:1.1rem}
         .zone-card{grid-row:auto;grid-template-rows:auto auto 1fr auto}
-        .zone-head{padding:1.35rem 1.35rem 1rem}
-        .zone-list{padding:0 1.35rem 1.15rem}
-        .zone-foot{padding:1.1rem 1.35rem 1.35rem}
+        .zone-media{height:175px}
+        .zone-head{padding:1rem 1.2rem .68rem}
+        .zone-list{padding:.68rem 1.2rem .85rem}
+        .zone-foot{padding:.85rem 1.2rem 1.05rem}
       }
 
       .page-jumps{
@@ -1107,8 +1111,8 @@
         display:grid;
         grid-template-columns:repeat(2,minmax(0,1fr));
         grid-template-rows:auto auto 1fr;
-        gap:0 1.15rem;
-        margin-bottom:1.35rem;
+        gap:0 1.1rem;
+        margin-bottom:1.25rem;
       }
       .zc-card{
         display:grid;
@@ -1119,52 +1123,220 @@
         overflow:hidden;
         border:1px solid var(--line);
         background:var(--card);
-        box-shadow:0 10px 26px rgba(7,47,62,.08);
+        box-shadow:0 10px 24px rgba(7,47,62,.08);
         min-inline-size:0;
       }
       .zc-card.playa{border-top:3px solid var(--ionian)}
       .zc-card.club{
         background:#1d1a16;color:#f3ecdc;
         border-color:rgba(217,184,120,.34);border-top:3px solid var(--gold);
-        box-shadow:0 14px 32px rgba(20,16,12,.22);
+        box-shadow:0 14px 30px rgba(20,16,12,.22);
       }
-      .zc-media{position:relative;aspect-ratio:16 / 10;overflow:hidden;background:var(--sand)}
+      .zc-media{position:relative;height:184px;overflow:hidden;background:var(--sand)}
       .zc-card.club .zc-media{background:#12100d}
-      .zc-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+      .zc-media img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transition:transform .7s ease}
+      .zc-card.club .zc-media img{object-position:50% 62%}
       .zc-card:hover .zc-media img{transform:scale(1.025)}
-      .zc-head{padding:1.15rem 1.35rem .7rem}
+      .zc-head{padding:.9rem 1.2rem .58rem}
       .zc-eyebrow{
-        margin:0 0 .25rem;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;
+        margin:0 0 .2rem;font-size:.68rem;letter-spacing:.21em;text-transform:uppercase;font-weight:800;
         color:var(--ionian);
       }
       .zc-card.club .zc-eyebrow{color:var(--gold-soft)}
       .zc-head h3{
         font-family:"Playfair Display",Georgia,serif;
-        font-size:clamp(1.32rem,2.1vw,1.62rem);font-weight:600;line-height:1.15;
-        margin:0 0 .3rem;color:var(--ink);
+        font-size:clamp(1.26rem,1.9vw,1.52rem);font-weight:600;line-height:1.15;
+        margin:0 0 .25rem;color:var(--ink);
       }
       .zc-card.playa .zc-head h3 em{font-style:italic;color:var(--ionian-bright)}
       .zc-card.club .zc-head h3{color:#fffdf7}
       .zc-card.club .zc-head h3 em{font-style:italic;color:var(--gold-soft)}
-      .zc-setup{margin:0;font-size:.88rem;font-weight:600;color:var(--ink-soft);line-height:1.4}
+      .zc-setup{margin:0;font-size:.85rem;font-weight:600;color:var(--ink-soft);line-height:1.38}
       .zc-card.club .zc-setup{color:rgba(243,236,220,.82)}
       .zc-points{
-        list-style:none;margin:0;padding:.65rem 1.35rem 1.25rem;
-        display:grid;gap:.48rem;align-content:start;font-size:.88rem;line-height:1.42;
+        list-style:none;margin:0;padding:.58rem 1.2rem .95rem;
+        display:grid;gap:.38rem;align-content:start;font-size:.85rem;line-height:1.38;
         border-top:1px solid var(--line);
       }
       .zc-card.club .zc-points{border-top-color:rgba(217,184,120,.2)}
-      .zc-points li{display:flex;gap:.5rem;align-items:flex-start}
-      .zc-points svg{width:16px;height:16px;flex:none;margin-top:.2rem;color:var(--ionian-bright)}
+      .zc-points li{display:flex;gap:.48rem;align-items:flex-start}
+      .zc-points svg{width:15px;height:15px;flex:none;margin-top:.18rem;color:var(--ionian-bright)}
       .zc-card.club .zc-points svg{color:var(--gold-soft)}
       .zc-points strong{color:var(--ink)}
       .zc-card.club .zc-points strong{color:#fffdf7}
       @media (max-width:760px){
         .zones-compare-strip{grid-template-columns:1fr;grid-template-rows:auto;gap:1rem}
         .zc-card{grid-row:auto;grid-template-rows:auto auto 1fr}
-        .zc-head{padding:1rem 1.15rem .6rem}
-        .zc-points{padding:.6rem 1.15rem 1.1rem}
+        .zc-media{height:165px}
+        .zc-head{padding:.9rem 1.1rem .55rem}
+        .zc-points{padding:.55rem 1.1rem .95rem}
       }
+
+      /* ---------- Lunch Table Reservation Mockup (#view-prenota) ---------- */
+      .lunch-mockup{
+        background:var(--card);border:1px solid rgba(179,133,63,.45);
+        border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow);
+        overflow:hidden;margin-bottom:2.4rem;
+      }
+      .lunch-mockup-head{
+        background:linear-gradient(135deg,#201b15 0%,#122b36 100%);color:#fffdf7;
+        padding:1.45rem 1.75rem;display:flex;align-items:flex-start;justify-content:space-between;
+        gap:1rem;flex-wrap:wrap;
+      }
+      .lunch-mockup-head h2{
+        font-family:"Playfair Display",Georgia,serif;font-weight:600;
+        font-size:clamp(1.45rem,2.8vw,2rem);line-height:1.12;margin:.3rem 0 .35rem;color:#fffdf7;
+      }
+      .lunch-mockup-head h2 em{font-style:italic;color:var(--gold-soft)}
+      .lunch-mockup-sub{margin:0;color:rgba(243,236,220,.82);font-size:.92rem;max-width:44rem}
+      .mockup-badge{
+        display:inline-flex;align-items:center;gap:.42rem;padding:.32rem .85rem;border-radius:999px;
+        background:rgba(217,184,120,.18);border:1px solid rgba(217,184,120,.55);color:#f7e5c0;
+        font-size:.73rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+      }
+      .mockup-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-soft);flex:none}
+      .lunch-mockup-body{padding:1.6rem 1.75rem;display:grid;gap:1.15rem}
+      .lunch-grid{display:grid;grid-template-columns:minmax(180px,.85fr) 1.15fr 1fr;gap:1.1rem;align-items:start}
+      @media (max-width:960px){.lunch-grid{grid-template-columns:1fr 1fr}}
+      @media (max-width:640px){
+        .lunch-mockup-head{padding:1.2rem 1.15rem}
+        .lunch-mockup-body{padding:1.2rem 1.15rem}
+        .lunch-grid{grid-template-columns:1fr}
+      }
+      .pill-fieldset{border:0;margin:0;padding:0;min-inline-size:0}
+      .pill-fieldset legend{
+        display:block;font-weight:700;font-size:.86rem;color:var(--ink);margin-bottom:.42rem;padding:0;
+      }
+      .pill-group{display:flex;flex-wrap:wrap;gap:.48rem}
+      .pill-opt{position:relative;display:inline-flex}
+      .pill-opt input{
+        position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:-1px;padding:0;border:0;
+      }
+      .pill-opt label{
+        display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+        padding:.5rem .95rem;min-height:2.75rem;border-radius:999px;cursor:pointer;
+        border:1px solid var(--line);background:var(--paper);color:var(--ink);
+        font-size:.88rem;font-weight:700;user-select:none;
+        transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
+      }
+      .pill-opt label:hover{border-color:var(--ionian);color:var(--ionian)}
+      .pill-opt input:checked + label{
+        background:var(--ionian);border-color:var(--ionian);color:#fff;
+        box-shadow:0 4px 12px rgba(13,74,95,.22);
+      }
+      .pill-opt input:focus-visible + label{outline:2px solid var(--gold-text);outline-offset:2px}
+      .lunch-actions-row{
+        display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+        padding-top:.4rem;border-top:1px solid var(--line);
+      }
+      .lunch-disclaimer{font-size:.82rem;color:var(--ink-soft);margin:0}
+      .lunch-confirm{
+        display:none;padding:1.05rem 1.25rem;border-radius:14px;
+        background:var(--sand);border:1px solid rgba(179,133,63,.5);border-left:4px solid var(--gold);
+        font-size:.9rem;color:var(--ink);
+      }
+      .lunch-confirm.is-open{display:block}
+      .lunch-confirm strong{color:var(--ionian-deep)}
+      .prenota-crosslinks{
+        margin-top:2rem;display:grid;grid-template-columns:1.35fr .65fr;gap:1rem;align-items:stretch;
+      }
+      @media (max-width:860px){.prenota-crosslinks{grid-template-columns:1fr}}
+      .crosslink-card{
+        background:var(--sand);border:1px solid rgba(179,133,63,.42);border-radius:var(--radius);
+        padding:1.2rem 1.45rem;display:flex;align-items:center;justify-content:space-between;
+        gap:1rem;flex-wrap:wrap;
+      }
+      .crosslink-card.is-subtle{background:var(--card);border-color:var(--line)}
+      .crosslink-card h3{
+        font-family:"Playfair Display",Georgia,serif;font-size:1.18rem;font-weight:600;
+        margin:0 0 .22rem;color:var(--ink);
+      }
+      .crosslink-card p{margin:0;font-size:.88rem;color:var(--ink-soft);max-width:34rem}
+
+      /* ---------- Dedicated #view-cabine (Seasonal Cabanas 2027) ---------- */
+      .onsite-notice{
+        display:flex;gap:1rem;align-items:flex-start;
+        padding:1.25rem 1.5rem;border-radius:var(--radius);margin-bottom:2rem;
+        background:linear-gradient(135deg,#fbf3e2 0%,#f5e8cc 100%);
+        border:1px solid rgba(179,133,63,.55);border-left:4px solid var(--ionian);
+        box-shadow:0 8px 22px rgba(7,47,62,.07);
+      }
+      .onsite-notice .ic{
+        width:42px;height:42px;flex:none;border-radius:12px;background:var(--ionian);color:#fff;
+        display:grid;place-items:center;margin-top:.1rem;
+      }
+      .onsite-notice .ic svg{width:22px;height:22px}
+      .onsite-notice h2{
+        font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;font-weight:600;
+        margin:0 0 .28rem;color:var(--ionian-deep);
+      }
+      .onsite-notice p{margin:0;font-size:.93rem;line-height:1.5;color:var(--ink)}
+      .cab-tiers-grid{
+        display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.25rem;
+      }
+      @media (max-width:1040px){.cab-tiers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media (max-width:560px){.cab-tiers-grid{grid-template-columns:1fr}}
+      .cab-tier-card{
+        background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:1.2rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;
+        box-shadow:0 8px 20px rgba(7,47,62,.06);position:relative;
+      }
+      .cab-tier-card.featured{border-color:var(--gold);box-shadow:0 12px 28px rgba(179,133,63,.18)}
+      .cab-tier-badge{
+        display:inline-block;align-self:flex-start;padding:.18rem .6rem;border-radius:999px;
+        background:var(--gold);color:var(--ink-on-gold);font-size:.69rem;font-weight:800;
+        letter-spacing:.1em;text-transform:uppercase;
+      }
+      .cab-tier-card h3{
+        font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;font-weight:600;margin:0;color:var(--ink);
+      }
+      .cab-tier-price{
+        display:flex;align-items:baseline;gap:.35rem;font-variant-numeric:tabular-nums;
+      }
+      .cab-tier-price strong{
+        font-family:"Playfair Display",Georgia,serif;font-size:1.65rem;font-weight:700;color:var(--ionian);line-height:1;
+      }
+      .cab-tier-price span{font-size:.82rem;color:var(--ink-soft)}
+      .cab-tier-meta{
+        font-size:.84rem;color:var(--ink-soft);line-height:1.45;margin:0;flex:1 1 auto;
+      }
+      .cab-tier-meta b{color:var(--ink)}
+      .cab-extras-bar{
+        display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+        padding:1rem 1.35rem;border-radius:var(--radius);background:var(--sand);
+        border:1px solid var(--line);margin-bottom:2.2rem;font-size:.88rem;color:var(--ink);
+      }
+      .cab-extras-list{display:flex;flex-wrap:wrap;gap:.55rem 1.35rem;align-items:center}
+      .cab-extras-list b{color:var(--ionian-deep)}
+      .field-err{
+        display:none;margin-top:.28rem;font-size:.81rem;font-weight:600;color:#b42318;
+      }
+      .field :is(input,select,textarea):is(:user-invalid,.is-invalid){
+        border-color:#b42318;background:#fff5f4;
+      }
+      .field :is(input,select,textarea):is(:user-invalid,.is-invalid) + .field-err{
+        display:block;
+      }
+      .field :is(input,select,textarea):focus-visible{
+        outline:2px solid var(--ionian);outline-offset:1px;
+      }
+      .form-msg.is-confirmed{
+        padding:1rem 1.2rem;border-radius:14px;background:var(--sand);
+        border:1px solid rgba(179,133,63,.5);border-left:4px solid var(--ionian);
+        color:var(--ink);font-weight:500;
+      }
+      .form-msg.is-confirmed b{color:var(--ionian-deep)}
+      .cab-steps{list-style:none;margin:0 0 1.35rem;padding:0;display:grid;gap:.85rem}
+      .cab-steps li{display:flex;gap:.7rem;align-items:flex-start;font-size:.93rem;line-height:1.45}
+      .cab-step-num{
+        width:26px;height:26px;border-radius:50%;flex:none;background:var(--ionian);color:#fff;
+        font-size:.78rem;font-weight:800;display:grid;place-items:center;margin-top:.12rem;
+      }
+      .cab-direct-box{
+        border-top:1px solid var(--line);padding-top:1.15rem;display:grid;gap:.65rem;font-size:.91rem;
+      }
+      .cab-direct-box a:not(.btn){color:var(--ionian);font-weight:700;text-decoration:none}
+      .cab-direct-box a:not(.btn):hover{text-decoration:underline}
 
       .daily-table-wrap{
         container:daily-table / inline-size;
@@ -1350,6 +1522,7 @@
         <nav class="main" aria-label="Navigazione principale">
           <a href="#/home" data-nav="home" data-i18n="nav_home">Home</a>
           <a href="#/prezzi" data-nav="prezzi" data-i18n="nav_prezzi">Prezzi</a>
+          <a href="#/cabine" data-nav="cabine" data-i18n="nav_cabine">Cabine</a>
           <a href="#/eventi-privati" data-nav="eventi-privati" data-i18n="nav_eventi">Eventi Privati</a>
           <a href="#/contatti" data-nav="contatti" data-i18n="nav_contatti">Contatti</a>
         </nav>
@@ -1364,11 +1537,12 @@
       </div>
     </header>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#/home" data-nav="home">Home</a>
-      <a href="#/prenota" data-nav="prenota">Prenota</a>
-      <a href="#/prezzi" data-nav="prezzi">Prezzi</a>
-      <a href="#/eventi-privati" data-nav="eventi-privati">Eventi Privati</a>
-      <a href="#/contatti" data-nav="contatti">Contatti</a>
+      <a href="#/home" data-nav="home" data-i18n="nav_home">Home</a>
+      <a href="#/prenota" data-nav="prenota" data-i18n="cta_book">Prenota</a>
+      <a href="#/prezzi" data-nav="prezzi" data-i18n="nav_prezzi">Prezzi</a>
+      <a href="#/cabine" data-nav="cabine" data-i18n="nav_cabine">Cabine</a>
+      <a href="#/eventi-privati" data-nav="eventi-privati" data-i18n="nav_eventi">Eventi Privati</a>
+      <a href="#/contatti" data-nav="contatti" data-i18n="nav_contatti">Contatti</a>
     </div>
 
     <!-- ================= HOME ================= -->
@@ -1397,7 +1571,7 @@
           <p class="tagline" data-i18n="hero_tagline">La spiaggia di Catania, sotto il vulcano.</p>
           <p class="sub" data-i18n="hero_sub">Un'ampia distesa di sabbia dorata, un mare che scende dolce e lo sguardo che arriva fino all'Etna. Il lido storico delle estati catanesi, dal primo caffè del mattino all'aperitivo al tramonto.</p>
           <div>
-            <span class="hours-chip"><span class="dot"></span><span data-i18n="hero_hours">Aperto tutti i giorni · 08:00 – 20:00</span></span>
+            <span class="hours-chip"><span class="dot"></span><span data-i18n="hero_hours">Aperto tutti i giorni · 09:00 – 20:00</span></span>
           </div>
           <div class="hero-ctas">
             <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-tp-id="hero_book" data-i18n="cta_book">Prenota</a>
@@ -1434,7 +1608,7 @@
         <div class="facts-in">
           <div class="fact">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <div><b data-i18n="f1t">Orari</b><span data-i18n="f1s">Tutti i giorni 08:00 – 20:00</span></div>
+            <div><b data-i18n="f1t">Orari</b><span data-i18n="f1s">Tutti i giorni 09:00 – 20:00</span></div>
           </div>
           <div class="fact">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -1481,7 +1655,7 @@
                   <div class="tm-veil" aria-hidden="true"></div>
                   <div class="tm-scrim" aria-hidden="true"></div>
                   <div class="tm-top">
-                    <span class="tm-pill"><span>01</span> · <span>08:00</span></span>
+                    <span class="tm-pill"><span>01</span> · <span>09:00</span></span>
                     <span class="tm-dots" aria-hidden="true">
                       <span class="tm-dot is-on"></span>
                       <span class="tm-dot"></span>
@@ -1490,7 +1664,7 @@
                   </div>
                 </div>
                 <div class="tm-content">
-                  <span class="tm-phase" data-i18n="day1_phase">Mattina · 08:00 – 12:00</span>
+                  <span class="tm-phase" data-i18n="day1_phase">Mattina · 09:00 – 12:00</span>
                   <h3 class="tm-title">
                     <button type="button" class="tm-trigger" data-tm-btn="0" aria-expanded="true"><span data-i18n="day1_title">La Spiaggia</span></button>
                   </h3>
@@ -1601,9 +1775,9 @@
             <div>
               <p class="kicker" data-i18n="zones_kicker">Tariffe Giornaliere · Due Esperienze</p>
               <h2 class="title" data-i18n="zones_title">Due spiagge, <em>un solo Lido</em></h2>
-              <p class="lede" data-i18n="zones_lede">Scegli l'atmosfera della tua giornata: la vivace e accessibile Azzurro Playa con il grande beach bar e l'animazione, oppure la quiete esclusiva dell'Azzurro Beach Club con servizio all'ombrellone e area Pet Lovers.</p>
+              <p class="lede" data-i18n="zones_lede">Due atmosfere sulla stessa sabbia dorata: l'energia accessibile di Azzurro Playa o il relax con servizio all'ombrellone del Beach Club.</p>
             </div>
-            <a class="btn btn-ghost" href="#/prezzi" data-nav="prezzi" data-tp-id="home_zones_all_prices" data-i18n="zones_all_prices">Listino giornaliero</a>
+            <a class="btn btn-ghost btn-sm" href="#/prezzi" data-nav="prezzi" data-tp-id="home_zones_all_prices" data-i18n="zones_all_prices">Listino giornaliero</a>
           </div>
 
           <div class="zones-grid">
@@ -1614,19 +1788,13 @@
               <div class="zone-head">
                 <p class="zone-eyebrow" data-i18n="playa_eyebrow">La spiaggia principale · Più accessibile</p>
                 <h3>Azzurro <em>Playa</em></h3>
-                <p class="zone-desc" data-i18n="playa_desc">La nostra offerta base, ampia e vivace: grande beach bar, musica, animazione e sport tutto il giorno, con tariffe flessibili anche per singoli ingressi, ombrelloni o lettini.</p>
-                <ul class="zone-tags" role="list">
-                  <li data-i18n="tag_bar">Grande beach bar</li>
-                  <li data-i18n="tag_anim">Animazione &amp; musica</li>
-                  <li data-i18n="tag_family">Attività &amp; famiglie</li>
-                  <li data-i18n="tag_alacarte">À la carte &amp; pacchetti</li>
-                </ul>
+                <p class="zone-desc" data-i18n="playa_desc">La spiaggia principale, vivace e flessibile: grande beach bar, animazione e tariffe anche à la carte.</p>
               </div>
               <ul class="zone-list" role="list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f1"><strong>Grande beach bar &amp; chioschi</strong> — colazioni, granite, panini e drink a due passi dal tuo ombrellone.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f2"><strong>Animazione, musica &amp; attività</strong> — giochi, balli di gruppo, tornei e intrattenimento ogni giorno.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f3"><strong>Tariffe più accessibili</strong> — ingresso €5, lettino €7, ombrellone €10, oppure postazioni complete da €18.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f4"><strong>Postazione Premium in 1ª fila</strong> — lettini imbottiti fronte mare a €35 per due persone.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f1"><strong>Grande beach bar &amp; chioschi</strong> — colazioni, granite e drink a due passi.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f2"><strong>Animazione &amp; musica</strong> — giochi, balli di gruppo e tornei ogni giorno.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f3"><strong>Tariffe flessibili</strong> — ingresso €5, lettino €7, ombrellone €10 o pacchetti da €18.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="playa_f4"><strong>1ª fila Premium</strong> — lettini imbottiti fronte mare a €35 per due.</span></li>
               </ul>
               <div class="zone-foot">
                 <div class="zone-rates-line">
@@ -1651,19 +1819,13 @@
               <div class="zone-head">
                 <p class="zone-eyebrow" data-i18n="club_eyebrow">Area esclusiva · Relax &amp; servizio all'ombrellone</p>
                 <h3>Azzurro <em>Beach Club</em></h3>
-                <p class="zone-desc" data-i18n="club_desc">La nostra area più riservata con ombrelloni in fibra naturale: ordini food &amp; drink dal telefono con consegna al lettino, musica lounge soffusa e comfort superiore fronte mare.</p>
-                <ul class="zone-tags" role="list">
-                  <li data-i18n="tag_service">Servizio all'ombrellone</li>
-                  <li data-i18n="tag_lounge">Musica lounge soffusa</li>
-                  <li data-i18n="tag_cushioned">File 1–4 imbottite</li>
-                  <li data-i18n="tag_pets">Area Pet Lovers</li>
-                </ul>
+                <p class="zone-desc" data-i18n="club_desc">L'area più riservata in fibra naturale: ordini food &amp; drink dal telefono al lettino e musica lounge.</p>
               </div>
               <ul class="zone-list" role="list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f1"><strong>Food &amp; drink serviti all'ombrellone</strong> — ordina comodamente dal telefono o dal bar lounge dedicato.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f2"><strong>Atmosfera quieta &amp; musica soffusa</strong> — area appartata e spaziosa, lontana dal volume dell'animazione.</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f3"><strong>Lettini imbottiti super confortevoli</strong> — su tutta la prima fascia vicina all'acqua (file 1–4, €40 per due).</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f4"><strong>Sezione Pet Lovers (Dog-Friendly)</strong> — area dedicata per gli amici a quattro zampe con ombrelloni ampi e doccetta.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f1"><strong>Servizio all'ombrellone</strong> — ordini food &amp; drink dal telefono al lettino.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f2"><strong>Quiet lounge</strong> — area riservata con musica soffusa, lontana dall'animazione.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f3"><strong>Lettini imbottiti (file 1–4)</strong> — massimo comfort vicino all'acqua (€40 per due).</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="club_f4"><strong>Area Pet Lovers</strong> — sezione dog-friendly con ombrelloni ampi e doccetta.</span></li>
               </ul>
               <div class="zone-foot">
                 <div class="zone-rates-line">
@@ -1697,11 +1859,11 @@
         <div class="wrap">
           <div class="sec-head">
             <div>
-              <p class="kicker" data-i18n="cab_kicker">Cabine &amp; Stagione 2026</p>
+              <p class="kicker" data-i18n="cab_kicker">Cabine &amp; Stagione 2027</p>
               <h2 class="title" data-i18n="cab_title">La tua cabina, <em>per tutta l'estate</em></h2>
-              <p class="lede" data-i18n="cab_lede">Quattro formule stagionali, un solo prezzo chiaro per tutta la stagione 2026. La cabina resta tua: arrivi, apri e la giornata è già pronta.</p>
+              <p class="lede" data-i18n="cab_lede">Quattro formule stagionali, un solo prezzo chiaro per tutta la stagione 2027 (05/06 – 06/09). Le cabine si prenotano in sede alla reception — registra il tuo interesse online.</p>
             </div>
-            <a class="btn btn-ghost" href="#/prezzi" data-nav="prezzi" data-i18n="cab_all">Tutti i prezzi</a>
+            <a class="btn btn-ghost" href="#/cabine" data-nav="cabine" data-tp-id="home_cab_explore" data-i18n="cab_all">Cabine stagionali</a>
           </div>
           <figure class="cabana-hero reveal" style="margin:0 0 2rem">
             <img class="area-poster" src="./preview-media/area_cabane_25/area_cabane_25_edited.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Cabine storiche in legno blu e bianco con tende a righe e oleandri rosa al Lido Azzurro" />
@@ -1711,28 +1873,28 @@
           <div class="cab-grid">
             <article class="cab reveal">
               <h3 data-i18n="cab_name_mini">Cabina Mini</h3>
-              <p class="cap" data-i18n="cap_mini">4 tessere ingresso · 05/06 – 06/09/2026</p>
+              <p class="cap" data-i18n="cap_mini">4 tessere ingresso · 05/06 – 06/09/2027</p>
               <ul>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_mini_1">Cabina compatta, senza veranda</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_mini_2">4 tessere ingresso (Digitessera QR/Wallet)</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_mini_3">Acconto €500 · Stagione 05/06 – 06/09</span></li>
               </ul>
               <div class="price">
-                <span class="amt">€1.100</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
-                <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-book-item="cabana-mini" data-tp-id="home_cab_mini_book" data-i18n="cta_book">Prenota</a>
+                <span class="amt">€1.100</span> <span class="per" data-i18n="per_season">/ stagione 2027</span>
+                <a class="btn btn-ionian" href="#/cabine" data-nav="cabine" data-cabana-item="cabana-mini" data-tp-id="home_cab_mini_book" data-i18n="cab_inquire">Richiedi</a>
               </div>
             </article>
             <article class="cab reveal">
               <h3 data-i18n="cab_name_basic">Cabina Basic</h3>
-              <p class="cap" data-i18n="cap_basic">6 tessere ingresso · 05/06 – 06/09/2026</p>
+              <p class="cap" data-i18n="cap_basic">6 tessere ingresso · 05/06 – 06/09/2027</p>
               <ul>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_basic_1">Cabina standard, senza veranda</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_basic_2">6 tessere ingresso (Digitessera QR/Wallet)</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_dep950">Acconto €950 · Rate Compass Heylight (3–4)</span></li>
               </ul>
               <div class="price">
-                <span class="amt">€1.450</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
-                <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-book-item="cabana-basic" data-tp-id="home_cab_basic_book" data-i18n="cta_book">Prenota</a>
+                <span class="amt">€1.450</span> <span class="per" data-i18n="per_season">/ stagione 2027</span>
+                <a class="btn btn-ionian" href="#/cabine" data-nav="cabine" data-cabana-item="cabana-basic" data-tp-id="home_cab_basic_book" data-i18n="cab_inquire">Richiedi</a>
               </div>
             </article>
             <article class="cab featured reveal">
@@ -1746,8 +1908,8 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_dep950">Acconto €950 · Rate Compass Heylight (3–4)</span></li>
               </ul>
               <div class="price">
-                <span class="amt">€1.750</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
-                <a class="btn btn-gold" href="#/prenota" data-nav="prenota" data-book-item="cabana-standard" data-tp-id="home_cab_standard_book" data-i18n="cta_book">Prenota</a>
+                <span class="amt">€1.750</span> <span class="per" data-i18n="per_season">/ stagione 2027</span>
+                <a class="btn btn-gold" href="#/cabine" data-nav="cabine" data-cabana-item="cabana-standard" data-tp-id="home_cab_standard_book" data-i18n="cab_inquire">Richiedi</a>
               </div>
             </article>
             <article class="cab reveal">
@@ -1760,14 +1922,14 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="inc_dep950">Acconto €950 · Rate Compass Heylight (3–4)</span></li>
               </ul>
               <div class="price">
-                <span class="amt">€1.850</span> <span class="per" data-i18n="per_season">/ stagione 2026</span>
-                <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-book-item="cabana-classic" data-tp-id="home_cab_classic_book" data-i18n="cta_book">Prenota</a>
+                <span class="amt">€1.850</span> <span class="per" data-i18n="per_season">/ stagione 2027</span>
+                <a class="btn btn-ionian" href="#/cabine" data-nav="cabine" data-cabana-item="cabana-classic" data-tp-id="home_cab_classic_book" data-i18n="cab_inquire">Richiedi</a>
               </div>
             </article>
           </div>
 
           <p class="digitessera-note reveal" data-i18n="digitessera_home">
-            <b>Digitessera inclusa con le cabine stagionali (05/06/2026 – 06/09/2026):</b> le tessere ingresso (4 Mini, 6 Basic, 7 Standard e Classic) sono digitali su QR / Apple &amp; Android Wallet. Disponibili anche formule <b>bimestrali e mensili</b>, <b>parcheggio stagionale</b> (€200 Standard / €250 VIP) e pagamento in <b>3–4 rate Compass Heylight</b> — <a href="#/prezzi" data-nav="prezzi">scopri tutto nel listino 2026</a>.
+            <b>Digitessera inclusa con le cabine stagionali (05/06/2027 – 06/09/2027):</b> le tessere ingresso (4 Mini, 6 Basic, 7 Standard e Classic) sono digitali su QR / Apple &amp; Android Wallet. Disponibili anche formule <b>bimestrali e mensili</b>, <b>parcheggio stagionale</b> (€200 Standard / €250 VIP) e pagamento in <b>3–4 rate Compass Heylight</b> — <a href="#/cabine" data-nav="cabine">registra il tuo interesse per la prenotazione in sede</a> o <a href="#/prezzi" data-nav="prezzi">consulta il listino 2027</a>.
           </p>
 
           <div class="azzurro reveal">
@@ -1919,7 +2081,7 @@
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <div><b data-i18n="fb_hours">Orari</b><span data-i18n="fb_hours_v">Tutti i giorni · 08:00 – 20:00</span></div>
+                <div><b data-i18n="fb_hours">Orari</b><span data-i18n="fb_hours_v">Tutti i giorni · 09:00 – 20:00</span></div>
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
@@ -1944,9 +2106,9 @@
     <main class="view" id="view-prenota">
       <section class="page-hero">
         <div class="wrap">
-          <p class="kicker" style="color:var(--gold-soft)" data-i18n="bk_kicker">Prenota</p>
-          <h1 data-i18n="bk_title">Prenota <em>online</em> o su misura</h1>
-          <p data-i18n="bk_lede">Scegli subito il tuo ombrellone sulla mappa interattiva Spiagge.it (344 postazioni, costi di servizio chiari prima del pagamento), oppure contattaci per cabine stagionali 2026, parcheggio ed eventi.</p>
+          <p class="kicker" style="color:var(--gold-soft)" data-i18n="bk_kicker">Prenota · Spiaggia Giornaliera</p>
+          <h1 data-i18n="bk_title">Prenota la tua <em>giornata al mare</em></h1>
+          <p data-i18n="bk_lede">Scegli subito il tuo ombrellone sulla mappa interattiva Spiagge.it (344 postazioni tra Azzurro Playa, Beach Club e Area Pet Lovers) oppure scopri l'anteprima della prenotazione tavoli a pranzo.</p>
         </div>
       </section>
       <div class="page-body">
@@ -2026,84 +2188,84 @@
             </div>
           </section>
 
-          <!-- TRACK B: Seasonal Cabanas 2026, Events & Concierge -->
-          <section id="cabana-concierge" aria-labelledby="cabana-concierge-title">
-            <div class="track-divider">
-              <p class="kicker" data-i18n="bk_trackb_kicker">Cabine 2026, Parcheggio &amp; Concierge</p>
-              <h2 class="title" id="cabana-concierge-title" data-i18n="bk_trackb_title">Cabine Stagionali 2026, <em>Eventi &amp; Richieste Personalizzate</em></h2>
-              <p class="lede" data-i18n="bk_trackb_lede">Le cabine stagionali, bimestrali e mensili, il parcheggio stagionale, i tavoli ristorante e gli eventi privati si gestiscono direttamente con la nostra reception via WhatsApp, Chat AI, telefono o email.</p>
-            </div>
-
-            <div class="choice-grid">
-              <div class="choice">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></div>
-                <h3>WhatsApp <span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></h3>
-                <p data-i18n="ch_wa_desc">Per disponibilità cabine 2026, rateizzazione Compass Heylight, parcheggio stagionale e tavoli ristorante (08:00–20:00).</p>
-                <a class="btn btn-wa btn-sm" href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20informazioni%20per%20una%20cabina%202026." data-wa-it="Buongiorno Lido Azzurro, vorrei informazioni per una cabina 2026." data-wa-en="Hello Lido Azzurro, I would like information about a 2026 cabana." data-tp-id="prenota_choice_wa" data-i18n="wa_write_now" target="_blank" rel="noopener">Scrivici ora</a>
-              </div>
-              <div class="choice">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div>
-                <h3 data-i18n="ch_phone_t">Telefono</h3>
-                <p data-i18n="ch_phone_desc">La reception risponde tutti i giorni dalle 08:00 alle 20:00 per cabine stagionali, abbonamenti, eventi e assistenza.</p>
-                <a class="btn btn-ionian btn-sm" href="tel:+39095340972" data-tp-id="prenota_choice_phone">+39 095 340972</a>
-              </div>
-              <div class="choice">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
-                <h3>Email</h3>
-                <p data-i18n="ch_email_desc">Per preventivi cabine stagionali/bimestrali, gruppi e serate private: ti ricontattiamo con tutti i dettagli.</p>
-                <a class="btn btn-ghost btn-sm" href="mailto:website@lidoazzurrocatania.com" data-tp-id="prenota_choice_email">website@lidoazzurrocatania.com</a>
+          <!-- TRACK B: Lunch Table Reservation Interactive Mockup (Coming Soon) -->
+          <section class="lunch-mockup" id="pranzo-mockup" aria-labelledby="lunch-mockup-title">
+            <div class="lunch-mockup-head">
+              <div>
+                <span class="mockup-badge"><span class="dot" aria-hidden="true"></span><span data-i18n="lm_badge">Anteprima / Mockup — prenotazione online tavoli in attivazione</span></span>
+                <h2 id="lunch-mockup-title" data-i18n="lm_title">Prenota un tavolo a pranzo — <em>In arrivo</em></h2>
+                <p class="lunch-mockup-sub" data-i18n="lm_sub">Anteprima del servizio di prenotazione online per il pranzo servito al tavolo (12:00 – 15:00) sul patio ombreggiato o sulla terrazza vista mare. Oggi puoi già richiedere un tavolo via WhatsApp o Chat AI.</p>
               </div>
             </div>
-
-            <div class="two-col">
-              <div class="panel">
-                <h3 data-i18n="bk_form_h">Modulo Cabine, Eventi &amp; Concierge</h3>
-                <form class="grid" id="bookForm">
-                  <div class="field-row">
-                    <div class="field"><label for="bk-name" data-i18n="bk_lbl_name">Nome e cognome</label><input id="bk-name" name="name" type="text" autocomplete="name" required /></div>
-                    <div class="field"><label for="bk-phone" data-i18n="bk_lbl_phone">Telefono</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+            <form class="lunch-mockup-body" id="lunchMockupForm" aria-labelledby="lunch-mockup-title">
+              <div class="lunch-grid">
+                <div class="field">
+                  <label for="lm-date" data-i18n="lm_lbl_date">Data del pranzo</label>
+                  <input id="lm-date" name="lm_date" type="date" />
+                </div>
+                <fieldset class="pill-fieldset">
+                  <legend data-i18n="lm_lbl_slot">Turno pranzo</legend>
+                  <div class="pill-group">
+                    <span class="pill-opt"><input type="radio" id="lm-slot-1" name="lm_slot" value="12:30" /><label for="lm-slot-1">12:30</label></span>
+                    <span class="pill-opt"><input type="radio" id="lm-slot-2" name="lm_slot" value="13:15" checked /><label for="lm-slot-2">13:15</label></span>
+                    <span class="pill-opt"><input type="radio" id="lm-slot-3" name="lm_slot" value="14:00" /><label for="lm-slot-3">14:00</label></span>
                   </div>
-                  <div class="field-row">
-                    <div class="field"><label for="bk-what" data-i18n="bk_lbl_what">Servizio richiesto</label>
-                      <select id="bk-what" name="what">
-                        <option value="cabana-mini" data-i18n="opt_cab_mini">Cabina Mini — Stagionale 2026 · €1.100 (4 tessere)</option>
-                        <option value="cabana-basic" data-i18n="opt_cab_basic">Cabina Basic — Stagionale 2026 · €1.450 (6 tessere)</option>
-                        <option value="cabana-standard" data-i18n="opt_cab_std">Cabina Standard — Stagionale 2026 · €1.750 (7 tessere · veranda)</option>
-                        <option value="cabana-classic" data-i18n="opt_cab_cls">Cabina Classic — Stagionale 2026 · €1.850 (7 tessere · centrale / 1ª fila)</option>
-                        <option value="cabana-bimonthly" data-i18n="opt_cab_bi">Cabina Bimestrale 2026 (Giu–Lug / Lug–Ago / Ago–Set)</option>
-                        <option value="cabana-monthly" data-i18n="opt_cab_mo">Cabina Mensile 2026 (Giugno / Luglio / Agosto)</option>
-                        <option value="seasonal-parking" data-i18n="opt_parking">Parcheggio Stagionale 2026 (Standard €200 / VIP €250)</option>
-                        <option value="installments" data-i18n="opt_heylight">Cabina 2026 con rateizzazione Compass Heylight (3–4 rate)</option>
-                        <option value="restaurant" data-i18n="opt_rest">Tavolo al ristorante</option>
-                        <option value="events-groups" data-i18n="opt_events">Eventi privati / Gruppi / Ferragosto 2026</option>
-                      </select>
-                    </div>
-                    <div class="field"><label for="bk-date" data-i18n="bk_lbl_date">Data o periodo desiderato</label><input id="bk-date" name="date" type="date" /></div>
+                </fieldset>
+                <fieldset class="pill-fieldset">
+                  <legend data-i18n="lm_lbl_party">Numero di persone</legend>
+                  <div class="pill-group">
+                    <span class="pill-opt"><input type="radio" id="lm-p-2" name="lm_party" value="2" /><label for="lm-p-2">2</label></span>
+                    <span class="pill-opt"><input type="radio" id="lm-p-4" name="lm_party" value="4" checked /><label for="lm-p-4">4</label></span>
+                    <span class="pill-opt"><input type="radio" id="lm-p-6" name="lm_party" value="6" /><label for="lm-p-6">6</label></span>
+                    <span class="pill-opt"><input type="radio" id="lm-p-8" name="lm_party" value="8+" /><label for="lm-p-8">8+</label></span>
                   </div>
-                  <div class="field-row">
-                    <div class="field"><label for="bk-guests" data-i18n="bk_lbl_guests">Ospiti</label><input id="bk-guests" name="guests" type="number" min="1" max="50" value="4" /></div>
-                    <div class="field"><label for="bk-notes" data-i18n="bk_lbl_notes">Note (settore, rate, parcheggio…)</label><input id="bk-notes" name="notes" type="text" placeholder="Es. rate Compass Heylight, parcheggio VIP, settore…" /></div>
-                  </div>
-                  <div class="form-actions">
-                    <button class="btn btn-wa" type="submit" data-tp-id="form_book_wa" data-i18n="bk_submit_wa">Invia la richiesta su WhatsApp</button>
-                    <button class="btn btn-ionian" type="button" id="bookCrispBtn" data-tp-id="form_book_crisp" data-i18n="bk_submit_crisp">Invia in Chat AI (Crisp)</button>
-                  </div>
-                  <div class="form-msg" id="bookMsg" role="status"></div>
-                </form>
+                </fieldset>
               </div>
-              <div class="panel">
-                <h3 data-i18n="bk_terms_h">Condizioni di prenotazione 2026</h3>
-                <ul class="terms">
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_1"><b>Ombrelloni giornalieri su Spiagge.it:</b> conferma immediata sulla mappa 344 postazioni con pagamento sicuro <b>Stripe</b> (tariffa ufficiale del lido + piccolo costo di servizio Spiagge.it sempre mostrato prima del pagamento; nessun costo online alla cassa del lido). Modifica o rimborso tramite <b>Voucher stagionale fino a 1 giorno prima</b> dell'arrivo.</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_2"><b>Cabine Stagionali 2026 (05/06 – 06/09):</b> gestione diretta con reception (bonifico o desk). <b>Acconto €500</b> per Mini, <b>€950</b> per Basic, Standard e Classic. Incluse tessere digitali <b>Digitessera</b> (4 / 6 / 7 ingressi QR/Wallet).</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_3"><b>Rateizzazione Compass Heylight:</b> pagamento in <b>3 o 4 rate</b> disponibile per le cabine 2026.</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_4"><b>Parcheggio stagionale:</b> posti limitati — <b>Standard €200</b> / <b>VIP €250</b> (saldo alla prenotazione).</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_5"><b>Azzurro Card gratuita:</b> carta fedeltà digitale su Apple/Google Wallet (<b>parcheggio €3</b>, <b>Azzurro Playa per due €25</b>, <b>1 postazione gratis ogni 7 visite Lun–Ven</b>) — <a href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit">Attiva gratis su Wallet ↗</a>.</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_6"><b>Area Pet Lovers &amp; Famiglie:</b> postazioni <b>Dog Friendly</b> nell'Azzurro Beach Club prenotabili direttamente sulla mappa Spiagge.it; <b>bambini fino a 9 anni gratis</b> e <b>−50% nei feriali dopo le 15:00</b>.</span></li>
-                </ul>
+              <fieldset class="pill-fieldset">
+                <legend data-i18n="lm_lbl_area">Preferenza posto</legend>
+                <div class="pill-group">
+                  <span class="pill-opt"><input type="radio" id="lm-area-t" name="lm_area" value="terrazza" checked /><label for="lm-area-t" data-i18n="lm_area_terrace">Terrazza Vista Mare</label></span>
+                  <span class="pill-opt"><input type="radio" id="lm-area-p" name="lm_area" value="patio" /><label for="lm-area-p" data-i18n="lm_area_patio">Patio Ombreggiato</label></span>
+                </div>
+              </fieldset>
+              <div class="lunch-actions-row">
+                <p class="lunch-disclaimer" data-i18n="lm_note">Anteprima interattiva — non crea una prenotazione confermata. Vuoi un tavolo oggi? Usa WhatsApp o Chat AI dopo l'anteprima.</p>
+                <button class="btn btn-gold" type="submit" data-tp-id="tp-prenota-lunch-mockup" data-i18n="lm_cta">Simula prenotazione tavolo (Anteprima)</button>
               </div>
-            </div>
+              <div class="lunch-confirm" id="lunchMockupMsg" role="status" aria-live="polite"></div>
+            </form>
           </section>
+
+          <!-- Clean Daily-Only Booking Terms (2027) -->
+          <section class="panel" id="prenota-daily-terms" aria-labelledby="daily-terms-h">
+            <h3 id="daily-terms-h" data-i18n="bk_terms_h">Condizioni di prenotazione giornaliera 2027</h3>
+            <ul class="terms">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="dterm_1"><b>Spiagge.it &amp; trasparenza tariffe:</b> conferma immediata sulla mappa 344 postazioni con pagamento sicuro <b>Stripe</b>. Lido Azzurro applica sempre la tariffa ufficiale di spiaggia; Spiagge.it prevede un piccolo costo di servizio (~€2–3) sempre dettagliato prima del pagamento (nessun costo online alla cassa del lido).</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="dterm_2"><b>Rimborso Voucher fino a 1 giorno prima:</b> puoi modificare o annullare la prenotazione online fino a 1 giorno prima dell'arrivo ricevendo un Voucher stagionale.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="dterm_3"><b>Azzurro Card gratuita:</b> carta fedeltà digitale 100% gratuita su Apple/Google Wallet (<b>parcheggio €3</b>, <b>Azzurro Playa per due €25</b>, <b>1 postazione gratis ogni 7 visite Lun–Ven</b>) — <a href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit">Attiva gratis su Wallet ↗</a>.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="dterm_4"><b>Area Pet Lovers (Dog-Friendly):</b> postazioni dedicate agli amici a quattro zampe nell'Azzurro Beach Club, prenotabili direttamente sulla mappa Spiagge.it.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="dterm_5"><b>Riduzioni famiglie &amp; pomeriggio:</b> <b>−50% nei giorni feriali dopo le 15:00</b> (esclusi weekend e festivi) e <b>bambini fino a 9 anni gratis</b>.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="dterm_6"><b>Orari &amp; regolamento spiaggia (2027):</b> apertura tutti i giorni <b>09:00 – 20:00</b> (1 Maggio – 4 Ottobre 2027). Non è consentito introdurre ombrelloni, lettini o sedie personali.</span></li>
+            </ul>
+          </section>
+
+          <!-- Slim Cross-Link Strip to Seasonal Cabanas & Private Events -->
+          <div class="prenota-crosslinks" id="prenota-crosslinks">
+            <div class="crosslink-card">
+              <div>
+                <h3 data-i18n="cl_cab_h">Cerchi una cabina stagionale, bimestrale o mensile?</h3>
+                <p data-i18n="cl_cab_p">Le cabine si prenotano e finalizzano in sede alla reception, così puoi visionare i settori e attivare le tessere Digitessera.</p>
+              </div>
+              <a class="btn btn-ionian btn-sm" href="#/cabine" data-nav="cabine" data-tp-id="tp-prenota-to-cabine" data-i18n="cl_cab_cta">Scopri le Cabine Stagionali →</a>
+            </div>
+            <div class="crosslink-card is-subtle">
+              <div>
+                <h3 data-i18n="cl_ev_h">Eventi privati &amp; gruppi</h3>
+                <p data-i18n="cl_ev_p">Compleanni, matrimoni, cene aziendali o tavoli di Ferragosto.</p>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="#/eventi-privati" data-nav="eventi-privati" data-tp-id="tp-prenota-to-eventi" data-i18n="cl_ev_cta">Eventi Privati →</a>
+            </div>
+          </div>
         </div>
       </div>
     </main>
@@ -2304,28 +2466,28 @@
                   <td data-i18n="pr_mini_desc">Cabina compatta, senza veranda · 4 tessere ingresso Digitessera (QR / Apple &amp; Android Wallet)</td>
                   <td class="num">€500</td>
                   <td class="amt num">€1.100</td>
-                  <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-mini" data-tp-id="prezzi_cab_mini_book" data-i18n="cta_book">Prenota</a></td>
+                  <td><a class="btn btn-ionian btn-sm" href="#/cabine" data-nav="cabine" data-cabana-item="cabana-mini" data-tp-id="prezzi_cab_mini_book" data-i18n="cab_inquire">Richiedi</a></td>
                 </tr>
                 <tr>
                   <th scope="row"><b data-i18n="cab_name_basic">Cabina Basic</b><span class="sub" data-i18n="pr_basic_sub">6 tessere ingresso</span></th>
                   <td data-i18n="pr_basic_desc">Cabina standard, senza veranda · 6 tessere ingresso Digitessera (QR / Apple &amp; Android Wallet)</td>
                   <td class="num">€950</td>
                   <td class="amt num">€1.450</td>
-                  <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-basic" data-tp-id="prezzi_cab_basic_book" data-i18n="cta_book">Prenota</a></td>
+                  <td><a class="btn btn-ionian btn-sm" href="#/cabine" data-nav="cabine" data-cabana-item="cabana-basic" data-tp-id="prezzi_cab_basic_book" data-i18n="cab_inquire">Richiedi</a></td>
                 </tr>
                 <tr>
                   <th scope="row"><b data-i18n="cab_name_standard">Cabina Standard</b><span class="sub" data-i18n="pr_std_sub">7 tessere · Settori laterali (3 e 4)</span></th>
                   <td data-i18n="pr_std_desc">Cabina tradizionale con veranda e tenda privacy · settori laterali (3 e 4) · 7 tessere ingresso Digitessera</td>
                   <td class="num">€950</td>
                   <td class="amt num">€1.750</td>
-                  <td><a class="btn btn-gold btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-standard" data-tp-id="prezzi_cab_standard_book" data-i18n="cta_book">Prenota</a></td>
+                  <td><a class="btn btn-gold btn-sm" href="#/cabine" data-nav="cabine" data-cabana-item="cabana-standard" data-tp-id="prezzi_cab_standard_book" data-i18n="cab_inquire">Richiedi</a></td>
                 </tr>
                 <tr>
                   <th scope="row"><b data-i18n="cab_name_classic">Cabina Classic</b><span class="sub" data-i18n="pr_cls_sub">7 tessere · Settori centrali &amp; 1ª fila</span></th>
                   <td data-i18n="pr_cls_desc">Cabina tradizionale con veranda e tenda privacy · settori centrali (1 e 2) e prima fila (1–51) · 7 tessere ingresso Digitessera</td>
                   <td class="num">€950</td>
                   <td class="amt num">€1.850</td>
-                  <td><a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-classic" data-tp-id="prezzi_cab_classic_book" data-i18n="cta_book">Prenota</a></td>
+                  <td><a class="btn btn-ionian btn-sm" href="#/cabine" data-nav="cabine" data-cabana-item="cabana-classic" data-tp-id="prezzi_cab_classic_book" data-i18n="cab_inquire">Richiedi</a></td>
                 </tr>
               </tbody>
             </table>
@@ -2337,7 +2499,7 @@
               <p class="kicker" data-i18n="pr_short_kicker">Formule flessibili 2027</p>
               <h2 class="title" id="tbl-short-title" data-i18n="pr_short_title">Cabine Bimestrali &amp; Mensili 2027</h2>
             </div>
-            <a class="btn btn-ghost btn-sm" href="#/prenota" data-nav="prenota" data-book-item="cabana-bimonthly" data-tp-id="prezzi_short_book" data-i18n="pr_short_cta">Richiedi bimestrale o mensile</a>
+            <a class="btn btn-ghost btn-sm" href="#/cabine" data-nav="cabine" data-cabana-item="cabana-bimonthly" data-tp-id="prezzi_short_book" data-i18n="pr_short_cta">Richiedi bimestrale o mensile</a>
           </div>
           <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl-short-title">
             <table class="prices">
@@ -2420,8 +2582,174 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_extra_p2"><b>Rateizzazione Compass Heylight:</b> dividi la tua cabina in <b>3 o 4 rate</b> senza pensieri.</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr_extra_p3"><b>Digitessera inclusa nelle cabine:</b> tessere ingresso digitali su smartphone (QR / Apple &amp; Android Wallet) — <b>4 Mini</b>, <b>6 Basic</b>, <b>7 Standard &amp; Classic</b>.</span></li>
               </ul>
-              <a class="btn btn-ionian" href="#/prenota" data-nav="prenota" data-book-item="seasonal-parking" data-tp-id="prezzi_parking_book" data-i18n="pr_extra_cta">Richiedi cabina o parcheggio</a>
+              <a class="btn btn-ionian" href="#/cabine" data-nav="cabine" data-cabana-item="seasonal-parking" data-tp-id="prezzi_parking_book" data-i18n="pr_extra_cta">Richiedi cabina o parcheggio</a>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CABINE STAGIONALI 2027 ================= -->
+    <div class="view" id="view-cabine">
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="kicker" style="color:var(--gold-soft)" data-i18n="cabv_kicker">Stagione 2027 · 05/06 – 06/09/2027</p>
+          <h1 data-i18n="cabv_title">Cabine Stagionali <em>2027</em></h1>
+          <p data-i18n="cabv_lede">La tua cabina in legno sulla Playa per tutta l'estate, per due mesi o per un singolo mese — con tessere digitali Digitessera incluse.</p>
+        </div>
+      </section>
+      <div class="page-body">
+        <div class="wrap">
+          <!-- Prominent On-Site Booking Notice -->
+          <section class="onsite-notice" aria-labelledby="cab-onsite-title">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            </div>
+            <div>
+              <h2 id="cab-onsite-title" data-i18n="cabv_onsite_h">Prenotazione in sede alla reception del Lido Azzurro</h2>
+              <p data-i18n="cabv_onsite_p"><b>Le cabine stagionali, bimestrali e mensili si prenotano e finalizzano di persona in sede presso la reception</b> (aperta tutti i giorni <b>09:00 – 20:00</b>), così puoi visionare i settori disponibili, firmare il contratto stagionale, scegliere l'eventuale rateizzazione Compass Heylight e attivare subito le tessere digitali Digitessera. Compila il modulo qui sotto per <b>registrare il tuo interesse</b> e fissare un appuntamento in sede o un ricontatto.</p>
+            </div>
+          </section>
+
+          <!-- Compact 2027 Tier Overview -->
+          <section aria-labelledby="cab-tiers-title">
+            <div class="price-subhead" style="margin-top:0">
+              <div>
+                <p class="kicker" data-i18n="cabv_tiers_kicker">Panoramica Stagione 2027</p>
+                <h2 class="title" id="cab-tiers-title" data-i18n="cabv_tiers_title">Quattro tipologie di cabina, <em>una stagione chiara</em></h2>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="#/prezzi" data-nav="prezzi" data-tp-id="tp-cabine-to-prezzi" data-i18n="cabv_full_prices">Listino completo 2027 →</a>
+            </div>
+            <div class="cab-tiers-grid">
+              <article class="cab-tier-card">
+                <h3 data-i18n="cab_name_mini">Cabina Mini</h3>
+                <div class="cab-tier-price"><strong>€1.100</strong><span data-i18n="per_season">/ stagione 2027</span></div>
+                <p class="cab-tier-meta" data-i18n="cabv_tier_mini_meta"><b>4 Digitessere</b> · Compatta, senza veranda · <b>Acconto €500</b></p>
+                <button type="button" class="btn btn-ghost btn-sm" data-cabana-item="mini" data-tp-id="tp-cabine-select-mini" data-i18n="cabv_select_btn">Seleziona per interesse</button>
+              </article>
+              <article class="cab-tier-card">
+                <h3 data-i18n="cab_name_basic">Cabina Basic</h3>
+                <div class="cab-tier-price"><strong>€1.450</strong><span data-i18n="per_season">/ stagione 2027</span></div>
+                <p class="cab-tier-meta" data-i18n="cabv_tier_basic_meta"><b>6 Digitessere</b> · Standard, senza veranda · <b>Acconto €950</b></p>
+                <button type="button" class="btn btn-ghost btn-sm" data-cabana-item="basic" data-tp-id="tp-cabine-select-basic" data-i18n="cabv_select_btn">Seleziona per interesse</button>
+              </article>
+              <article class="cab-tier-card featured">
+                <span class="cab-tier-badge" data-i18n="flag_family">Per le famiglie</span>
+                <h3 data-i18n="cab_name_standard">Cabina Standard</h3>
+                <div class="cab-tier-price"><strong>€1.750</strong><span data-i18n="per_season">/ stagione 2027</span></div>
+                <p class="cab-tier-meta" data-i18n="cabv_tier_std_meta"><b>7 Digitessere</b> · Veranda &amp; tenda privacy · Settori laterali (3–4) · <b>Acconto €950</b></p>
+                <button type="button" class="btn btn-gold btn-sm" data-cabana-item="standard" data-tp-id="tp-cabine-select-standard" data-i18n="cabv_select_btn">Seleziona per interesse</button>
+              </article>
+              <article class="cab-tier-card">
+                <h3 data-i18n="cab_name_classic">Cabina Classic</h3>
+                <div class="cab-tier-price"><strong>€1.850</strong><span data-i18n="per_season">/ stagione 2027</span></div>
+                <p class="cab-tier-meta" data-i18n="cabv_tier_cls_meta"><b>7 Digitessere</b> · Veranda &amp; tenda privacy · Settori centrali (1–2) &amp; 1ª fila · <b>Acconto €950</b></p>
+                <button type="button" class="btn btn-ghost btn-sm" data-cabana-item="classic" data-tp-id="tp-cabine-select-classic" data-i18n="cabv_select_btn">Seleziona per interesse</button>
+              </article>
+            </div>
+            <div class="cab-extras-bar">
+              <div class="cab-extras-list">
+                <span data-i18n="cabv_extra_short"><b>Bimestrali &amp; Mensili 2027</b> disponibili (Giu–Lug, Lug–Ago, Ago–Set o singolo mese)</span>
+                <span data-i18n="cabv_extra_park"><b>Parcheggio Stagionale 2027:</b> Standard €200 · VIP €250</span>
+                <span data-i18n="cabv_extra_hl"><b>Compass Heylight:</b> dividi in 3–4 rate</span>
+              </div>
+              <a href="#/prezzi" data-nav="prezzi" style="font-weight:700;color:var(--ionian)" data-i18n="cabv_full_prices">Listino completo 2027 →</a>
+            </div>
+          </section>
+
+          <!-- Dedicated Seasonal Cabana Interest Form + On-Site Reception Sidebar -->
+          <div class="two-col" id="cabine-interest-form" style="scroll-margin-top:calc(var(--header-h) + 20px)">
+            <div class="panel">
+              <h3 id="cab-form-title" data-i18n="cabf_title">Modulo di Interesse — Cabine Stagionali 2027</h3>
+              <p style="margin:-.4rem 0 1.2rem;font-size:.9rem;color:var(--ink-soft)" data-i18n="cabf_sub">Lascia le tue preferenze: la nostra reception ti ricontatterà negli orari 09:00 – 20:00 per verificare la disponibilità e fissare la visita in sede.</p>
+              <form class="grid" id="cabineInterestForm" aria-labelledby="cab-form-title" novalidate>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cab-name"><span data-i18n="cabf_name">Nome e cognome</span> <span aria-hidden="true">*</span></label>
+                    <input id="cab-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required data-error="cab-name-err" />
+                    <div id="cab-name-err" class="field-err" data-i18n="cabf_err_name">Inserisci il tuo nome e cognome.</div>
+                  </div>
+                  <div class="field">
+                    <label for="cab-email"><span data-i18n="cabf_email">Email</span> <span aria-hidden="true">*</span></label>
+                    <input id="cab-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required data-error="cab-email-err" />
+                    <div id="cab-email-err" class="field-err" data-i18n="cabf_err_email">Inserisci un indirizzo email valido.</div>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cab-phone"><span data-i18n="cabf_phone">Telefono / WhatsApp</span> <span aria-hidden="true">*</span></label>
+                    <input id="cab-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required data-error="cab-phone-err" />
+                    <div id="cab-phone-err" class="field-err" data-i18n="cabf_err_phone">Inserisci un recapito telefonico o WhatsApp.</div>
+                  </div>
+                  <div class="field">
+                    <label for="cab-formula" data-i18n="cabf_formula">Formula 2027</label>
+                    <select id="cab-formula" name="formula">
+                      <option value="stagionale" data-i18n="cabf_opt_seas">Stagionale 2027 (05/06 – 06/09)</option>
+                      <option value="bimestrale" data-i18n="cabf_opt_bi">Bimestrale 2027 (Giu–Lug / Lug–Ago / Ago–Set)</option>
+                      <option value="mensile" data-i18n="cabf_opt_mo">Mensile 2027 (Giugno / Luglio / Agosto)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cab-tier" data-i18n="cabf_tier">Tipologia preferita</label>
+                    <select id="cab-tier" name="tier">
+                      <option value="mini" data-i18n="cabf_t_mini">Cabina Mini — €1.100 (4 Digitessere)</option>
+                      <option value="basic" data-i18n="cabf_t_basic">Cabina Basic — €1.450 (6 Digitessere)</option>
+                      <option value="standard" selected data-i18n="cabf_t_std">Cabina Standard — €1.750 (7 Digitessere · veranda)</option>
+                      <option value="classic" data-i18n="cabf_t_cls">Cabina Classic — €1.850 (7 Digitessere · centrale / 1ª fila)</option>
+                      <option value="undecided" data-i18n="cabf_t_undec">Indeciso / Consigliatemi in sede</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cab-parking" data-i18n="cabf_parking">Parcheggio stagionale 2027</label>
+                    <select id="cab-parking" name="parking">
+                      <option value="none" data-i18n="cabf_p_no">No / Non necessario</option>
+                      <option value="standard" data-i18n="cabf_p_std">Standard — €200</option>
+                      <option value="vip" data-i18n="cabf_p_vip">VIP — €250</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cab-contact-pref" data-i18n="cabf_pref">Preferenza appuntamento in sede / contatto</label>
+                  <select id="cab-contact-pref" name="contact_pref">
+                    <option value="onsite" data-i18n="cabf_c_onsite">Visita in sede alla reception</option>
+                    <option value="phone" data-i18n="cabf_c_phone">Richiamata telefonica</option>
+                    <option value="whatsapp" data-i18n="cabf_c_wa">WhatsApp</option>
+                    <option value="email" data-i18n="cabf_c_email">Email</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cab-notes" data-i18n="cabf_notes">Note (settore, rate Compass Heylight, periodo…)</label>
+                  <textarea id="cab-notes" name="notes" rows="3" placeholder="Es. settore preferito, rate Compass Heylight (3–4), periodo bimestrale…"></textarea>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-gold" type="submit" data-tp-id="tp-cabine-form-crisp" data-i18n="cabf_submit_crisp">Invia manifestazione d'interesse via Chat AI (Crisp)</button>
+                  <button class="btn btn-wa" type="button" id="cabWaBtn" data-tp-id="tp-cabine-form-wa" data-i18n="cabf_submit_wa">Invia su WhatsApp</button>
+                  <button class="btn btn-ghost" type="button" id="cabEmailBtn" data-tp-id="tp-cabine-form-email" data-i18n="cabf_submit_email">Invia via Email</button>
+                </div>
+                <div class="form-msg" id="cabFormMsg" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+
+            <aside class="panel">
+              <h3 data-i18n="cabv_how_h">Come funziona la prenotazione in sede</h3>
+              <ol class="cab-steps">
+                <li><span class="cab-step-num">1</span><span data-i18n="cabv_s1"><b>Registrati qui online</b> via Chat AI, WhatsApp o Email indicando la formula e la tipologia 2027 preferita.</span></li>
+                <li><span class="cab-step-num">2</span><span data-i18n="cabv_s2"><b>La reception ti ricontatta</b> (tutti i giorni 09:00 – 20:00) per confermare la disponibilità reale dei settori e concordare l'appuntamento.</span></li>
+                <li><span class="cab-step-num">3</span><span data-i18n="cabv_s3"><b>Finalizzi di persona alla Playa:</b> scegli la cabina in sede, firmi il contratto 2027 (acconto o 3–4 rate Compass Heylight) e attivi le tue Digitessere su Wallet.</span></li>
+              </ol>
+              <div class="cab-direct-box">
+                <b data-i18n="cabv_direct_h">Preferisci contattare subito la reception?</b>
+                <span style="font-size:.84rem;color:var(--ink-soft)" data-i18n="cabv_direct_hours">Tutti i giorni · 09:00 – 20:00 · Viale Presidente Kennedy 11, Catania</span>
+                <div><b data-i18n="fb_phone">Reception</b>: <a href="tel:+39095340972" data-tp-id="tp-cabine-phone">+39 095 340972</a></div>
+                <div><b>WhatsApp</b>: <a href="https://wa.me/393899454837?text=Buongiorno%20Lido%20Azzurro%2C%20vorrei%20informazioni%20per%20una%20cabina%20stagionale%202027." data-wa-it="Buongiorno Lido Azzurro, vorrei informazioni per una cabina stagionale 2027." data-wa-en="Hello Lido Azzurro, I would like information about a 2027 seasonal cabana." target="_blank" rel="noopener" data-tp-id="tp-cabine-wa">+39 389 945 4837 <span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></a></div>
+                <div><b>Email</b>: <a href="mailto:website@lidoazzurrocatania.com" data-tp-id="tp-cabine-email">website@lidoazzurrocatania.com</a></div>
+                <div style="margin-top:.35rem">
+                  <a class="btn btn-ionian btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lido%20Azzurro%2C%20Viale%20Presidente%20Kennedy%2011%2C%20Catania" target="_blank" rel="noopener" data-tp-id="tp-cabine-directions" data-i18n="cta_directions">Indicazioni stradali</a>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </div>
@@ -2501,7 +2829,7 @@
         <div class="wrap">
           <p class="kicker" style="color:var(--gold-soft)">Contatti</p>
           <h1 data-i18n="ct_title">Parliamone <em>di persona</em></h1>
-          <p data-i18n="ct_lede">Reception aperta tutti i giorni dalle 08:00 alle 20:00. Scrivici, chiamaci o passa a trovarci alla Playa.</p>
+          <p data-i18n="ct_lede">Reception aperta tutti i giorni dalle 09:00 alle 20:00. Scrivici, chiamaci o passa a trovarci alla Playa.</p>
         </div>
       </section>
       <div class="page-body">
@@ -2529,18 +2857,18 @@
               </form>
             </div>
             <aside class="fact-block">
-              <h3>Lido Azzurro in breve</h3>
+              <h3 data-i18n="fact_title">Lido Azzurro in breve</h3>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-                <div><b>Indirizzo</b><span>Viale Presidente Kennedy 11, 95121 Catania — Playa di Catania</span></div>
+                <div><b data-i18n="fb_addr">Indirizzo</b><span>Viale Presidente Kennedy 11, 95121 Catania — Playa di Catania</span></div>
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <div><b>Orari</b><span>Tutti i giorni · 08:00 – 20:00</span></div>
+                <div><b data-i18n="fb_hours">Orari</b><span data-i18n="fb_hours_v">Tutti i giorni · 09:00 – 20:00</span></div>
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-                <div><b>Reception</b><a class="val" href="tel:+39095340972" data-tp-id="contatti_phone">+39 095 340972</a></div>
+                <div><b data-i18n="fb_phone">Reception</b><a class="val" href="tel:+39095340972" data-tp-id="contatti_phone">+39 095 340972</a></div>
               </div>
               <div class="fact-row">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
@@ -2574,9 +2902,10 @@
         <div>
           <h4 data-i18n="foot_nav">Esplora</h4>
           <ul class="foot-links">
-            <li><a href="#/home" data-nav="home">Home</a></li>
+            <li><a href="#/home" data-nav="home" data-i18n="nav_home">Home</a></li>
             <li><a href="#/prenota" data-nav="prenota" data-i18n="cta_book">Prenota</a></li>
             <li><a href="#/prezzi" data-nav="prezzi" data-i18n="nav_prezzi">Prezzi</a></li>
+            <li><a href="#/cabine" data-nav="cabine" data-i18n="nav_cabine">Cabine</a></li>
             <li><a href="#/eventi-privati" data-nav="eventi-privati" data-i18n="nav_eventi">Eventi Privati</a></li>
             <li><a href="#/contatti" data-nav="contatti" data-i18n="nav_contatti">Contatti</a></li>
           </ul>
@@ -2588,7 +2917,7 @@
             <li><a href="tel:+39095340972" data-tp-id="footer_phone">+39 095 340972</a></li>
             <li><a href="https://wa.me/393899454837?text=Ciao%20Lido%20Azzurro!%20Vorrei%20informazioni." data-wa-it="Ciao Lido Azzurro! Vorrei informazioni." data-wa-en="Hello Lido Azzurro! I would like some information." data-tp-id="footer_wa" target="_blank" rel="noopener">WhatsApp · +39 389 945 4837&nbsp;<span class="wa-note" data-i18n="wa_msg_only">(solo messaggi)</span></a></li>
             <li><a href="mailto:website@lidoazzurrocatania.com" data-tp-id="footer_email">website@lidoazzurrocatania.com</a></li>
-            <li data-i18n="fb_hours_v">Tutti i giorni · 08:00 – 20:00</li>
+            <li data-i18n="fb_hours_v">Tutti i giorni · 09:00 – 20:00</li>
           </ul>
         </div>
         <div>
@@ -2707,20 +3036,28 @@
 
         /* ---------- View routing ---------- */
         var header = document.getElementById("siteHeader");
-        var views = ["home","prenota","prezzi","eventi-privati","contatti"];
-        var pendingPrenotaTarget = null;
+        var views = ["home","prenota","prezzi","cabine","eventi-privati","contatti"];
+        var pendingCabineScroll = false;
         function currentView(){
-          var h = (location.hash || "#/home").replace("#/","");
+          var h = (location.hash || "#/home").replace(/^#\/?/,"");
           if (h === "trovarci") return "home";
-          if (h === "cabana-concierge") return "prenota";
+          if (h === "cabana-concierge" || h === "cabine-interest-form") return "cabine";
           return views.indexOf(h) >= 0 ? h : "home";
         }
+        window.showView = function(name){
+          var target = views.indexOf(name) >= 0 ? name : "home";
+          if ((location.hash || "") !== "#/" + target) {
+            location.hash = "#/" + target;
+          } else {
+            render();
+          }
+        };
         function onScroll(){
           header.classList.toggle("scrolled", window.scrollY > 40);
         }
         function render(){
           var v = currentView();
-          document.querySelectorAll("nav.main a[data-nav]").forEach(function(a){
+          document.querySelectorAll("nav.main a[data-nav], #mobileMenu a[data-nav]").forEach(function(a){
             if (a.getAttribute("data-nav") === v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
           });
           views.forEach(function(name){
@@ -2741,16 +3078,15 @@
           if ((location.hash || "").indexOf("trovarci") > -1 && v === "home"){
             var t = document.getElementById("trovarci");
             if (t) setTimeout(function(){ t.scrollIntoView(); }, 60);
-          } else if (v === "prenota" && (pendingPrenotaTarget || (location.hash || "").indexOf("cabana-concierge") > -1)){
-            var targetId = pendingPrenotaTarget || "cabana-concierge";
-            pendingPrenotaTarget = null;
+          } else if (v === "cabine" && (pendingCabineScroll || (location.hash || "").indexOf("cabine-interest-form") > -1)){
+            pendingCabineScroll = false;
             scrollTopInstant();
             setTimeout(function(){
-              var targetEl = document.getElementById(targetId);
+              var targetEl = document.getElementById("cabine-interest-form");
               if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
             }, 80);
           } else {
-            pendingPrenotaTarget = null;
+            pendingCabineScroll = false;
             scrollTopInstant();
           }
           onScroll();
@@ -2760,28 +3096,40 @@
         }
         window.addEventListener("hashchange", render);
 
-        /* Smart routing: Daily -> Spiagge.it live map; Cabanas/Parking -> #cabana-concierge + auto-select #bk-what */
+        /* Smart routing: Daily -> Spiagge.it live map; Cabana / Parking CTAs -> #view-cabine + pre-select interest form */
+        function preselectCabanaOption(code){
+          var formula = document.getElementById("cab-formula");
+          var tier = document.getElementById("cab-tier");
+          var parking = document.getElementById("cab-parking");
+          if (!code) return;
+          if (code === "cabana-mini" || code === "mini") { if (formula) formula.value = "stagionale"; if (tier) tier.value = "mini"; }
+          else if (code === "cabana-basic" || code === "basic") { if (formula) formula.value = "stagionale"; if (tier) tier.value = "basic"; }
+          else if (code === "cabana-standard" || code === "standard") { if (formula) formula.value = "stagionale"; if (tier) tier.value = "standard"; }
+          else if (code === "cabana-classic" || code === "classic") { if (formula) formula.value = "stagionale"; if (tier) tier.value = "classic"; }
+          else if (code === "cabana-bimonthly") { if (formula) formula.value = "bimestrale"; }
+          else if (code === "cabana-monthly") { if (formula) formula.value = "mensile"; }
+          else if (code === "seasonal-parking") { if (parking) parking.value = "standard"; }
+        }
         document.querySelectorAll("[data-book-item]").forEach(function(a){
           a.addEventListener("click", function(){
-            var sel = document.getElementById("bk-what");
             var val = a.getAttribute("data-book-item");
-            if (!val || val === "daily") {
-              pendingPrenotaTarget = null;
+            if (val === "daily") {
               if (currentView() === "prenota") {
                 var sp = document.getElementById("spiagge-live-booking");
                 if (sp) sp.scrollIntoView({ behavior: "smooth", block: "start" });
                 else window.scrollTo({ top: 0, behavior: "smooth" });
               }
-              return;
             }
-            if (sel && sel.querySelector('option[value="' + val + '"]')) {
-              sel.value = val;
-            }
-            pendingPrenotaTarget = "cabana-concierge";
-            if (currentView() === "prenota") {
-              var conciergeEl = document.getElementById("cabana-concierge");
-              pendingPrenotaTarget = null;
-              if (conciergeEl) conciergeEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+        document.querySelectorAll("[data-cabana-item]").forEach(function(el){
+          el.addEventListener("click", function(){
+            preselectCabanaOption(el.getAttribute("data-cabana-item"));
+            pendingCabineScroll = true;
+            if (currentView() === "cabine") {
+              pendingCabineScroll = false;
+              var f = document.getElementById("cabine-interest-form");
+              if (f) f.scrollIntoView({ behavior: "smooth", block: "start" });
             }
           });
         });
@@ -2827,69 +3175,224 @@
         document.getElementById("revNext").addEventListener("click", function(){ step(1); });
         document.getElementById("revPrev").addEventListener("click", function(){ step(-1); });
 
-        /* ---------- Booking form -> WhatsApp (popup-safe) + Crisp AI Chat ---------- */
-        function buildBookingPayload(){
-          var isEn = currentLang() === "en";
-          var name = document.getElementById("bk-name").value.trim();
-          var phone = document.getElementById("bk-phone").value.trim();
-          var whatSel = document.getElementById("bk-what");
-          var whatLabel = whatSel && whatSel.selectedIndex >= 0 ? whatSel.options[whatSel.selectedIndex].text : "";
-          var date = document.getElementById("bk-date").value;
-          var guests = document.getElementById("bk-guests").value;
-          var notes = document.getElementById("bk-notes").value.trim();
-          var lines = isEn
-            ? ["Hello Lido Azzurro, I would like to book:", "• " + whatLabel, "• Guests: " + guests]
-            : ["Buongiorno Lido Azzurro, vorrei prenotare:", "• " + whatLabel, "• Ospiti: " + guests];
-          if (date) lines.push((isEn ? "• Date: " : "• Data: ") + date);
-          if (notes) lines.push((isEn ? "• Notes: " : "• Note: ") + notes);
-          lines.push((isEn ? "Name: " : "Nome: ") + name + " · Tel: " + phone);
-          var text = lines.join("\n");
-          return {
-            isEn: isEn,
-            name: name,
-            phone: phone,
-            text: text,
-            waUrl: "https://wa.me/" + WA + "?text=" + encodeURIComponent(text)
-          };
+        /* ---------- Lunch Table Reservation Mockup (#view-prenota) ---------- */
+        var lmDate = document.getElementById("lm-date");
+        if (lmDate && !lmDate.value) {
+          var nowD = new Date();
+          nowD.setDate(nowD.getDate() + 1);
+          var yyyy = nowD.getFullYear();
+          var mm = String(nowD.getMonth() + 1).padStart(2, "0");
+          var dd = String(nowD.getDate()).padStart(2, "0");
+          lmDate.value = yyyy + "-" + mm + "-" + dd;
+        }
+        var lunchForm = document.getElementById("lunchMockupForm");
+        if (lunchForm) {
+          lunchForm.addEventListener("submit", function(ev){
+            ev.preventDefault();
+            var isEn = currentLang() === "en";
+            var dateVal = (lmDate && lmDate.value) ? lmDate.value : (isEn ? "Preferred date" : "Data da definire");
+            var slotEl = lunchForm.querySelector('input[name="lm_slot"]:checked');
+            var partyEl = lunchForm.querySelector('input[name="lm_party"]:checked');
+            var areaEl = lunchForm.querySelector('input[name="lm_area"]:checked');
+            var slot = slotEl ? slotEl.value : "13:15";
+            var party = partyEl ? partyEl.value : "4";
+            var areaCode = areaEl ? areaEl.value : "terrazza";
+            var areaLabel = areaCode === "patio"
+              ? (isEn ? "Shaded Patio" : "Patio Ombreggiato")
+              : (isEn ? "Sea-View Terrace" : "Terrazza Vista Mare");
+            trackTouchpoint("tp-prenota-lunch-mockup", "web");
+            var summaryText = isEn
+              ? "Hello Lido Azzurro, I would like to request a lunch table:\n• Date: " + dateVal + "\n• Time: " + slot + "\n• Guests: " + party + "\n• Seating: " + areaLabel
+              : "Buongiorno Lido Azzurro, vorrei richiedere un tavolo per pranzo:\n• Data: " + dateVal + "\n• Turno: " + slot + "\n• Persone: " + party + "\n• Zona: " + areaLabel;
+            var waUrl = "https://wa.me/" + WA + "?text=" + encodeURIComponent(summaryText);
+            var msgEl = document.getElementById("lunchMockupMsg");
+            if (msgEl) {
+              msgEl.classList.add("is-open");
+              msgEl.innerHTML =
+                '<strong>' + (isEn ? "Preview simulated (Mockup)" : "Anteprima simulata (Mockup)") + '</strong> — ' +
+                escHtml(dateVal) + ' · ' + escHtml(slot) + ' · ' +
+                escHtml(party) + ' ' + (isEn ? "guests" : "ospiti") + ' · ' + escHtml(areaLabel) + '.' +
+                '<div style="margin-top:.38rem;color:var(--ink-soft)">' +
+                  (isEn
+                    ? "Online table booking is launching soon. Want to request this exact table today? Message reception right now:"
+                    : "La prenotazione online dei tavoli è in attivazione. Vuoi richiedere questo tavolo oggi? Scrivici subito:") +
+                '</div>' +
+                '<div class="form-fallbacks">' +
+                  '<a class="fb-wa" href="' + escHtml(waUrl) + '" target="_blank" rel="noopener" data-tp-id="tp-prenota-lunch-wa">' +
+                    (isEn ? "Request via WhatsApp ↗" : "Richiedi su WhatsApp ↗") +
+                  '</a>' +
+                  '<a href="#/prenota" id="lunchCrispFallback" data-tp-id="tp-prenota-lunch-crisp" data-tp-channel="crisp">' +
+                    (isEn ? "Request in AI Chat (Crisp)" : "Richiedi in Chat AI (Crisp)") +
+                  '</a>' +
+                  '<a href="tel:+39095340972" data-tp-id="tp-prenota-lunch-phone">+39 095 340972</a>' +
+                '</div>';
+              var crispLink = document.getElementById("lunchCrispFallback");
+              if (crispLink) {
+                crispLink.addEventListener("click", function(e){
+                  e.preventDefault();
+                  var opened = window.lidoOpenCrisp("pranzo", summaryText, {});
+                  trackTouchpoint("tp-prenota-lunch-crisp", opened ? "crisp" : "fallback");
+                  if (!opened) { window.open(waUrl, "_blank", "noopener"); }
+                });
+              }
+            }
+          });
         }
 
-        var bookForm = document.getElementById("bookForm");
-        bookForm.addEventListener("submit", function(ev){
-          ev.preventDefault();
-          var p = buildBookingPayload();
-          trackTouchpoint("form_book_wa", "whatsapp");
-          var msgEl = document.getElementById("bookMsg");
-          msgEl.innerHTML =
-            '<span>' + (p.isEn
-              ? "Opening WhatsApp with your request ready to send…"
-              : "Apriamo WhatsApp con la richiesta già compilata…") + '</span>' +
-            '<div class="form-fallbacks">' +
-              '<a class="fb-wa" href="' + escHtml(p.waUrl) + '" target="_blank" rel="noopener" data-tp-id="form_book_wa_fallback">' +
-                (p.isEn ? "Open WhatsApp ↗" : "Apri WhatsApp ↗") +
-              '</a>' +
-            '</div>';
-          var win = window.open(p.waUrl, "_blank", "noopener");
-          if (!win) { window.location.href = p.waUrl; }
-        });
-
-        var bookCrispBtn = document.getElementById("bookCrispBtn");
-        if (bookCrispBtn){
-          bookCrispBtn.addEventListener("click", function(){
-            if (bookForm.reportValidity && !bookForm.reportValidity()) return;
-            var p = buildBookingPayload();
-            var opened = window.lidoOpenCrisp("prenota", p.text, { nickname: p.name, phone: p.phone });
-            trackTouchpoint("form_book_crisp", opened ? "crisp" : "fallback");
-            var msgEl = document.getElementById("bookMsg");
+        /* ---------- Cabine Stagionali 2027 Interest Form (#view-cabine) ---------- */
+        var cabForm = document.getElementById("cabineInterestForm");
+        if (cabForm) {
+          var cabReqFields = Array.prototype.slice.call(cabForm.querySelectorAll("input[required], select[required], textarea[required]"));
+          function syncCabFieldAria(el, forceInvalid){
+            var bad = forceInvalid ? !el.validity.valid : (el.classList.contains("is-invalid") && !el.validity.valid);
+            if (!forceInvalid && el.matches) {
+              try { if (el.matches(":user-invalid")) bad = true; } catch (err){}
+            }
+            el.classList.toggle("is-invalid", bad);
+            el.setAttribute("aria-invalid", bad ? "true" : "false");
+            var errId = el.getAttribute("data-error");
+            if (errId) {
+              if (bad) el.setAttribute("aria-describedby", errId);
+              else el.removeAttribute("aria-describedby");
+            }
+            return !bad;
+          }
+          cabReqFields.forEach(function(el){
+            el.setAttribute("aria-invalid", "false");
+            el.addEventListener("blur", function(){ syncCabFieldAria(el, true); });
+            el.addEventListener("input", function(){
+              if (el.classList.contains("is-invalid") || el.getAttribute("aria-invalid") === "true") {
+                syncCabFieldAria(el, true);
+              }
+            });
+          });
+          function validateCabForm(){
+            var firstBad = null;
+            cabReqFields.forEach(function(el){
+              var ok = syncCabFieldAria(el, true);
+              if (!ok && !firstBad) firstBad = el;
+            });
+            if (firstBad) {
+              firstBad.focus();
+              return false;
+            }
+            return true;
+          }
+          function buildCabPayload(){
+            var isEn = currentLang() === "en";
+            var name = document.getElementById("cab-name").value.trim();
+            var email = document.getElementById("cab-email").value.trim();
+            var phone = document.getElementById("cab-phone").value.trim();
+            var fSel = document.getElementById("cab-formula");
+            var tSel = document.getElementById("cab-tier");
+            var pSel = document.getElementById("cab-parking");
+            var cSel = document.getElementById("cab-contact-pref");
+            var notes = document.getElementById("cab-notes").value.trim();
+            var fLabel = fSel && fSel.selectedIndex >= 0 ? fSel.options[fSel.selectedIndex].text : "";
+            var tLabel = tSel && tSel.selectedIndex >= 0 ? tSel.options[tSel.selectedIndex].text : "";
+            var pLabel = pSel && pSel.selectedIndex >= 0 ? pSel.options[pSel.selectedIndex].text : "";
+            var cLabel = cSel && cSel.selectedIndex >= 0 ? cSel.options[cSel.selectedIndex].text : "";
+            var lines = isEn
+              ? [
+                  "2027 Seasonal Cabana Interest — Lido Azzurro (On-Site Booking)",
+                  "• Name: " + name,
+                  "• Email: " + email,
+                  "• Phone / WhatsApp: " + phone,
+                  "• Formula: " + fLabel,
+                  "• Preferred tier: " + tLabel,
+                  "• Seasonal parking: " + pLabel,
+                  "• Preferred contact / appointment: " + cLabel
+                ]
+              : [
+                  "Manifestazione d'Interesse Cabina 2027 — Lido Azzurro (Prenotazione in sede)",
+                  "• Nome: " + name,
+                  "• Email: " + email,
+                  "• Telefono / WhatsApp: " + phone,
+                  "• Formula: " + fLabel,
+                  "• Tipologia preferita: " + tLabel,
+                  "• Parcheggio stagionale: " + pLabel,
+                  "• Preferenza contatto / appuntamento: " + cLabel
+                ];
+            if (notes) lines.push((isEn ? "• Notes: " : "• Note: ") + notes);
+            var text = lines.join("\n");
+            var subject = (isEn ? "2027 Seasonal Cabana Interest — " : "Interesse Cabina Stagionale 2027 — ") + name;
+            return {
+              isEn: isEn,
+              name: name,
+              email: email,
+              phone: phone,
+              fLabel: fLabel,
+              tLabel: tLabel,
+              cLabel: cLabel,
+              text: text,
+              waUrl: "https://wa.me/" + WA + "?text=" + encodeURIComponent(text),
+              mailUrl: "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text)
+            };
+          }
+          function showCabConfirmation(p, channel, openedCrisp){
+            var msgEl = document.getElementById("cabFormMsg");
+            if (!msgEl) return;
+            msgEl.classList.add("is-confirmed");
+            var lead = "";
+            if (channel === "crisp") {
+              lead = openedCrisp
+                ? (p.isEn
+                    ? "<b>Interest registered in AI Chat (Crisp)!</b> Our reception (open daily 09:00–20:00) will confirm 2027 availability and schedule your on-site booking visit at Viale Presidente Kennedy 11."
+                    : "<b>Manifestazione d'interesse inviata in Chat AI (Crisp)!</b> La reception (aperta tutti i giorni 09:00–20:00) verificherà la disponibilità 2027 e ti ricontatterà per fissare la prenotazione in sede in Viale Presidente Kennedy 11.")
+                : (p.isEn
+                    ? "<b>Your 2027 cabana interest summary is ready!</b> Live chat is currently unavailable (offline or blocked) — send it directly via WhatsApp or Email below so reception (09:00–20:00) can schedule your on-site booking."
+                    : "<b>La tua richiesta di interesse 2027 è pronta!</b> La chat non è disponibile al momento — inviala subito su WhatsApp o via Email qui sotto per fissare la prenotazione in sede con la reception (09:00–20:00).");
+            } else if (channel === "whatsapp") {
+              lead = p.isEn
+                ? "<b>Opening WhatsApp with your 2027 cabana interest ready to send.</b> Reception (09:00–20:00) will reply to confirm availability and arrange your on-site booking appointment."
+                : "<b>Apriamo WhatsApp con la tua manifestazione d'interesse 2027 già compilata.</b> La reception (09:00–20:00) ti risponderà per confermare la disponibilità e fissare l'appuntamento in sede.";
+            } else {
+              lead = p.isEn
+                ? "<b>Opening your email client to website@lidoazzurrocatania.com.</b> Reception (09:00–20:00) will reply with availability and next steps for your on-site visit."
+                : "<b>Apriamo il client email verso website@lidoazzurrocatania.com.</b> La reception (09:00–20:00) ti ricontatterà per la disponibilità e l'appuntamento in sede.";
+            }
             msgEl.innerHTML =
-              '<span>' + (opened
-                ? (p.isEn ? "Request sent in AI Chat (Crisp). You can continue the conversation there or use WhatsApp:" : "Richiesta inviata nella Chat AI (Crisp). Puoi continuare lì oppure usare WhatsApp:")
-                : (p.isEn ? "Chat widget is currently unavailable (ad-blocker or offline). Send your request directly via WhatsApp:" : "La chat non è disponibile al momento (ad-blocker o offline). Invia la richiesta direttamente su WhatsApp:")) + '</span>' +
+              '<div>' + lead + '</div>' +
+              '<div style="margin-top:.45rem;font-size:.85rem;color:var(--ink-soft)">' +
+                escHtml(p.fLabel) + ' · ' + escHtml(p.tLabel) + ' · ' + escHtml(p.cLabel) +
+              '</div>' +
               '<div class="form-fallbacks">' +
-                '<a class="fb-wa" href="' + escHtml(p.waUrl) + '" target="_blank" rel="noopener" data-tp-id="form_book_crisp_wa_fallback">' +
-                  (p.isEn ? "Send on WhatsApp ↗" : "Invia su WhatsApp ↗") +
+                '<a class="fb-wa" href="' + escHtml(p.waUrl) + '" target="_blank" rel="noopener" data-tp-id="tp-cabine-form-wa-fallback">' +
+                  (p.isEn ? "Open WhatsApp ↗" : "Apri WhatsApp ↗") +
+                '</a>' +
+                '<a href="' + escHtml(p.mailUrl) + '" data-tp-id="tp-cabine-form-email-fallback">' +
+                  (p.isEn ? "Send via Email" : "Invia via Email") +
                 '</a>' +
               '</div>';
+          }
+          cabForm.addEventListener("submit", function(ev){
+            ev.preventDefault();
+            if (!validateCabForm()) return;
+            var p = buildCabPayload();
+            var opened = window.lidoOpenCrisp(["web-form","cabine-2027"], p.text, { nickname: p.name, email: p.email, phone: p.phone });
+            trackTouchpoint("tp-cabine-form-crisp", opened ? "crisp" : "fallback");
+            showCabConfirmation(p, "crisp", opened);
           });
+          var cabWaBtn = document.getElementById("cabWaBtn");
+          if (cabWaBtn) {
+            cabWaBtn.addEventListener("click", function(){
+              if (!validateCabForm()) return;
+              var p = buildCabPayload();
+              trackTouchpoint("tp-cabine-form-wa", "whatsapp");
+              showCabConfirmation(p, "whatsapp", false);
+              window.open(p.waUrl, "_blank", "noopener");
+            });
+          }
+          var cabEmailBtn = document.getElementById("cabEmailBtn");
+          if (cabEmailBtn) {
+            cabEmailBtn.addEventListener("click", function(){
+              if (!validateCabForm()) return;
+              var p = buildCabPayload();
+              trackTouchpoint("tp-cabine-form-email", "email");
+              showCabConfirmation(p, "email", false);
+              window.location.href = p.mailUrl;
+            });
+          }
         }
 
         /* ---------- Event form -> Crisp first-pass + Email/WhatsApp fallbacks ---------- */
@@ -3225,19 +3728,19 @@
           }
         }
         var EN = {
-          nav_home:"Home", nav_prezzi:"Prices", nav_eventi:"Private Events", nav_contatti:"Contact", cta_book:"Book now", cta_find:"How to get here",
+          nav_home:"Home", nav_prezzi:"Prices", nav_cabine:"Cabanas", nav_eventi:"Private Events", nav_contatti:"Contact", cta_book:"Book now", cta_find:"How to get here",
           hero_since:"Playa di Catania · since 1935",
           hero_tagline:"Catania's beach, under the volcano.",
           hero_sub:"A wide sweep of golden sand, a sea that shelves gently away, and Mount Etna on the horizon. Catania's historic beach club, from the first morning coffee to the sunset aperitivo.",
-          hero_hours:"Open every day · 08:00 – 20:00",
+          hero_hours:"Open every day · 09:00 – 20:00",
           hero_slide_0:"The Coast", hero_slide_1:"The Beach", hero_slide_2:"Under Etna",
-          f1t:"Hours", f1s:"Every day 08:00 – 20:00",
+          f1t:"Hours", f1s:"Every day 09:00 – 20:00",
           f3t:"Large car park", f3s:"Private, attended parking on site",
           f4t:"Shallow, sandy sea", f4s:"A gentle seabed, ideal for children",
           f5s:"From 5,206 reviews by our guests",
           day_kicker:"The day at the lido · Since 1935", day_title:"Three moments, <em>one effortless day</em>",
           day_lede:"From an early swim in calm water to shaded table-service lunch and sunset relax: how a Catania summer unfolds on the Playa, without ever needing to leave.",
-          day1_phase:"Morning · 08:00 – 12:00", day1_title:"The Beach",
+          day1_phase:"Morning · 09:00 – 12:00", day1_title:"The Beach",
           day1_hook:"Clear shallows, golden sand and straw umbrellas before the heat.",
           day1:"The Playa wakes before the city: a gentle, crystal-clear seabed for the first swim of the day, generous sunbeds beneath straw umbrellas, and unhurried barefoot walks along the water's edge.",
           day1_specs:"<span><b>Atmosphere</b>Clear shallows &amp; quiet shoreline</span><span><b>Where</b>Shoreline, umbrellas &amp; sunbeds</span>",
@@ -3249,13 +3752,14 @@
           day3_hook:"Iced cocktails, rose sunset light and pure terrace relax.",
           day3:"As the sun drops, the heat softens into an Ionian breeze and the terrace becomes an open-air sanctuary of relax. Iced citrus drinks, Aperol Spritz and seafront loungers as dusk turns rose.",
           day3_specs:"<span><b>Atmosphere</b>Warm sunset &amp; unhurried relax</span><span><b>Where</b>Seafront lounge terrace</span>",
-          cab_kicker:"Cabanas & Season 2026", cab_title:"Your cabana, <em>all summer long</em>",
-          cab_lede:"Four seasonal options, one clear price for the whole 2026 season (Jun 5 – Sep 6). The cabana is yours: arrive, unlock, and the day is already set up.",
-          cab_all:"All prices", cab_caption:"Generous, orderly pitches with tiled walkways down to the water — no hot sand under your feet.",
+          cab_kicker:"Cabanas & Season 2027", cab_title:"Your cabana, <em>all summer long</em>",
+          cab_lede:"Four seasonal options, one clear price for the whole 2027 season (Jun 5 – Sep 6). Cabanas are finalized in person on-site at reception — register your interest online.",
+          cab_all:"Seasonal cabanas", cab_caption:"Generous, orderly pitches with tiled walkways down to the water — no hot sand under your feet.",
           cab_name_mini:"Cabana Mini", cab_name_basic:"Cabana Basic", cab_name_standard:"Cabana Standard", cab_name_classic:"Cabana Classic",
+          cab_inquire:"Inquire",
           ct_opt_book:"Bookings & cabanas",
-          cap_mini:"4 entry passes · Jun 5 – Sep 6, 2026",
-          cap_basic:"6 entry passes · Jun 5 – Sep 6, 2026",
+          cap_mini:"4 entry passes · Jun 5 – Sep 6, 2027",
+          cap_basic:"6 entry passes · Jun 5 – Sep 6, 2027",
           cap_standard:"7 passes · Side sections (Sectors 3 & 4)",
           cap_classic:"7 passes · Central sections & Front Row",
           inc_mini_1:"Compact cabin, no veranda",
@@ -3268,8 +3772,8 @@
           inc_central:"Central sections (1 & 2) & Front Row (1–51)",
           inc_pass7:"7 entry passes (Digitessera QR/Wallet)",
           inc_dep950:"€950 deposit · Compass Heylight (3–4 installments)",
-          per_season:"/ 2026 season", flag_family:"For families",
-          digitessera_home:"<b>Digitessera included with seasonal cabanas (Jun 5 – Sep 6, 2026):</b> entry passes (4 Mini, 6 Basic, 7 Standard &amp; Classic) are digital QR / Apple &amp; Android Wallet passes. <b>Bi-monthly &amp; monthly</b> formulas, <b>seasonal parking</b> (€200 Standard / €250 VIP), and <b>Compass Heylight 3–4 installments</b> are also available — <a href=\"#/prezzi\" data-nav=\"prezzi\">see full 2026 price list</a>.",
+          per_season:"/ 2027 season", flag_family:"For families",
+          digitessera_home:"<b>Digitessera included with 2027 seasonal cabanas (Jun 5 – Sep 6, 2027):</b> entry passes (4 Mini, 6 Basic, 7 Standard &amp; Classic) are digital QR / Apple &amp; Android Wallet passes. <b>Bi-monthly &amp; monthly</b> formulas, <b>seasonal parking</b> (€200 Standard / €250 VIP), and <b>Compass Heylight 3–4 installments</b> are also available — <a href=\"#/cabine\" data-nav=\"cabine\">register your interest for on-site booking</a> or <a href=\"#/prezzi\" data-nav=\"prezzi\">view the 2027 price list</a>.",
           card_kicker:"Azzurro Card · 100% Free",
           card_title:"Digital loyalty card, <em>100% free</em>",
           card_text:"Add it free to Apple Wallet or Google Wallet and save on every visit: <b>€3 parking</b> (instead of €5), <b>€25 Azzurro Playa package for two</b> (instead of €28), and <b>1 point per visit → 1 free Mon–Fri beach spot every 7 visits</b>.",
@@ -3286,25 +3790,23 @@
           s8t:"Lifeguards", s8s:"Supervised bathing all day long",
           zones_kicker:"Daily Beach · Two Experiences",
           zones_title:"Two beaches, <em>one Lido</em>",
-          zones_lede:"Choose the mood of your day: lively, more affordable Azzurro Playa with its large beach bar and daily animation, or the secluded calm of Azzurro Beach Club with umbrella service and a dedicated Pet Lovers section.",
+          zones_lede:"Two atmospheres on the same golden sand: lively, affordable Azzurro Playa or the calm umbrella-service enclave of Azzurro Beach Club.",
           zones_all_prices:"Daily price list",
           playa_eyebrow:"The main beach · More affordable",
-          playa_desc:"Our spacious, lively base offering: a large beach bar, music, daily animation and activities for friends and families — with flexible à la carte rentals or daily packages.",
-          tag_bar:"Large beach bar", tag_anim:"Animation & music", tag_family:"Activities & families", tag_alacarte:"À la carte & packages",
-          playa_f1:"<strong>Large beach bar &amp; kiosks</strong> — breakfast, granita, sandwiches and cold drinks steps from your umbrella.",
-          playa_f2:"<strong>Animation, music &amp; activities</strong> — games, group dances, tournaments and daily entertainment.",
-          playa_f3:"<strong>More affordable rates</strong> — admission €5, sunbed €7, umbrella €10, or all-in daily packages from €18.",
-          playa_f4:"<strong>Front-row Premium package</strong> — cushioned sunbeds right by the water at €35 for two.",
+          playa_desc:"Our lively, flexible main beach: large beach bar, daily animation and à la carte or package rates.",
+          playa_f1:"<strong>Large beach bar &amp; kiosks</strong> — breakfast, granita &amp; cold drinks steps away.",
+          playa_f2:"<strong>Animation &amp; music</strong> — games, group dances and daily tournaments.",
+          playa_f3:"<strong>Flexible rates</strong> — entry €5, sunbed €7, umbrella €10, packages from €18.",
+          playa_f4:"<strong>Front-row Premium</strong> — cushioned seafront sunbeds at €35 for two.",
           rate_two_label:"Package for two", per_day:"/ day",
           playa_rates_meta:"Single €18 · Front-row Premium €35 · Admission €5",
           cta_book_playa:"Book Azzurro Playa", cta_see_rates:"View rates",
           club_eyebrow:"Exclusive area · Lounge & umbrella service",
-          club_desc:"Our secluded natural-fiber umbrella oasis: food and drinks delivered straight to your umbrella, soft background lounge music, and upgraded comfort right by the Ionian Sea.",
-          tag_service:"Umbrella service", tag_lounge:"Soft lounge music", tag_cushioned:"Rows 1–4 cushioned", tag_pets:"Pet Lovers area",
-          club_f1:"<strong>Food &amp; drink delivered to your umbrella</strong> — order right from your phone or at the dedicated lounge bar.",
-          club_f2:"<strong>Calm atmosphere &amp; soft music</strong> — a private, spacious enclave away from the animation volume.",
-          club_f3:"<strong>Super comfortable cushioned sunbeds</strong> — across the entire first section closest to the water (rows 1–4, €40 for two).",
-          club_f4:"<strong>Pet Lovers (Dog-Friendly) section</strong> — dedicated space for four-legged friends with large umbrellas and a dog rinse shower.",
+          club_desc:"Our secluded natural-fiber oasis: phone-to-sunbed food &amp; drink delivery and soft lounge music.",
+          club_f1:"<strong>Umbrella service</strong> — order food &amp; drinks from your phone to your sunbed.",
+          club_f2:"<strong>Quiet lounge</strong> — secluded area with soft music, away from animation.",
+          club_f3:"<strong>Cushioned sunbeds (rows 1–4)</strong> — prime comfort closest to the water (€40 for two).",
+          club_f4:"<strong>Pet Lovers area</strong> — dog-friendly enclave with wide umbrellas &amp; rinse shower.",
           club_rates_meta:"Single €25 · Rows 1–4 Premium €40 · Packages only",
           cta_book_club:"Book Beach Club",
           perk_afternoon:"<b>50% off weekdays after 3 PM</b> (excluding weekends &amp; holidays)",
@@ -3323,16 +3825,15 @@
           g3t:"Metro &amp; Airport", g3s:"Exit at <strong>Giovanni XXIII</strong> metro station (Catania Centrale) and board <strong>Bus D</strong> right outside (<strong>€2.00</strong> integrated ticket). From <strong>Catania Airport (CTA)</strong>, it's a 5–7 minute taxi ride (~2.5 km).",
           bus_drawer_btn:"Next Bus Times (Line D)", bus_loading:"Loading AMTS Line D schedule…",
           fact_title:"Lido Azzurro at a glance",
-          fb_addr:"Address", fb_hours:"Hours", fb_hours_v:"Every day · 08:00 – 20:00", fb_phone:"Reception",
+          fb_addr:"Address", fb_hours:"Hours", fb_hours_v:"Every day · 09:00 – 20:00", fb_phone:"Reception",
           cta_directions:"Get Directions",
           wa_msg_only:"(message only)", wa_write_now:"Message us now", wa_ask:"Ask on WhatsApp",
-          bk_submit_wa:"Send request via WhatsApp", bk_submit_crisp:"Send via AI Chat (Crisp)",
           ev_submit:"Send inquiry", ct_submit:"Send message",
           mb_book:"Book", mb_call:"Call", mb_dir:"Directions",
           daily_cta:"Book online on Spiagge.it",
-          bk_kicker:"Book",
-          bk_title:"Book <em>online</em> or bespoke",
-          bk_lede:"Book your beach umbrella instantly on the interactive Spiagge.it map (344 spots, service fee shown before payment), or contact us for 2026 seasonal cabanas, parking, and events.",
+          bk_kicker:"Book · Daily Beach",
+          bk_title:"Book your <em>day at the beach</em>",
+          bk_lede:"Pick your beach umbrella instantly on the interactive Spiagge.it map (344 spots across Azzurro Playa, Beach Club &amp; Pet Lovers) or preview our upcoming online lunch table reservation.",
           sp_kicker:"Spiagge.it · Live Interactive Map",
           sp_title:"Book Your <em>Beach Spot</em> Online",
           sp_sub:"Pick your dates and select your exact spot in real time on Lido Azzurro's beach map (Azzurro Playa, Azzurro Beach Club &amp; Pet Lovers Area).",
@@ -3347,33 +3848,72 @@
           sp_fee_note:"<b>Transparent pricing:</b> Lido Azzurro applies the official beach tariff. Online bookings via Spiagge.it include a small platform service fee (typically ~€2–3 depending on the order), always clearly itemized before you confirm payment. Walk-in bookings at the beach desk incur no online platform fee.",
           sp_foot_promo:"<b>50% off weekdays after 15:00</b> (excl. weekends &amp; holidays) · <b>Kids up to 9 years old free</b>.",
           sp_foot_card:"Free Azzurro Card: €3 Parking &amp; €25 Azzurro Playa ↗",
-          bk_trackb_kicker:"2026 Cabanas, Parking &amp; Concierge",
-          bk_trackb_title:"2026 Seasonal Cabanas, <em>Events &amp; Concierge</em>",
-          bk_trackb_lede:"Seasonal, bi-monthly and monthly cabanas, seasonal parking, restaurant tables and private events are handled directly by our reception via WhatsApp, AI Chat, phone or email.",
-          ch_wa_desc:"For 2026 cabana availability, Compass Heylight installments, seasonal parking and restaurant tables (08:00–20:00).",
-          ch_phone_t:"Phone",
-          ch_phone_desc:"Reception answers every day from 08:00 to 20:00 for seasonal cabanas, passes, events and assistance.",
-          ch_email_desc:"For seasonal/bi-monthly cabana quotes, groups and private nights: we'll get back to you with all details.",
-          bk_form_h:"Cabanas, Events &amp; Concierge Form",
-          bk_lbl_name:"Full name", bk_lbl_phone:"Phone", bk_lbl_what:"Service requested",
-          bk_lbl_date:"Preferred date or period", bk_lbl_guests:"Guests", bk_lbl_notes:"Notes (sector, installments, parking…)",
-          opt_cab_mini:"Cabana Mini — 2026 Season · €1,100 (4 passes)",
-          opt_cab_basic:"Cabana Basic — 2026 Season · €1,450 (6 passes)",
-          opt_cab_std:"Cabana Standard — 2026 Season · €1,750 (7 passes · veranda)",
-          opt_cab_cls:"Cabana Classic — 2026 Season · €1,850 (7 passes · central / front row)",
-          opt_cab_bi:"Bi-Monthly Cabana 2026 (Jun–Jul / Jul–Aug / Aug–Sep)",
-          opt_cab_mo:"Monthly Cabana 2026 (June / July / August)",
-          opt_parking:"Seasonal Parking 2026 (Standard €200 / VIP €250)",
-          opt_heylight:"2026 Cabana with Compass Heylight installments (3–4 payments)",
-          opt_rest:"Restaurant table",
-          opt_events:"Private events / Groups / Ferragosto 2026",
-          bk_terms_h:"2026 Booking Terms",
-          term_1:"<b>Daily umbrellas on Spiagge.it:</b> instant confirmation on the 344-spot map with secure <b>Stripe checkout</b> (official beach tariff + small Spiagge.it service fee always itemized before payment; no online platform fee at the beach desk). Changes or cancellations up to <b>1 day prior are refunded via seasonal Voucher</b>.",
-          term_2:"<b>2026 Seasonal Cabanas (Jun 5 – Sep 6):</b> managed directly by reception (bank transfer or front desk). <b>€500 deposit</b> for Mini, <b>€950</b> for Basic, Standard &amp; Classic. Includes <b>Digitessera</b> digital passes (4 / 6 / 7 QR/Wallet passes).",
-          term_3:"<b>Compass Heylight installments:</b> pay in <b>3 or 4 installments</b> for 2026 cabanas.",
-          term_4:"<b>Seasonal parking:</b> limited spots — <b>Standard €200</b> / <b>VIP €250</b> (paid at booking).",
-          term_5:"<b>Free Azzurro Card:</b> digital loyalty card on Apple/Google Wallet (<b>€3 parking</b>, <b>€25 Azzurro Playa for two</b>, <b>1 free Mon–Fri spot every 7 visits</b>) — <a href=\"https://pub1.pskt.io/t/cdbdkw\" target=\"_blank\" rel=\"noopener\" data-tp-id=\"tp-azzurro-card-passkit\" data-tp-channel=\"passkit\">Get Free Digital Card ↗</a>.",
-          term_6:"<b>Pet Lovers &amp; Families:</b> <b>Dog Friendly</b> spots inside Azzurro Beach Club are directly bookable on the Spiagge.it map; <b>kids up to 9 are free</b> and <b>weekdays after 15:00 are 50% off</b>.",
+          lm_badge:"Preview / Mockup — online table booking launching soon",
+          lm_title:"Reserve a Lunch Table — <em>Coming Soon</em>",
+          lm_sub:"Preview how online lunch table reservations (12:00 – 15:00) will work for our shaded outdoor restaurant and sea-view terrace. Today you can already request a table via WhatsApp or AI Chat.",
+          lm_lbl_date:"Lunch date", lm_lbl_slot:"Seating slot", lm_lbl_party:"Party size", lm_lbl_area:"Seating preference",
+          lm_area_terrace:"Sea-View Terrace", lm_area_patio:"Shaded Patio",
+          lm_cta:"Preview Table Reservation (Mockup)",
+          lm_note:"Interactive preview — does not create a confirmed booking. Need a table today? Use WhatsApp or AI Chat after previewing.",
+          bk_terms_h:"2027 Daily Beach Booking Terms",
+          dterm_1:"<b>Spiagge.it &amp; transparent pricing:</b> instant confirmation on the 344-spot map with secure <b>Stripe checkout</b>. Lido Azzurro applies the official beach tariff; Spiagge.it adds a small platform service fee (~€2–3) always itemized before payment (no online fee at the beach desk).",
+          dterm_2:"<b>Voucher refund up to 1 day prior:</b> modify or cancel your online umbrella reservation up to 1 day before arrival for a seasonal Voucher refund.",
+          dterm_3:"<b>Free Azzurro Card:</b> 100% free digital loyalty card on Apple/Google Wallet (<b>€3 parking</b>, <b>€25 Azzurro Playa for two</b>, <b>1 free Mon–Fri spot every 7 visits</b>) — <a href=\"https://pub1.pskt.io/t/cdbdkw\" target=\"_blank\" rel=\"noopener\" data-tp-id=\"tp-azzurro-card-passkit\" data-tp-channel=\"passkit\">Get Free Digital Card ↗</a>.",
+          dterm_4:"<b>Pet Lovers Area (Dog-Friendly):</b> dedicated dog-friendly umbrellas inside Azzurro Beach Club, bookable directly on the Spiagge.it map.",
+          dterm_5:"<b>Family &amp; afternoon savings:</b> <b>50% off weekdays after 15:00</b> (excluding weekends &amp; holidays) and <b>children up to age 9 enter free</b>.",
+          dterm_6:"<b>Hours &amp; beach policy (2027):</b> open daily <b>09:00 – 20:00</b> (May 1 – Oct 4, 2027). Personal umbrellas, sunbeds and chairs are not permitted inside the lido.",
+          cl_cab_h:"Looking for a seasonal, bi-monthly or monthly cabana?",
+          cl_cab_p:"Seasonal cabanas are finalized in person on-site at reception so you can inspect sectors and activate Digitessera passes.",
+          cl_cab_cta:"Explore Seasonal Cabanas →",
+          cl_ev_h:"Private events &amp; groups",
+          cl_ev_p:"Birthdays, weddings, corporate dinners or Ferragosto tables.",
+          cl_ev_cta:"Private Events →",
+          cabv_kicker:"2027 Season · Jun 5 – Sep 6, 2027",
+          cabv_title:"2027 Seasonal <em>Cabanas</em>",
+          cabv_lede:"Your private wooden cabana on the Playa for the full summer, two months, or a single month — with digital Digitessera passes included.",
+          cabv_onsite_h:"On-site booking at Lido Azzurro reception",
+          cabv_onsite_p:"<b>Seasonal, bi-monthly, and monthly cabanas are finalized in person on-site at reception</b> (open daily <b>09:00 – 20:00</b>), so you can inspect available sectors, sign the seasonal agreement, set up Compass Heylight installments if needed, and activate your Digitessera passes. Use the form below to <b>register your interest</b> and schedule your on-site visit or callback.",
+          cabv_tiers_kicker:"2027 Seasonal Overview",
+          cabv_tiers_title:"Four cabana tiers, <em>one clear season</em>",
+          cabv_tier_mini_meta:"<b>4 Digitessera passes</b> · Compact cabin, no veranda · <b>€500 deposit</b>",
+          cabv_tier_basic_meta:"<b>6 Digitessera passes</b> · Standard cabin, no veranda · <b>€950 deposit</b>",
+          cabv_tier_std_meta:"<b>7 Digitessera passes</b> · Veranda &amp; privacy curtain · Side sectors (3 &amp; 4) · <b>€950 deposit</b>",
+          cabv_tier_cls_meta:"<b>7 Digitessera passes</b> · Veranda &amp; privacy curtain · Central sectors (1–2) &amp; Front Row · <b>€950 deposit</b>",
+          cabv_select_btn:"Select for inquiry",
+          cabv_extra_short:"<b>Bi-Monthly &amp; Monthly 2027</b> available (Jun–Jul, Jul–Aug, Aug–Sep, or single month)",
+          cabv_extra_park:"<b>Seasonal Parking 2027:</b> Standard €200 · VIP €250",
+          cabv_extra_hl:"<b>Compass Heylight:</b> split into 3–4 installments",
+          cabv_full_prices:"Full 2027 price list →",
+          cabf_title:"2027 Seasonal Cabana Interest Form",
+          cabf_sub:"Leave your preferences below: our reception will reply during 09:00 – 20:00 to confirm availability and arrange your on-site visit.",
+          cabf_name:"Full name", cabf_email:"Email", cabf_phone:"Phone / WhatsApp",
+          cabf_err_name:"Please enter your full name.",
+          cabf_err_email:"Please enter a valid email address.",
+          cabf_err_phone:"Please enter a phone or WhatsApp number.",
+          cabf_formula:"2027 Formula",
+          cabf_opt_seas:"Full Season 2027 (Jun 5 – Sep 6)",
+          cabf_opt_bi:"Bi-Monthly 2027 (Jun–Jul / Jul–Aug / Aug–Sep)",
+          cabf_opt_mo:"Monthly 2027 (June / July / August)",
+          cabf_tier:"Preferred cabana tier",
+          cabf_t_mini:"Cabana Mini — €1,100 (4 Digitessera passes)",
+          cabf_t_basic:"Cabana Basic — €1,450 (6 Digitessera passes)",
+          cabf_t_std:"Cabana Standard — €1,750 (7 passes · veranda)",
+          cabf_t_cls:"Cabana Classic — €1,850 (7 passes · central / front row)",
+          cabf_t_undec:"Undecided — advise me on-site",
+          cabf_parking:"Seasonal parking 2027",
+          cabf_p_no:"No / Not needed", cabf_p_std:"Standard Parking — €200", cabf_p_vip:"VIP Parking — €250",
+          cabf_pref:"Preferred contact / on-site appointment",
+          cabf_c_onsite:"On-site visit at reception", cabf_c_phone:"Phone callback", cabf_c_wa:"WhatsApp", cabf_c_email:"Email",
+          cabf_notes:"Notes (sector preference, Compass Heylight installments, period…)",
+          cabf_submit_crisp:"Register Interest via AI Chat (Crisp)",
+          cabf_submit_wa:"Send on WhatsApp",
+          cabf_submit_email:"Send via Email",
+          cabv_how_h:"How on-site booking works",
+          cabv_s1:"<b>Register your interest</b> via AI Chat, WhatsApp, or Email with your preferred tier and 2027 formula.",
+          cabv_s2:"<b>Reception contacts you</b> (daily 09:00 – 20:00) to confirm real-time sector availability and agree on a visit time.",
+          cabv_s3:"<b>Finalize on-site at the Playa:</b> inspect sectors, sign the 2027 agreement (deposit or 3–4 Compass Heylight installments), and activate your Digitessera Wallet passes.",
+          cabv_direct_h:"Prefer to reach reception directly?",
+          cabv_direct_hours:"Open every day · 09:00 – 20:00 · Viale Presidente Kennedy 11, Catania",
           pr_kicker:"2027 Prices",
           pr_title:"2027 <em>Price List</em>, clear and complete",
           pr_lede:"Official daily rates (Azzurro Playa &amp; Azzurro Beach Club), 2027 seasonal, bi-monthly &amp; monthly cabanas, seasonal parking, Compass Heylight installments and the free Azzurro Card.",
@@ -3445,7 +3985,7 @@
           pr_extra_p3:"<b>Digitessera included with cabanas:</b> digital smartphone passes (QR / Apple &amp; Android Wallet) — <b>4 Mini</b>, <b>6 Basic</b>, <b>7 Standard &amp; Classic</b>.",
           pr_extra_cta:"Request cabana or parking",
           evp_title:"Your party, <em>on the sand</em>", evp_lede:"Birthdays, weddings, company parties and private evenings on Catania's widest beach, with Mount Etna as the backdrop.",
-          ct_title:"Let's talk <em>in person</em>", ct_lede:"Reception is open every day from 08:00 to 20:00. Write to us, call us, or drop by the Playa.",
+          ct_title:"Let's talk <em>in person</em>", ct_lede:"Reception is open every day from 09:00 to 20:00. Write to us, call us, or drop by the Playa.",
           foot_about:"Catania's historic beach club on the Playa, since 1935: golden sand, a shallow sea and Etna on the horizon.",
           foot_nav:"Explore", foot_contact:"Contact",
           news_text:"Season opening, special evenings and Ferragosto Night: an occasional email, only the good things.",
@@ -3474,13 +4014,13 @@
           document.getElementById("langEn").setAttribute("aria-pressed", norm === "en" ? "true" : "false");
           syncWaLinks(norm);
           syncSpiaggeLang(norm);
-          var bkNotes = document.getElementById("bk-notes");
-          if (bkNotes) {
-            bkNotes.setAttribute(
+          var cabNotes = document.getElementById("cab-notes");
+          if (cabNotes) {
+            cabNotes.setAttribute(
               "placeholder",
               norm === "en"
-                ? "E.g. Compass Heylight installments, VIP parking, sector…"
-                : "Es. rate Compass Heylight, parcheggio VIP, settore…"
+                ? "E.g. preferred sector, Compass Heylight 3–4 installments, bi-monthly period…"
+                : "Es. settore preferito, rate Compass Heylight (3–4), periodo bimestrale…"
             );
           }
           window.CRISP_RUNTIME_CONFIG = window.CRISP_RUNTIME_CONFIG || {};
