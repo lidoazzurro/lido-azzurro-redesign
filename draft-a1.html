@@ -900,6 +900,11 @@
         display:block;width:100%;max-width:100%;height:clamp(680px,82vh,780px);
         border:0;border-radius:14px;background:#f7f4ee;
       }
+      .spiagge-fee-note{
+        padding:.75rem 1.5rem;background:var(--sand);border-top:1px solid var(--line);
+        font-size:.84rem;line-height:1.5;color:var(--ink-soft);
+      }
+      .spiagge-fee-note b{color:var(--ionian-deep)}
       .spiagge-foot-note{
         display:flex;align-items:center;justify-content:space-between;gap:.65rem 1.2rem;flex-wrap:wrap;
         padding:.85rem 1.5rem;background:var(--card);border-top:1px solid var(--line);
@@ -912,6 +917,7 @@
         .spiagge-bar .btn{width:100%;justify-content:center}
         .spiagge-frame-wrap{padding:.5rem}
         .spiagge-frame{height:min(720px,82svh)}
+        .spiagge-fee-note{padding:.75rem 1.1rem}
         .spiagge-foot-note{padding:.8rem 1.1rem}
       }
       .track-divider{margin:0 0 1.6rem;padding-top:.4rem}
@@ -935,6 +941,12 @@
         padding:1.15rem 1.4rem;border-radius:var(--radius);background:var(--sand);
         border:1px solid rgba(179,133,63,.45);margin:-1rem 0 2.4rem;
       }
+      .price-fee-note{
+        margin:-.5rem 0 1.35rem;padding:.85rem 1.25rem;border-radius:12px;
+        background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+        font-size:.86rem;line-height:1.5;color:var(--ink-soft);
+      }
+      .price-fee-note b{color:var(--ionian-deep)}
       .price-pills{display:flex;flex-wrap:wrap;gap:.5rem}
       .price-pill{
         display:inline-flex;align-items:center;gap:.4rem;padding:.34rem .78rem;border-radius:999px;
@@ -1305,6 +1317,12 @@
           --crisp-customization-default-button-vertical: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
         }
       }
+      @media (max-width:768px){
+        body.view-prenota-active:not(.crisp-user-opened) .crisp-client,
+        body.view-prenota-active:not(.crisp-user-opened) #crisp-chatbox{
+          display:none !important;
+        }
+      }
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
         header.site,header.site::before,.brand-logo{transition:none}
@@ -1668,7 +1686,7 @@
             <div class="daily-perks-items">
               <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="perk_afternoon"><b>−50% nei feriali dopo le 15:00</b> (esclusi weekend e festivi)</span></span>
               <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8Z"/></svg><span data-i18n="perk_kids"><b>Bambini fino a 9 anni</b> entrano gratis</span></span>
-              <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-i18n="perk_spiagge"><b>€0 commissioni</b> su mappa Spiagge.it</span></span>
+              <span class="daily-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-i18n="perk_spiagge"><b>Tariffe ufficiali</b> · costi Spiagge.it chiari al checkout</span></span>
             </div>
             <a class="btn btn-gold btn-sm" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="home_daily_book" data-i18n="daily_cta">Prenota online su Spiagge.it</a>
           </div>
@@ -1928,7 +1946,7 @@
         <div class="wrap">
           <p class="kicker" style="color:var(--gold-soft)" data-i18n="bk_kicker">Prenota</p>
           <h1 data-i18n="bk_title">Prenota <em>online</em> o su misura</h1>
-          <p data-i18n="bk_lede">Scegli subito il tuo ombrellone sulla mappa interattiva Spiagge.it (344 postazioni, €0 commissioni), oppure contattaci per cabine stagionali 2026, parcheggio ed eventi.</p>
+          <p data-i18n="bk_lede">Scegli subito il tuo ombrellone sulla mappa interattiva Spiagge.it (344 postazioni, costi di servizio chiari prima del pagamento), oppure contattaci per cabine stagionali 2026, parcheggio ed eventi.</p>
         </div>
       </section>
       <div class="page-body">
@@ -1948,7 +1966,7 @@
                 </span>
                 <span class="spiagge-pill">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-                  <span data-i18n="sp_pill_fee">€0 commissioni · Pagamento Stripe</span>
+                  <span data-i18n="sp_pill_fee">Costi di servizio Spiagge.it visibili prima del pagamento</span>
                 </span>
                 <span class="spiagge-pill">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -2001,6 +2019,7 @@
                 referrerpolicy="strict-origin-when-cross-origin"
               ></iframe>
             </div>
+            <div class="spiagge-fee-note" data-i18n="sp_fee_note"><b>Trasparenza tariffe:</b> Lido Azzurro applica sempre la tariffa ufficiale di spiaggia. Le prenotazioni online su Spiagge.it prevedono un piccolo costo di servizio della piattaforma (indicativamente ~€2–3 in base all'ordine), sempre dettagliato con chiarezza prima di confermare il pagamento. Alla cassa del lido non si applicano costi di piattaforma online.</div>
             <div class="spiagge-foot-note">
               <span data-i18n="sp_foot_promo"><b>−50% nei giorni feriali dopo le 15:00</b> (esclusi weekend e festivi) · <b>Bambini fino a 9 anni gratis</b>.</span>
               <a href="https://pub1.pskt.io/t/cdbdkw" target="_blank" rel="noopener" data-tp-id="tp-azzurro-card-passkit" data-tp-channel="passkit" data-i18n="sp_foot_card">Azzurro Card gratis: Parcheggio €3 &amp; Azzurro Playa €25 ↗</a>
@@ -2075,7 +2094,7 @@
               <div class="panel">
                 <h3 data-i18n="bk_terms_h">Condizioni di prenotazione 2026</h3>
                 <ul class="terms">
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_1"><b>Ombrelloni giornalieri su Spiagge.it:</b> conferma immediata sulla mappa 344 postazioni con pagamento online <b>Stripe (€0 commissioni)</b>. Modifica o rimborso tramite <b>Voucher stagionale fino a 1 giorno prima</b> dell'arrivo.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_1"><b>Ombrelloni giornalieri su Spiagge.it:</b> conferma immediata sulla mappa 344 postazioni con pagamento sicuro <b>Stripe</b> (tariffa ufficiale del lido + piccolo costo di servizio Spiagge.it sempre mostrato prima del pagamento; nessun costo online alla cassa del lido). Modifica o rimborso tramite <b>Voucher stagionale fino a 1 giorno prima</b> dell'arrivo.</span></li>
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_2"><b>Cabine Stagionali 2026 (05/06 – 06/09):</b> gestione diretta con reception (bonifico o desk). <b>Acconto €500</b> per Mini, <b>€950</b> per Basic, Standard e Classic. Incluse tessere digitali <b>Digitessera</b> (4 / 6 / 7 ingressi QR/Wallet).</span></li>
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_3"><b>Rateizzazione Compass Heylight:</b> pagamento in <b>3 o 4 rate</b> disponibile per le cabine 2026.</span></li>
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="term_4"><b>Parcheggio stagionale:</b> posti limitati — <b>Standard €200</b> / <b>VIP €250</b> (saldo alla prenotazione).</span></li>
@@ -2228,12 +2247,13 @@
 
             <div class="price-highlights" style="margin:0 0 1.25rem">
               <div class="price-pills">
-                <span class="price-pill" data-i18n="pr_hl_fee">€0 commissioni online su Spiagge.it</span>
+                <span class="price-pill" data-i18n="pr_hl_fee">Costi Spiagge.it chiari al checkout</span>
                 <span class="price-pill" data-i18n="pr_hl_voucher">Rimborso Voucher fino a 1 giorno prima</span>
                 <span class="price-pill" data-i18n="pr_hl_card">Azzurro Card gratis: Playa per due €25</span>
               </div>
               <a class="btn btn-ionian btn-sm" href="#/prenota" data-nav="prenota" data-book-item="daily" data-tp-id="prezzi_daily_spiagge_bar" data-i18n="pr_daily_cta">Prenota subito online su Spiagge.it</a>
             </div>
+            <p class="price-fee-note" data-i18n="pr_fee_note"><b>Trasparenza tariffe:</b> Lido Azzurro applica sempre la tariffa ufficiale di spiaggia. Le prenotazioni online su Spiagge.it prevedono un piccolo costo di servizio della piattaforma (indicativamente ~€2–3 in base all'ordine), sempre dettagliato con chiarezza prima di confermare il pagamento. Alla cassa del lido non si applicano costi di piattaforma online.</p>
 
             <div class="rules-grid">
               <div class="rule-item">
@@ -2662,6 +2682,13 @@
           var info = userInfo || {};
           var nick = info.nickname || info.name || "";
           try {
+            document.body.classList.add("crisp-user-opened");
+            if (!window.__lidoCrispCloseBound) {
+              window.__lidoCrispCloseBound = true;
+              window.$crisp.push(["on", "chat:closed", function(){
+                document.body.classList.remove("crisp-user-opened");
+              }]);
+            }
             if (info.email) window.$crisp.push(["set", "user:email", [String(info.email)]]);
             if (nick) window.$crisp.push(["set", "user:nickname", [String(nick)]]);
             if (info.phone) window.$crisp.push(["set", "user:phone", [String(info.phone)]]);
@@ -2703,6 +2730,8 @@
           var isSub = v !== "home";
           header.classList.toggle("solid-top", isSub);
           document.body.classList.toggle("is-subview", isSub);
+          document.body.classList.toggle("view-prenota-active", v === "prenota");
+          document.body.classList.remove("crisp-user-opened");
           document.getElementById("mobileMenu").classList.remove("open");
           document.getElementById("burgerBtn").setAttribute("aria-expanded","false");
           function scrollTopInstant(){
@@ -3280,7 +3309,7 @@
           cta_book_club:"Book Beach Club",
           perk_afternoon:"<b>50% off weekdays after 3 PM</b> (excluding weekends &amp; holidays)",
           perk_kids:"<b>Children up to age 9</b> enter for free",
-          perk_spiagge:"<b>€0 booking fees</b> on Spiagge.it map",
+          perk_spiagge:"<b>Official beach rates</b> · Spiagge.it fee shown at checkout",
           ev_kicker:"Events", ev_title:"Nights <em>on the Playa</em>",
           ev_lede:"When the sun goes down the beach changes tempo: music, dinner on the sand and Etna's sky overhead.",
           ev_date:"14 August · Ferragosto Night", ev_h:"Ferragosto <em>under the stars</em>",
@@ -3303,18 +3332,19 @@
           daily_cta:"Book online on Spiagge.it",
           bk_kicker:"Book",
           bk_title:"Book <em>online</em> or bespoke",
-          bk_lede:"Book your beach umbrella instantly on the interactive Spiagge.it map (344 spots, €0 fee), or contact us for 2026 seasonal cabanas, parking, and events.",
+          bk_lede:"Book your beach umbrella instantly on the interactive Spiagge.it map (344 spots, service fee shown before payment), or contact us for 2026 seasonal cabanas, parking, and events.",
           sp_kicker:"Spiagge.it · Live Interactive Map",
           sp_title:"Book Your <em>Beach Spot</em> Online",
           sp_sub:"Pick your dates and select your exact spot in real time on Lido Azzurro's beach map (Azzurro Playa, Azzurro Beach Club &amp; Pet Lovers Area).",
           sp_pill_spots:"344 spots · Azzurro Playa, Beach Club &amp; Pet Lovers",
-          sp_pill_fee:"€0 booking fee · Stripe checkout",
+          sp_pill_fee:"Spiagge.it service fee shown before payment",
           sp_pill_refund:"Voucher refund up to 1 day prior",
           sp_pill_season:"May 1 – Oct 4",
           sp_fullscreen_hint:"<strong>Prefer the full-screen map?</strong> Recommended on iPhone/Safari to pinch-zoom all 344 spots or pay with Apple Pay.",
           sp_fullscreen_cta:"Open full-screen map ↗",
           sp_leg_playa:"Standard canvas umbrella &amp; sunbeds · large beach bar, music &amp; animation · package for two €28 (front row €35)",
           sp_leg_club:"African-style umbrella &amp; cushioned sunbeds (rows 1–4) · umbrella food &amp; drink service, soft lounge music &amp; Pet Lovers · package for two €35–€40",
+          sp_fee_note:"<b>Transparent pricing:</b> Lido Azzurro applies the official beach tariff. Online bookings via Spiagge.it include a small platform service fee (typically ~€2–3 depending on the order), always clearly itemized before you confirm payment. Walk-in bookings at the beach desk incur no online platform fee.",
           sp_foot_promo:"<b>50% off weekdays after 15:00</b> (excl. weekends &amp; holidays) · <b>Kids up to 9 years old free</b>.",
           sp_foot_card:"Free Azzurro Card: €3 Parking &amp; €25 Azzurro Playa ↗",
           bk_trackb_kicker:"2026 Cabanas, Parking &amp; Concierge",
@@ -3338,7 +3368,7 @@
           opt_rest:"Restaurant table",
           opt_events:"Private events / Groups / Ferragosto 2026",
           bk_terms_h:"2026 Booking Terms",
-          term_1:"<b>Daily umbrellas on Spiagge.it:</b> instant confirmation on the 344-spot map with online <b>Stripe checkout (€0 fee)</b>. Changes or cancellations up to <b>1 day prior are refunded via seasonal Voucher</b>.",
+          term_1:"<b>Daily umbrellas on Spiagge.it:</b> instant confirmation on the 344-spot map with secure <b>Stripe checkout</b> (official beach tariff + small Spiagge.it service fee always itemized before payment; no online platform fee at the beach desk). Changes or cancellations up to <b>1 day prior are refunded via seasonal Voucher</b>.",
           term_2:"<b>2026 Seasonal Cabanas (Jun 5 – Sep 6):</b> managed directly by reception (bank transfer or front desk). <b>€500 deposit</b> for Mini, <b>€950</b> for Basic, Standard &amp; Classic. Includes <b>Digitessera</b> digital passes (4 / 6 / 7 QR/Wallet passes).",
           term_3:"<b>Compass Heylight installments:</b> pay in <b>3 or 4 installments</b> for 2026 cabanas.",
           term_4:"<b>Seasonal parking:</b> limited spots — <b>Standard €200</b> / <b>VIP €250</b> (paid at booking).",
@@ -3380,7 +3410,8 @@
           dt_f_prem:"Premium Packages",
           dt_f_prem_playa:"Front row with cushioned sunbeds.",
           dt_f_prem_club:"Rows 1 to 4, with super comfortable cushioned sunbeds.",
-          pr_hl_fee:"€0 online booking fee on Spiagge.it",
+          pr_hl_fee:"Spiagge.it fee shown at checkout",
+          pr_fee_note:"<b>Transparent pricing:</b> Lido Azzurro applies the official beach tariff. Online bookings via Spiagge.it include a small platform service fee (typically ~€2–3 depending on the order), always clearly itemized before you confirm payment. Walk-in bookings at the beach desk incur no online platform fee.",
           pr_hl_voucher:"Voucher refund up to 1 day prior",
           pr_hl_card:"Free Azzurro Card: Playa for two €25",
           rule1_t:"50% off weekdays after 3 PM",
